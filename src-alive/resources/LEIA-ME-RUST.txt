@@ -1,0 +1,11 @@
+CHESS CONTEXT LAB 5.0 ALIVE — Rust + Tauri v2
+
+Windows x64. Extraia todo o pacote em uma pasta nova e abra
+chess-context-lab-alive.exe ou use o instalador NSIS.
+
+Mantenha resources junto ao executável. O aplicativo usa o perfil
+lab.chesscontext.alive em LocalAppData. Stockfish, biblioteca, problemas,
+interface original e documentação estão incluídos.
+
+Para instruções de compilação, migração de perfil e calibração, leia
+README-RUST-ALIVE.md. O manual original fica em resources/original-docs.

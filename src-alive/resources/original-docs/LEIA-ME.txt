@@ -1,0 +1,28 @@
+﻿CHESS CONTEXT LAB 4.0 Alpha · Experience Update
+Edição intermediária para Windows 10 ou 11 x64 Intel ou AMD
+
+1. Escolha Extrair tudo. Use uma pasta nova, fora da instalação antiga.
+   Mantenha os arquivos juntos e reserve cerca de 1 GB livre.
+
+2. Se você já joga na 3.0, faça um backup na versão antiga e feche os
+   dois programas. ANTES do primeiro início, abra migrar_3_0.bat na pasta
+   nova. Indique a pasta ChessContextLab antiga que contém data e games.
+   Guarde a versão anterior. Em uma primeira instalação, pule esta etapa.
+
+3. Dê dois cliques em iniciar.bat. Aguarde a preparação do Stockfish e
+   mantenha a janela do servidor aberta. Se o navegador não abrir, use
+   o endereço mostrado no terminal. Para sair, pressione Ctrl+C ali.
+   Relógios ativos continuam correndo com a página fechada.
+
+Jogar agora inicia uma partida surpresa. Para rever uma decisão difícil,
+selecione o lance após a análise, escolha Transformar em exercício e
+depois abra Context Coach. Ctrl+K busca uma área. F ativa a concentração.
+
+O pacote inclui Python, Stockfish, 5.004 partidas e 102.347 problemas.
+O uso normal é local e offline. As tabelas Syzygy são opcionais e externas.
+
+Confira o manual em README.md e o relatório em RELATORIO.md.
+TEST_REPORT.md detalha os testes em Linux, Chromium e Wine.
+A instalação em Windows nativo e a escuta dos sons aguardam validação.
+Consulte KNOWN_ISSUES.md antes de usar a Alpha como instalação principal.
+Licenças e fontes estão em LICENSE.txt.

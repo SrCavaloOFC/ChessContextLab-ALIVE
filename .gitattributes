@@ -1,0 +1,2 @@
+# Preserve the original resource bytes across Windows and Linux checkouts.
+* -text

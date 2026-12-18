@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "checks": [
+    "Fresh Windows Sandbox, no application data or registration",
+    "Authenticode signer, timestamp and signature verified in the new Windows instance",
+    "Authenticode detected a modified byte in the installer",
+    "Silent current-user NSIS installation and installed resource resolution",
+    "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
+    "Installed app used external WDL and DTZ tables in a Unicode folder",
+    "Uninstalled binaries and registration, preserved player database",
+    "Reinstalled executable recovered player profile and data",
+    "Second uninstall succeeded"
+  ],
+  "standardUser": false,
+  "windows": {
+    "caption": "Microsoft Windows 10 Enterprise",
+    "build": "19041",
+    "version": "10.0.19041"
+  },
+  "installerSha256": "4e9a41a4f248916041907609e66893ca933baae8f4e40a5457e4c85a3e32efdd",
+  "webviewBeforeInstall": null,
+  "signature": {
+    "signer": "CN=Chess Context Lab ALIVE (Local Code Signing)",
+    "thumbprint": "2E95851374A31A230B1812B8C63BCC47AF4DBAAC",
+    "statusAfterTrust": "Valid",
+    "issuer": "CN=Chess Context Lab ALIVE (Local Code Signing)",
+    "statusBeforeTrust": "UnknownError",
+    "tamperedStatus": "HashMismatch",
+    "timestampSigner": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+    "localTrustOnly": true
+  },
+  "native": {
+    "bank": 102347,
+    "board": 64,
+    "moves": [
+      "e4",
+      "e5"
+    ],
+    "status": "passed",
+    "title": "Chess Context Lab 5.0 ALIVE Alpha",
+    "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  },
+  "engine": "Stockfish 17.1",
+  "syzygy": {
+    "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
+    "hits": 52
+  },
+  "environment": "Windows Sandbox (fresh OS instance)"
+}

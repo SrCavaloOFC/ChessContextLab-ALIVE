@@ -1,0 +1,16 @@
+/target/
+/node_modules/
+/.tools/
+/reports/*
+!/reports/ALIVE_ASSET_MANIFEST.json
+!/reports/syzygy-test-manifest.json
+!/reports/alive-api-integration.json
+!/reports/alive-integration.json
+!/reports/alive-native.json
+!/reports/alive-syzygy.json
+!/reports/alive-install-qualification.json
+!/reports/alive-sandbox-qualification.json
+!/reports/alive-signing.json
+/src-alive/resources/tools/
+/src-alive/gen/
+/dist/

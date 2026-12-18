@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101418" />
+    <title>Chess Context Lab 5.0 ALIVE Alpha</title>
+    <link rel="icon" href="/static/knight.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/art.js"></script>
+    <script defer src="/static/app.js"></script>
+    <link rel="stylesheet" href="/static/portal.css" />
+    <script defer src="/static/boardfx.js"></script>
+    <script defer src="/static/portal.js"></script>
+    <script defer src="/static/study.js"></script>
+    <link rel="stylesheet" href="/static/experience.css" />
+    <script defer src="/static/experience.js"></script>
+    <link rel="stylesheet" href="/static/alive.css" />
+    <script defer src="/static/surface.js"></script>
+    <script defer src="/static/resonance.js"></script>
+    <script defer src="/static/studio.js"></script>
+    <script defer src="/static/alive.js"></script>
+  </head>
+  <body>
+    <aside id="rail">
+      <div class="brand">
+        <img alt="" src="/static/knight.svg" />
+        <div>Chess Context <span>Lab</span></div>
+      </div>
+      <nav aria-label="Principal">
+        <button id="home" aria-label="Início" title="Início">
+          <i data-icon="home"></i><span>Início</span></button
+        ><button id="play" aria-label="Jogar" title="Jogar"><i data-icon="play"></i><span>Jogar</span></button
+        ><button id="training" aria-label="Chess Context" title="Chess Context">
+          <i data-icon="board"></i><span>Chess Context</span></button
+        ><button id="bots" aria-label="Bots" title="Bots"><i data-icon="bot"></i><span>Bots</span></button>
+        <div class="navrule"></div>
+        <button id="puzzles" aria-label="Problemas" title="Problemas">
+          <i data-icon="puzzle"></i><span>Problemas</span></button
+        ><button id="daily" aria-label="Desafio diário" title="Desafio diário">
+          <i data-icon="calendar"></i><span>Desafio diário</span></button
+        ><button id="journey" title="Context Journey" aria-label="Context Journey">
+          <i data-icon="study"></i><span>Jornada</span></button
+        ><button id="coach" title="Context Coach" aria-label="Context Coach">
+          <i data-icon="award"></i><span>Context Coach</span>
+        </button>
+        <button id="academy" title="Academia" aria-label="Academia">
+          <i data-icon="books"></i><span>Academia</span>
+        </button>
+        <button id="openings" title="Aberturas" aria-label="Aberturas">
+          <i data-icon="board"></i><span>Aberturas</span>
+        </button>
+        <button id="analysis" aria-label="Análise" title="Análise">
+          <i data-icon="study"></i><span>Análise</span>
+        </button>
+        <div class="navrule"></div>
+        <button id="library" aria-label="Biblioteca" title="Biblioteca">
+          <i data-icon="books"></i><span>Biblioteca</span></button
+        ><button id="history" aria-label="Histórico" title="Histórico">
+          <i data-icon="history"></i><span>Histórico</span></button
+        ><button id="stats" aria-label="Estatísticas" title="Estatísticas">
+          <i data-icon="stats"></i><span>Estatísticas</span>
+        </button>
+        <div class="navrule"></div>
+        <button id="profile" aria-label="Perfil" title="Perfil">
+          <i data-icon="user"></i><span>Perfil</span></button
+        ><button id="settings" aria-label="Configurações" title="Configurações">
+          <i data-icon="settings"></i><span>Configurações</span>
+        </button>
+      </nav>
+      <div class="navfoot">5.0 ALIVE Alpha · Local</div>
+    </aside>
+    <button id="shade" aria-label="Fechar menu"></button>
+    <header>
+      <div class="bar">
+        <button id="menu" class="icon" aria-label="Menu" title="Recolher ou expandir menu">
+          <i data-icon="menu"></i>
+        </button>
+        <b id="crumb">Início</b>
+        <div class="tools">
+          <button id="findTool" class="icon" title="Buscar (Ctrl + K)" aria-label="Buscar funcionalidades">
+            <i data-icon="search"></i>
+          </button>
+          <button id="engineBadge"><span class="dot"></span><span id="engineName">Verificando…</span></button>
+          <button id="sound" class="icon" title="Som" aria-label="Ligar ou silenciar som"></button>
+          <button id="me" aria-label="Meu perfil"></button>
+        </div>
+      </div>
+    </header>
+    <section id="portal"></section>
+    <main hidden>
+      <section id="arena" aria-label="Mesa de jogo">
+        <div class="player" id="topPlayer"></div>
+        <div id="meter" hidden>
+          <div></div>
+          <span></span>
+        </div>
+        <div id="chessboard" aria-label="Tabuleiro de xadrez"></div>
+        <div class="player" id="bottomPlayer"></div>
+      </section>
+
+      <aside id="extra" class="panel" hidden></aside>
+      <aside id="startPanel" class="panel">
+        <div class="art">
+          <div class="kicker"><span class="dash"></span> NOVO TREINO</div>
+          <h1>Partida surpresa</h1>
+          <p>Jogue desde o primeiro lance. Descubra a partida original e revise suas decisões ao final.</p>
+        </div>
+        <div class="setup">
+          <div class="label">Escolha sua cor</div>
+          <div id="colors" class="colors">
+            <button data-color="white" aria-pressed="true"><span data-piece="P"></span>Brancas</button>
+            <button data-color="random" aria-pressed="false"><i data-icon="shuffle"></i>Sortear</button>
+            <button data-color="black" aria-pressed="false"><span data-piece="p"></span>Negras</button>
+          </div>
+          <div id="sourceField">
+            <div class="label">Partida de origem</div>
+            <button id="pool" class="field">
+              <i data-icon="books"></i><span id="selection">Biblioteca completa</span><i data-icon="down"></i>
+            </button>
+          </div>
+          <div id="clockField"></div>
+          <button id="start" class="primary wide" disabled><i data-icon="play"></i>Jogar</button>
+          <div class="foot"><i data-icon="eye"></i>Sem pistas durante a partida</div>
+        </div>
+      </aside>
+
+      <aside id="gamePanel" class="panel" hidden>
+        <div class="focusTools" hidden>
+          <button class="text" id="focusBtn" title="Concentração (F)">Concentração</button>
+          <button class="text" id="listBtn">Ocultar lances</button>
+          <button class="text" id="fullBtn">Tela cheia</button>
+          <select aria-label="Som ambiente" id="soundscape">
+            <option value="none">Sem ambiente</option>
+            <option value="rain">Chuva</option>
+            <option value="soft">Ruído suave</option>
+          </select>
+        </div>
+        <div id="live">
+          <div class="kicker"><span class="dot"></span> EM JOGO</div>
+          <h2 id="turn" aria-live="polite">Sua vez</h2>
+          <div id="liveNote"></div>
+          <div id="engineError" hidden>
+            <p class="alert" id="errorText"></p>
+            <button class="soft" id="retry">Tentar novamente</button>
+          </div>
+        </div>
+        <form id="fog5" hidden>
+          <label
+            >Seu lance em SAN ou UCI<input
+              id="san5"
+              maxlength="16"
+              autocomplete="off"
+              placeholder="Nf3 ou g1f3"
+          /></label>
+          <div class="mini4">
+            <button type="submit" class="primary">Jogar</button
+            ><button type="button" id="peek5" class="soft">Revelar por 3 s</button>
+          </div>
+          <small id="help5"></small>
+        </form>
+        <div id="summary4" hidden></div>
+        <div id="review" hidden>
+          <div class="row">
+            <div class="kicker">ANÁLISE PÓS-PARTIDA</div>
+            <button id="again" class="icon" title="Reanalisar" aria-label="Reanalisar">
+              <i data-icon="reload"></i>
+            </button>
+          </div>
+          <h2 id="result"></h2>
+          <button id="original" title="Ver ficha original">
+            <span id="match"></span><i data-icon="next"></i>
+          </button>
+          <div id="analysisState" aria-live="polite"></div>
+          <div id="evaluation"></div>
+          <div id="detail"></div>
+          <div id="reviewTools"></div>
+        </div>
+        <div class="moves">
+          <div class="row moveTitle"><strong>Lances</strong><span id="counter"></span></div>
+          <div id="moveList" tabindex="0" aria-label="Notação da partida"></div>
+          <div class="timeline">
+            <button data-step="first" aria-label="Posição inicial" title="Início">
+              <i data-icon="first"></i>
+            </button>
+            <button data-step="prev" aria-label="Voltar um lance" title="Anterior (←)">
+              <i data-icon="prev"></i>
+            </button>
+            <button data-step="next" aria-label="Avançar um lance" title="Próximo (→)">
+              <i data-icon="next"></i>
+            </button>
+            <button data-step="last" aria-label="Último lance" title="Final">
+              <i data-icon="last"></i>
+            </button>
+          </div>
+        </div>
+        <div class="actions" id="liveActions">
+          <div class="pair">
+            <button class="soft" id="undo"><i data-icon="undo"></i>Desfazer</button>
+            <button class="soft" id="restart"><i data-icon="reload"></i>Reiniciar</button>
+          </div>
+          <button id="resign" class="text" hidden>Abandonar partida</button
+          ><button id="finish" class="wide outline"><i data-icon="flag"></i>Encerrar e analisar</button>
+        </div>
+        <div class="actions" id="postActions" hidden>
+          <button id="new" class="primary wide"><i data-icon="plus"></i>Novo treino</button>
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="libraryModal">
+      <div class="row">
+        <h2>Biblioteca</h2>
+        <button class="close icon" aria-label="Fechar"><i data-icon="close"></i></button>
+      </div>
+      <p>
+        Filtre a seleção ou escolha um número. Os dados de cada partida ficam ocultos até o fim do treino.
+      </p>
+      <form id="filters">
+        <label class="full"
+          >Jogador<input
+            type="search"
+            autocomplete="off"
+            placeholder="Nome das brancas ou negras"
+            name="player"
+            maxlength="120"
+        /></label>
+        <details class="full">
+          <summary>Mais filtros</summary>
+          <label>Torneio ou evento<input name="event" maxlength="100" /></label>
+          <label>Abertura<input name="opening" maxlength="100" /></label>
+          <label>Resultado<input name="result" placeholder="1-0, 0-1 ou 1/2-1/2" maxlength="7" /></label>
+        </details>
+        <label>Ano<input name="year" type="number" min="1" max="9999" placeholder="Todos" /></label>
+        <label>Lances mín.<input name="min" type="number" min="1" max="9999" placeholder="1" /></label>
+        <label>Lances máx.<input name="max" type="number" min="1" max="9999" placeholder="Todos" /></label>
+        <div class="row full">
+          <button type="reset" class="text">Limpar filtros</button
+          ><button class="soft"><i data-icon="search"></i>Buscar</button>
+        </div>
+      </form>
+      <div class="row">
+        <strong id="count"></strong>
+        <div id="libPager"></div>
+      </div>
+      <div id="results"></div>
+      <div id="fiches"></div>
+      <button id="randomGame" class="wide primary">
+        <i data-icon="shuffle"></i>Sortear entre os resultados
+      </button>
+      <div class="separator"></div>
+      <button class="wide soft" id="upload"><i data-icon="upload"></i>Importar arquivos PGN</button>
+      <input type="file" id="pgn" accept=".pgn" multiple hidden />
+      <div class="note" id="importStatus" aria-live="polite"></div>
+    </dialog>
+    <dialog id="historyModal">
+      <div class="row">
+        <h2>Histórico</h2>
+        <button class="close icon" aria-label="Fechar"><i data-icon="close"></i></button>
+      </div>
+      <div class="tabs">
+        <button id="pastGames">Partidas</button><button id="pastPuzzles">Problemas</button>
+      </div>
+      <p id="historyHelp"></p>
+      <div id="historySearch">
+        <input
+          type="search"
+          placeholder="Nome, data ou anotação"
+          aria-label="Pesquisar histórico"
+          id="historyQ"
+        />
+        <div class="pair">
+          <select id="mode4" aria-label="Modalidade"></select>
+          <select id="result4" aria-label="Resultado">
+            <option value="">Resultados</option>
+            <option>1-0</option>
+            <option>0-1</option>
+            <option>1/2-1/2</option>
+            <option value="*">Manuais</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="checkPref"><input type="checkbox" id="star4" />Favoritas</label
+          ><button id="batch4" class="text">Exportar página PGN</button>
+        </div>
+      </div>
+      <div id="past"></div>
+      <div id="pastPager"></div>
+    </dialog>
+    <dialog id="settingsModal">
+      <div class="row">
+        <h2>Configurações</h2>
+        <button class="close icon" aria-label="Fechar"><i data-icon="close"></i></button>
+      </div>
+      <div id="preferences"></div>
+      <div id="perf">
+        <div class="row statusLine">
+          <span id="status"></span><button id="test" class="text">Verificar motor</button>
+        </div>
+        <form id="options">
+          <label class="full">Perfil de desempenho<select id="preset"></select></label>
+          <label class="full"
+            >Força do adversário <output id="level"></output
+            ><input name="skill" type="range" min="0" max="20"
+          /></label>
+          <p class="full">O nível só afeta o adversário. A análise usa força máxima.</p>
+          <label class="full"
+            >Profundidade da análise <output id="depth"></output
+            ><input name="depth" type="range" min="6" max="32"
+          /></label>
+          <label>Threads<input type="number" required name="threads" /></label>
+          <label>Memória em MB<input type="number" required name="hash" /></label>
+          <p class="full" id="limits"></p>
+          <label>MultiPV<input type="number" required name="multipv" /></label>
+          <label>Tempo de busca (ms)<input type="number" required name="search_ms" /></label>
+          <label class="full"
+            >Ajuste dos bots (−2 a +2 níveis)<input type="number" name="bot_offset" required
+          /></label>
+          <label class="full"
+            >Executável local de confiança<input id="enginePath" placeholder="Detecção automática"
+          /></label>
+          <label class="full"
+            >Pasta Syzygy local de confiança (opcional)<input
+              id="tableDir"
+              placeholder="Caminho completo para .rtbw e .rtbz" /><small id="tableCount"></small
+          ></label>
+          <button class="primary wide full">Salvar configurações</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="sourceModal">
+      <div class="row">
+        <h2>Partida original</h2>
+        <button class="close icon" aria-label="Fechar"><i data-icon="close"></i></button>
+      </div>
+      <dl id="tags"></dl>
+    </dialog>
+    <dialog id="confirmModal">
+      <h2 id="question"></h2>
+      <p id="explain"></p>
+      <form method="dialog" class="pair">
+        <button value="no" class="soft">Cancelar</button
+        ><button id="yes" value="yes" class="primary">Confirmar</button>
+      </form>
+    </dialog>
+    <dialog id="promotionModal">
+      <div class="row">
+        <h2>Promover peão</h2>
+        <button class="close icon" aria-label="Cancelar"><i data-icon="close"></i></button>
+      </div>
+      <div id="promotion"></div>
+    </dialog>
+    <dialog id="lookup">
+      <div class="row">
+        <h2>Ir para</h2>
+        <button class="close icon" aria-label="Fechar"><i data-icon="close"></i></button>
+      </div>
+      <input
+        id="queryTool"
+        type="search"
+        aria-label="Buscar"
+        placeholder="Digite uma modalidade ou ferramenta"
+      />
+      <div id="foundTools"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

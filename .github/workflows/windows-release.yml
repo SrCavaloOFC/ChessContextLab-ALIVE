@@ -1,0 +1,88 @@
+# Draft for .github/workflows/windows-release.yml in the independent public ALIVE repository.
+name: Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      sign_release:
+        description: Submit to the approved SignPath production signing policy
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+      - name: Set up Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          rustup default 1.100.1-x86_64-pc-windows-msvc
+          rustc --version
+      - name: Install locked dependencies
+        shell: pwsh
+        run: npm ci
+      - name: Test and build ALIVE
+        shell: pwsh
+        run: npm run build:alive
+      - name: Verify and prepare the unsigned installer
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-alive/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $installer = "Chess Context Lab ALIVE_${version}_x64-setup.exe"
+          $source = Join-Path 'target/release/bundle/nsis' $installer
+          $info = (Get-Item -LiteralPath $source).VersionInfo
+          if ($info.ProductName -ne 'Chess Context Lab ALIVE' -or $info.ProductVersion -ne $version -or $info.FileVersion -ne $version) { throw 'Unexpected installer metadata' }
+          if ((Get-AuthenticodeSignature -LiteralPath $source).Status -ne 'NotSigned') { throw 'The installer must originate unsigned from this build' }
+          New-Item -Path unsigned-artifact -ItemType Directory | Out-Null
+          Copy-Item -LiteralPath $source -Destination unsigned-artifact
+          Get-FileHash -LiteralPath $source -Algorithm SHA256
+      - name: Upload unsigned installer
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ccl-unsigned-windows
+          path: unsigned-artifact/*
+          if-no-files-found: error
+      - name: Request SignPath production signing
+        if: ${{ inputs.sign_release }}
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_RELEASE_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-artifact
+      - name: Validate production signature
+        if: ${{ inputs.sign_release }}
+        shell: pwsh
+        run: |
+          $file = @(Get-ChildItem -LiteralPath signed-artifact -Recurse -File -Filter '*-setup.exe')
+          if ($file.Count -ne 1) { throw 'Expected exactly one signed installer' }
+          $signature = Get-AuthenticodeSignature -LiteralPath $file[0].FullName
+          if ($signature.Status -ne 'Valid' -or -not $signature.TimeStamperCertificate) { throw 'Production signature or timestamp verification failed' }
+          if ($signature.SignerCertificate.Subject -notmatch 'SignPath Foundation') { throw 'Unexpected signing identity' }
+          Get-FileHash -LiteralPath $file[0].FullName -Algorithm SHA256
+      - name: Upload signed installer
+        if: ${{ inputs.sign_release }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ccl-signed-windows
+          path: signed-artifact/**
+          if-no-files-found: error

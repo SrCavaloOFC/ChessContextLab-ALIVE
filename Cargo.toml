@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/chess-core", "crates/alive-core", "src-alive"]
+resolver = "2"

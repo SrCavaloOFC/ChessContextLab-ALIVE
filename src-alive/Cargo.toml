@@ -1,0 +1,16 @@
+[package]
+name = "chess-context-lab-alive"
+version = "5.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+ccl-alive = { path = "../crates/alive-core" }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

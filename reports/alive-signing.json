@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "signatureType": "Authenticode SHA-256 with RFC 3161 timestamp",
+  "localCertificate": true,
+  "signer": "CN=Chess Context Lab ALIVE (Local Code Signing)",
+  "issuer": "CN=Chess Context Lab ALIVE (Local Code Signing)",
+  "thumbprint": "2E95851374A31A230B1812B8C63BCC47AF4DBAAC",
+  "certificateValidUntil": "2029-12-18T13:12:58.0000000-03:00",
+  "timestampSigner": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+  "hostSignatureStatus": "UnknownError",
+  "unsignedInstallerSha256": "9f17ef02ed3538b5795992b962d1e1f76df42cf470f7ce3667f9ea46d541b67e",
+  "signedInstallerSha256": "4e9a41a4f248916041907609e66893ca933baae8f4e40a5457e4c85a3e32efdd",
+  "sandbox": {
+    "signer": "CN=Chess Context Lab ALIVE (Local Code Signing)",
+    "thumbprint": "2E95851374A31A230B1812B8C63BCC47AF4DBAAC",
+    "statusAfterTrust": "Valid",
+    "issuer": "CN=Chess Context Lab ALIVE (Local Code Signing)",
+    "statusBeforeTrust": "UnknownError",
+    "tamperedStatus": "HashMismatch",
+    "timestampSigner": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+    "localTrustOnly": true
+  }
+}

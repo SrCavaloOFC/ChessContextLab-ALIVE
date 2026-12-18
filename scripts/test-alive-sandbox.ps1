@@ -1,0 +1,60 @@
+# Runs the installation qualification inside a new Windows Sandbox instance.
+param([string]$Installer = (Join-Path $PSScriptRoot '..\target\release\bundle\nsis\Chess Context Lab ALIVE_5.0.0_x64-setup.exe'), [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json')
+$ErrorActionPreference = 'Stop'
+$sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
+if (-not (Test-Path -LiteralPath $sandbox -PathType Leaf)) { throw 'Windows Sandbox is not enabled on this host' }
+$work = Join-Path $PSScriptRoot ("..\reports\sandbox-qualification\run-" + [guid]::NewGuid().ToString('N'))
+$null = New-Item -ItemType Directory -Path $work -Force
+$work = (Resolve-Path -LiteralPath $work).Path
+Copy-Item -LiteralPath (Resolve-Path -LiteralPath $Installer).Path -Destination (Join-Path $work 'setup.exe') -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'test-alive-install-worker.ps1') -Destination $work -Force
+$tables = Join-Path $PSScriptRoot '..\reports\syzygy-test-tables'
+Copy-Item -LiteralPath (Join-Path $tables 'KQvK.rtbw') -Destination $work -Force
+Copy-Item -LiteralPath (Join-Path $tables 'KQvK.rtbz') -Destination $work -Force
+$signatureArguments = ''
+if ($ExpectedSignerThumbprint) {
+    if ($ExpectedSignerThumbprint -notmatch '^[A-Fa-f0-9]{40}$') { throw 'Invalid signer thumbprint' }
+    $signatureArguments = " -ExpectedSignerThumbprint $ExpectedSignerThumbprint"
+    if ($LocalSigningCertificate) {
+        Copy-Item -LiteralPath (Resolve-Path -LiteralPath $LocalSigningCertificate).Path -Destination (Join-Path $work 'signing.cer')
+        $signatureArguments += ' -TrustLocalCertificate'
+    }
+}
+if ($ReportName -notmatch '^alive-[a-z0-9-]+\.json$') { throw 'Invalid qualification report filename' }
+$mapped = [Security.SecurityElement]::Escape($work)
+$config = @"
+<Configuration>
+  <MappedFolders><MappedFolder><HostFolder>$mapped</HostFolder><SandboxFolder>C:\CCLQualification</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder></MappedFolders>
+  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\CCLQualification\test-alive-install-worker.ps1 -WorkDir C:\CCLQualification -AllowAdministrator -Sandbox$signatureArguments</Command></LogonCommand>
+</Configuration>
+"@
+$configFile = Join-Path $work 'qualification.wsb'
+$config | Set-Content -LiteralPath $configFile -Encoding UTF8
+$result = Join-Path $work 'result.json'
+$process = Start-Process -FilePath $sandbox -ArgumentList "`"$configFile`"" -WindowStyle Hidden -PassThru
+try {
+    Write-Output "Sandbox test directory: $work"
+    $deadline = (Get-Date).AddMinutes(15)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-Path -LiteralPath $result) {
+            $report = $null
+            try { $report = Get-Content -LiteralPath $result -Raw | ConvertFrom-Json } catch {}
+            if ($report -and $report.status -in 'passed','failed') {
+                $report | Add-Member -NotePropertyName environment -NotePropertyValue 'Windows Sandbox (fresh OS instance)' -Force
+                if ($report.status -eq 'passed') {
+                    $expectedHash = (Get-FileHash -LiteralPath (Join-Path $work 'setup.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
+                    if ($report.installerSha256 -ne $expectedHash) { throw 'Sandbox installer hash differs from the host installer' }
+                }
+                $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $PSScriptRoot "..\reports\$ReportName") -Encoding UTF8
+                $report | ConvertTo-Json -Depth 8
+                if ($report.status -ne 'passed') { throw "Sandbox qualification failed: $($report.error)" }
+                return
+            }
+        }
+        Start-Sleep -Seconds 2
+    }
+    throw 'Windows Sandbox qualification did not complete within 15 minutes'
+} finally {
+    $process.Refresh()
+    if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+}

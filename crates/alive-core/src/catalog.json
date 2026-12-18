@@ -1,0 +1,576 @@
+{
+  "bots": [
+    {
+      "id": 0,
+      "name": "Nilo",
+      "rating": 220,
+      "kind": "develop",
+      "style": "Desenvolvimento",
+      "description": "Mobiliza cavalos e bispos, depois procura o roque.",
+      "temper": "Curioso",
+      "level": "Iniciante",
+      "group": 0
+    },
+    {
+      "id": 1,
+      "name": "Luma",
+      "rating": 310,
+      "kind": "attack",
+      "style": "Agressivo",
+      "description": "Prefere abrir linhas cedo e avançar com iniciativa.",
+      "temper": "Ousada",
+      "level": "Iniciante",
+      "group": 0
+    },
+    {
+      "id": 2,
+      "name": "Tico",
+      "rating": 420,
+      "kind": "wild",
+      "style": "Imprevisível",
+      "description": "Explora lances laterais e alternativas pouco óbvias.",
+      "temper": "Inventivo",
+      "level": "Iniciante",
+      "group": 0
+    },
+    {
+      "id": 3,
+      "name": "Bia",
+      "rating": 510,
+      "kind": "guard",
+      "style": "Defensivo",
+      "description": "Dá cobertura às peças e tira o rei do centro.",
+      "temper": "Paciente",
+      "level": "Iniciante",
+      "group": 0
+    },
+    {
+      "id": 4,
+      "name": "Zeca",
+      "rating": 580,
+      "kind": "tactic",
+      "style": "Tático",
+      "description": "Procura capturas e xeques com ganho de tempo.",
+      "temper": "Impulsivo",
+      "level": "Iniciante",
+      "group": 0
+    },
+    {
+      "id": 5,
+      "name": "Cora",
+      "rating": 620,
+      "kind": "center",
+      "style": "Posicional",
+      "description": "Ocupa o centro e reforça os pontos de apoio.",
+      "temper": "Metódica",
+      "level": "Casual",
+      "group": 1
+    },
+    {
+      "id": 6,
+      "name": "Téo",
+      "rating": 710,
+      "kind": "king",
+      "style": "Caça ao rei",
+      "description": "Concentra as peças perto do rei adversário.",
+      "temper": "Destemido",
+      "level": "Casual",
+      "group": 1
+    },
+    {
+      "id": 7,
+      "name": "Frida",
+      "rating": 790,
+      "kind": "offer",
+      "style": "Sacrifícios",
+      "description": "Aceita peças em risco em troca de atividade.",
+      "temper": "Audaciosa",
+      "level": "Casual",
+      "group": 1
+    },
+    {
+      "id": 8,
+      "name": "Dante",
+      "rating": 880,
+      "kind": "counter",
+      "style": "Contra-ataque",
+      "description": "Responde à pressão com ameaças e recapturas.",
+      "temper": "Provocador",
+      "level": "Casual",
+      "group": 1
+    },
+    {
+      "id": 9,
+      "name": "Liz",
+      "rating": 970,
+      "kind": "care",
+      "style": "Conservador",
+      "description": "Evita peças soltas e prefere trocas seguras.",
+      "temper": "Atenta",
+      "level": "Casual",
+      "group": 1
+    },
+    {
+      "id": 10,
+      "name": "Bento",
+      "rating": 1050,
+      "kind": "end",
+      "style": "Finalista",
+      "description": "Simplifica para ativar o rei e avançar peões.",
+      "temper": "Persistente",
+      "level": "Intermediário",
+      "group": 2
+    },
+    {
+      "id": 11,
+      "name": "Sol",
+      "rating": 1150,
+      "kind": "attack",
+      "style": "Agressivo",
+      "description": "Prefere abrir linhas cedo e avançar com iniciativa.",
+      "temper": "Enérgica",
+      "level": "Intermediário",
+      "group": 2
+    },
+    {
+      "id": 12,
+      "name": "Noé",
+      "rating": 1260,
+      "kind": "develop",
+      "style": "Desenvolvimento",
+      "description": "Mobiliza cavalos e bispos, depois procura o roque.",
+      "temper": "Disciplinado",
+      "level": "Intermediário",
+      "group": 2
+    },
+    {
+      "id": 13,
+      "name": "Iara",
+      "rating": 1380,
+      "kind": "tactic",
+      "style": "Tático",
+      "description": "Procura capturas e xeques com ganho de tempo.",
+      "temper": "Perspicaz",
+      "level": "Intermediário",
+      "group": 2
+    },
+    {
+      "id": 14,
+      "name": "Ravi",
+      "rating": 1470,
+      "kind": "balance",
+      "style": "Equilibrado",
+      "description": "Alterna jogo central, proteção e atividade.",
+      "temper": "Versátil",
+      "level": "Intermediário",
+      "group": 2
+    },
+    {
+      "id": 15,
+      "name": "Dora",
+      "rating": 1540,
+      "kind": "guard",
+      "style": "Defensivo",
+      "description": "Dá cobertura às peças e tira o rei do centro.",
+      "temper": "Resiliente",
+      "level": "Avançado",
+      "group": 3
+    },
+    {
+      "id": 16,
+      "name": "Otto",
+      "rating": 1640,
+      "kind": "wild",
+      "style": "Imprevisível",
+      "description": "Explora lances laterais e alternativas pouco óbvias.",
+      "temper": "Inquieto",
+      "level": "Avançado",
+      "group": 3
+    },
+    {
+      "id": 17,
+      "name": "Yuna",
+      "rating": 1740,
+      "kind": "offer",
+      "style": "Sacrifícios",
+      "description": "Aceita peças em risco em troca de atividade.",
+      "temper": "Criativa",
+      "level": "Avançado",
+      "group": 3
+    },
+    {
+      "id": 18,
+      "name": "Gael",
+      "rating": 1860,
+      "kind": "center",
+      "style": "Posicional",
+      "description": "Ocupa o centro e reforça os pontos de apoio.",
+      "temper": "Estratégico",
+      "level": "Avançado",
+      "group": 3
+    },
+    {
+      "id": 19,
+      "name": "Nara",
+      "rating": 1960,
+      "kind": "king",
+      "style": "Caça ao rei",
+      "description": "Concentra as peças perto do rei adversário.",
+      "temper": "Incisiva",
+      "level": "Avançado",
+      "group": 3
+    },
+    {
+      "id": 20,
+      "name": "Milo",
+      "rating": 2040,
+      "kind": "counter",
+      "style": "Contra-ataque",
+      "description": "Responde à pressão com ameaças e recapturas.",
+      "temper": "Reativo",
+      "level": "Especialista",
+      "group": 4
+    },
+    {
+      "id": 21,
+      "name": "Vera",
+      "rating": 2160,
+      "kind": "end",
+      "style": "Finalista",
+      "description": "Simplifica para ativar o rei e avançar peões.",
+      "temper": "Precisa",
+      "level": "Especialista",
+      "group": 4
+    },
+    {
+      "id": 22,
+      "name": "Ícaro",
+      "rating": 2270,
+      "kind": "attack",
+      "style": "Agressivo",
+      "description": "Prefere abrir linhas cedo e avançar com iniciativa.",
+      "temper": "Ambicioso",
+      "level": "Especialista",
+      "group": 4
+    },
+    {
+      "id": 23,
+      "name": "Jade",
+      "rating": 2380,
+      "kind": "care",
+      "style": "Conservador",
+      "description": "Evita peças soltas e prefere trocas seguras.",
+      "temper": "Cautelosa",
+      "level": "Especialista",
+      "group": 4
+    },
+    {
+      "id": 24,
+      "name": "Tomás",
+      "rating": 2440,
+      "kind": "tactic",
+      "style": "Tático",
+      "description": "Procura capturas e xeques com ganho de tempo.",
+      "temper": "Calculista",
+      "level": "Mestre",
+      "group": 5
+    },
+    {
+      "id": 25,
+      "name": "Ágata",
+      "rating": 2550,
+      "kind": "king",
+      "style": "Caça ao rei",
+      "description": "Concentra as peças perto do rei adversário.",
+      "temper": "Implacável",
+      "level": "Mestre",
+      "group": 5
+    },
+    {
+      "id": 26,
+      "name": "Orion",
+      "rating": 2660,
+      "kind": "end",
+      "style": "Finalista",
+      "description": "Simplifica para ativar o rei e avançar peões.",
+      "temper": "Tenaz",
+      "level": "Mestre",
+      "group": 5
+    },
+    {
+      "id": 27,
+      "name": "Maya",
+      "rating": 2780,
+      "kind": "balance",
+      "style": "Equilibrado",
+      "description": "Alterna jogo central, proteção e atividade.",
+      "temper": "Serena",
+      "level": "Mestre",
+      "group": 5
+    },
+    {
+      "id": 28,
+      "name": "Silas",
+      "rating": 2850,
+      "kind": "center",
+      "style": "Posicional",
+      "description": "Ocupa o centro e reforça os pontos de apoio.",
+      "temper": "Rigoroso",
+      "level": "Extremo",
+      "group": 6
+    },
+    {
+      "id": 29,
+      "name": "Ayla",
+      "rating": 2980,
+      "kind": "offer",
+      "style": "Sacrifícios",
+      "description": "Aceita peças em risco em troca de atividade.",
+      "temper": "Visionária",
+      "level": "Extremo",
+      "group": 6
+    },
+    {
+      "id": 30,
+      "name": "Atlas",
+      "rating": 3100,
+      "kind": "balance",
+      "style": "Equilibrado",
+      "description": "Alterna jogo central, proteção e atividade.",
+      "temper": "Analítico",
+      "level": "Extremo",
+      "group": 6
+    },
+    {
+      "id": 31,
+      "name": "Stockfish",
+      "rating": null,
+      "kind": "max",
+      "style": "Força máxima",
+      "description": "Primeira escolha da busca, sem redução artificial de força.",
+      "temper": "Motor",
+      "group": 7,
+      "level": "Força máxima"
+    }
+  ],
+  "endings": [
+    [
+      "Escada final",
+      "Dama e rei contra rei",
+      "8/8/8/3k4/8/3K4/2Q5/8 w - - 0 1"
+    ],
+    [
+      "Corte de torre",
+      "Torre e rei contra rei",
+      "8/8/3k4/8/3K4/8/8/R7 w - - 0 1"
+    ],
+    [
+      "Oposição",
+      "Rei e peão central",
+      "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1"
+    ],
+    [
+      "Dois bispos",
+      "Controle das diagonais",
+      "8/8/3k4/8/3K4/8/3BB3/8 w - - 0 1"
+    ],
+    [
+      "Ponte",
+      "Torre e peão na sétima",
+      "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1"
+    ],
+    [
+      "Casas da cor certa",
+      "Bispo e cavalo",
+      "8/8/3k4/8/3K4/3BN3/8/8 w - - 0 1"
+    ],
+    [
+      "Corrida de peões",
+      "Calcule se a dama chega com xeque",
+      "8/2P5/5k2/8/8/1K6/6p1/8 w - - 0 1"
+    ],
+    [
+      "Peão da margem",
+      "Compare o canto de promoção com o alcance do rei",
+      "7k/8/6KP/8/8/8/8/8 w - - 0 1"
+    ],
+    [
+      "Dois peões ligados",
+      "Escolha qual peão avançar sem perder a proteção",
+      "8/6k1/8/2PP4/2K5/8/8/8 w - - 0 1"
+    ],
+    [
+      "Corte pela lateral",
+      "Use a torre para separar o rei dos peões",
+      "4r3/7k/8/2P5/2K5/8/8/R7 w - - 0 1"
+    ],
+    [
+      "Xeques de dama",
+      "Proteja o rei antes de avançar o peão",
+      "7k/8/7q/3P4/3K4/8/8/Q7 w - - 0 1"
+    ],
+    [
+      "Bispos opostos",
+      "Avalie o bloqueio das casas de promoção",
+      "2b5/6k1/8/2P5/2K5/8/8/2B5 w - - 0 1"
+    ],
+    [
+      "O salto do cavalo",
+      "Compare saltos com avanço do peão",
+      "6n1/7k/8/3P4/2K5/8/8/2N5 w - - 0 1"
+    ],
+    [
+      "Bispo contra cavalo",
+      "Defenda o peão e restrinja o cavalo",
+      "7k/6n1/8/3P4/3K4/8/8/2B5 w - - 0 1"
+    ],
+    [
+      "Apoio do rei",
+      "Abra caminho para o peão passado",
+      "8/4k3/8/2KP4/8/8/8/8 w - - 0 1"
+    ],
+    [
+      "Torre atrás do peão",
+      "Compare xeques e apoio à promoção",
+      "1r6/6k1/8/4P3/4K3/8/8/4R3 w - - 0 1"
+    ]
+  ],
+  "themes": {
+    "mateIn1": "Mate em 1",
+    "mateIn2": "Mate em 2",
+    "mateIn3": "Mate em 3",
+    "mate4": "Mate em 4 ou mais",
+    "fork": "Garfos",
+    "pin": "Cravadas",
+    "discoveredAttack": "Ataques descobertos",
+    "discoveredCheck": "Xeque descoberto",
+    "double": "Ataques duplos",
+    "sacrifice": "Sacrifícios",
+    "deflection": "Desvio",
+    "attraction": "Atração",
+    "overload": "Sobrecarga",
+    "hangingPiece": "Peças indefesas",
+    "gain": "Ganho de material",
+    "defensiveMove": "Defesa",
+    "promotion": "Promoção",
+    "pawnEndgame": "Finais de peões",
+    "rookEndgame": "Finais de torres",
+    "queenEndgame": "Finais de damas",
+    "veryLong": "Combinações complexas",
+    "endgame": "Finais",
+    "doubleCheck": "Xeque duplo",
+    "skewer": "Espeto",
+    "quietMove": "Lance silencioso",
+    "kingsideAttack": "Ataque ao rei"
+  },
+  "lessons": [
+    [
+      "Fundamentos",
+      "Roque curto",
+      "O rei e a torre não podem ter se movido. O rei não pode estar em xeque, atravessar uma casa atacada nem terminar nela.",
+      "Faça o roque curto das brancas.",
+      "r3k2r/ppp2ppp/2n2n2/8/8/2N2N2/PPP2PPP/R3K2R w KQkq - 0 1",
+      "e1g1",
+      "O rei foi para g1 e a torre para f1. As duas peças se moveram no mesmo lance."
+    ],
+    [
+      "Visão de tabuleiro",
+      "Uma diagonal longa",
+      "Siga a diagonal do bispo até encontrar a primeira peça. Casas vazias deixam passar a linha de ataque.",
+      "Capture a torre com o bispo.",
+      "4k3/6r1/8/8/8/8/1B6/4K3 w - - 0 1",
+      "b2g7",
+      "De b2, o bispo atravessa c3, d4, e5 e f6. A torre em g7 está na mesma diagonal."
+    ],
+    [
+      "Aberturas",
+      "Centro e desenvolvimento",
+      "Um cavalo desenvolvido pode disputar o centro e criar uma ameaça ao mesmo tempo.",
+      "Desenvolva um cavalo para atacar o peão de e5.",
+      "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+      "g1f3",
+      "Em f3 o cavalo ataca e5, controla d4 e libera g1 para um futuro roque."
+    ],
+    [
+      "Tática",
+      "Um salto, dois alvos",
+      "Um garfo ataca duas peças de uma só vez. O xeque limita as respostas disponíveis.",
+      "Dê xeque com o cavalo e ataque a torre ao mesmo tempo.",
+      "r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1",
+      "b5c7",
+      "De c7 o cavalo ataca e8 e a8. O rei deve responder ao xeque antes que a torre possa escapar."
+    ],
+    [
+      "Estratégia",
+      "Coluna aberta",
+      "Torres podem controlar casas distantes em colunas sem peões. Compare os bloqueios de cada coluna.",
+      "Coloque a torre na coluna d, que não tem peões.",
+      "6k1/ppp1pppp/8/8/8/8/PPP1PPPP/R5K1 w - - 0 1",
+      "a1d1",
+      "De d1, a torre tem caminho livre até d8. A ocupação de uma coluna só é útil se houver casas de entrada seguras."
+    ],
+    [
+      "Defesa",
+      "Interpor uma peça",
+      "Contra um xeque de longo alcance, examine a captura do atacante, a fuga e a interposição.",
+      "Interrompa o xeque colocando o bispo na coluna e.",
+      "k3r3/8/8/8/8/8/8/3BK3 w - - 0 1",
+      "d1e2",
+      "O bispo em e2 corta a linha entre a torre e o rei. Ele agora está cravado e não pode descobrir o próprio rei."
+    ],
+    [
+      "Finais",
+      "Promoção com xeque",
+      "Uma promoção pode mudar a direção do ataque. Confira as casas controladas por cada possível peça.",
+      "Promova com xeque usando uma peça de valor menor que uma dama.",
+      "7k/1P6/8/8/8/8/8/4K3 w - - 0 1",
+      "b7b8r",
+      "A torre dá xeque ao longo da oitava fileira. O exercício pede uma subpromoção específica, sem afirmar que seja superior à dama."
+    ],
+    [
+      "Adaptação",
+      "Uma janela de um lance",
+      "O peão adversário acabou de avançar duas casas, de d7 para d5. A captura en passant só é possível imediatamente.",
+      "Aproveite essa oportunidade e retire o peão de d5.",
+      "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+      "e5d6",
+      "O peão branco chega a d6 e o peão preto sai de d5. Se o plano anterior fosse mantido por mais um lance, esse direito expiraria."
+    ],
+    [
+      "Londres · 1851",
+      "Coloque o bispo em jogo",
+      "A dama preta acaba de ir a b2. O bispo branco de f4 pode entrar na sexta fileira enquanto as torres estão sob ataque.",
+      "Reconstrua o lance de Anderssen. Use o bispo para controlar e7 e c7.",
+      "rnb1k1nr/p2p1ppp/8/1pbN1N1P/4PBP1/3P1Q2/PqP5/R4KR1 w kq - 0 18",
+      "f4d6",
+      "18.Bd6 na Imortal. O bispo ajuda a construir a rede de mate. Aqui comparamos com a partida, sem exigir que o lance seja a primeira opção do motor."
+    ],
+    [
+      "Paris · 1858",
+      "Desenvolver com propósito",
+      "Na partida da Ópera, a dama preta chegou a e7. A dama branca olha para b7. Morphy preferiu trazer outra peça para o centro.",
+      "Desenvolva o cavalo da ala da dama para uma casa que defenda e4.",
+      "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 4 8",
+      "b1c3",
+      "8.Cc3. Além de apoiar o peão, o cavalo libera b1 para o futuro roque longo."
+    ],
+    [
+      "Nova York · 1956",
+      "Uma ameaça à dama",
+      "O bispo em c5 ataca a dama em b6. Fischer deixou a dama em ataque e criou uma ameaça contra o bispo branco de c4.",
+      "Reproduza a resposta das negras. Reposicione o bispo de g4 para atacar c4.",
+      "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+      "g4e6",
+      "17…Be6. Ao capturar a dama com 18.Bxb6, as brancas permitiram 18…Bxc4+ com ganho de tempo."
+    ],
+    [
+      "Wijk aan Zee · 1999",
+      "A coluna d",
+      "Kasparov tem as torres em d1 e e1. Siga a coluna até o peão passado preto. Observe o peão de c5 que o defende.",
+      "Encontre a captura de torre escolhida por Kasparov no lance 24.",
+      "b2r3r/k4p1p/p2q1np1/NppP4/3p1Q2/P4PPB/1PP4P/1K1RR3 w - - 1 24",
+      "d1d4",
+      "24.Txd4. Na partida, Topalov aceitou com cxd4 e as brancas deram xeque com a outra torre em e7."
+    ]
+  ]
+}

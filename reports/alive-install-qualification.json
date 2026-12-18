@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "checks": [
+    "Fresh standard Windows user, no application data or registration",
+    "Silent current-user NSIS installation and installed resource resolution",
+    "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
+    "Installed app used external WDL and DTZ tables in a Unicode folder",
+    "Uninstalled binaries and registration, preserved player database",
+    "Reinstalled executable recovered player profile and data",
+    "Second uninstall succeeded"
+  ],
+  "standardUser": true,
+  "windows": {
+    "caption": "Microsoft Windows 10 Enterprise",
+    "build": "19045",
+    "version": "10.0.19045"
+  },
+  "installerSha256": "4e9a41a4f248916041907609e66893ca933baae8f4e40a5457e4c85a3e32efdd",
+  "webviewBeforeInstall": "152.0.4191.62",
+  "native": {
+    "bank": 102347,
+    "board": 64,
+    "moves": [
+      "e4",
+      "e6"
+    ],
+    "status": "passed",
+    "title": "Chess Context Lab 5.0 ALIVE Alpha",
+    "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
+  },
+  "engine": "Stockfish 17.1",
+  "syzygy": {
+    "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
+    "hits": 52
+  }
+}

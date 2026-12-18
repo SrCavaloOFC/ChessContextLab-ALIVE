@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="Chess Context Lab ALIVE_5.0.0_x64-setup.exe"
+             product-name="Chess Context Lab ALIVE"
+             product-version="5.0.0"
+             file-version="5.0.0">
+      <authenticode-sign/>
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

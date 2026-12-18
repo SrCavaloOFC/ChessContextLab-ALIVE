@@ -1,0 +1,104 @@
+Chess Context Lab — interface e código de integração
+
+Este projeto é fornecido como está, para uso pessoal e educacional.
+As quatro partidas clássicas PGN são os registros fornecidos no projeto original,
+com as referências de origem mantidas nos cabeçalhos Source.
+
+Os componentes de terceiros conservam seus próprios direitos e licenças.
+As condições do projeto original não restringem as liberdades concedidas
+pelas licenças desses componentes.
+
+Stockfish 17.1, The Stockfish developers, GPL versão 3.
+O pacote oficial x64 está preservado em packages/stockfish-windows-x86-64.zip.
+Contém o executável, AUTHORS, Copying.txt, scripts de compilação e os fontes
+correspondentes em stockfish/src. Ao instalar, ficam em engine/sf171.
+Distribuição oficial e fontes
+https://github.com/official-stockfish/Stockfish/releases/tag/sf_17.1
+https://github.com/official-stockfish/Stockfish/tree/sf_17.1
+SHA-256 do ZIP oficial utilizado
+8b5c6ebd90684ea0900729d955eb9a426557b5f88fa05772404ac7bbe8e9b5cb
+
+chess 2.0.0, Niklas Fiekas e colaboradores, GPL versão 3 ou posterior.
+O arquivo packages/chess-2.0.0-py3-none-any.whl é um ZIP com o código Python
+e a licença em chess-2.0.0.dist-info/licenses/LICENSE.txt.
+https://pypi.org/project/chess/2.0.0/
+https://github.com/niklasf/python-chess
+SHA-256 do pacote utilizado
+9380ec671a1a3234cbbded1605381f5e7ff3a975fdf276b28bff1faa73c65033
+
+CPython 3.13.12 para Windows x64, Python Software Foundation.
+Licenças e avisos do pacote incorporável em runtime/LICENSE.txt.
+O arquivo python313._pth inclui o projeto e o pacote chess na busca de módulos.
+https://www.python.org/ftp/python/3.13.12/python-3.13.12-embed-amd64.zip
+SHA-256 da distribuição consultada antes da configuração de caminhos
+76f238f606250c87c6beac75dccd35ee99070a13490555936abb6cb64ecce3d0
+
+Manrope, The Manrope Project Authors. SIL Open Font License 1.1.
+Arquivo local static/manrope.woff2, com licença em static/OFL.txt.
+https://github.com/google/fonts/tree/main/ofl/manrope
+Distribuição da fonte via @fontsource-variable/manrope 5.2.6.
+
+As peças, ícones e o símbolo do cavalo estão desenhados no próprio projeto.
+A execução de testes com navegador pode usar Playwright e Chromium externos.
+O projeto não redistribui Playwright, Chromium nem Wine.
+Problemas de xadrez do Lichess, disponibilizados sob CC0 1.0.
+Origem e condições em https://database.lichess.org/#puzzles
+Termos em https://creativecommons.org/publicdomain/zero/1.0/
+Fonte consultada em https://database.lichess.org/lichess_db_puzzle.csv.zst
+O arquivo puzzles/lichess.csv preserva as colunas originais das 2.048
+posições selecionadas. puzzles/starter.sqlite3 contém o índice derivado,
+com o lance de preparação aplicado e etiquetas adicionais descritas no guia.
+Cada GameUrl aponta para a partida de origem no Lichess. A partida completa
+permanece no serviço de origem.
+
+Os 32 avatares SVG, o desenho de destaque, os ícones novos e os padrões
+de síntese sonora foram criados para este aplicativo. Os sons usam Web Audio
+e dispensam arquivos ou serviços de áudio.
+
+Complemento de origem da 4.0 Alpha
+
+Amostras do Lichess Open Database, partidas standard e puzzles sob CC0 1.0.
+https://database.lichess.org/
+https://creativecommons.org/publicdomain/zero/1.0/
+Os nomes públicos, datas, resultados, ratings e links das partidas são
+metadados da fonte. Nenhuma conta de usuário do Lab acompanha o pacote.
+
+Partidas · arquivo publicado do mês de janeiro de 2013
+https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst
+SHA-256 de referência
+aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635
+collections/real.pgn reúne as primeiras 5.000 partidas standard com
+Termination Normal, UTCDate, texto de lances sem comentários entre chaves
+e de 25 a 219 campos separados por espaço. Date recebeu o valor de UTCDate.
+collections/library.sqlite3 indexa o PGN e os quatro clássicos originais.
+collections/temas.json contém medições com Stockfish 17.1 sobre a amostra.
+O arquivo tests/curadoria.py documenta o procedimento de seleção.
+
+Problemas · arquivo oficial lichess_db_puzzle.csv.zst
+SHA-256 do arquivo de origem utilizado
+5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a
+collections/treino.csv contém as primeiras 100.300 linhas com IDs fora do
+lote antigo, pelo menos 40 tentativas, popularidade a partir de 86 e desvio
+de rating de até 100. Uma linha repetida foi descartada na indexação.
+collections/expanded.sqlite3 reúne os registros aceitos e o banco original.
+
+As oito aulas, as extensões de interface e os novos padrões de síntese
+utilizam código local. A interface não requer uma biblioteca JS externa.
+Tabelas Syzygy são de instalação opcional e não acompanham o programa.
+Arquivos de teste KQvK do repositório python-chess foram usados somente
+durante a validação. Veja TEST_REPORT.md para obter a referência.
+
+Complemento da 5.0 ALIVE Alpha
+
+Os módulos novos, o codificador GIF89a em JavaScript, os diagramas e a
+síntese sonora foram escritos para este aplicativo. Os ícones, a Manrope,
+as peças e o cavalo foram conservados com as condições de origem acima.
+As imagens da documentação foram geradas em perfis de teste locais.
+Os fatos biográficos foram conferidos em fontes públicas listadas em
+AUDITORIA.md. Os textos são próprios. Não foram incorporados retratos,
+áudio de terceiros ou código das plataformas consultadas.
+Canvas, Web Audio, captureStream e MediaRecorder são APIs do navegador.
+O pacote não inclui FFmpeg, serviços de IA, modelos locais ou motores
+de variantes adicionais. O piloto em docs/calibracao-5.json foi gerado
+por calibrar.py com Stockfish 17.1. Os metadados de autoria e licença das
+coleções 4.0 continuam nos arquivos da distribuição.

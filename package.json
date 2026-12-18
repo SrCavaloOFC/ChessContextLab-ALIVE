@@ -1,0 +1,17 @@
+{
+  "name": "chess-context-lab-alive",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-alive.mjs",
+    "build:alive": "node scripts/build-alive.mjs",
+    "test": "node scripts/test-alive-api.mjs && node scripts/test-alive.mjs && node scripts/test-alive-native.mjs",
+    "test:alive": "npm test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "jsdom": "^26",
+    "playwright-core": "^1.66.1"
+  }
+}

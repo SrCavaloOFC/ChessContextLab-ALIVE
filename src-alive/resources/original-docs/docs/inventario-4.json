@@ -1,0 +1,885 @@
+{
+ "zip": "163def4da11239cacd0c469e53efeafb83754e04f72dd7fe1a619c5169318cae",
+ "files": {
+  "ChessContextLab/.gitignore": {
+   "bytes": 133,
+   "sha256": "5c61d406f9b10834a7fe846e1ba1b24ecce262eae98ee7e7f39ff12d3941c270"
+  },
+  "ChessContextLab/ARCHITECTURE.md": {
+   "bytes": 4832,
+   "sha256": "717fb6613f233f97dafb5fbed913465765c714c345e8f7f260e63b280233aef3",
+   "lines": 34
+  },
+  "ChessContextLab/AUDITORIA.md": {
+   "bytes": 1945,
+   "sha256": "c760d1ec5986cdeffdbd572d884a0d29be6d0fcbc9b3f66e152ee8a5a5d33454",
+   "lines": 19
+  },
+  "ChessContextLab/AUDITORIA_INICIAL.md": {
+   "bytes": 4170,
+   "sha256": "855c0e55a81352e7803b9583059f2762220df83121a0e3b9c110a2a5f17e0539",
+   "lines": 24
+  },
+  "ChessContextLab/CHANGELOG.md": {
+   "bytes": 3959,
+   "sha256": "30abb3bfdabe057a21a4f5e524dc2da26d6b57d4d79092b74a5fabd375d3efa1",
+   "lines": 39
+  },
+  "ChessContextLab/DEVELOPMENT_PLAN.md": {
+   "bytes": 2378,
+   "sha256": "90203dd2051ac3dc2ba0886c9c6585f7ca0fb65dd203465eae13f825a63c327e",
+   "lines": 19
+  },
+  "ChessContextLab/KNOWN_ISSUES.md": {
+   "bytes": 4890,
+   "sha256": "397d2ed6320508542a1579b0a92abe2a5e622c9571a3d7a0d2d4d99c52193564",
+   "lines": 26
+  },
+  "ChessContextLab/LEIA-ME.txt": {
+   "bytes": 1551,
+   "sha256": "77e8b88726bb6eef9c6c966c3ad1c3ec5c1efe2f6e7c94b2edacf431e8f29c32",
+   "lines": 28
+  },
+  "ChessContextLab/LICENSE.txt": {
+   "bytes": 4918,
+   "sha256": "bc1969d3f4e215999a7011a43b0063a1dc3def5b73111b76db2a6be475777ed6",
+   "lines": 89
+  },
+  "ChessContextLab/NEXT_STEPS.md": {
+   "bytes": 2908,
+   "sha256": "6691a7cb3e1caa115830d6d9402cd4b0672a4cfd9f30ba63426dfc8f8b584c2b",
+   "lines": 10
+  },
+  "ChessContextLab/PROGRESS.md": {
+   "bytes": 3258,
+   "sha256": "8caa2d838f01d3b8d4592f6d56e22d85fe4c6c3a911800a0f8851ce2b940c825",
+   "lines": 26
+  },
+  "ChessContextLab/README.md": {
+   "bytes": 37866,
+   "sha256": "1485de08c4c7290aaf72f6b3282fe93d572fcbc97e92a07d143bcee78fa9db79",
+   "lines": 281
+  },
+  "ChessContextLab/RELATORIO.md": {
+   "bytes": 8029,
+   "sha256": "617a3577eb46a5c9a6d4c1eb25636b6aa27c86ca6db7ecd467e92f77960f70f2",
+   "lines": 65
+  },
+  "ChessContextLab/TEST_REPORT.md": {
+   "bytes": 9432,
+   "sha256": "6becbef1fec95020409c126fae20fe9e75b3f2fa1abb98c4b47e3f6fc6e9cd66",
+   "lines": 76
+  },
+  "ChessContextLab/academy.py": {
+   "bytes": 4518,
+   "sha256": "ec9f6652f360be3daa88d45038d2437cbc28e5eb59b2a1a4b1ef93c7c6d013d0",
+   "definitions": [
+    "request"
+   ],
+   "lines": 108
+  },
+  "ChessContextLab/calibrar.py": {
+   "bytes": 3598,
+   "sha256": "2a47f1233e7aa79930d5135c9cfa85d55b0713fa07ab06fc99c1a2bdaa5dc6cd",
+   "definitions": [
+    "summary",
+    "match",
+    "main"
+   ],
+   "lines": 110
+  },
+  "ChessContextLab/collections/expanded.sqlite3": {
+   "bytes": 34131968,
+   "sha256": "26a82ab195b4ad50702559aaa280b89143bea864f35f792d34840b62f5aebf86"
+  },
+  "ChessContextLab/collections/library.sqlite3": {
+   "bytes": 7307264,
+   "sha256": "e33908957abb115ac441f52c92eb3070d18991b11a0d6e4cd22544d6a734e9e0"
+  },
+  "ChessContextLab/collections/manifest.json": {
+   "bytes": 290,
+   "sha256": "ad1dacbb6fd23741cc23a7099e4253345aa43439f932f4bd977073e72d4db6aa"
+  },
+  "ChessContextLab/collections/real.pgn": {
+   "bytes": 3847323,
+   "sha256": "efa45885587634a9a79cab17697ac6137a7f7135c00a2da03ef34033e6e8e879"
+  },
+  "ChessContextLab/collections/temas.json": {
+   "bytes": 22753,
+   "sha256": "8f3952ee7d12fe491bf71265b684344c57c28c706c8b09d6f7e6b26d8f0cd232"
+  },
+  "ChessContextLab/collections/treino.csv": {
+   "bytes": 19268444,
+   "sha256": "2dd5bf0c4470accc31aa0e103830b728bb513e2ad2f6b45d64189fad67b326ba"
+  },
+  "ChessContextLab/contextual.py": {
+   "bytes": 2078,
+   "sha256": "74e501c53a2fd7c61a62ee76764a8b7009e09d7d6d618609b0b78491ba1579aa",
+   "definitions": [
+    "selected",
+    "evidence"
+   ],
+   "lines": 56
+  },
+  "ChessContextLab/docs/ARQUIVOS.md": {
+   "bytes": 1717,
+   "sha256": "af95d85df9268b915acc82df8fbb490c7a508d816958c6f6dde05b8239ab57fe",
+   "lines": 81
+  },
+  "ChessContextLab/docs/AUDITORIA_3.md": {
+   "bytes": 10217,
+   "sha256": "52731324d94a1f8ea80dddb2e0a273906e3ec969848a18daa16ac86c1c3ea143",
+   "lines": 75
+  },
+  "ChessContextLab/docs/analise.png": {
+   "bytes": 197509,
+   "sha256": "76c9e351ac470becf85ecb3794892d863b76004f99beb945054454d70b58e6db"
+  },
+  "ChessContextLab/docs/biblioteca.png": {
+   "bytes": 151335,
+   "sha256": "670fd1093f2b71ba8682fea019e07d4257d34e685aae48872297818951ef99be"
+  },
+  "ChessContextLab/docs/bots.png": {
+   "bytes": 112500,
+   "sha256": "75719672566cef668970fcc3ad2742b30753f26f5ebed830bb329308ecef0c7e"
+  },
+  "ChessContextLab/docs/celular.png": {
+   "bytes": 155206,
+   "sha256": "e5e54a507f1d3de333321027e1c1624a25a6b6fca01d0758d6f047fe82526503"
+  },
+  "ChessContextLab/docs/coach4.png": {
+   "bytes": 122819,
+   "sha256": "10e31e9c7483c5e71682c848808b0ccd26052169b7ffa76471b69cf8412353c2"
+  },
+  "ChessContextLab/docs/home4.png": {
+   "bytes": 277079,
+   "sha256": "d0fa758a2d165b37d8ed35b30392bb783d5d2f763ee293d98925f384f4fb7eb7"
+  },
+  "ChessContextLab/docs/inicio.png": {
+   "bytes": 178791,
+   "sha256": "b1b6a5ab95b51c447347abdbc169cb03ee6cedc54f1dfee6f50e289510172015"
+  },
+  "ChessContextLab/docs/inventario-3.json": {
+   "bytes": 11451,
+   "sha256": "a3319d84e8190f1d3314d299667cb1cbb2c0aef358c14c07c2695796cbec7b7b"
+  },
+  "ChessContextLab/docs/jogo.png": {
+   "bytes": 126355,
+   "sha256": "68d0c9ec3f71d84c2fbdccd5f59acfdbb7a74dbd56195ba42cf496171e3e43ea"
+  },
+  "ChessContextLab/docs/laboratorio.png": {
+   "bytes": 148044,
+   "sha256": "59eb9b1b03d073a5fa16ce079139e55e074404381b1f4ccc5573398b5b3cfae3"
+  },
+  "ChessContextLab/docs/lesson4.png": {
+   "bytes": 127352,
+   "sha256": "e00a21f237442d2e08116681050caebb52aea5514f1c5890b656daa37818b1d7"
+  },
+  "ChessContextLab/docs/local4.png": {
+   "bytes": 140275,
+   "sha256": "723a3ad9dbf134409e0f114027f98f50ed1e87020290b45ad36a3ec85951b706"
+  },
+  "ChessContextLab/docs/mobile4.png": {
+   "bytes": 209155,
+   "sha256": "2c7614101eb222a1894668f38da4f1dfd90d1e6f5e1a42abd61406e71a1eee9a"
+  },
+  "ChessContextLab/docs/opening4.png": {
+   "bytes": 142888,
+   "sha256": "4f2f909500088c270cc0d95d7e3d57cd583c5ec6abdc05a8c40c696e86528f04"
+  },
+  "ChessContextLab/docs/painel-celular.png": {
+   "bytes": 174464,
+   "sha256": "8251be06c2b8e7380964e12d2176a8eda767f96c1fd24348da28cdfc92c78499"
+  },
+  "ChessContextLab/docs/painel.png": {
+   "bytes": 265079,
+   "sha256": "3c9fffbb52370c19630f28e2cee62cf814c1bfa29b6712b6fc92edfe4036e31f"
+  },
+  "ChessContextLab/docs/piloto.json": {
+   "bytes": 13777,
+   "sha256": "028880a93e45265236425c12d036fb2413ae457ebc0703828257d2dc2e947765"
+  },
+  "ChessContextLab/docs/problema.png": {
+   "bytes": 119858,
+   "sha256": "15efc4114b64c33037168c2efa00e95150ae48e51902e366ac29ea0eaa5063ea"
+  },
+  "ChessContextLab/docs/relogio.png": {
+   "bytes": 132883,
+   "sha256": "baf0162b614dec0136e77238240197685a3d72b20218de60c21231b28435be92"
+  },
+  "ChessContextLab/docs/review4.png": {
+   "bytes": 222133,
+   "sha256": "1220939a2fcde7b839a9103dde6ef8e7eca0c49a31a39963d1b74007ada1f467"
+  },
+  "ChessContextLab/endtables.py": {
+   "bytes": 1928,
+   "sha256": "dd29f033b3fd9f064c17f7cfcdc5e38e669f4f26568c50c7b4b239bfa7b9350b",
+   "definitions": [
+    "locate",
+    "probe"
+   ],
+   "lines": 54
+  },
+  "ChessContextLab/engine/.keep": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ChessContextLab/experience.py": {
+   "bytes": 16007,
+   "sha256": "5acbe81c646c71a321b02bb837417db388f3b1f7ccf3b94d982cb0cf8f25801f",
+   "definitions": [
+    "explain",
+    "compare_mirror",
+    "adapt",
+    "schedule",
+    "coach",
+    "exercise",
+    "begin_decision",
+    "judge",
+    "explore",
+    "request"
+   ],
+   "lines": 451
+  },
+  "ChessContextLab/games/classicos.pgn": {
+   "bytes": 2619,
+   "sha256": "b0d705aec23f9b2f5bda76e89a110aac8a0b35b30a1c37805c48008fcf10357c"
+  },
+  "ChessContextLab/games/imported/.keep": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ChessContextLab/iniciar.bat": {
+   "bytes": 641,
+   "sha256": "ca1401fbc216846ce24748fa17bfe0912dc21ad03fe19de9d39802525f88443a"
+  },
+  "ChessContextLab/instalar.bat": {
+   "bytes": 449,
+   "sha256": "fd27e47074fe5c7b8d03109125ca2ca51069ca997b54bbbf1c90991189db1369"
+  },
+  "ChessContextLab/instalar_stockfish.bat": {
+   "bytes": 449,
+   "sha256": "fd27e47074fe5c7b8d03109125ca2ca51069ca997b54bbbf1c90991189db1369"
+  },
+  "ChessContextLab/lab.py": {
+   "bytes": 10647,
+   "sha256": "d677359679d584a34b2403edb54aca6ee10736c2c9e69def6786db4bce33a1ff",
+   "definitions": [
+    "source",
+    "start_clock",
+    "player",
+    "clock_view",
+    "flag",
+    "tick",
+    "reply",
+    "build_line",
+    "export_pgn",
+    "Workbench",
+    "inspect",
+    "_get_locked",
+    "stop_analysis",
+    "game_pgn"
+   ],
+   "lines": 308
+  },
+  "ChessContextLab/library.py": {
+   "bytes": 11201,
+   "sha256": "3dc4f904abd9f5790f1e2683ce884a67cb3ec4f752d04c8877accd96bac301f7",
+   "definitions": [
+    "fold",
+    "Mainline",
+    "encoding",
+    "where",
+    "Library",
+    "__init__",
+    "visit_header",
+    "end_headers",
+    "visit_board",
+    "visit_move",
+    "visit_result",
+    "begin_variation",
+    "handle_error",
+    "result",
+    "__init__",
+    "seed",
+    "open",
+    "scan",
+    "_stamp",
+    "index",
+    "_index",
+    "search",
+    "choose"
+   ],
+   "lines": 286
+  },
+  "ChessContextLab/migrar.py": {
+   "bytes": 3707,
+   "sha256": "f936525e5ecd01b397319a719f76cf7c846b79f1c9394d1994be431e2a98d6a3",
+   "definitions": [
+    "copy_v2"
+   ],
+   "lines": 87
+  },
+  "ChessContextLab/migrar3.py": {
+   "bytes": 4182,
+   "sha256": "30282a7ab00d8d517c061030073c455251641e2b18905133bf8dd878033ddd88",
+   "definitions": [
+    "copy_v3"
+   ],
+   "lines": 93
+  },
+  "ChessContextLab/migrar_2_0.bat": {
+   "bytes": 132,
+   "sha256": "15df89e8e225886a5221dc49956eede9c9a2db2823d2ce7f8d5b924ac8fe8823"
+  },
+  "ChessContextLab/migrar_3_0.bat": {
+   "bytes": 133,
+   "sha256": "0676ff9bfe89b6d2728b60b96736f77bc117444d52aff18468511d5887687ec0"
+  },
+  "ChessContextLab/opponents.py": {
+   "bytes": 8031,
+   "sha256": "345447afe2e81a1dca8342fc48825579b6bc0dd47446ff6b59765df63f22b5a4",
+   "definitions": [
+    "features",
+    "pick"
+   ],
+   "lines": 209
+  },
+  "ChessContextLab/packages/chess-2.0.0-py3-none-any.whl": {
+   "bytes": 193651,
+   "sha256": "9380ec671a1a3234cbbded1605381f5e7ff3a975fdf276b28bff1faa73c65033",
+   "entries": 15
+  },
+  "ChessContextLab/packages/stockfish-windows-x86-64.zip": {
+   "bytes": 65440867,
+   "sha256": "8b5c6ebd90684ea0900729d955eb9a426557b5f88fa05772404ac7bbe8e9b5cb",
+   "entries": 91
+  },
+  "ChessContextLab/preparar.py": {
+   "bytes": 2794,
+   "sha256": "d026d0b1b81b6b2602b70e1349c2de00cf630283a8cc648001b1de51225e81d9",
+   "definitions": [
+    "check",
+    "install",
+    "prepare"
+   ],
+   "lines": 81
+  },
+  "ChessContextLab/progression.py": {
+   "bytes": 19902,
+   "sha256": "737b25577364ad9cd329e790d5a4f0695f59bfb9ca1cb2a4946ad73b954cee80",
+   "definitions": [
+    "snapshot",
+    "protect",
+    "migrate",
+    "metrics",
+    "stats",
+    "save_backup",
+    "list_backups",
+    "validate_archive",
+    "stage",
+    "restore_pending",
+    "Progress",
+    "stats",
+    "get_pref",
+    "save_pref",
+    "dashboard"
+   ],
+   "lines": 481
+  },
+  "ChessContextLab/puzzles/lichess.csv": {
+   "bytes": 396243,
+   "sha256": "dc51b885a993391273ddc66a6f35d31d197bb76336e8edc517f635833ed668f1"
+  },
+  "ChessContextLab/puzzles/starter.sqlite3": {
+   "bytes": 708608,
+   "sha256": "7d68824fef2f0a962d10fa7086fbad02039bee4ad8503822965ab1c094a28e7d"
+  },
+  "ChessContextLab/requirements.txt": {
+   "bytes": 92,
+   "sha256": "c4401f20fa7f4964a7ffb47a4e5c875d1f8b70b78846c94a2332a0519557b350",
+   "lines": 1
+  },
+  "ChessContextLab/runtime/LICENSE.txt": {
+   "bytes": 33861,
+   "sha256": "62bec384df47b0328307db41455ff6ea2559e5546b394ac69148561b21703120",
+   "lines": 645
+  },
+  "ChessContextLab/runtime/_asyncio.pyd": {
+   "bytes": 73048,
+   "sha256": "53b36f719ee1905e56003a5d8af169fe05917787af66d00c86ceaf996a7d5caf"
+  },
+  "ChessContextLab/runtime/_bz2.pyd": {
+   "bytes": 86872,
+   "sha256": "df21ec68d062eb375dba4ea8332aa859d0d4b91f9eddc45e1cebfd54742044e2"
+  },
+  "ChessContextLab/runtime/_ctypes.pyd": {
+   "bytes": 134488,
+   "sha256": "c95add0b1a541b723c9090c23abeadb8f642b31bb33f2e1ae005fbb8a331ef73"
+  },
+  "ChessContextLab/runtime/_decimal.pyd": {
+   "bytes": 286040,
+   "sha256": "e80e2c4533958c717f40238155bd9f4101df23f832e1dddb8be4e83f7ad3355a"
+  },
+  "ChessContextLab/runtime/_elementtree.pyd": {
+   "bytes": 136536,
+   "sha256": "739dcb145cb775608f16fc4f99cf923329b2108ea5ff2a5094baaf5fa7be64c9"
+  },
+  "ChessContextLab/runtime/_hashlib.pyd": {
+   "bytes": 69464,
+   "sha256": "8770291fed8af2ea8e9fd2ed695e8c56f8e26848c91d320d1a22ddf404d02116"
+  },
+  "ChessContextLab/runtime/_lzma.pyd": {
+   "bytes": 159576,
+   "sha256": "1ddce9934889905b482f8587656f28ae1988365a55ae86ca4438873fd0184340"
+  },
+  "ChessContextLab/runtime/_multiprocessing.pyd": {
+   "bytes": 38232,
+   "sha256": "f812b488ea8ae37c7da58f3068a1d08b1c66f9a7858610652bc4329843e0b876"
+  },
+  "ChessContextLab/runtime/_overlapped.pyd": {
+   "bytes": 57688,
+   "sha256": "3555e7a0250f379e12a7be5c736477246e411d58cea35be51226956038ad72a6"
+  },
+  "ChessContextLab/runtime/_queue.pyd": {
+   "bytes": 35160,
+   "sha256": "0d316914b426e71bbd263b78fe23622ac1c8e6f86bae42ef6ffbb609e6257e3a"
+  },
+  "ChessContextLab/runtime/_socket.pyd": {
+   "bytes": 86360,
+   "sha256": "a69f3a7e281009c86868dd56c2e933ca2634a3979fdc2a4ca751ee4ef5e6ece7"
+  },
+  "ChessContextLab/runtime/_sqlite3.pyd": {
+   "bytes": 130904,
+   "sha256": "0c71b7c8fcdd0d9b32b68b4b133380d3d57b5866056df7fe2bc2dde2d552cdd2"
+  },
+  "ChessContextLab/runtime/_ssl.pyd": {
+   "bytes": 182104,
+   "sha256": "eb860d3a4ad45e3d7975c5fdc3994798ee9b7ab685fa920c2656878b7dcd3029"
+  },
+  "ChessContextLab/runtime/_uuid.pyd": {
+   "bytes": 27992,
+   "sha256": "118d5c36b649da58313ea5b0617dac96d2e35fc08739efa919547e189fb4d65c"
+  },
+  "ChessContextLab/runtime/_wmi.pyd": {
+   "bytes": 39768,
+   "sha256": "1800304e19246edfdb56a14ffabc129b6b5b73e25dbedd2302e75a9eb4d78352"
+  },
+  "ChessContextLab/runtime/_zoneinfo.pyd": {
+   "bytes": 50520,
+   "sha256": "971fecaef31b529c71e572f626778ffa3d75c171edeeb0c8952a2a8b774ae2dc"
+  },
+  "ChessContextLab/runtime/libcrypto-3.dll": {
+   "bytes": 5229424,
+   "sha256": "e03dd02fdcfb791981c9962827cfcf495f2a47a514c1526efb57f847a9df514a"
+  },
+  "ChessContextLab/runtime/libffi-8.dll": {
+   "bytes": 39696,
+   "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+  },
+  "ChessContextLab/runtime/libssl-3.dll": {
+   "bytes": 794992,
+   "sha256": "1e4bc0638682bfcbb36f4465d6a2e9944d917a60f05ecc8ddf9e96847e05e13f"
+  },
+  "ChessContextLab/runtime/pyexpat.pyd": {
+   "bytes": 217944,
+   "sha256": "c00c4177b57a4e519fdb0e14381ec03f1ef4d627ee10280382e8e06030c61958"
+  },
+  "ChessContextLab/runtime/python.cat": {
+   "bytes": 574021,
+   "sha256": "8e0984c3b70f592c7de1a7bd432e6b240c994244a2c6bade4028859c09598205"
+  },
+  "ChessContextLab/runtime/python.exe": {
+   "bytes": 105816,
+   "sha256": "a2a4eff8d0b0c845284c607d50a3b5b966ac5a3121736a2e38e165bd6644d9fe"
+  },
+  "ChessContextLab/runtime/python3.dll": {
+   "bytes": 72536,
+   "sha256": "ca9313dce359c129edc385af4d0c2322e6b3fdad4969d5c2fbc36e0886da58bf"
+  },
+  "ChessContextLab/runtime/python313._pth": {
+   "bytes": 64,
+   "sha256": "9b2e5626afb536054e8a170d510ab33650f84ecefcbe4b65f5e66eb172dbec4e"
+  },
+  "ChessContextLab/runtime/python313.dll": {
+   "bytes": 6117208,
+   "sha256": "265a27242ee97f81eeac6a556fd7de56baff2222f2334386d8f948e359a649d8"
+  },
+  "ChessContextLab/runtime/python313.zip": {
+   "bytes": 3800398,
+   "sha256": "25f77d8dbf345b10d486e7aece8bcee19bfe99d6708430d7bd13e5d4baddbbe1",
+   "entries": 541
+  },
+  "ChessContextLab/runtime/pythonw.exe": {
+   "bytes": 104280,
+   "sha256": "ed4d992783c84334069efc57ae62c972bd1c3afd9b1413269fdd29b4d8a4d88b"
+  },
+  "ChessContextLab/runtime/select.pyd": {
+   "bytes": 33112,
+   "sha256": "7d061afc87ba79f90878af39a1ebc7b4cf238d52e5bbe16ff7e176cbba266ec0"
+  },
+  "ChessContextLab/runtime/sqlite3.dll": {
+   "bytes": 1584984,
+   "sha256": "596991399257e1f12bba9169b6e78c29d6327a82ad92f757ee7ba7f323f65469"
+  },
+  "ChessContextLab/runtime/unicodedata.pyd": {
+   "bytes": 712024,
+   "sha256": "85ec764b02ad20bd168779f4716841d8291d3be0d3a243dcfb05abe684a517dd"
+  },
+  "ChessContextLab/runtime/vcruntime140.dll": {
+   "bytes": 120400,
+   "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4"
+  },
+  "ChessContextLab/runtime/vcruntime140_1.dll": {
+   "bytes": 49776,
+   "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+  },
+  "ChessContextLab/runtime/winsound.pyd": {
+   "bytes": 32088,
+   "sha256": "19f4c04717d5ab47de5bcce2e067991ce3224c3c82073abe684695cc8e800648"
+  },
+  "ChessContextLab/server.py": {
+   "bytes": 13419,
+   "sha256": "89914b1a054c7becc4a248abdff37d1a9abedb288b483075c8afb8eadee2cc9a",
+   "definitions": [
+    "Handler",
+    "bind",
+    "main",
+    "log_message",
+    "send_body",
+    "upload",
+    "handle_request",
+    "do_GET"
+   ],
+   "lines": 342
+  },
+  "ChessContextLab/static/OFL.txt": {
+   "bytes": 4387,
+   "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+   "lines": 93
+  },
+  "ChessContextLab/static/app.js": {
+   "bytes": 34351,
+   "sha256": "a3767515cc91971b67f4ffcf4c8599c498e2f62ee29b7878a6f1dd1000f82625",
+   "lines": 1010
+  },
+  "ChessContextLab/static/art.js": {
+   "bytes": 4278,
+   "sha256": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+   "lines": 82
+  },
+  "ChessContextLab/static/boardfx.js": {
+   "bytes": 15622,
+   "sha256": "60b0e5000d46220c228c398c3f2cc5424b5c380cca728935f833bd9e82644a2e",
+   "lines": 479
+  },
+  "ChessContextLab/static/experience.css": {
+   "bytes": 5611,
+   "sha256": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+   "lines": 337
+  },
+  "ChessContextLab/static/experience.js": {
+   "bytes": 27397,
+   "sha256": "195cb48b5f7c23b169c8dd0e045c3d185924565e2216c5d6ec5ae59093e028fa",
+   "lines": 672
+  },
+  "ChessContextLab/static/index.html": {
+   "bytes": 15353,
+   "sha256": "cc3bf5452755443f045e99ac4611ec93cd89a2dadbdb0aca05a0125b1149e3be",
+   "lines": 356
+  },
+  "ChessContextLab/static/knight.svg": {
+   "bytes": 246,
+   "sha256": "7541738278ff2a7a177fa8c359c52a835e371d445bf0979c0ce8409fad0de958"
+  },
+  "ChessContextLab/static/manrope.woff2": {
+   "bytes": 24836,
+   "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
+  },
+  "ChessContextLab/static/portal.css": {
+   "bytes": 18552,
+   "sha256": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+   "lines": 1107
+  },
+  "ChessContextLab/static/portal.js": {
+   "bytes": 34405,
+   "sha256": "ff9d40dcfe59fd58fd22aa7c5e1b5475ac607c36f310c51941ee3e9ed6a56c55",
+   "lines": 755
+  },
+  "ChessContextLab/static/study.js": {
+   "bytes": 23760,
+   "sha256": "2b4257829ab33ad8d3f3de90847862f756e22f3cb63cc25947d50736920fa816",
+   "lines": 578
+  },
+  "ChessContextLab/static/style.css": {
+   "bytes": 18420,
+   "sha256": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+   "lines": 1146
+  },
+  "ChessContextLab/static/table.svg": {
+   "bytes": 2737,
+   "sha256": "229f68b6ec030a51e51fd973e56c4aea20c2e12280f349f3d4f3175a80db56a7"
+  },
+  "ChessContextLab/stockfish.py": {
+   "bytes": 12746,
+   "sha256": "6f9869e5a6287c153d560121e3894ea69b3223b7b5c844d7a8205dff1a23d27a",
+   "definitions": [
+    "validate",
+    "candidates",
+    "EngineManager",
+    "variation",
+    "outcome",
+    "material",
+    "evaluate",
+    "compare",
+    "review",
+    "accuracy",
+    "__init__",
+    "get",
+    "probe",
+    "close",
+    "_prepare",
+    "best",
+    "play",
+    "lines",
+    "analyse"
+   ],
+   "lines": 377
+  },
+  "ChessContextLab/tactics.py": {
+   "bytes": 23554,
+   "sha256": "09845335125ed7df2061dd9f7c694fe6ec7420342431582727bc1e71713510dd",
+   "definitions": [
+    "parse_row",
+    "import_csv",
+    "puzzle",
+    "day_id",
+    "select_id",
+    "prove_mate",
+    "alternative",
+    "streaks",
+    "score_delta",
+    "active",
+    "save",
+    "finish",
+    "setup",
+    "board_at",
+    "public",
+    "command",
+    "search"
+   ],
+   "lines": 671
+  },
+  "ChessContextLab/tests/browser.py": {
+   "bytes": 6537,
+   "sha256": "34d665a30085fa5450b1d519a28c37d8d437d5027921448a29f09303c3d9fd07",
+   "definitions": [
+    "exercise",
+    "screenshot",
+    "square",
+    "move",
+    "finish",
+    "xy"
+   ],
+   "lines": 184
+  },
+  "ChessContextLab/tests/browser_v3.py": {
+   "bytes": 12833,
+   "sha256": "04894863d7d6eb869f4305e58a0274c4e80cf41cc17939aa1dfe2e5f4d1bae94",
+   "definitions": [
+    "exercise",
+    "shot",
+    "sq",
+    "center",
+    "move",
+    "nav",
+    "width",
+    "diag",
+    "fen",
+    "solve"
+   ],
+   "lines": 335
+  },
+  "ChessContextLab/tests/browser_v4.py": {
+   "bytes": 9509,
+   "sha256": "abcdf7f66fed7f649a41de97ee2a39a14af8bda2b513c8cf9b00264ae7bfc8d2",
+   "definitions": [
+    "run",
+    "shot",
+    "play",
+    "nav"
+   ],
+   "lines": 243
+  },
+  "ChessContextLab/tests/curadoria.py": {
+   "bytes": 5099,
+   "sha256": "80b4b75a3279927b0c601d04d9957fc4fa13e24999ee6bb5dcfa3da62b5748bd",
+   "definitions": [
+    "collect",
+    "calc",
+    "needed"
+   ],
+   "lines": 142
+  },
+  "ChessContextLab/tests/test_app.py": {
+   "bytes": 10751,
+   "sha256": "79dc6228681cf5de7040e5682e2c7d0cbf1ff7f9ecba6bd6677c1da0e474d49c",
+   "definitions": [
+    "Lab",
+    "setUp",
+    "engine",
+    "pgn",
+    "start",
+    "act",
+    "wait",
+    "test_library",
+    "test_pgn",
+    "test_blind_and_validation",
+    "test_restart_undo_persist",
+    "test_complete_mate_review",
+    "test_end_of_record_continue",
+    "test_deviation_and_reanalysis",
+    "test_repetition_after_move",
+    "test_promotion_and_en_passant",
+    "test_missed_mate_black",
+    "test_material",
+    "test_engine_unavailable_and_retry",
+    "test_http"
+   ],
+   "lines": 270
+  },
+  "ChessContextLab/tests/test_v3.py": {
+   "bytes": 17470,
+   "sha256": "2708b62ec6d304b1681870a45d0b0348092401d8667865499900c07a5b996ea6",
+   "definitions": [
+    "Platform",
+    "setUp",
+    "reopen",
+    "cmd",
+    "solve",
+    "target",
+    "test_collection",
+    "test_csv",
+    "test_bots",
+    "test_endings",
+    "test_context",
+    "test_reaction",
+    "test_flags",
+    "test_flag_no_mate",
+    "test_clock",
+    "test_pending",
+    "test_alternate_mate",
+    "test_alternate_mate_in_two",
+    "test_wrong_mate",
+    "test_alternate_branch",
+    "test_ambiguous",
+    "test_rating",
+    "test_rating_penalties",
+    "test_daily",
+    "test_survival",
+    "test_race",
+    "test_study",
+    "test_cancel",
+    "test_backup",
+    "test_migration",
+    "Unavailable",
+    "search",
+    "lines"
+   ],
+   "lines": 432
+  },
+  "ChessContextLab/tests/test_v4.py": {
+   "bytes": 19341,
+   "sha256": "cb058b9dfd4248d56fa031f7a1bed8a8266bc6d1113c8ef77bfbb7507aa7e1a1",
+   "definitions": [
+    "Experience",
+    "setUp",
+    "req",
+    "move",
+    "done",
+    "analyzed",
+    "test_auto_off_and_no_assistance",
+    "test_local",
+    "test_repeated",
+    "test_local_resume",
+    "test_late_engine_after_timeout",
+    "test_chess960_all_positions",
+    "test_chess960_castling",
+    "test_chess960_uci",
+    "test_mirror",
+    "test_review_archive",
+    "test_decision",
+    "test_decision_from_library",
+    "test_observable",
+    "test_spaced",
+    "test_disabled_schedule",
+    "test_academy",
+    "test_openings",
+    "test_annotation_export_history",
+    "test_adaptation",
+    "test_pair_statistics",
+    "test_v3_copy",
+    "test_restore_guard",
+    "test_backup_daily",
+    "test_port",
+    "test_bounded_proof",
+    "test_session",
+    "test_one_life",
+    "test_protected_piece",
+    "test_missing_syzygy",
+    "test_syzygy",
+    "full",
+    "test_selections",
+    "test_catalogue",
+    "test_catalogue_curated_evidence",
+    "delayed"
+   ],
+   "lines": 480
+  },
+  "ChessContextLab/tests/volume.py": {
+   "bytes": 1203,
+   "sha256": "3d55ca47c276b731a0f196b832037e075b2b6655e5c2baba2b94f7c9fc56c9ca",
+   "definitions": [],
+   "lines": 31
+  },
+  "ChessContextLab/tests/volume4.py": {
+   "bytes": 2550,
+   "sha256": "321299634aea6cf49a03a1cbe805f3883112bd6da0fb28876d0495ec1b49ea99",
+   "definitions": [
+    "measure"
+   ],
+   "lines": 78
+  },
+  "ChessContextLab/training.py": {
+   "bytes": 24517,
+   "sha256": "ce6bd6add3a299138621cea640a863e92121c7619311a7c8c24ca9ee3b20de42",
+   "definitions": [
+    "color",
+    "reason",
+    "new_game",
+    "replay",
+    "record",
+    "Trainer",
+    "__init__",
+    "close",
+    "configure",
+    "health",
+    "_save",
+    "_get",
+    "history",
+    "state",
+    "_public",
+    "_respond",
+    "_reply",
+    "start",
+    "action",
+    "_finish",
+    "_enqueue",
+    "current",
+    "think",
+    "work"
+   ],
+   "lines": 655
+  }
+ }
+}

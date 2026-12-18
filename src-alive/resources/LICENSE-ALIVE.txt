@@ -1,0 +1,13 @@
+Chess Context Lab ALIVE - licenca da edicao publica
+
+GNU General Public License, versao 3 ou posterior (GPL-3.0-or-later).
+O titular autorizou a publicacao dos materiais originais de autoria do projeto
+sob esta licenca em 18/12/2026. Essa autorizacao abrange o nucleo Rust,
+a interface, a arte e a documentacao de autoria do Chess Context Lab.
+A indicacao historica de uso pessoal e educacional e substituida por este
+licenciamento aberto para os materiais proprios desta edicao.
+
+O texto integral da GNU GPL esta no arquivo COPYING. As licencas e os
+avisos dos componentes de terceiros permanecem aplicaveis, incluindo
+Stockfish GPLv3, Manrope SIL OFL e as colecoes Lichess CC0.
+Os avisos de origem estao em LICENSE-original.txt e original-docs/LICENSE.txt.

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "steps": [
+    "Catálogos ALIVE, motor real e filtros",
+    "Início original, Rivals, bot, partida e revisão automática",
+    "Multiverse, comparação, edição, retorno e exportação PGN",
+    "Investigação, exercícios, revisão espaçada, Journey e Context Studio",
+    "Arena, Universe, Academia histórica, estudo, marcação e diário",
+    "Blind, percepção, SAN, retomada e ajuda registrada",
+    "Odds Chess, FEN, navegação nas sete áreas e quatro larguras",
+    "Configuração Syzygy e exibição WDL/DTZ na interface original"
+  ],
+  "profile": "Perfil temporário",
+  "exe": "Executável ALIVE Windows x64"
+}
