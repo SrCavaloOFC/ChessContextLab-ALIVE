@@ -10,7 +10,7 @@ async function reviewed(pgn){const {id}=await mind('import',{pgn});await mind('s
 try{
   await api('prefs',{autoReview:false,mind:{profile:'eco'}});
   const sample=await reviewed('1. f3 e5 2. g4 Qh4# 0-1'),{id,review}=sample,r=review.summary.context;
-  assert.equal(review.rules,'mind-evidence-6');assert.equal(r.complete,true);assert.equal(r.coverage,4);assert.equal(r.total,4);assert.equal(r.phases.reduce((n,p)=>n+p.observed.moves,0),4);
+  assert.equal(review.rules,'mind-evidence-7');assert.equal(r.complete,true);assert.equal(r.coverage,4);assert.equal(r.total,4);assert.equal(r.phases.reduce((n,p)=>n+p.observed.moves,0),4);
   for(const phase of r.phases){const entries=review.entries.filter(e=>e.phase===phase.phase);for(const color of ['white','black']){const es=entries.filter(e=>e.mover===color),c=phase.sides[color];assert.equal(c.moves,es.length);const cp=es.map(e=>e.classification.cp_loss).filter(v=>typeof v==='number');assert.equal(c.cp_loss_samples,cp.length);if(cp.length)assert.ok(Math.abs(c.mean_cp_loss-cp.reduce((a,b)=>a+b,0)/cp.length)<1e-8);}}
   assert.equal(r.methodology.causal,false);assert.equal(r.methodology.human_elo_estimated,false);assert.ok(r.opening.recognized_positions>0);
   pass('Relatório real preserva cobertura, denominadores por fase/cor e média cp sem converter mate em centipawns');

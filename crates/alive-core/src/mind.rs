@@ -6,7 +6,7 @@ use sha2::{Digest, Sha256};
 use shakmaty::{Chess, Position};
 use std::sync::atomic::{AtomicBool, Ordering};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-const RULES: &str = "mind-evidence-6";
+pub(super) const RULES: &str = "mind-evidence-7";
 pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     let exists: bool = db
         .query_row(
@@ -31,7 +31,7 @@ pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     }
     let extended: bool = db
         .query_row(
-            "SELECT count(*)=2 FROM sqlite_master WHERE name IN ('mind_custom_coaches','mind_plans')",
+            "SELECT count(*)=3 FROM sqlite_master WHERE name IN ('mind_custom_coaches','mind_plans','mind_hints')",
             [],
             |r| r.get(0),
         )
@@ -44,9 +44,10 @@ pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
             None,
         )
         .map_err(error)?;
-        db.execute_batch("BEGIN IMMEDIATE; CREATE TABLE IF NOT EXISTS mind_custom_coaches(id TEXT PRIMARY KEY,body TEXT); CREATE TABLE IF NOT EXISTS mind_plans(id TEXT PRIMARY KEY,stamp REAL,body TEXT); COMMIT;").map_err(error)?;
+        db.execute_batch("BEGIN IMMEDIATE; CREATE TABLE IF NOT EXISTS mind_custom_coaches(id TEXT PRIMARY KEY,body TEXT); CREATE TABLE IF NOT EXISTS mind_plans(id TEXT PRIMARY KEY,stamp REAL,body TEXT); CREATE TABLE IF NOT EXISTS mind_hints(game TEXT,ply INTEGER,level INTEGER,requests INTEGER,solution_revealed INTEGER,stamp REAL,PRIMARY KEY(game,ply)); COMMIT;").map_err(error)?;
     }
     // A shutdown preserves partial evidence, but never leaves a phantom running job.
+    db.execute_batch("CREATE INDEX IF NOT EXISTS mind_attempt_position ON mind_attempts(game,ply);").map_err(error)?;
     db.execute("UPDATE mind_reviews SET body=json_set(body,'$.stage','interrupted') WHERE json_extract(body,'$.complete')=0 AND json_extract(body,'$.stage')!='interrupted'",[]).map_err(error)?;
     Ok(())
 }
@@ -642,9 +643,11 @@ fn investigate(s: &mut Search<'_>, job: &Value) -> Result<Value> {
     };
     let mut q = p.clone();
     q.play_unchecked(m);
-    let hints = integer(job, "hints", 0);
-    let result = json!({"verdict":verdict,"expected_loss":delta,"actual":actual,"reference":reference,"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"fen":chess::fen(&q),"facts":semantic::facts(&p,m,&q),"hints":hints,"independent":hints==0,"why":"Alternativas comparadas na mesma busca e perspectiva. Perda de expectativa até 1,5 ponto percentual é aceita; 1,5–4 pontos ou profundidade abaixo de 10 são inconclusivos."});
     let a = s.state.lock().map_err(error)?;
+    let assistance=super::mind_hints::state(&a,string(s.g,"id"),ply as i64)?;
+    let hints=integer(job,"hints",0).max(integer(&assistance,"level",0));
+    let revealed=flag(&assistance,"solution_revealed");
+    let result = json!({"verdict":verdict,"expected_loss":delta,"actual":actual,"reference":reference,"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"fen":chess::fen(&q),"facts":semantic::facts(&p,m,&q),"hints":hints,"assistance_requests":assistance["requests"],"solution_revealed":revealed,"without_recorded_hints":hints==0&&!revealed,"independent":false,"independence_proven":false,"review_context":true,"why":"Alternativas comparadas na mesma busca e perspectiva. Perda de expectativa até 1,5 ponto percentual é aceita; 1,5–4 pontos ou profundidade abaixo de 10 são inconclusivos. Revisão e ausência de dicas registradas não comprovam solução independente."});
     a.db.execute(
         "INSERT INTO mind_attempts(game,ply,stamp,uci,hints,body) VALUES(?,?,?,?,?,?)",
         params![
@@ -667,7 +670,7 @@ fn investigate(s: &mut Search<'_>, job: &Value) -> Result<Value> {
             .optional()
             .map_err(error)?;
         if let Some(step) = step {
-            let next = if verdict == "accepted" && hints == 0 {
+            let next = if verdict == "accepted" && hints == 0 && !revealed {
                 (step + 1).clamp(0, 4)
             } else {
                 0
@@ -943,7 +946,7 @@ fn memory(a: &Alive, d: &Value) -> Result<Value> {
         a.db.query_row("SELECT count(*) FROM mind_attempts", [], |r| r.get(0))
             .map_err(error)?;
     Ok(
-        json!({"concepts":semantic::concepts(),"sample":games.len(),"games":games,"patterns":patterns,"examples":examples,"exercises":exercises,"notes":notes,"visits":visits,"attempts":attempts,"plans":rows(a,"SELECT body FROM mind_plans ORDER BY stamp DESC",[])?,"longitudinal":super::mind_learning::longitudinal(&observations)}),
+        json!({"concepts":semantic::concepts(),"sample":games.len(),"games":games,"patterns":patterns,"examples":examples,"exercises":exercises,"notes":notes,"visits":visits,"attempts":attempts,"assistance":super::mind_hints::summary(a)?,"plans":rows(a,"SELECT body FROM mind_plans ORDER BY stamp DESC",[])?,"longitudinal":super::mind_learning::longitudinal(&observations)}),
     )
 }
 fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Result<String> {
@@ -1003,7 +1006,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
         "completeActivity" => return super::mind_curriculum::complete(a, d),
         "getPlan" => return super::mind_curriculum::load(a, string(d, "plan")),
         "clearMemory" => {
-            a.db.execute_batch("BEGIN IMMEDIATE;DELETE FROM mind_visits;DELETE FROM mind_attempts;DELETE FROM mind_exercises;DELETE FROM mind_plans;COMMIT;").map_err(error)?;
+            a.db.execute_batch("BEGIN IMMEDIATE;DELETE FROM mind_visits;DELETE FROM mind_attempts;DELETE FROM mind_exercises;DELETE FROM mind_plans;DELETE FROM mind_hints;COMMIT;").map_err(error)?;
             a.remove("mind_daily")?;a.remove("education_evidence")?;
             a.put("mind_memory_since", &json!(stamp()))?;
             return Ok(json!({"ok":true}));
@@ -1211,6 +1214,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             };
             Ok(json!({"ok":true}))
         }
+        "reviewHint"|"hintState"|"reviewExposure"=>super::mind_hints::request(a,&g,d),
         "investigate" => {
             if ply < 1 {
                 return Err("Selecione um movimento.".into());
@@ -1230,6 +1234,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
                 p.play_unchecked(chess::mv(&p, &u)?);
                 positions.push(chess::fen(&p))
             }
+            super::mind_hints::record(a,game,ply,6,true)?;
             Ok(json!({"positions":positions}))
         }
         "debate" => {

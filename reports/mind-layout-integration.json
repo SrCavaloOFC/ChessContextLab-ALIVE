@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "timestamp": "2026-12-20T23:17:37.156Z",
+  "checks": [
+    "Layout padrão mantém colunas; personalização move os painéis e conserva as64células e seus controles",
+    "Densidade e largura lateral têm efeito real, com largura de600px no desktop e sem transbordamento",
+    "Preferências sobrevivem ao encerramento completo; detalhes podem anteceder o treinador na lateral",
+    "390px e movimento reduzido funcionam; restaurar devolve a ordem original sem perder dados ou gerar erros/rede externa"
+  ],
+  "sidebarWidthMeasured": 600,
+  "nativeWebView2Tested": false
+}

@@ -17,7 +17,7 @@ Checkpoint de conclusão do MIND, antes do FLOW. A homologação dos arquivos 5.
 | Doze métodos didáticos e escolha automática | Implementados e testados | Prioridades, seções, perguntas verificáveis, detalhe e adaptação aos fatos; não alteram avaliação |
 | Retratos e nove expressões | Implementados; Chrome testado | Original preservado,108 combinações conferidas; COACH_ART_PROVENANCE.md |
 | Coach Creator | Implementado; Chrome testado | Foco, base, rigor didático, frequência, variantes, demonstrações, detalhe, comunicação, descrição, voz, edição e exclusão |
-| Second Chance / Why Not | Implementados; regressão final pendente | Comparação, original preservado e ajuda registrada; aprimoramento visual dos níveis de dica na revisão ainda pendente |
+| Second Chance / Why Not e dicas visuais | Implementados; API/Chrome testados | Seis níveis, região/peça/miniaturas legais, assistência persistida mesmo sem tentativa e revelação anterior respeitada; comparação/integridade em regressão final |
 | Thinking Mirror / Socrático / Challenge | Implementados; integração testada | Intenção voluntária e gabaritos objetivos; texto livre não recebe julgamento inventado |
 | Memória e repetição espaçada | Implementadas; integração testada | Fontes/denominadores/recorrência; assistência/importação/local excluídos da performance própria |
 | Evolução e pontos cegos | Implementados com limites estatísticos | Comparações descritivas entre coortes compatíveis e mínimos de amostra; sem causalidade/domínio presumido |
@@ -31,7 +31,8 @@ Checkpoint de conclusão do MIND, antes do FLOW. A homologação dos arquivos 5.
 | Sessões educacionais e checklist | Implementados; integração testada | Assistência desde criação, seis níveis, perguntas/revisões,undo/restart registrados; sem rating competitivo |
 | Recursos globais de cálculo | Implementados; estresse real testado | CPU/fila cancelável/prioridade, processos/hash; quatro Stockfish, quinta instância recusada e liberação; não é cota de RSS/GPU |
 | HTTP sob conexões simultâneas | Correção reproduzida/testada | Regressão determinística tiny_http e 30 aberturas Chrome; patch e licenças vendorizados |
-| Personalização e acessibilidade | Parciais | Fonte/largura/camadas/teclado/redução de movimento/transcrição; organização de painéis/auditoria assistiva pendentes |
+| Personalização da revisão | Implementada; Chrome testado | Densidade/largura/posição dos painéis, default preservado, 64 células conservadas, persistência e restauração em quatro grupos |
+| Acessibilidade | Em homologação | Teclado/foco/redução de movimento/transcrição/descrições/responsividade; auditoria nativa ainda pendente |
 | Syzygy externas | Implementadas; regressão final pendente | Casos adicionais com oráculo passaram; suíte legada completa deve ser repetida nesta revisão |
 | Privacidade / offline | Padrão local preservado | Sem rede externa no caminho padrão; Ollama explícito; voz/Studio sem microfone/captura do áudio do sistema |
 | Distribuições Windows e fonte | Pendentes para 5.1.1 | Exigir regressões atuais, Tauri/WebView2, instalação padrão/Sandbox e upgrade 5.1.0→5.1.1 |

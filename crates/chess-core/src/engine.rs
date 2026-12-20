@@ -123,6 +123,27 @@ impl Eval {
         }
     }
 }
+// MultiPV indexes may be updated before the rest of an iteration arrives.
+// Retain the last complete set of distinct, scored root moves at one depth.
+struct MultiPvEvidence {
+    count:usize,
+    roots:std::collections::BTreeSet<String>,
+    current:std::collections::BTreeMap<(u32,usize),Eval>,
+    complete:Option<(u32,Vec<Eval>)>,
+}
+impl MultiPvEvidence {
+    fn new(count:usize,roots:&[String])->Self{Self{count,roots:roots.iter().cloned().collect(),current:Default::default(),complete:None}}
+    fn push(&mut self,depth:u32,index:usize,line:Eval){
+        if index==0||index>self.count{return;}
+        self.current.insert((depth,index),line);
+        let group=self.current.range((depth,1)..=(depth,self.count)).map(|(_,line)|line).collect::<Vec<_>>();
+        if group.len()!=self.count{return;}
+        let distinct=group.iter().filter_map(|line|line.pv.first()).collect::<std::collections::BTreeSet<_>>();
+        if distinct.len()!=self.count||(!self.roots.is_empty()&&distinct.iter().any(|root|!self.roots.contains(*root))){return;}
+        if self.complete.as_ref().is_none_or(|(previous,_)|depth>=*previous){self.complete=Some((depth,group.into_iter().cloned().collect()));}
+    }
+    fn finished(&self)->Option<Vec<Eval>>{self.complete.as_ref().map(|(_,lines)|lines.clone())}
+}
 pub struct Engine {
     child: Child,
     input: ChildStdin,
@@ -376,7 +397,9 @@ impl Engine {
             }
         ))?;
         let start = Instant::now();
-        let mut evaluations = std::collections::BTreeMap::<(u32, usize), Eval>::new();
+        let mut evaluations = MultiPvEvidence::new(count,roots);
+        let coverage_report=std::env::var_os("CCL_UCI_COVERAGE_REPORT");
+        let mut coverage_events=std::collections::VecDeque::new();
         let mut stopped = false;
         loop {
             if (cancel.load(Ordering::Relaxed)
@@ -395,6 +418,7 @@ impl Engine {
                 Err(mpsc::RecvTimeoutError::Timeout) => continue,
                 Err(_) => return Err("Motor foi encerrado".into()),
             };
+            if coverage_report.is_some(){if coverage_events.len()>=256{coverage_events.pop_front();}coverage_events.push_back(l.clone());}
             if l.starts_with("info ")
                 && l.contains(" score ")
                 && !l.contains("upperbound")
@@ -459,8 +483,8 @@ impl Engine {
                     });
                 let depth = value("depth").and_then(|x| x.parse().ok()).unwrap_or(0);
                 let index = value("multipv").and_then(|x| x.parse().ok()).unwrap_or(1);
-                evaluations.insert(
-                    (depth, index),
+                evaluations.push(
+                    depth, index,
                     Eval {
                         cp,
                         mate,
@@ -480,35 +504,15 @@ impl Engine {
                 if cancel.load(Ordering::Relaxed) {
                     return Err("Análise cancelada".into());
                 }
-                let latest = evaluations
-                    .keys()
-                    .rev()
-                    .find_map(|(depth, _)| {
-                        (evaluations.range((*depth, 1)..=(*depth, count)).count() == count)
-                            .then_some(*depth)
-                    })
-                    .or_else(|| evaluations.keys().next_back().map(|(d, _)| *d))
-                    .ok_or("Motor não retornou evidência suficiente")?;
-                let mut lines = evaluations
-                    .range((latest, 1)..=(latest, count))
-                    .map(|(_, e)| e.clone())
-                    .collect::<Vec<_>>();
-                if lines.is_empty() {
-                    return Err("Motor não retornou evidência suficiente".into());
-                }
-                let e = &mut lines[0];
-                if e.pv.is_empty() {
-                    let u = l.split_whitespace().nth(1).ok_or("Sem melhor lance")?;
-                    let m = u
-                        .parse::<UciMove>()
-                        .map_err(|e| e.to_string())?
-                        .to_move(p)
-                        .map_err(|e| e.to_string())?;
-                    e.pv.push(u.into());
-                    e.san.push(SanPlus::from_move(p.clone(), m).to_string())
-                }
+                let mut lines=match evaluations.finished(){Some(lines)=>lines,None=>{
+                    if let Some(ref file)=coverage_report{let current=evaluations.current.iter().map(|((depth,index),line)|serde_json::json!({"depth":depth,"index":index,"line":line})).collect::<Vec<_>>();let _=std::fs::write(file,serde_json::to_vec_pretty(&serde_json::json!({"root":root,"history":history,"requested":roots,"count":count,"current":current,"events":coverage_events})).unwrap_or_default());}
+                    return Err("Motor não concluiu um conjunto de variantes distintas na mesma profundidade. A comparação é inconclusiva.".into());
+                }};
                 for e in &mut lines {
                     e.millis = start.elapsed().as_millis();
+                }
+                if !roots.is_empty()&&roots.iter().any(|root|!lines.iter().any(|line|line.pv.first()==Some(root))){
+                    if let Some(ref file)=coverage_report{let _=std::fs::write(file,serde_json::to_vec_pretty(&serde_json::json!({"root":root,"history":history,"requested":roots,"count":count,"lines":lines,"events":coverage_events})).unwrap_or_default());}
                 }
                 return Ok(lines);
             }
@@ -520,6 +524,27 @@ impl Engine {
     pub fn evaluate_fen(&mut self, text: &str) -> Result<Eval> {
         let p = crate::game::board(text, false)?;
         self.analyse(&p, &fen(&p), &[], 250, 14, 20, &AtomicBool::new(false))
+    }
+}
+#[cfg(test)]
+mod multipv_tests{
+    use super::*;
+    fn line(depth:u32,root:&str)->Eval{Eval{cp:Some(10),mate:None,depth,nodes:1,table_hits:0,pv:if root.is_empty(){vec![]}else{vec![root.to_owned()]},san:vec![],wdl:None,millis:0,resources:Default::default()}}
+    #[test]
+    fn rank_updates_cannot_replace_a_complete_set_with_duplicate_roots(){
+        let roots=vec!["e2e4".into(),"g2g3".into()];let mut evidence=MultiPvEvidence::new(2,&roots);
+        evidence.push(12,1,line(12,"e2e4"));assert!(evidence.finished().is_none());
+        evidence.push(12,2,line(12,"g2g3"));let complete=evidence.finished().unwrap();
+        evidence.push(12,1,line(12,"g2g3"));assert_eq!(evidence.finished().unwrap()[0].pv,complete[0].pv);
+        evidence.push(13,1,line(13,"e2e4"));assert_eq!(evidence.finished().unwrap()[0].depth,12);
+        evidence.push(13,2,line(13,""));assert_eq!(evidence.finished().unwrap()[0].depth,12);
+        evidence.push(13,2,line(13,"a2a3"));assert_eq!(evidence.finished().unwrap()[0].depth,12);
+        evidence.push(13,2,line(13,"g2g3"));let latest=evidence.finished().unwrap();assert_eq!(latest[0].depth,13);assert_eq!(latest[0].pv[0],"e2e4");assert_eq!(latest[1].pv[0],"g2g3");
+    }
+    #[test]
+    fn missing_and_empty_variants_never_borrow_a_bestmoves_unrelated_score(){
+        let mut evidence=MultiPvEvidence::new(2,&[]);evidence.push(1,1,line(1,"e2e4"));evidence.push(1,2,line(1,""));assert!(evidence.finished().is_none());
+        evidence.push(1,2,line(1,"e2e4"));assert!(evidence.finished().is_none());evidence.push(1,2,line(1,"d2d4"));assert_eq!(evidence.finished().unwrap().len(),2);
     }
 }
 impl Drop for Engine {

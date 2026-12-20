@@ -32,12 +32,12 @@ pub fn journey(a: &Alive) -> Result<Value> {
         }
         plans.push(json!({"id":p["id"],"days":p["duration_days"],"completed":p["completed_activities"],"stamp":p["stamp"]}));
     }
-    let attempts=a.db.query_row("SELECT count(*),coalesce(sum(json_extract(body,'$.verdict')='accepted'),0),coalesce(sum(hints=0 AND json_extract(body,'$.verdict')='accepted'),0) FROM mind_attempts",[],|r|Ok(json!({"total":r.get::<_,i64>(0)?,"accepted":r.get::<_,i64>(1)?,"without_recorded_hints":r.get::<_,i64>(2)?}))).map_err(error)?;
+    let attempts=a.db.query_row("SELECT count(*),coalesce(sum(json_extract(body,'$.verdict')='accepted'),0),coalesce(sum(hints=0 AND coalesce(json_extract(body,'$.solution_revealed'),0)=0 AND json_extract(body,'$.verdict')='accepted'),0) FROM mind_attempts",[],|r|Ok(json!({"total":r.get::<_,i64>(0)?,"accepted":r.get::<_,i64>(1)?,"without_recorded_hints":r.get::<_,i64>(2)?}))).map_err(error)?;
     let questions=a.db.query_row("SELECT count(*),coalesce(sum(ok),0) FROM events5 WHERE kind='mind_coach' OR (kind='investigate' AND json_extract(detail,'$.origin')='mind')",[],|r|Ok(json!({"total":r.get::<_,i64>(0)?,"correct":r.get::<_,i64>(1)?}))).map_err(error)?;
     let educational=a.db.query_row("SELECT count(*),coalesce(sum(finished),0),coalesce(sum(json_extract(body,'$.aids')),0) FROM sessions WHERE json_extract(body,'$.mode')='education'",[],|r|Ok(json!({"sessions":r.get::<_,i64>(0)?,"finished":r.get::<_,i64>(1)?,"assistance_requests":r.get::<_,i64>(2)?}))).map_err(error)?;
     let mut stmt=a.db.prepare("SELECT game,ply,note,intent,star FROM mind_notes WHERE length(note)>0 OR length(intent)>0 OR star=1 ORDER BY rowid DESC LIMIT 6").map_err(error)?;
     let notes=stmt.query_map([],|r|Ok(json!({"game":r.get::<_,String>(0)?,"ply":r.get::<_,i64>(1)?,"note":r.get::<_,String>(2)?,"intent":r.get::<_,String>(3)?,"star":r.get::<_,bool>(4)?}))).map_err(error)?.collect::<rusqlite::Result<Vec<_>>>().map_err(error)?;
-    Ok(json!({"plans":plans,"plan_limit":50,"verified_activities":verified,"reflections":reflections,"pending":pending,"due":due,"attempts":attempts,"questions":questions,"educational":educational,"notes":notes,"daily":a.kv("mind_daily")?,"mastery_claimed":false,"note":"Atividades e respostas registradas, separadas de desempenho competitivo. Ausência de dica registrada não comprova que a solução nunca foi vista."}))
+    Ok(json!({"plans":plans,"plan_limit":50,"verified_activities":verified,"reflections":reflections,"pending":pending,"due":due,"attempts":attempts,"review_assistance":super::mind_hints::summary(a)?,"questions":questions,"educational":educational,"notes":notes,"daily":a.kv("mind_daily")?,"mastery_claimed":false,"note":"Atividades e respostas registradas, separadas de desempenho competitivo. Ausência de dica registrada não comprova que a solução nunca foi vista."}))
 }
 
 pub fn daily(a: &mut Alive,d: &Value,memory: &Value) -> Result<Value> {

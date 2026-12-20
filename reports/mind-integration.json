@@ -22,42 +22,42 @@
     "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
   ],
   "measurements": {
-    "93c2d98e0fa84dd08b6b68958d7d6235": {
-      "firstEvidenceMs": 1575.9501000000018,
-      "totalMs": 6777.456400000003,
+    "d72e050312fb4d6aaf21b1ee76264330": {
+      "firstEvidenceMs": 1308.8395000000019,
+      "totalMs": 4460.8825,
       "entries": 4
     },
-    "6b862845a9a1444ea7f84fe256491451": {
-      "firstEvidenceMs": 1591.7187000000013,
-      "totalMs": 2608.1532000000007,
+    "1fb9002d57024f6183dc140b1c3689e6": {
+      "firstEvidenceMs": 1773.446100000001,
+      "totalMs": 2831.8286000000007,
       "entries": 1
     },
-    "9ee24e589ad1468b83aa83c833f59f47": {
-      "firstEvidenceMs": 1633.5119000000013,
-      "totalMs": 6619.6384,
+    "0b94c27629e643bea5a33215323ef7d7": {
+      "firstEvidenceMs": 1725.522100000002,
+      "totalMs": 6952.599800000004,
       "entries": 5
     },
-    "e2546eb4e29a4d76a5c25c982f343b46": {
-      "firstEvidenceMs": 2008.5512000000017,
-      "totalMs": 2891.8168000000005,
+    "c833d44e3ff4462d83f1a5237e7c85a5": {
+      "firstEvidenceMs": 2024.8496000000014,
+      "totalMs": 3083.2113000000027,
       "entries": 1
     },
-    "dd2e0047dfeb4792b96861a5aa1afb51": {
-      "firstEvidenceMs": 1258.7232000000004,
-      "totalMs": 5403.290999999997,
+    "dc161215258a425fab7a3169d9c7c877": {
+      "firstEvidenceMs": 1291.6906999999992,
+      "totalMs": 5161.782400000004,
       "entries": 5
     },
-    "9c41ef11af524dd5a620dee50e7473e6": {
-      "firstEvidenceMs": 1962.8329000000012,
-      "totalMs": 3004.7630999999965,
+    "0b7cd41991de4645889b702febc22a37": {
+      "firstEvidenceMs": 2108.0458,
+      "totalMs": 3215.9182999999975,
       "entries": 1
     },
-    "6910fe4799c9491dacd82b0c77bffadd": {
-      "firstEvidenceMs": 2942.4585000000006,
-      "totalMs": 4666.940999999999,
+    "63629957133f41e5b330a11dcddaa3a2": {
+      "firstEvidenceMs": 2008.6319000000003,
+      "totalMs": 3100.6103000000003,
       "entries": 1
     },
-    "uiNavigationMeanMs": 1.2339999997615814
+    "uiNavigationMeanMs": 1.4119999998807906
   },
   "review": {
     "complete": true,
@@ -280,7 +280,7 @@
                 "Qxd8+",
                 "Kxd8"
               ],
-              "seconds": 0.024,
+              "seconds": 0.023,
               "tbhits": 0,
               "wdl": [
                 98,
@@ -318,7 +318,7 @@
                 "Nf3",
                 "dxc4"
               ],
-              "seconds": 0.024,
+              "seconds": 0.023,
               "tbhits": 0,
               "wdl": [
                 86,
@@ -366,7 +366,7 @@
             "Qxd8+",
             "Kxd8"
           ],
-          "seconds": 0.024,
+          "seconds": 0.023,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -389,12 +389,65 @@
         "consequences": {
           "allowed": [],
           "alternative": "e4",
+          "alternative_line": {
+            "cp": 38,
+            "depth": 10,
+            "mate": null,
+            "moves": [
+              "e2e4",
+              "e7e5",
+              "b1c3",
+              "b8c6",
+              "g1f3",
+              "g8f6",
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "f8b4",
+              "d4c6",
+              "d7c6",
+              "d1d8",
+              "e8d8"
+            ],
+            "nodes": 17090,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
+            "san": [
+              "e4",
+              "e5",
+              "Nc3",
+              "Nc6",
+              "Nf3",
+              "Nf6",
+              "d4",
+              "exd4",
+              "Nxd4",
+              "Bb4",
+              "Nxc6",
+              "dxc6",
+              "Qxd8+",
+              "Kxd8"
+            ],
+            "seconds": 0.023,
+            "tbhits": 0,
+            "wdl": [
+              98,
+              895,
+              7
+            ]
+          },
+          "defense_reductions": [],
           "gained": [
             "A peça em f3 controla geometricamente e4."
           ],
+          "intention_inferred": false,
           "lost": [
             "Perda de expectativa na busca: 17.3 pontos percentuais. Isso não é probabilidade pessoal de vitória."
-          ]
+          ],
+          "strategic": []
         },
         "explanation": {
           "automatic": false,
@@ -971,7 +1024,7 @@
                 "e4",
                 "Bc5"
               ],
-              "seconds": 0.02,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1017,7 +1070,7 @@
                 "exf5",
                 "Bxf5"
               ],
-              "seconds": 0.02,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
                 1,
@@ -1041,7 +1094,7 @@
             "e4",
             "Bc5"
           ],
-          "seconds": 0.02,
+          "seconds": 0.015,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1214,10 +1267,79 @@
         "consequences": {
           "allowed": [],
           "alternative": "e6",
+          "alternative_line": {
+            "cp": -70,
+            "depth": 10,
+            "mate": null,
+            "moves": [
+              "e7e6",
+              "d2d4",
+              "d7d5",
+              "e2e3",
+              "c7c5",
+              "b1c3",
+              "c5d4",
+              "e3d4",
+              "g8f6",
+              "f1b5",
+              "c8d7",
+              "b5d7",
+              "d8d7"
+            ],
+            "nodes": 28338,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
+            "san": [
+              "e6",
+              "d4",
+              "d5",
+              "e3",
+              "c5",
+              "Nc3",
+              "cxd4",
+              "exd4",
+              "Nf6",
+              "Bb5+",
+              "Bd7",
+              "Bxd7+",
+              "Qxd7"
+            ],
+            "seconds": 0.039,
+            "tbhits": 0,
+            "wdl": [
+              2,
+              740,
+              258
+            ]
+          },
+          "defense_reductions": [],
           "gained": [
             "A peça em e5 controla geometricamente d4."
           ],
-          "lost": []
+          "intention_inferred": false,
+          "lost": [],
+          "strategic": [
+            {
+              "certainty": "conditional",
+              "concept": "space",
+              "kind": "geometric",
+              "proof": {
+                "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+                "type": "board_premises"
+              },
+              "squares": [
+                "a3",
+                "b4",
+                "d4",
+                "f4",
+                "h4"
+              ],
+              "text": "As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição."
+            }
+          ]
         },
         "explanation": {
           "automatic": false,
@@ -1265,7 +1387,7 @@
               "e4",
               "Bc5"
             ],
-            "seconds": 0.02,
+            "seconds": 0.015,
             "tbhits": 0,
             "wdl": [
               3,
@@ -1851,7 +1973,7 @@
                 "e4",
                 "Bc5"
               ],
-              "seconds": 0.02,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1897,7 +2019,7 @@
                 "exf5",
                 "Bxf5"
               ],
-              "seconds": 0.02,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
                 1,
@@ -1921,7 +2043,7 @@
             "e4",
             "Bc5"
           ],
-          "seconds": 0.02,
+          "seconds": 0.015,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1948,10 +2070,50 @@
             "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque."
           ],
           "alternative": "e4",
+          "alternative_line": {
+            "cp": -59,
+            "depth": 10,
+            "mate": null,
+            "moves": [
+              "e2e4",
+              "f8c5"
+            ],
+            "nodes": 12200,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
+            "san": [
+              "e4",
+              "Bc5"
+            ],
+            "seconds": 0.015,
+            "tbhits": 0,
+            "wdl": [
+              3,
+              807,
+              190
+            ]
+          },
+          "defense_reductions": [
+            {
+              "after": 2,
+              "before": 3,
+              "kind": "geometric",
+              "material_loss_proven": false,
+              "role": "peão",
+              "square": "f3",
+              "value": 100
+            }
+          ],
           "gained": [],
+          "intention_inferred": false,
           "lost": [
-            "Perda de expectativa na busca: 40.6 pontos percentuais. Isso não é probabilidade pessoal de vitória."
-          ]
+            "Perda de expectativa na busca: 40.6 pontos percentuais. Isso não é probabilidade pessoal de vitória.",
+            "O peão em f3 passa de 3 para 2 defensoras geométricas. Isso não comprova perda da peça: legalidade e sequência de trocas importam."
+          ],
+          "strategic": []
         },
         "explanation": {
           "automatic": false,
@@ -2621,8 +2783,108 @@
         "consequences": {
           "allowed": [],
           "alternative": "Qh4#",
+          "alternative_line": {
+            "cp": null,
+            "depth": 10,
+            "mate": -1,
+            "moves": [
+              "d8h4"
+            ],
+            "nodes": 1407,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
+            "san": [
+              "Qh4#"
+            ],
+            "seconds": 0.001,
+            "tbhits": 0,
+            "wdl": [
+              0,
+              0,
+              1000
+            ]
+          },
+          "defense_reductions": [
+            {
+              "after": 0,
+              "before": 1,
+              "kind": "geometric",
+              "material_loss_proven": false,
+              "role": "bispo",
+              "square": "c8",
+              "value": 330
+            },
+            {
+              "after": 0,
+              "before": 1,
+              "kind": "geometric",
+              "material_loss_proven": false,
+              "role": "peão",
+              "square": "c7",
+              "value": 100
+            },
+            {
+              "after": 3,
+              "before": 4,
+              "kind": "geometric",
+              "material_loss_proven": false,
+              "role": "peão",
+              "square": "d7",
+              "value": 100
+            }
+          ],
           "gained": [],
-          "lost": []
+          "intention_inferred": false,
+          "lost": [
+            "O bispo em c8 passa de 1 para 0 defensoras geométricas. Isso não comprova perda da peça: legalidade e sequência de trocas importam.",
+            "O peão em c7 passa de 1 para 0 defensoras geométricas. Isso não comprova perda da peça: legalidade e sequência de trocas importam.",
+            "O peão em d7 passa de 4 para 3 defensoras geométricas. Isso não comprova perda da peça: legalidade e sequência de trocas importam."
+          ],
+          "strategic": [
+            {
+              "certainty": "conditional",
+              "concept": "king_safety",
+              "kind": "geometric",
+              "proof": {
+                "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+                "squares": [
+                  "e1",
+                  "f2"
+                ],
+                "type": "board_premises"
+              },
+              "squares": [
+                "e1",
+                "f2"
+              ],
+              "text": "Na vizinhança do rei em e1, 1 casas passam a estar atacadas geometricamente, contra 0 antes. A mudança descreve pressão, não uma conclusão de mate."
+            },
+            {
+              "certainty": "conditional",
+              "concept": "space",
+              "kind": "geometric",
+              "proof": {
+                "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+                "type": "board_premises"
+              },
+              "squares": [
+                "e1",
+                "f2",
+                "h2",
+                "a3",
+                "g3",
+                "h3",
+                "b4",
+                "d4",
+                "f4",
+                "g4"
+              ],
+              "text": "As peças dessa cor atacam geometricamente 10 casas na metade adversária do tabuleiro, contra 5 antes. Esse indicador de espaço não substitui a avaliação da posição."
+            }
+          ]
         },
         "explanation": {
           "automatic": false,
@@ -3264,11 +3526,11 @@
         "uci": "d8h4"
       }
     ],
-    "game": "93c2d98e0fa84dd08b6b68958d7d6235",
-    "id": "2d96e3ed67fa4aceab0a0e368131b956",
+    "game": "d72e050312fb4d6aaf21b1ee76264330",
+    "id": "8de81cec7f1f4739af89637eadec5597",
     "profile": "eco",
-    "rules": "mind-evidence-5",
-    "seconds": 9.583060503005981,
+    "rules": "mind-evidence-6",
+    "seconds": 8.904759168624878,
     "settings": {
       "depth": 10,
       "hash": 32,
@@ -3277,7 +3539,7 @@
       "threads": 1
     },
     "stage": "complete",
-    "started": 1797806404.4820352,
+    "started": 1797808835.294114,
     "summary": {
       "accuracy": {
         "black": 92.1,
@@ -3286,6 +3548,441 @@
       "average_cp": {
         "black": 11,
         "white": 108
+      },
+      "context": {
+        "complete": true,
+        "conversion": [
+          {
+            "converted": null,
+            "forced_win_proven": false,
+            "observed_advantage": null,
+            "result": "0-1",
+            "side": "white"
+          },
+          {
+            "converted": true,
+            "forced_win_proven": false,
+            "observed_advantage": {
+              "classification": "best",
+              "mover": "black",
+              "ply": 4,
+              "san": "Qh4#"
+            },
+            "result": "0-1",
+            "side": "black"
+          }
+        ],
+        "coverage": 4,
+        "defense": {
+          "in_check_moves": 0,
+          "note": "Amostra restrita a posições em xeque; perda de expectativa abaixo de 4,5 pontos percentuais não comprova defesa perfeita.",
+          "positions": [],
+          "small_search_loss": 0
+        },
+        "endgame": {
+          "exact_positions": [],
+          "moves": 0,
+          "note": "Somente fatos marcados tablebase são resultados exatos; demais descrições e avaliações têm os limites da busca."
+        },
+        "methodology": {
+          "accuracy": "100 * média(exp(-5 * perda_de_expectativa)), arredondada a uma casa decimal",
+          "causal": false,
+          "cp_loss": "Média somente onde ambas as avaliações fornecem centipawns; mates ficam fora dessa média.",
+          "expected_score": "Estimativa derivada de WDL ou centipawns do motor; não é probabilidade pessoal de vitória.",
+          "human_elo_estimated": false
+        },
+        "opening": {
+          "last_reference": {
+            "position": {
+              "classification": "best",
+              "mover": "black",
+              "ply": 4,
+              "san": "Qh4#"
+            },
+            "quality_verdict": false,
+            "reference": {
+              "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+              "eco": "A00",
+              "license": "CC0-1.0",
+              "name": "Barnes Opening: Fool's Mate",
+              "position": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -",
+              "quality_verdict": false,
+              "source": "lichess-org/chess-openings"
+            }
+          },
+          "note": "Reconhecimento local por posição; não é uma nota de qualidade da abertura.",
+          "recognized_positions": 2
+        },
+        "opportunities": {
+          "candidates": 1,
+          "missed_search_value": 0,
+          "note": "Candidatas: captura legal com saldo local de pelo menos um peão ou mate favorável na busca, com mais de uma jogada legal. Preservação até 1,5 pp de perda; perda relevante a partir de 11 pp. Não é prova de ganho forçado.",
+          "positions": [
+            {
+              "classification": "best",
+              "mover": "black",
+              "ply": 4,
+              "san": "Qh4#"
+            }
+          ],
+          "preserved_search_value": 1
+        },
+        "phases": [
+          {
+            "observed": {
+              "accuracy": 59.8,
+              "classification_counts": {
+                "best": 1,
+                "blunder": 1,
+                "good": 1,
+                "mistake": 1
+              },
+              "cp_loss_samples": 2,
+              "errors": 2,
+              "expected_loss_samples": 4,
+              "mean_cp_loss": 59.5,
+              "mean_expected_loss": 0.15362499999999998,
+              "moves": 4,
+              "preliminary": 4
+            },
+            "phase": "Abertura",
+            "positions": [
+              {
+                "classification": "mistake",
+                "mover": "white",
+                "ply": 1,
+                "san": "f3"
+              },
+              {
+                "classification": "good",
+                "mover": "black",
+                "ply": 2,
+                "san": "e5"
+              },
+              {
+                "classification": "blunder",
+                "mover": "white",
+                "ply": 3,
+                "san": "g4"
+              },
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ],
+            "sides": {
+              "black": {
+                "accuracy": 92.1,
+                "classification_counts": {
+                  "best": 1,
+                  "good": 1
+                },
+                "cp_loss_samples": 1,
+                "errors": 0,
+                "expected_loss_samples": 2,
+                "mean_cp_loss": 11,
+                "mean_expected_loss": 0.017249999999999988,
+                "moves": 2,
+                "preliminary": 2
+              },
+              "white": {
+                "accuracy": 27.6,
+                "classification_counts": {
+                  "blunder": 1,
+                  "mistake": 1
+                },
+                "cp_loss_samples": 1,
+                "errors": 2,
+                "expected_loss_samples": 2,
+                "mean_cp_loss": 108,
+                "mean_expected_loss": 0.29,
+                "moves": 2,
+                "preliminary": 2
+              }
+            }
+          }
+        ],
+        "recommendations": [
+          {
+            "causal": false,
+            "concept": "center",
+            "errors": 1,
+            "label": "Centro",
+            "moves": 2,
+            "positions": [
+              {
+                "classification": "mistake",
+                "mover": "white",
+                "ply": 1,
+                "san": "f3"
+              },
+              {
+                "classification": "good",
+                "mover": "black",
+                "ply": 2,
+                "san": "e5"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "mobility",
+            "errors": 1,
+            "label": "Mobilidade",
+            "moves": 2,
+            "positions": [
+              {
+                "classification": "blunder",
+                "mover": "white",
+                "ply": 3,
+                "san": "g4"
+              },
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "mate_threat",
+            "errors": 1,
+            "label": "Resposta de mate",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "blunder",
+                "mover": "white",
+                "ply": 3,
+                "san": "g4"
+              }
+            ]
+          }
+        ],
+        "themes": [
+          {
+            "causal": false,
+            "concept": "center",
+            "errors": 1,
+            "label": "Centro",
+            "moves": 2,
+            "positions": [
+              {
+                "classification": "mistake",
+                "mover": "white",
+                "ply": 1,
+                "san": "f3"
+              },
+              {
+                "classification": "good",
+                "mover": "black",
+                "ply": 2,
+                "san": "e5"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "mobility",
+            "errors": 1,
+            "label": "Mobilidade",
+            "moves": 2,
+            "positions": [
+              {
+                "classification": "blunder",
+                "mover": "white",
+                "ply": 3,
+                "san": "g4"
+              },
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "opening_theory",
+            "errors": 1,
+            "label": "Referência de abertura",
+            "moves": 2,
+            "positions": [
+              {
+                "classification": "mistake",
+                "mover": "white",
+                "ply": 1,
+                "san": "f3"
+              },
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "mate_threat",
+            "errors": 1,
+            "label": "Resposta de mate",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "blunder",
+                "mover": "white",
+                "ply": 3,
+                "san": "g4"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "space",
+            "errors": 0,
+            "label": "Espaço",
+            "moves": 2,
+            "positions": [
+              {
+                "classification": "good",
+                "mover": "black",
+                "ply": 2,
+                "san": "e5"
+              },
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "activity",
+            "errors": 0,
+            "label": "Atividade",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "discovered_attack",
+            "errors": 0,
+            "label": "Ataque descoberto",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "king_safety",
+            "errors": 0,
+            "label": "Segurança do rei",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "mate",
+            "errors": 0,
+            "label": "Xeque-mate",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "relative_pin",
+            "errors": 0,
+            "label": "Cravada relativa",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          },
+          {
+            "causal": false,
+            "concept": "xray",
+            "errors": 0,
+            "label": "Raios X",
+            "moves": 1,
+            "positions": [
+              {
+                "classification": "best",
+                "mover": "black",
+                "ply": 4,
+                "san": "Qh4#"
+              }
+            ]
+          }
+        ],
+        "total": 4,
+        "turning_points": [
+          {
+            "change_white": -0.4065,
+            "depth": 10,
+            "expected_after_white": 0,
+            "expected_before_white": 0.4065,
+            "position": {
+              "classification": "blunder",
+              "mover": "white",
+              "ply": 3,
+              "san": "g4"
+            },
+            "search_based": true
+          },
+          {
+            "change_white": -0.1735,
+            "depth": 10,
+            "expected_after_white": 0.372,
+            "expected_before_white": 0.5455,
+            "position": {
+              "classification": "mistake",
+              "mover": "white",
+              "ply": 1,
+              "san": "f3"
+            },
+            "search_based": true
+          }
+        ]
       },
       "counts": {
         "best": 1,
@@ -3313,7 +4010,7 @@
     },
     "version": "5.1.1"
   },
-  "timestamp": "2026-12-20T22:41:35.501Z",
+  "timestamp": "2026-12-20T23:22:02.688Z",
   "uiErrors": [],
   "externalRequests": []
 }
