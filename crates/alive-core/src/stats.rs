@@ -34,6 +34,10 @@ fn increment(v: &mut Value, key: &str) {
 }
 impl Alive {
     pub fn metrics(&self, g: &Value) -> Result<()> {
+        if flag(g, "assisted") || integer(g, "aids", 0)>0 || g["mode"]=="education" {
+            self.db.execute("DELETE FROM performance WHERE id=?",[string(g,"id")]).map_err(error)?;
+            return Ok(());
+        }
         if !flag(g, "finished")
             || flag(g, "local")
             || matches!(

@@ -42,7 +42,7 @@ const MindPlus=(()=>{
     q('#mindLocalAi').onchange=e=>{s.prefs.localAi=e.target.checked;MindReview.persist()};q('#mindLocalModel').onchange=e=>{s.prefs.localModel=e.target.value;MindReview.persist()};
     q('#mindAsk').onclick=safe(async()=>{const at=selected();const area=q('#mindAnswer');area.textContent='Consultando as evidências desta posição…';const d=await call({cmd:'chat',id:at.g.id,ply:at.index,coach:at.coach,level:at.detail,question:q('#mindQuestion').value,localAi:q('#mindLocalAi').checked,model:q('#mindLocalModel').value});if(state().g.id!==at.g.id||state().index!==at.index||!q('#mindAnswer'))return;area.innerHTML='<p>'+esc(d.answer.text)+'</p><small>'+esc(d.notice)+'</small>'});
     q('#mindFilter').insertAdjacentHTML('beforeend','<option value="quick">Rápida</option><option value="narrated">Narrada</option>');
-    q('#mindFilter').addEventListener('change',()=>{const v=q('#mindFilter').value;if(v==='narrated'){s.prefs.narrate=true;q('#mindAutoNarrate').checked=true;startCinema()}else if(v==='quick'){q('#mindFilter').value='critical';q('#mindFilter').dispatchEvent(new Event('change'))}});
+    q('#mindFilter').addEventListener('change',()=>{const v=q('#mindFilter').value;if(v==='narrated'){s.prefs.narrate=true;q('#mindAutoNarrate').checked=true;startCinema()}});
     q('#mindExit').addEventListener('click',stopCinema);q('#mindAdvanced').addEventListener('click',stopCinema);
     if(s.coach==='arthur'){q('#mindFilter').value='socratic';q('#mindFilter').dispatchEvent(new Event('change'))}
     draw();

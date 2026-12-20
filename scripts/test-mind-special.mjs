@@ -1,10 +1,11 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
 const root=path.resolve(import.meta.dirname,'..');
-const profile=await fs.mkdtemp(path.join(root,'reports/mind-special-test-'));
+const profile=await testProfile(root,'mind-special-test-');
 const child=spawn(process.env.CCL_ALIVE_APP||path.join(root,'target/debug/ccl-alive-server-test.exe'),['--server-test','--data-dir',profile,'--resources',path.join(root,'src-alive/resources')],{windowsHide:true,stdio:['pipe','pipe','pipe']});
 child.stderr.on('data',data=>process.stderr.write(data));
 const port=await new Promise((resolve,reject)=>{createInterface({input:child.stdout}).once('line',resolve);child.once('exit',code=>reject(Error('Test backend exited '+code)));});

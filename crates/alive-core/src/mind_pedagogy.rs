@@ -294,7 +294,7 @@ pub fn explain(e: &Value, c: &Value, requested_level: &str) -> Value {
     let key = string(&e["classification"], "key");
     let expression = if matches!(key, "mistake" | "blunder") {
         "concerned"
-    } else if list(&e["classification"]["special"])
+    } else if list(&e["badges"])
         .iter()
         .any(|s| s["key"] == "brilliant")
     {

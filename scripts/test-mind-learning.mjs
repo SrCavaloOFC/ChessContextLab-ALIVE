@@ -1,3 +1,4 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -5,7 +6,7 @@ import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import {DatabaseSync} from 'node:sqlite';
 import {runLearningUI} from './mind-learning-ui.mjs';
-const root=path.resolve(import.meta.dirname,'..'),profile=await fs.mkdtemp(path.join(root,'reports/mind-learning-test-'));
+const root=path.resolve(import.meta.dirname,'..'),profile=await testProfile(root,'mind-learning-test-');
 const exe=process.env.CCL_ALIVE_APP||path.join(root,'target/debug/ccl-alive-server-test.exe');
 const resources=process.env.CCL_ALIVE_RESOURCES||path.join(root,'src-alive/resources');
 const catalogue=JSON.parse(await fs.readFile(path.join(root,'crates/alive-core/src/catalog.json'),'utf8'));

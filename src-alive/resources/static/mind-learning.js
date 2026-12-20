@@ -53,6 +53,12 @@ const MindCurriculum=(()=>{
   }
   async function learning(event){
     const memory=event.detail,old=q('#mindPlan');if(!old||q('#mindCurriculum'))return;
+    old.onclick=safe(async()=>{
+      const plan=await call({cmd:'plan',minutes:+q('#mindPlanMinutes').value,...filters()}),names=Object.fromEntries(memory.concepts||[]);
+      q('#mindEvolution').innerHTML='<h3>Plano de '+plan.minutes+' minutos</h3><p>'+plan.attributed_sample+' partidas atribuídas · foco: '+esc(names[plan.concept]||'Observação')+'</p>'+plan.steps.map(s=>'<p>'+esc(s)+'</p>').join('')+(plan.limited_sample?'<small>Amostra limitada: plano exploratório.</small>':'')+plan.positions.map(e=>'<button data-mshort-game="'+esc(e.game)+'" data-ply="'+e.ply+'">Rever '+esc(e.san)+' · lance '+e.ply+'</button>').join('')+(plan.activities||[]).filter(a=>a.type==='academy').map(a=>'<button data-mshort-lesson="'+a.source.lesson+'">Praticar aula da Academia</button>').join('');
+      qa('[data-mshort-game]').forEach(b=>b.onclick=safe(async()=>{await MindReview.open(await api('state?id='+b.dataset.mshortGame),+b.dataset.ply);MindReview.begin('retry');}));
+      qa('[data-mshort-lesson]').forEach(b=>b.onclick=safe(async()=>{await go('academy');await lessonPage(+b.dataset.mshortLesson);}));
+    });
     const saved=MindReview.state.prefs.learningFilters||{},period=q('#mindPeriod');
     const custom=document.createElement('option');custom.value='custom';custom.textContent='Período personalizado';period.append(custom);
     q('#mindSample').value=String(saved.limit||20);period.value=saved.from||saved.until?'custom':String(saved.days||36500);
@@ -63,6 +69,7 @@ const MindCurriculum=(()=>{
     q('#mindSample').onchange=update;period.onchange=update;
     q('#mindApplyDates').onclick=safe(async()=>{const selected=filters();MindReview.state.prefs.learningFilters=selected;await MindReview.persist();await MindReview.learning(selected);});
     const summary=document.createElement('section');summary.id='mindLongitudinal';summary.className='mindCard';dates.after(summary);longitudinal(memory);
+    const daily=document.createElement('button');daily.id='mindDailyCoach';daily.textContent='Desafio do treinador de hoje';daily.onclick=safe(dailyCoach);summary.prepend(daily);
     const card=document.createElement('section');card.id='mindCurriculum';card.className='mindCard';
     const plans=memory.plans.filter(p=>p.kind==='curriculum');card.innerHTML='<h2>Currículos com posições reais</h2><label>Duração<select id="mindCurriculumDuration"><option value="7">7 dias</option><option value="30">30 dias</option><option value="custom">Personalizado</option></select></label><label id="mindCurriculumCustomLabel" hidden>Dias<input id="mindCurriculumCustom" type="number" min="1" max="90" value="14"></label><label>Minutos por sessão<select id="mindCurriculumMinutes">'+[5,10,20,30,60].map(n=>'<option value="'+n+'" '+(n===10?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button id="mindCurriculumCreate">Criar currículo</button><label>Planos salvos<select id="mindSavedPlans"><option value="">Selecione…</option>'+plans.map(p=>'<option value="'+esc(p.id)+'">'+p.duration_days+' dias · '+new Date(p.stamp*1000).toLocaleDateString()+'</option>').join('')+'</select></label><div id="mindCurriculumBody"></div>';summary.after(card);
     q('#mindCurriculumDuration').onchange=()=>q('#mindCurriculumCustomLabel').hidden=q('#mindCurriculumDuration').value!=='custom';
@@ -74,7 +81,22 @@ const MindCurriculum=(()=>{
     q('#mindSavedPlans').onchange=safe(async event=>{if(event.target.value)await showPlan(event.target.value);});
     const current=MindReview.state.prefs.currentPlan;if(plans.some(p=>p.id===current)){q('#mindSavedPlans').value=current;await showPlan(current);}
   }
+  async function dailyCoach(){
+    const data=await call({cmd:'dailyCoach',coach:MindReview.state.coach||'auto'});
+    if(data.action==='academy'){await go('academy');await lessonPage(data.lesson.id);message('Desafio de hoje: pratique esta aula. A conclusão registra uma atividade, sem comprovar domínio.');}
+    else{await MindReview.open(await api('state?id='+data.challenge.source.game),data.challenge.source.ply);MindTeaching.showQuestion(data.question);}
+  }
+  function journeySection(data){
+    if(!data)return '';
+    return '<section id="mindJourneyEvidence" class="mindCard"><h2>Prática MIND na sua jornada</h2><p>'+esc(data.note)+'</p><p>'+data.verified_activities+' atividades verificadas · '+data.reflections+' reflexões pessoais · '+data.due+' atividades agendadas até hoje.</p><p>Second Chance: '+data.attempts.accepted+'/'+data.attempts.total+' tentativas aceitas, sendo '+data.attempts.without_recorded_hints+' sem dica registrada. Perguntas em revisão: '+data.questions.correct+'/'+data.questions.total+'.</p><p>Treino assistido ao vivo: '+data.educational.sessions+' sessões, '+data.educational.finished+' encerradas, '+data.educational.assistance_requests+' assistências. Contagem separada dos resultados competitivos.</p><div class="mindToolbar"><button id="mindJourneyDaily">Desafio do treinador de hoje</button><button id="mindJourneyLearning">Meu aprendizado</button></div>'+data.plans.map(p=>'<button data-mjourney-plan="'+esc(p.id)+'">Plano de '+p.days+' dias · '+p.completed+' atividades registradas</button>').join('')+'<h3>Diário · anotações reais</h3>'+data.notes.map(n=>'<button data-mjournal-game="'+esc(n.game)+'" data-ply="'+n.ply+'">'+(n.star?'★ ':'')+'Lance '+n.ply+' · '+esc(n.note||n.intent)+'</button>').join('')+'<small>Contagens dos '+data.plan_limit+' currículos mais recentes. Reflexões são relatos pessoais; o mapa não atribui domínio por concluí-las.</small></section>';
+  }
+  function bindJourney(){
+    if(!q('#mindJourneyEvidence'))return;q('#mindJourneyDaily').onclick=safe(dailyCoach);q('#mindJourneyLearning').onclick=safe(()=>MindReview.learning());
+    qa('[data-mjourney-plan]').forEach(b=>b.onclick=safe(async()=>{await MindReview.learning();await showPlan(b.dataset.mjourneyPlan);}));
+    qa('[data-mjournal-game]').forEach(b=>b.onclick=safe(async()=>MindReview.open(await api('state?id='+b.dataset.mjournalGame),+b.dataset.ply)));
+  }
   window.addEventListener('mind:learning',safe(learning));
+  window.addEventListener('mind:journey',bindJourney);
   window.addEventListener('mind:graded',safe(async event=>{const {plan,step}=event.detail;await call({cmd:'completeActivity',plan,step});message('Resposta registrada no currículo.');}));
-  return {showPlan};
+  return {showPlan,journeySection,dailyCoach};
 })();

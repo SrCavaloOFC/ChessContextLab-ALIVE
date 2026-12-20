@@ -82,6 +82,12 @@ impl Drop for SyzygyAlias {
         }
     }
 }
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ResourceUse {
+    pub threads:u32,
+    pub hash_mb:u32,
+    pub queue_wait_ms:u64,
+}
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Eval {
     pub cp: Option<i32>,
@@ -94,6 +100,8 @@ pub struct Eval {
     pub san: Vec<String>,
     pub wdl: Option<[u32; 3]>,
     pub millis: u128,
+    #[serde(default)]
+    pub resources:ResourceUse,
 }
 impl Eval {
     pub fn expectation(&self, white: bool) -> f64 {
@@ -124,9 +132,13 @@ pub struct Engine {
     #[cfg(windows)]
     syzygy_alias: Option<SyzygyAlias>,
     _job: crate::job::Job,
+    _process: crate::budget::ProcessLease,
+    requested_threads:u32,
+    priority:u8,
 }
 impl Engine {
     pub fn spawn(path: &Path) -> Result<Self> {
+        let reservation=crate::budget::ProcessLease::acquire()?;
         let mut cmd = Command::new(path);
         cmd.stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -164,6 +176,9 @@ impl Engine {
             #[cfg(windows)]
             syzygy_alias: None,
             _job: job,
+            _process:reservation,
+            requested_threads:1,
+            priority:0,
         };
         e.send("uci")?;
         let start = Instant::now();
@@ -185,7 +200,7 @@ impl Engine {
             return Err("O binário não se identificou como Stockfish".into());
         }
         e.send("setoption name Threads value 1")?;
-        e.send("setoption name Hash value 64")?;
+        e.send("setoption name Hash value 16")?;
         e.send("setoption name UCI_ShowWDL value true")?;
         e.ready()?;
         Ok(e)
@@ -225,13 +240,15 @@ impl Engine {
     }
 
     pub fn configure(&mut self, threads: u32, hash: u32, syzygy: &str) -> Result<()> {
+        self.requested_threads=threads.clamp(1,crate::budget::limits().cpu_threads);
+        let hash=self._process.set_hash(hash)?;
         self.send(&format!(
             "setoption name Threads value {}",
-            threads.clamp(1, 32)
+            self.requested_threads
         ))?;
         self.send(&format!(
             "setoption name Hash value {}",
-            hash.clamp(16, 4096)
+            hash
         ))?;
         if syzygy.contains(['\r', '\n']) {
             return Err("Caminho de finais inválido".into());
@@ -283,6 +300,7 @@ impl Engine {
     ) -> Result<Vec<Eval>> {
         self.analyse_roots(p, root, history, ms, depth, skill, count, &[], cancel)
     }
+    pub fn set_background(&mut self,background:bool){self.priority=u8::from(background);}
     pub fn analyse_roots(
         &mut self,
         p: &Chess,
@@ -310,8 +328,16 @@ impl Engine {
                 san: vec![],
                 wdl: None,
                 millis: 0,
+                resources:ResourceUse::default(),
             }]);
         }
+        let lease=crate::budget::CpuLease::acquire(self.requested_threads,self.priority,cancel)?;
+        let result=self.analyse_reserved(p,root,history,ms,depth,skill,count,roots,cancel,&lease);
+        if result.is_err(){let _=self.child.kill();let _=self.child.wait();}
+        result
+    }
+    fn analyse_reserved(&mut self,p:&Chess,root:&str,history:&[String],ms:u64,depth:u32,skill:u8,count:usize,roots:&[String],cancel:&AtomicBool,lease:&crate::budget::CpuLease)->Result<Vec<Eval>> {
+        self.send(&format!("setoption name Threads value {}",lease.threads))?;
         self.send(&format!(
             "setoption name Skill Level value {}",
             skill.min(20)
@@ -445,6 +471,7 @@ impl Engine {
                         san: sans,
                         wdl,
                         millis: 0,
+                        resources:ResourceUse{threads:lease.threads,hash_mb:self._process.hash_mb(),queue_wait_ms:lease.wait_ms},
                     },
                 );
             }

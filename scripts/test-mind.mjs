@@ -1,3 +1,4 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
@@ -8,7 +9,7 @@ import {chromium} from 'playwright-core';
 import http from 'node:http';
 const root=path.resolve(import.meta.dirname,'..'),resources=process.env.CCL_ALIVE_RESOURCES||path.join(root,'src-alive/resources'),exe=process.env.CCL_ALIVE_APP||path.join(root,'target/release/chess-context-lab-alive.exe');
 await fs.mkdir(path.join(root,'reports'),{recursive:true});
-const profile=await fs.mkdtemp(path.join(root,'reports','mind-test-')),checks=[],measurements={};let child,base,browser;
+const profile=await testProfile(root,'mind-test-'),checks=[],measurements={};let child,base,browser;
 async function open(){child=spawn(exe,['--server-test','--data-dir',profile,'--resources',resources],{windowsHide:true,stdio:['pipe','pipe','pipe']});child.stderr.on('data',v=>process.stderr.write(v));const port=await new Promise((resolve,reject)=>{createInterface({input:child.stdout}).once('line',resolve);child.once('exit',v=>reject(Error('Backend saiu: '+v)))});base=`http://127.0.0.1:${port}`;}
 async function close(){if(!child)return;const c=child;child=null;c.stdin.end('quit\n');await new Promise(resolve=>{c.once('exit',resolve);setTimeout(()=>{c.kill();resolve()},4000).unref()})}
 async function api(route,data){const r=await fetch(base+'/api/'+route,data===undefined?{}:{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(data)});const v=await r.json();if(!r.ok)throw Error(v.error);return v}

@@ -22,42 +22,42 @@
     "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
   ],
   "measurements": {
-    "e500547a8df749e2b86694f581af4446": {
-      "firstEvidenceMs": 48.473699999998644,
-      "totalMs": 48.47439999999915,
+    "d60d909f89b04e9294307b707a3b17ff": {
+      "firstEvidenceMs": 1292.1720999999961,
+      "totalMs": 4544.4793999999965,
       "entries": 4
     },
-    "d4728d720dea45758e4cc449b69a40b8": {
-      "firstEvidenceMs": 1027.4251999999997,
-      "totalMs": 1027.4309999999996,
+    "34981c2491eb4d03b14de524933a03e2": {
+      "firstEvidenceMs": 2388.585600000006,
+      "totalMs": 4080.490699999995,
       "entries": 1
     },
-    "2d7aa4187b9d4b04b9786c4b6d02a362": {
-      "firstEvidenceMs": 1088.5158000000001,
-      "totalMs": 1437.0326000000005,
+    "46b2ce90bdbe4394a9ebae8c4a98dd87": {
+      "firstEvidenceMs": 1793.3609999999899,
+      "totalMs": 7095.88459999999,
       "entries": 5
     },
-    "5fe3edcec7b048af9657d24777fe9416": {
-      "firstEvidenceMs": 1032.7844000000005,
-      "totalMs": 1032.7852999999996,
+    "4ce8fe6bea32469b84b369144dfd38c8": {
+      "firstEvidenceMs": 2076.395599999989,
+      "totalMs": 3126.1392999999953,
       "entries": 1
     },
-    "91ea7b1673d4486c8f7f9fe8c5e19677": {
-      "firstEvidenceMs": 1025.223,
-      "totalMs": 1096.4778999999999,
+    "9ab7a79ab52e480ca5b2f27fcfa3f7d5": {
+      "firstEvidenceMs": 1249.9503000000113,
+      "totalMs": 5193.420000000013,
       "entries": 5
     },
-    "28576ae19f0747d58f3f75a5c6a96a78": {
-      "firstEvidenceMs": 1047.5386000000017,
-      "totalMs": 1047.5395000000008,
+    "c276087fabcd4adbb0f0fc9a2b5df421": {
+      "firstEvidenceMs": 1983.7284999999974,
+      "totalMs": 3058.609599999996,
       "entries": 1
     },
-    "12925d9ec2bc4264a5528cbb2e766942": {
-      "firstEvidenceMs": 1841.4714999999997,
-      "totalMs": 1906.8014999999996,
+    "8482f253461c4ae39be6b2222a9783e0": {
+      "firstEvidenceMs": 2220.525600000008,
+      "totalMs": 3287.4254999999976,
       "entries": 1
     },
-    "uiNavigationMeanMs": 1.1880000001192093
+    "uiNavigationMeanMs": 1.1819999998807906
   },
   "review": {
     "complete": true,
@@ -65,8 +65,8 @@
     "entries": [
       {
         "after": {
-          "best": "e7e5",
-          "best_san": "e5",
+          "best": "e7e6",
+          "best_san": "e6",
           "cached": true,
           "cp": -70,
           "depth": 10,
@@ -78,33 +78,42 @@
               "depth": 10,
               "mate": null,
               "moves": [
-                "e7e5",
+                "e7e6",
+                "d2d4",
+                "d7d5",
+                "e2e3",
+                "c7c5",
                 "b1c3",
-                "b8c6",
-                "e2e4",
-                "f8c5",
-                "d2d3",
-                "a7a6",
-                "f3f4",
-                "d7d6",
-                "g1f3",
-                "c5a7"
+                "c5d4",
+                "e3d4",
+                "g8f6",
+                "f1b5",
+                "c8d7",
+                "b5d7",
+                "d8d7"
               ],
-              "nodes": 22942,
+              "nodes": 28338,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
-                "e5",
+                "e6",
+                "d4",
+                "d5",
+                "e3",
+                "c5",
                 "Nc3",
-                "Nc6",
-                "e4",
-                "Bc5",
-                "d3",
-                "a6",
-                "f4",
-                "d6",
-                "Nf3",
-                "Ba7"
+                "cxd4",
+                "exd4",
+                "Nf6",
+                "Bb5+",
+                "Bd7",
+                "Bxd7+",
+                "Qxd7"
               ],
-              "seconds": 0.033,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -113,74 +122,88 @@
               ]
             },
             {
-              "cp": -55,
+              "cp": -65,
               "depth": 10,
               "mate": null,
               "moves": [
                 "d7d5",
                 "d2d4",
                 "e7e6",
-                "b1c3",
-                "g8f6",
-                "e2e4",
+                "e2e3",
                 "c7c5",
-                "e4e5",
+                "b1c3",
                 "c5d4",
-                "d1d4",
-                "b8c6"
+                "e3d4",
+                "g8f6",
+                "f1b5",
+                "c8d7"
               ],
-              "nodes": 22942,
+              "nodes": 28338,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "d5",
                 "d4",
                 "e6",
-                "Nc3",
-                "Nf6",
-                "e4",
+                "e3",
                 "c5",
-                "e5",
+                "Nc3",
                 "cxd4",
-                "Qxd4",
-                "Nc6"
+                "exd4",
+                "Nf6",
+                "Bb5+",
+                "Bd7"
               ],
-              "seconds": 0.033,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
-                4,
-                826,
-                170
+                3,
+                773,
+                224
               ]
             }
           ],
           "mate": null,
           "moves": [
-            "e7e5",
+            "e7e6",
+            "d2d4",
+            "d7d5",
+            "e2e3",
+            "c7c5",
             "b1c3",
-            "b8c6",
-            "e2e4",
-            "f8c5",
-            "d2d3",
-            "a7a6",
-            "f3f4",
-            "d7d6",
-            "g1f3",
-            "c5a7"
+            "c5d4",
+            "e3d4",
+            "g8f6",
+            "f1b5",
+            "c8d7",
+            "b5d7",
+            "d8d7"
           ],
-          "nodes": 22942,
+          "nodes": 28338,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
-            "e5",
+            "e6",
+            "d4",
+            "d5",
+            "e3",
+            "c5",
             "Nc3",
-            "Nc6",
-            "e4",
-            "Bc5",
-            "d3",
-            "a6",
-            "f4",
-            "d6",
-            "Nf3",
-            "Ba7"
+            "cxd4",
+            "exd4",
+            "Nf6",
+            "Bb5+",
+            "Bd7",
+            "Bxd7+",
+            "Qxd7"
           ],
-          "seconds": 0.033,
+          "seconds": 0.04,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -236,6 +259,11 @@
                 "e8d8"
               ],
               "nodes": 17090,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "e4",
                 "e5",
@@ -252,7 +280,7 @@
                 "Qxd8+",
                 "Kxd8"
               ],
-              "seconds": 0.025,
+              "seconds": 0.024,
               "tbhits": 0,
               "wdl": [
                 98,
@@ -275,6 +303,11 @@
                 "d5c4"
               ],
               "nodes": 17090,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "d4",
                 "d5",
@@ -285,7 +318,7 @@
                 "Nf3",
                 "dxc4"
               ],
-              "seconds": 0.025,
+              "seconds": 0.024,
               "tbhits": 0,
               "wdl": [
                 86,
@@ -312,6 +345,11 @@
             "e8d8"
           ],
           "nodes": 17090,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
             "e4",
             "e5",
@@ -328,7 +366,7 @@
             "Qxd8+",
             "Kxd8"
           ],
-          "seconds": 0.025,
+          "seconds": 0.024,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -398,33 +436,42 @@
             "depth": 10,
             "mate": null,
             "moves": [
-              "e7e5",
+              "e7e6",
+              "d2d4",
+              "d7d5",
+              "e2e3",
+              "c7c5",
               "b1c3",
-              "b8c6",
-              "e2e4",
-              "f8c5",
-              "d2d3",
-              "a7a6",
-              "f3f4",
-              "d7d6",
-              "g1f3",
-              "c5a7"
+              "c5d4",
+              "e3d4",
+              "g8f6",
+              "f1b5",
+              "c8d7",
+              "b5d7",
+              "d8d7"
             ],
-            "nodes": 22942,
+            "nodes": 28338,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
             "san": [
-              "e5",
+              "e6",
+              "d4",
+              "d5",
+              "e3",
+              "c5",
               "Nc3",
-              "Nc6",
-              "e4",
-              "Bc5",
-              "d3",
-              "a6",
-              "f4",
-              "d6",
-              "Nf3",
-              "Ba7"
+              "cxd4",
+              "exd4",
+              "Nf6",
+              "Bb5+",
+              "Bd7",
+              "Bxd7+",
+              "Qxd7"
             ],
-            "seconds": 0.033,
+            "seconds": 0.04,
             "tbhits": 0,
             "wdl": [
               2,
@@ -901,108 +948,113 @@
           "best": "e2e4",
           "best_san": "e4",
           "cached": true,
-          "cp": -63,
+          "cp": -59,
           "depth": 10,
           "draw_claim_available": false,
           "endgame_facts": [],
           "lines": [
             {
-              "cp": -63,
+              "cp": -59,
               "depth": 10,
               "mate": null,
               "moves": [
                 "e2e4",
-                "b8c6",
-                "f1c4",
-                "f8c5",
-                "d2d3",
-                "g8e7"
+                "f8c5"
               ],
-              "nodes": 20766,
+              "nodes": 12200,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "e4",
-                "Nc6",
-                "Bc4",
-                "Bc5",
-                "d3",
-                "Nge7"
+                "Bc5"
               ],
-              "seconds": 0.029,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
                 3,
-                786,
-                211
+                807,
+                190
               ]
             },
             {
-              "cp": -74,
+              "cp": -84,
               "depth": 10,
               "mate": null,
               "moves": [
                 "b1c3",
                 "b8c6",
-                "e2e3",
-                "d7d5",
-                "d2d4",
-                "g8f6",
-                "f1b5",
-                "f8d6",
-                "g1e2"
+                "e2e4",
+                "f8c5",
+                "f1c4",
+                "d7d6",
+                "d1e2",
+                "a7a6",
+                "d2d3",
+                "f7f5",
+                "e4f5",
+                "c8f5"
               ],
-              "nodes": 20766,
+              "nodes": 12200,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "Nc3",
                 "Nc6",
-                "e3",
-                "d5",
-                "d4",
-                "Nf6",
-                "Bb5",
-                "Bd6",
-                "Nge2"
+                "e4",
+                "Bc5",
+                "Bc4",
+                "d6",
+                "Qe2",
+                "a6",
+                "d3",
+                "f5",
+                "exf5",
+                "Bxf5"
               ],
-              "seconds": 0.029,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
-                2,
-                714,
-                284
+                1,
+                635,
+                364
               ]
             }
           ],
           "mate": null,
           "moves": [
             "e2e4",
-            "b8c6",
-            "f1c4",
-            "f8c5",
-            "d2d3",
-            "g8e7"
+            "f8c5"
           ],
-          "nodes": 20766,
+          "nodes": 12200,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
             "e4",
-            "Nc6",
-            "Bc4",
-            "Bc5",
-            "d3",
-            "Nge7"
+            "Bc5"
           ],
-          "seconds": 0.029,
+          "seconds": 0.015,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
           "wdl": [
             3,
-            786,
-            211
+            807,
+            190
           ]
         },
         "badges": [],
         "before": {
-          "best": "e7e5",
-          "best_san": "e5",
+          "best": "e7e6",
+          "best_san": "e6",
           "cached": true,
           "cp": -70,
           "depth": 10,
@@ -1014,33 +1066,42 @@
               "depth": 10,
               "mate": null,
               "moves": [
-                "e7e5",
+                "e7e6",
+                "d2d4",
+                "d7d5",
+                "e2e3",
+                "c7c5",
                 "b1c3",
-                "b8c6",
-                "e2e4",
-                "f8c5",
-                "d2d3",
-                "a7a6",
-                "f3f4",
-                "d7d6",
-                "g1f3",
-                "c5a7"
+                "c5d4",
+                "e3d4",
+                "g8f6",
+                "f1b5",
+                "c8d7",
+                "b5d7",
+                "d8d7"
               ],
-              "nodes": 22942,
+              "nodes": 28338,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
-                "e5",
+                "e6",
+                "d4",
+                "d5",
+                "e3",
+                "c5",
                 "Nc3",
-                "Nc6",
-                "e4",
-                "Bc5",
-                "d3",
-                "a6",
-                "f4",
-                "d6",
-                "Nf3",
-                "Ba7"
+                "cxd4",
+                "exd4",
+                "Nf6",
+                "Bb5+",
+                "Bd7",
+                "Bxd7+",
+                "Qxd7"
               ],
-              "seconds": 0.033,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -1049,74 +1110,88 @@
               ]
             },
             {
-              "cp": -55,
+              "cp": -65,
               "depth": 10,
               "mate": null,
               "moves": [
                 "d7d5",
                 "d2d4",
                 "e7e6",
-                "b1c3",
-                "g8f6",
-                "e2e4",
+                "e2e3",
                 "c7c5",
-                "e4e5",
+                "b1c3",
                 "c5d4",
-                "d1d4",
-                "b8c6"
+                "e3d4",
+                "g8f6",
+                "f1b5",
+                "c8d7"
               ],
-              "nodes": 22942,
+              "nodes": 28338,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "d5",
                 "d4",
                 "e6",
-                "Nc3",
-                "Nf6",
-                "e4",
+                "e3",
                 "c5",
-                "e5",
+                "Nc3",
                 "cxd4",
-                "Qxd4",
-                "Nc6"
+                "exd4",
+                "Nf6",
+                "Bb5+",
+                "Bd7"
               ],
-              "seconds": 0.033,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
-                4,
-                826,
-                170
+                3,
+                773,
+                224
               ]
             }
           ],
           "mate": null,
           "moves": [
-            "e7e5",
+            "e7e6",
+            "d2d4",
+            "d7d5",
+            "e2e3",
+            "c7c5",
             "b1c3",
-            "b8c6",
-            "e2e4",
-            "f8c5",
-            "d2d3",
-            "a7a6",
-            "f3f4",
-            "d7d6",
-            "g1f3",
-            "c5a7"
+            "c5d4",
+            "e3d4",
+            "g8f6",
+            "f1b5",
+            "c8d7",
+            "b5d7",
+            "d8d7"
           ],
-          "nodes": 22942,
+          "nodes": 28338,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
-            "e5",
+            "e6",
+            "d4",
+            "d5",
+            "e3",
+            "c5",
             "Nc3",
-            "Nc6",
-            "e4",
-            "Bc5",
-            "d3",
-            "a6",
-            "f4",
-            "d6",
-            "Nf3",
-            "Ba7"
+            "cxd4",
+            "exd4",
+            "Nf6",
+            "Bb5+",
+            "Bd7",
+            "Bxd7+",
+            "Qxd7"
           ],
-          "seconds": 0.033,
+          "seconds": 0.04,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1128,17 +1203,17 @@
         },
         "classification": {
           "confidence": "preliminary",
-          "cp_loss": 7,
+          "cp_loss": 11,
           "depth": 10,
-          "expected_loss": 0.02400000000000002,
-          "key": "best",
-          "label": "Melhor ★",
-          "same_best": true,
+          "expected_loss": 0.034499999999999975,
+          "key": "good",
+          "label": "Bom ✓",
+          "same_best": false,
           "tags": []
         },
         "consequences": {
           "allowed": [],
-          "alternative": "e5",
+          "alternative": "e6",
           "gained": [
             "A peça em e5 controla geometricamente d4."
           ],
@@ -1173,32 +1248,29 @@
           ],
           "text": "Observe as casas destacadas: A peça em e5 controla geometricamente d4. As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição. Antes de decidir: Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade.",
           "variant": {
-            "cp": -63,
+            "cp": -59,
             "depth": 10,
             "mate": null,
             "moves": [
               "e2e4",
-              "b8c6",
-              "f1c4",
-              "f8c5",
-              "d2d3",
-              "g8e7"
+              "f8c5"
             ],
-            "nodes": 20766,
+            "nodes": 12200,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
             "san": [
               "e4",
-              "Nc6",
-              "Bc4",
-              "Bc5",
-              "d3",
-              "Nge7"
+              "Bc5"
             ],
-            "seconds": 0.029,
+            "seconds": 0.015,
             "tbhits": 0,
             "wdl": [
               3,
-              786,
-              211
+              807,
+              190
             ]
           }
         },
@@ -1637,12 +1709,12 @@
         },
         "previous_classification": {
           "confidence": "preliminary",
-          "cp_loss": 7,
+          "cp_loss": 11,
           "depth": 10,
-          "expected_loss": 0.02400000000000002,
-          "key": "best",
-          "label": "Melhor ★",
-          "same_best": true,
+          "expected_loss": 0.034499999999999975,
+          "key": "good",
+          "label": "Bom ✓",
+          "same_best": false,
           "tags": []
         },
         "san": "e5",
@@ -1676,7 +1748,12 @@
               "moves": [
                 "d8h4"
               ],
-              "nodes": 1254,
+              "nodes": 1407,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "Qh4#"
               ],
@@ -1689,24 +1766,37 @@
               ]
             },
             {
-              "cp": -273,
+              "cp": -366,
               "depth": 10,
               "mate": null,
               "moves": [
-                "f7f5",
-                "e2e3"
+                "h7h5",
+                "d2d4",
+                "d8h4",
+                "e1d2",
+                "h5g4",
+                "d4e5"
               ],
-              "nodes": 1254,
+              "nodes": 1407,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
-                "f5",
-                "e3"
+                "h5",
+                "d4",
+                "Qh4+",
+                "Kd2",
+                "hxg4",
+                "dxe5"
               ],
               "seconds": 0.001,
               "tbhits": 0,
               "wdl": [
                 0,
-                2,
-                998
+                0,
+                1000
               ]
             }
           ],
@@ -1714,7 +1804,12 @@
           "moves": [
             "d8h4"
           ],
-          "nodes": 1254,
+          "nodes": 1407,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
             "Qh4#"
           ],
@@ -1733,109 +1828,114 @@
           "best": "e2e4",
           "best_san": "e4",
           "cached": true,
-          "cp": -63,
+          "cp": -59,
           "depth": 10,
           "draw_claim_available": false,
           "endgame_facts": [],
           "lines": [
             {
-              "cp": -63,
+              "cp": -59,
               "depth": 10,
               "mate": null,
               "moves": [
                 "e2e4",
-                "b8c6",
-                "f1c4",
-                "f8c5",
-                "d2d3",
-                "g8e7"
+                "f8c5"
               ],
-              "nodes": 20766,
+              "nodes": 12200,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "e4",
-                "Nc6",
-                "Bc4",
-                "Bc5",
-                "d3",
-                "Nge7"
+                "Bc5"
               ],
-              "seconds": 0.029,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
                 3,
-                786,
-                211
+                807,
+                190
               ]
             },
             {
-              "cp": -74,
+              "cp": -84,
               "depth": 10,
               "mate": null,
               "moves": [
                 "b1c3",
                 "b8c6",
-                "e2e3",
-                "d7d5",
-                "d2d4",
-                "g8f6",
-                "f1b5",
-                "f8d6",
-                "g1e2"
+                "e2e4",
+                "f8c5",
+                "f1c4",
+                "d7d6",
+                "d1e2",
+                "a7a6",
+                "d2d3",
+                "f7f5",
+                "e4f5",
+                "c8f5"
               ],
-              "nodes": 20766,
+              "nodes": 12200,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "Nc3",
                 "Nc6",
-                "e3",
-                "d5",
-                "d4",
-                "Nf6",
-                "Bb5",
-                "Bd6",
-                "Nge2"
+                "e4",
+                "Bc5",
+                "Bc4",
+                "d6",
+                "Qe2",
+                "a6",
+                "d3",
+                "f5",
+                "exf5",
+                "Bxf5"
               ],
-              "seconds": 0.029,
+              "seconds": 0.015,
               "tbhits": 0,
               "wdl": [
-                2,
-                714,
-                284
+                1,
+                635,
+                364
               ]
             }
           ],
           "mate": null,
           "moves": [
             "e2e4",
-            "b8c6",
-            "f1c4",
-            "f8c5",
-            "d2d3",
-            "g8e7"
+            "f8c5"
           ],
-          "nodes": 20766,
+          "nodes": 12200,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
             "e4",
-            "Nc6",
-            "Bc4",
-            "Bc5",
-            "d3",
-            "Nge7"
+            "Bc5"
           ],
-          "seconds": 0.029,
+          "seconds": 0.015,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
           "wdl": [
             3,
-            786,
-            211
+            807,
+            190
           ]
         },
         "classification": {
           "confidence": "preliminary",
           "cp_loss": null,
           "depth": 10,
-          "expected_loss": 0.396,
+          "expected_loss": 0.4065,
           "key": "blunder",
           "label": "Erro grave ??",
           "same_best": false,
@@ -1850,7 +1950,7 @@
           "alternative": "e4",
           "gained": [],
           "lost": [
-            "Perda de expectativa na busca: 39.6 pontos percentuais. Isso não é probabilidade pessoal de vitória."
+            "Perda de expectativa na busca: 40.6 pontos percentuais. Isso não é probabilidade pessoal de vitória."
           ]
         },
         "explanation": {
@@ -1895,7 +1995,12 @@
             "moves": [
               "d8h4"
             ],
-            "nodes": 1254,
+            "nodes": 1407,
+            "resources": {
+              "hash_mb": 32,
+              "queue_wait_ms": 0,
+              "threads": 1
+            },
             "san": [
               "Qh4#"
             ],
@@ -2353,7 +2458,7 @@
           "confidence": "preliminary",
           "cp_loss": null,
           "depth": 10,
-          "expected_loss": 0.396,
+          "expected_loss": 0.4065,
           "key": "blunder",
           "label": "Erro grave ??",
           "same_best": false,
@@ -2428,7 +2533,12 @@
               "moves": [
                 "d8h4"
               ],
-              "nodes": 1254,
+              "nodes": 1407,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
                 "Qh4#"
               ],
@@ -2441,24 +2551,37 @@
               ]
             },
             {
-              "cp": -273,
+              "cp": -366,
               "depth": 10,
               "mate": null,
               "moves": [
-                "f7f5",
-                "e2e3"
+                "h7h5",
+                "d2d4",
+                "d8h4",
+                "e1d2",
+                "h5g4",
+                "d4e5"
               ],
-              "nodes": 1254,
+              "nodes": 1407,
+              "resources": {
+                "hash_mb": 32,
+                "queue_wait_ms": 0,
+                "threads": 1
+              },
               "san": [
-                "f5",
-                "e3"
+                "h5",
+                "d4",
+                "Qh4+",
+                "Kd2",
+                "hxg4",
+                "dxe5"
               ],
               "seconds": 0.001,
               "tbhits": 0,
               "wdl": [
                 0,
-                2,
-                998
+                0,
+                1000
               ]
             }
           ],
@@ -2466,7 +2589,12 @@
           "moves": [
             "d8h4"
           ],
-          "nodes": 1254,
+          "nodes": 1407,
+          "resources": {
+            "hash_mb": 32,
+            "queue_wait_ms": 0,
+            "threads": 1
+          },
           "san": [
             "Qh4#"
           ],
@@ -3136,11 +3264,11 @@
         "uci": "d8h4"
       }
     ],
-    "game": "e500547a8df749e2b86694f581af4446",
-    "id": "8e05009b7f754d4b96c1acd2ac550580",
+    "game": "d60d909f89b04e9294307b707a3b17ff",
+    "id": "39adca71ca7a493a829c3f5d6132b163",
     "profile": "eco",
-    "rules": "mind-evidence-4",
-    "seconds": 1.1623399257659912,
+    "rules": "mind-evidence-5",
+    "seconds": 31.321630716323853,
     "settings": {
       "depth": 10,
       "hash": 32,
@@ -3149,19 +3277,20 @@
       "threads": 1
     },
     "stage": "complete",
-    "started": 1797788386.1254716,
+    "started": 1797790738.1206193,
     "summary": {
       "accuracy": {
-        "black": 94.3,
-        "white": 27.9
+        "black": 92.1,
+        "white": 27.6
       },
       "average_cp": {
-        "black": 7,
+        "black": 11,
         "white": 108
       },
       "counts": {
-        "best": 2,
+        "best": 1,
         "blunder": 1,
+        "good": 1,
         "mistake": 1
       },
       "coverage": 4,
@@ -3184,7 +3313,7 @@
     },
     "version": "5.1.1"
   },
-  "timestamp": "2026-12-20T17:40:20.284Z",
+  "timestamp": "2026-12-20T18:20:54.972Z",
   "uiErrors": [],
   "externalRequests": []
 }

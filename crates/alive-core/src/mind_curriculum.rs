@@ -16,6 +16,48 @@ pub fn load(a: &Alive, key: &str) -> Result<Value> {
     }
     Ok(plan)
 }
+
+pub fn journey(a: &Alive) -> Result<Value> {
+    let mut stmt=a.db.prepare("SELECT body FROM mind_plans WHERE json_extract(body,'$.kind')='curriculum' ORDER BY stamp DESC LIMIT 50").map_err(error)?;
+    let raw=stmt.query_map([],|r|r.get::<_,String>(0)).map_err(error)?;
+    let mut plans=vec![];let (mut verified,mut reflections,mut pending,mut due)=(0,0,0,0);
+    for r in raw {
+        let p=decode(&r.map_err(error)?)?;
+        for day in list(&p["days"]) {
+            for step in list(&day["activities"]) {
+                if flag(step,"completed") {
+                    if flag(&step["completion"],"verified_activity") {verified+=1;}else{reflections+=1;}
+                }else{pending+=1;if day["due"].as_f64().is_some_and(|t|t<=stamp()){due+=1;}}
+            }
+        }
+        plans.push(json!({"id":p["id"],"days":p["duration_days"],"completed":p["completed_activities"],"stamp":p["stamp"]}));
+    }
+    let attempts=a.db.query_row("SELECT count(*),coalesce(sum(json_extract(body,'$.verdict')='accepted'),0),coalesce(sum(hints=0 AND json_extract(body,'$.verdict')='accepted'),0) FROM mind_attempts",[],|r|Ok(json!({"total":r.get::<_,i64>(0)?,"accepted":r.get::<_,i64>(1)?,"without_recorded_hints":r.get::<_,i64>(2)?}))).map_err(error)?;
+    let questions=a.db.query_row("SELECT count(*),coalesce(sum(ok),0) FROM events5 WHERE kind='mind_coach' OR (kind='investigate' AND json_extract(detail,'$.origin')='mind')",[],|r|Ok(json!({"total":r.get::<_,i64>(0)?,"correct":r.get::<_,i64>(1)?}))).map_err(error)?;
+    let educational=a.db.query_row("SELECT count(*),coalesce(sum(finished),0),coalesce(sum(json_extract(body,'$.aids')),0) FROM sessions WHERE json_extract(body,'$.mode')='education'",[],|r|Ok(json!({"sessions":r.get::<_,i64>(0)?,"finished":r.get::<_,i64>(1)?,"assistance_requests":r.get::<_,i64>(2)?}))).map_err(error)?;
+    let mut stmt=a.db.prepare("SELECT game,ply,note,intent,star FROM mind_notes WHERE length(note)>0 OR length(intent)>0 OR star=1 ORDER BY rowid DESC LIMIT 6").map_err(error)?;
+    let notes=stmt.query_map([],|r|Ok(json!({"game":r.get::<_,String>(0)?,"ply":r.get::<_,i64>(1)?,"note":r.get::<_,String>(2)?,"intent":r.get::<_,String>(3)?,"star":r.get::<_,bool>(4)?}))).map_err(error)?.collect::<rusqlite::Result<Vec<_>>>().map_err(error)?;
+    Ok(json!({"plans":plans,"plan_limit":50,"verified_activities":verified,"reflections":reflections,"pending":pending,"due":due,"attempts":attempts,"questions":questions,"educational":educational,"notes":notes,"daily":a.kv("mind_daily")?,"mastery_claimed":false,"note":"Atividades e respostas registradas, separadas de desempenho competitivo. Ausência de dica registrada não comprova que a solução nunca foi vista."}))
+}
+
+pub fn daily(a: &mut Alive,d: &Value,memory: &Value) -> Result<Value> {
+    let today=date();
+    let mut challenge=a.kv("mind_daily")?.filter(|v|v["date"]==today).unwrap_or(Value::Null);
+    if challenge.is_null() {
+        let pool=sources(a,memory,"observation")?;
+        let seed=today.bytes().fold(0usize,|n,b|n.wrapping_mul(31).wrapping_add(b as usize));
+        let source=pool.get(seed%pool.len().max(1)).cloned().unwrap_or(json!({"kind":"academy","lesson":seed%list(&catalog()["lessons"]).len()}));
+        challenge=json!({"date":today,"created":stamp(),"source":source,"attempts":0,"correct":false,"review_context":true,"mastery":false});
+    }
+    if challenge["source"]["kind"]=="academy" {
+        let lesson=a.experience(&json!({"cmd":"lesson","id":challenge["source"]["lesson"]}))?;
+        a.put("mind_daily",&challenge)?;
+        return Ok(json!({"action":"academy","challenge":challenge,"lesson":lesson}));
+    }
+    let question=super::mind::request(a,&json!({"cmd":"coachChallenge","id":challenge["source"]["game"],"ply":challenge["source"]["ply"],"coach":d["coach"].as_str().unwrap_or("auto"),"daily":true}))?;
+    challenge["token"]=question["token"].clone();a.put("mind_daily",&challenge)?;
+    Ok(json!({"action":"question","challenge":challenge,"question":question}))
+}
 fn persist(a: &Alive, plan: &Value) -> Result<()> {
     a.db.execute(
         "INSERT OR REPLACE INTO mind_plans VALUES(?,?,?)",
@@ -139,6 +181,7 @@ pub fn activity(a: &mut Alive, d: &Value) -> Result<Value> {
     let mut plan = load(a, string(d, "plan"))?;
     let (di, si) = locate(&plan, string(d, "step"))?;
     let step = plan["days"][di]["activities"][si].clone();
+    if flag(&step,"completed") { return Err("Esta atividade já foi registrada. Escolha outra atividade ou crie um novo plano.".into()); }
     let source = &step["source"];
     plan["days"][di]["activities"][si]["started"] = json!(stamp());
     persist(a, &plan)?;

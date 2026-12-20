@@ -168,6 +168,10 @@ fn handle(
         query[k.as_ref()] = json!(v.as_ref());
     }
     let get = request.method() == &Method::Get;
+    if get && path=="/api/resources" {
+        let _=request.respond(json_response(&ccl_core::budget::snapshot(),200));
+        return;
+    }
     if get && matches!(path.as_str(), "/api/import" | "/api/csv") {
         let progress = if path == "/api/import" {
             &upload.library
@@ -276,7 +280,7 @@ fn handle(
                 "/api/dashboard" => a.dashboard(),
                 "/api/state" => a.state(query["id"].as_str()),
                 "/api/health" => Ok(
-                    json!({"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
+                    json!({"resource_budget":ccl_core::budget::snapshot(),"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
                 ),
                 "/api/games" => a.library_search(&query),
                 "/api/attempts" => a.attempts(integer(&query, "page", 0)),
@@ -375,7 +379,7 @@ fn handle(
             "/api/probe" => {
                 let _ = a.probe();
                 Ok(
-                    json!({"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
+                    json!({"resource_budget":ccl_core::budget::snapshot(),"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
                 )
             }
             _ if path.starts_with("/api/tactic/") => a.tactic(&path[12..], &data),

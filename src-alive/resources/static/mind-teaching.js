@@ -12,6 +12,8 @@ const MindTeaching=(()=>{
   function label(value){if(value===true)return 'Sim';if(value===false)return 'Não';if(value==='white')return 'Brancas';if(value==='black')return 'Negras';if(Array.isArray(value))return value.join(', ')||'Nenhuma casa';return String(value);}
   function controls(){
     const select=q('#mindCoach');if(!select)return;
+    const budget=document.createElement('details');budget.className='mindCard';budget.id='mindResourceBudget';budget.innerHTML='<summary>Recursos deste computador</summary><p>Aguardando os limites de cálculo…</p>';
+    q('.mindSide').append(budget);api('resources').then(data=>{if(!budget.isConnected)return;budget.querySelector('p').textContent='Até '+data.limits.cpu_threads+' threads de cálculo compartilhadas, '+data.limits.engine_processes+' motores e '+data.limits.total_hash_mb+' MB de hash no conjunto ('+data.limits.hash_per_engine_mb+' MB por motor). As preferências são preservadas; o uso efetivo é limitado na execução. Hash não representa toda a memória do aplicativo.';}).catch(error=>{if(budget.isConnected)budget.querySelector('p').textContent=error.message;});
     if(!select.querySelector('[value="auto"]'))select.append(option('auto','Automático por posição'));
     select.value=state().coach;select.addEventListener('change',cancelQuestion);
     const detail=q('#mindLevel');if(!detail.querySelector('[value="auto"]'))detail.append(option('auto','Automático / perfil do treinador'));detail.value=state().detail;
@@ -42,6 +44,7 @@ const MindTeaching=(()=>{
     if(e&&!masked&&!branch&&(e.badges?.length||e.stability)){
       const box=document.createElement('details');box.id='mindContextBadges';box.className='mindCard';
       box.innerHTML='<summary>Contexto e critérios da avaliação</summary>'+(e.badges||[]).map(b=>'<h4>'+esc(b.label)+'</h4><p>'+esc(b.text)+'</p>').join('')+(e.stability?'<p>'+esc(e.stability.note)+' '+(e.stability.kind==='deeper_comparison'?'Houve uma passagem mais profunda; '+(e.stability.stable_observation?'a melhor alternativa se manteve, com variação de expectativa até quatro pontos percentuais.':'os critérios de estabilidade não foram satisfeitos.'):'Não houve comprovação adicional por maior profundidade.')+'</p>':'');
+      const resources=e.after?.resources;if(resources?.threads){const used=document.createElement('p');used.textContent='Busca após o lance: '+resources.threads+' threads, '+resources.hash_mb+' MB de hash e '+resources.queue_wait_ms+' ms aguardando recursos.';box.append(used);}
       q('#mindCoachCard').append(box);
     }
     for(const square of question?.selected||[])q('#mindBoard [data-sq="'+square+'"]')?.classList.add('mindQuestionSelected');
@@ -50,9 +53,10 @@ const MindTeaching=(()=>{
     const box=q('#mindExplore');if(!box)throw Error('Abra a posição da revisão para responder.');
     cancelQuestion();const kind=data.answer_kind||(data.kind==='investigate'?'squares':'choice');
     question={...data,answerKind:kind,selected:new Set(),generation};
+    const origin=data.previous_analysis?' Evidência da passagem anterior ('+(data.source_profile||'perfil anterior')+'), enquanto a reanálise prossegue.':'';
     const prompt=data.prompt||'Selecione as peças da cor que acabou de jogar que estão atacadas e sem defesa geométrica. Pode não haver nenhuma.';
     const input=kind==='choice'?'<label>Sua resposta<select id="mindQuestionValue" required><option value="">Escolha…</option>'+(data.options||[]).map((v,i)=>'<option value="'+i+'">'+esc(label(v))+'</option>').join('')+'</select></label>':kind==='number'?'<label>Sua resposta<input id="mindQuestionValue" type="number" min="0" max="64" required></label>':'<p>Clique nas casas do tabuleiro ou use o campo abaixo.</p><label>Casas (ex.: e4, d5)<input id="mindQuestionValue" autocomplete="off" aria-label="Casas da resposta"></label><p id="mindQuestionSelection" role="status">Nenhuma casa selecionada.</p>';
-    box.hidden=false;box.innerHTML='<h3>Desafio do treinador</h3><p>'+esc(prompt)+'</p><form id="mindQuestionForm">'+input+'<button class="primary">Conferir resposta</button><button type="button" id="mindCancelQuestion">Cancelar</button></form><div id="mindQuestionFeedback" role="status"></div><small>Verificação em contexto de revisão. Não altera rating nem comprova que a solução nunca foi vista.</small>';
+    box.hidden=false;box.innerHTML='<h3>Desafio do treinador</h3><p>'+esc(prompt)+'</p><small>'+esc(origin)+'</small><form id="mindQuestionForm">'+input+'<button class="primary">Conferir resposta</button><button type="button" id="mindCancelQuestion">Cancelar</button></form><div id="mindQuestionFeedback" role="status"></div><small>Verificação em contexto de revisão. Não altera rating nem comprova que a solução nunca foi vista.</small>';
     q('#mindCancelQuestion').onclick=()=>{cancelQuestion();box.hidden=true;};
     q('#mindQuestionForm').onsubmit=safe(async event=>{
       event.preventDefault();const current=question;if(!current)return;const raw=q('#mindQuestionValue').value.trim();let value;

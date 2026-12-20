@@ -6,7 +6,7 @@ use sha2::{Digest, Sha256};
 use shakmaty::{Chess, Position};
 use std::sync::atomic::{AtomicBool, Ordering};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-const RULES: &str = "mind-evidence-4";
+const RULES: &str = "mind-evidence-5";
 pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     let exists: bool = db
         .query_row(
@@ -119,7 +119,7 @@ fn current_review(a: &Alive, game: &str) -> Result<Option<Value>> {
         get_review(a, game)
     }
 }
-fn catalogue(a: &Alive) -> Result<Value> {
+pub(super) fn catalogue(a: &Alive) -> Result<Value> {
     let mut result = coaches::catalogue().as_array().unwrap().clone();
     let mut stmt =
         a.db.prepare("SELECT body FROM mind_custom_coaches ORDER BY id")
@@ -132,7 +132,7 @@ fn catalogue(a: &Alive) -> Result<Value> {
     }
     Ok(json!(result))
 }
-fn coach(a: &Alive, key: &str) -> Result<Value> {
+pub(super) fn coach(a: &Alive, key: &str) -> Result<Value> {
     list(&catalogue(a)?)
         .iter()
         .find(|c| c["id"] == key)
@@ -140,11 +140,19 @@ fn coach(a: &Alive, key: &str) -> Result<Value> {
         .ok_or_else(|| "Treinador não encontrado.".into())
 }
 fn entry(a: &Alive, g: &Value, ply: usize) -> Result<Value> {
-    list(&current_review(a, string(g, "id"))?.unwrap_or(Value::Null)["entries"])
-        .iter()
-        .find(|e| integer(e, "ply", 0) == ply as i64)
-        .cloned()
-        .ok_or_else(|| "Aguarde a análise deste lance.".into())
+    let current=current_review(a,string(g,"id"))?.unwrap_or(Value::Null);
+    if let Some(e)=list(&current["entries"]).iter().find(|e|integer(e,"ply",0)==ply as i64) {return Ok(e.clone());}
+    // A new profile can temporarily have fewer entries than the saved review.
+    // Reuse only a current-rules witness for this exact immutable game position.
+    let before=chess::fen(&board_at(g,ply.saturating_sub(1))?);
+    let after=chess::fen(&board_at(g,ply)?);
+    for r in rows(a,"SELECT body FROM mind_reviews WHERE game=? ORDER BY stamp DESC LIMIT 8",[string(g,"id")])? {
+        if r["version"]!=VERSION || r["rules"]!=RULES {continue;}
+        if let Some(e)=list(&r["entries"]).iter().find(|e|integer(e,"ply",0)==ply as i64&&e["fen_before"]==before&&e["fen_after"]==after) {
+            let mut e=e.clone();e["previous_analysis"]=json!(true);e["source_profile"]=r["profile"].clone();return Ok(e);
+        }
+    }
+    Err("Aguarde a análise deste lance.".into())
 }
 fn rows(a: &Alive, sql: &str, args: impl rusqlite::Params) -> Result<Vec<Value>> {
     let mut s = a.db.prepare(sql).map_err(error)?;
@@ -171,7 +179,7 @@ fn persist(state: &State, key: &str, r: &Value, g: &Value) -> Result<()> {
     .map_err(error)?;
     Ok(())
 }
-fn serialize(p: &Chess, lines: &[ccl_core::engine::Eval]) -> Result<Value> {
+pub(super) fn serialize(p: &Chess, lines: &[ccl_core::engine::Eval]) -> Result<Value> {
     let mut values = vec![];
     for e in lines {
         let mut q = p.clone();
@@ -184,7 +192,7 @@ fn serialize(p: &Chess, lines: &[ccl_core::engine::Eval]) -> Result<Value> {
             q.play_unchecked(m)
         }
         if !moves.is_empty() {
-            values.push(json!({"cp":e.cp,"mate":e.mate,"depth":e.depth,"nodes":e.nodes,"tbhits":e.table_hits,"wdl":e.wdl,"moves":moves,"san":sans,"seconds":e.millis as f64/1000.}))
+            values.push(json!({"cp":e.cp,"mate":e.mate,"depth":e.depth,"nodes":e.nodes,"tbhits":e.table_hits,"wdl":e.wdl,"moves":moves,"san":sans,"seconds":e.millis as f64/1000.,"resources":e.resources}))
         }
     }
     let mut result = values.first().cloned().ok_or("Motor sem variante legal.")?;
@@ -194,7 +202,7 @@ fn serialize(p: &Chess, lines: &[ccl_core::engine::Eval]) -> Result<Value> {
     result["lines"] = json!(values);
     Ok(result)
 }
-fn repetitions(p: &Chess, g: &Value, ply: usize) -> usize {
+pub(super) fn repetitions(p: &Chess, g: &Value, ply: usize) -> usize {
     let f = chess::fen(p);
     let canonical = |text: &str| {
         text.split_whitespace()
@@ -290,7 +298,7 @@ impl Search<'_> {
         Ok(e)
     }
 }
-fn evidence(
+pub(super) fn evidence(
     p: &Chess,
     q: &Chess,
     record: &Value,
@@ -448,7 +456,7 @@ fn fingerprint(path: &std::path::Path, tables: &str) -> Result<Value> {
         }
     }
     files.sort();
-    Ok(json!({"engine_sha256":digest,"engine_path":path,"tables":tables,"table_files":files}))
+    Ok(json!({"engine_sha256":digest,"engine_path":path,"tables":tables,"table_files":files,"resource_policy":{"cpu_threads":ccl_core::budget::limits().cpu_threads,"hash_per_engine_mb":ccl_core::budget::limits().hash_per_engine_mb,"engine_processes":ccl_core::budget::limits().engine_processes}}))
 }
 pub fn work(state: State, key: String) {
     let prepared: Result<_> = (|| {
@@ -474,6 +482,7 @@ pub fn work(state: State, key: String) {
     let mut review = job["result"].clone();
     let result: Result<Value> = (|| {
         let mut engine = Engine::spawn(&path)?;
+        engine.set_background(true);
         let s = &job["settings"];
         let tables = endtables::engine_path(string(&prefs, "syzygy"));
         engine.configure(
@@ -914,7 +923,7 @@ fn memory(a: &Alive, d: &Value) -> Result<Value> {
         }
     }
     let exercises=rows(a,"SELECT json_object('game',game,'ply',ply,'due',due,'step',step) FROM mind_exercises ORDER BY due",[])?;
-    let notes=rows(a,"SELECT json_object('game',game,'ply',ply,'note',note,'intent',intent,'star',star) FROM mind_notes WHERE length(note)>0 OR star=1",[])?;
+    let notes=rows(a,"SELECT json_object('game',game,'ply',ply,'note',note,'intent',intent,'star',star) FROM mind_notes WHERE length(note)>0 OR length(intent)>0 OR star=1",[])?;
     let visits = rows(
         a,
         "SELECT json_object('game',game,'coach',coach,'stamp',stamp) FROM mind_visits",
@@ -964,6 +973,7 @@ fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Resu
     Ok(token)
 }
 pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
+    if d["cmd"] == "education" { return super::mind_education::request(a, d); }
     a.no_game()?;
     let cmd = string(d, "cmd");
     match cmd {
@@ -974,6 +984,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
         }
         "import" => return import(a, string(d, "pgn")),
         "memory" => return memory(a, d),
+        "dailyCoach" => { let m=memory(a,d)?; return super::mind_curriculum::daily(a,d,&m); }
         "curriculum" => {
             let m = memory(a, d)?;
             return super::mind_curriculum::create(a, d, &m);
@@ -983,6 +994,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
         "getPlan" => return super::mind_curriculum::load(a, string(d, "plan")),
         "clearMemory" => {
             a.db.execute_batch("BEGIN IMMEDIATE;DELETE FROM mind_visits;DELETE FROM mind_attempts;DELETE FROM mind_exercises;DELETE FROM mind_plans;COMMIT;").map_err(error)?;
+            a.remove("mind_daily")?;a.remove("education_evidence")?;
             a.put("mind_memory_since", &json!(stamp()))?;
             return Ok(json!({"ok":true}));
         }
@@ -1260,7 +1272,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
                     "Nenhuma pergunta verificável foi identificada para essa posição.".into(),
                 );
             }
-            a.question("mind_coach",json!({"game":game,"ply":ply,"fen":e["fen_after"],"origin":"mind","coach":c["id"],"prompt":question["text"],"answer_kind":question["kind"],"options":question["options"],"plan":d["plan"],"step":d["step"],"review_context":true}),question["answer"].clone(),"Resposta conferida com a posição e as evidências. Essa verificação em contexto de revisão não comprova domínio independente e não altera rating.".into())
+            a.question("mind_coach",json!({"game":game,"ply":ply,"fen":e["fen_after"],"origin":"mind","coach":c["id"],"prompt":question["text"],"answer_kind":question["kind"],"options":question["options"],"plan":d["plan"],"step":d["step"],"review_context":true,"previous_analysis":flag(&e,"previous_analysis"),"source_profile":e["source_profile"],"daily":flag(d,"daily")}),question["answer"].clone(),"Resposta conferida com a posição e as evidências. Essa verificação em contexto de revisão não comprova domínio independente e não altera rating.".into())
         }
         "exercise" => {
             let e = entry(a, &g, ply as usize)?;

@@ -1,3 +1,4 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
@@ -9,7 +10,7 @@ const browser=await chromium.launch({executablePath:process.env.CCL_TEST_CHROME|
 let child,trace=[],network=[];
 try{
   for(let cold=0;cold<3;cold++){
-    const profile=await fs.mkdtemp(path.join(root,'reports/ui-startup-test-'));trace=[];
+    const profile=await testProfile(root,'ui-startup-test-');trace=[];
     child=spawn(path.join(root,'target/debug/ccl-alive-server-test.exe'),['--server-test','--data-dir',profile,'--resources',path.join(root,'src-alive/resources')],{windowsHide:true,env:{...process.env,CHESS_CONTEXT_PORT:'0',CCL_HTTP_TRACE:'1'},stdio:['pipe','pipe','pipe']});
     child.stderr.on('data',data=>trace.push(data.toString()));
     const port=await new Promise((resolve,reject)=>{createInterface({input:child.stdout}).once('line',resolve);child.once('exit',code=>reject(Error('Test backend exited '+code)));});

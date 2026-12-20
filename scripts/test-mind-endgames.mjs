@@ -1,9 +1,10 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
-const root=path.resolve(import.meta.dirname,'..'),profile=await fs.mkdtemp(path.join(root,'reports/mind-endgame-test-'));
+const root=path.resolve(import.meta.dirname,'..'),profile=await testProfile(root,'mind-endgame-test-');
 const exe=process.env.CCL_ALIVE_APP||path.join(root,'target/debug/ccl-alive-server-test.exe');
 const resources=process.env.CCL_ALIVE_RESOURCES||path.join(root,'src-alive/resources');
 const child=spawn(exe,['--server-test','--data-dir',profile,'--resources',resources],{windowsHide:true,stdio:['pipe','pipe','pipe']});
