@@ -736,7 +736,7 @@ impl Alive {
         if self.jobs.contains_key(key) {
             return true;
         }
-        if self.jobs.len() < 24 {
+        if self.pending_jobs() < 24 {
             self.jobs.insert(
                 key.to_owned(),
                 json!({"done":0,"token":id(),"status":"queued","rev":g["revision"],"cancel":false,"priority":priority,"submitted":stamp(),"settings":self.settings}),

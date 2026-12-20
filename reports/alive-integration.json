@@ -10,6 +10,6 @@
     "Odds Chess, FEN, navegação nas sete áreas e quatro larguras",
     "Configuração Syzygy e exibição WDL/DTZ na interface original"
   ],
-  "profile": "Perfil temporário",
-  "exe": "Executável ALIVE Windows x64"
+  "profile": "Temporary isolated test profile",
+  "exe": "Windows x64 MIND executable"
 }

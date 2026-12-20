@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "checks": [
+    "Fresh Windows Sandbox, no application data or registration",
+    "Prepared the fresh OS with the officially signed Microsoft offline WebView2 dependency",
+    "Installed original 5.0 and created a real legacy profile before upgrade",
+    "Silent current-user NSIS installation and installed resource resolution",
+    "MIND review, real evidence, trainer artwork and learning worked in installed WebView2",
+    "Upgraded 5.0 to MIND 5.1, preserved preferences and game, and backed up SQLite",
+    "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
+    "Installed app used external WDL and DTZ tables in a Unicode folder",
+    "Uninstalled binaries and registration, preserved player database",
+    "Previously analyzed MIND session and evidence survived uninstall and reinstall",
+    "Reinstalled executable recovered player profile and data",
+    "Second uninstall succeeded"
+  ],
+  "standardUser": false,
+  "windows": {
+    "caption": "Microsoft Windows 10 Enterprise",
+    "build": "19041",
+    "version": "10.0.19041"
+  },
+  "installerSha256": "9ffc4f23ab89f0b0da215137de2bce4669a2d54aeb0a45cf4b32c793be848bee",
+  "webviewBeforeInstall": null,
+  "phase": "Starting installed application and waiting for native UI validation",
+  "offlineWebView2Sha256": "6cc7c2c8b4b220aac1d593aa80b1bec425933cfc5c57f2a0156409fc13580e01",
+  "webviewProvidedOffline": true,
+  "previousInstallerSha256": "4ea5845b86532462f25317d102e9139069a78f77c9025acd5fcbef707c7a415d",
+  "native": {
+    "bank": 102347,
+    "board": 64,
+    "mind": {
+      "learning": true,
+      "localVoices": [
+        {
+          "lang": "en-US",
+          "name": "Microsoft David - English (United States)"
+        },
+        {
+          "lang": "en-US",
+          "name": "Microsoft Mark - English (United States)"
+        },
+        {
+          "lang": "en-US",
+          "name": "Microsoft Zira - English (United States)"
+        }
+      ],
+      "perspective": "white",
+      "reviewed": 2
+    },
+    "moves": [
+      "e4",
+      "e5"
+    ],
+    "status": "passed",
+    "title": "Chess Context Lab — MIND Desktop Edition",
+    "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  },
+  "engine": "Stockfish 17.1",
+  "syzygy": {
+    "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
+    "hits": 52
+  },
+  "environment": "Windows Sandbox (fresh OS instance)"
+}

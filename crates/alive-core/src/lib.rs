@@ -5,6 +5,13 @@ mod endtables;
 mod experience;
 mod game;
 mod library;
+mod mind;
+mod mind_classification;
+mod mind_coaches;
+mod mind_local_ai;
+mod mind_semantic;
+#[cfg(test)]
+mod mind_tests;
 mod review;
 mod server;
 mod stats;
@@ -121,6 +128,9 @@ struct Alive {
 type State = Arc<Mutex<Alive>>;
 
 impl Alive {
+    fn pending_jobs(&self) -> usize {
+        self.jobs.values().filter(|j| j["status"] != "done").count()
+    }
     fn engine(&mut self, review: bool) -> Result<&mut Engine> {
         if self.engine_name.is_none() {
             self.probe()?;

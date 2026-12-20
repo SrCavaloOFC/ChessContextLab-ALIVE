@@ -1,6 +1,6 @@
 [package]
 name = "ccl-alive"
-version = "5.0.0"
+version = "5.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 
@@ -11,7 +11,7 @@ shakmaty-syzygy = "0.28.1"
 pgn-reader = "0.29.2"
 rusqlite = { version = "0.38", features = ["bundled", "backup"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
 uuid = { version = "1", features = ["v4"] }
 time = { version = "0.3", features = ["formatting", "macros", "local-offset", "parsing"] }
 sha2 = "0.10"

@@ -2,6 +2,7 @@
 name: Windows release
 
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       sign_release:
@@ -38,6 +39,12 @@ jobs:
       - name: Test and build ALIVE
         shell: pwsh
         run: npm run build:alive
+      - name: Test legacy APIs and MIND review
+        shell: pwsh
+        run: |
+          $env:CCL_ALIVE_APP = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
+          node scripts/test-alive-api.mjs
+          node scripts/test-mind.mjs
       - name: Verify and prepare the unsigned installer
         shell: pwsh
         run: |

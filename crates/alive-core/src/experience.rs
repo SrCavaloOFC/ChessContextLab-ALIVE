@@ -7,7 +7,13 @@ use std::{
 };
 
 impl Alive {
-    fn question(&self, kind: &str, data: Value, answer: Value, why: String) -> Result<Value> {
+    pub(super) fn question(
+        &self,
+        kind: &str,
+        data: Value,
+        answer: Value,
+        why: String,
+    ) -> Result<Value> {
         let token = id();
         self.put(
             "question5",
