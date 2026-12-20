@@ -37,10 +37,10 @@ pub fn classify(a: &Value, b: &Value, white: bool, same: bool, legal: usize) -> 
     let before = expected(a, white);
     let after = expected(b, white);
     let loss = (before - after).max(0.);
-    let cp_loss = a["cp"]
+    let cp_loss = if [a,b].iter().any(|e|e["mate"].is_number()||flag(e,"terminal")){None}else{a["cp"]
         .as_i64()
         .zip(b["cp"].as_i64())
-        .map(|(x, y)| ((x - y) * if white { 1 } else { -1 }).max(0));
+        .map(|(x, y)| ((x - y) * if white { 1 } else { -1 }).max(0))};
     let sign = if white { 1 } else { -1 };
     let winning = |e: &Value| {
         e["mate"].as_i64().is_some_and(|m| m * sign > 0)

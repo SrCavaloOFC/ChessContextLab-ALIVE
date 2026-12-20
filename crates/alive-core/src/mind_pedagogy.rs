@@ -7,8 +7,8 @@ pub fn automatic(e: &Value, coaches: &Value) -> Value {
             .iter()
             .any(|f| tags.contains(&string(f, "concept")))
     };
-    let id = if has(&["mate_threat", "trapped_piece"])
-        && ["mistake", "blunder"].contains(&string(&e["classification"], "key"))
+    let id = if has(&["prophylaxis"]) || (has(&["mate_threat", "trapped_piece"])
+        && ["mistake", "blunder"].contains(&string(&e["classification"], "key")))
     {
         "akira"
     } else if has(&[
@@ -23,7 +23,7 @@ pub fn automatic(e: &Value, coaches: &Value) -> Value {
         "leonard"
     } else if has(&["opening_theory"]) {
         "elias"
-    } else if has(&["isolated_pawn", "backward_pawn", "outpost", "space"]) {
+    } else if has(&["isolated_pawn", "backward_pawn", "outpost", "space", "weak_square", "favorable_trade", "simplification"]) {
         "viktor"
     } else if has(&["development", "castling"]) {
         "sofia"

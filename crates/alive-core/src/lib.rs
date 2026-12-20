@@ -21,6 +21,7 @@ mod mind_special;
 mod mind_education;
 mod native_speech;
 mod mind_voice;
+mod mind_report;
 #[cfg(test)]
 mod mind_tests;
 mod review;

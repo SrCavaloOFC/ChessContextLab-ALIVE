@@ -11,7 +11,8 @@ Checkpoint de conclusão do MIND, antes do FLOW. A homologação dos arquivos 5.
 | Análise rápida/refinada e cache histórico | Implementados; integração testada | Limites efetivos registrados; estabilidade só com passagem comparável realmente mais profunda |
 | Categorias contextuais | Implementadas com critérios delimitados | Brilhante exige árvore legal de sacrifício e mate em três meios-lances; defesa extraordinária distingue mate imediato; não são detectores universais de dificuldade |
 | Aberturas locais | Implementadas e testadas | 3.865 posições CC0, posição/transposição; referência teórica não muda qualidade |
-| Semântica e Move Consequences | Ampliadas; ainda parciais | Testemunhas legais, geometria qualificada e casos Syzygy; cobertura estratégica/síntese e relatório ainda em conclusão |
+| Semântica e Move Consequences | Ampliadas; casos estratégicos testados | Critérios explícitos, redução de defensoras, 18 casos novos com oráculo independente; sem promessa de detector universal |
+| Relatório contextual por partida | Implementado; API/Chrome testados | Fases/cor/denominadores, abertura, final exato, defesa, oportunidades, conversão, fontes e JSON; cinco grupos passaram |
 | Threat Vision | Implementado; integração testada | Capturas legais, mate, setas e camadas; geometria não equivale a peça perdida |
 | Doze métodos didáticos e escolha automática | Implementados e testados | Prioridades, seções, perguntas verificáveis, detalhe e adaptação aos fatos; não alteram avaliação |
 | Retratos e nove expressões | Implementados; Chrome testado | Original preservado,108 combinações conferidas; COACH_ART_PROVENANCE.md |

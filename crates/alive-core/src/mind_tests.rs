@@ -69,6 +69,8 @@ fn mate_has_precedence_over_wdl() {
     let e = json!({"mate":-2,"wdl":[1000,0,0]});
     assert_eq!(mind_classification::expected(&e, true), 0.);
     assert_eq!(mind_classification::expected(&e, false), 1.);
+    let stale_cp=json!({"mate":-2,"cp":-9999,"wdl":[1000,0,0],"depth":18});
+    assert!(mind_classification::classify(&json!({"cp":0,"depth":18}),&stale_cp,true,false,20)["cp_loss"].is_null());
 }
 #[test]
 fn matching_initial_pv_cannot_hide_a_discovered_mate() {
@@ -155,6 +157,53 @@ fn extended_motifs_have_concrete_board_or_legal_sequence_witnesses() {
 fn pawn_challenge_prevents_outpost_claim() {
     let fs = facts("6k1/p6p/2p5/8/4P3/2N5/8/6K1 w - - 0 1", "c3d5");
     assert!(!fs.iter().any(|f| f["concept"] == "outpost"));
+}
+
+#[test]
+fn strategic_planning_uses_legal_witnesses_and_declared_counterfactuals(){
+    let cases:Value=serde_json::from_str(include_str!("../../../tests/mind-strategy.json")).unwrap();let mut observations=vec![];
+    for case in list(&cases){
+        let board=p(string(case,"fen"));let m=chess::mv(&board,string(case,"move")).unwrap();let mut after=board.clone();after.play_unchecked(m);
+        let facts=mind_strategy::facts(&board,m,&after);let found=facts.iter().find(|f|f["concept"]==case["concept"]);
+        assert_eq!(found.is_none(),flag(case,"absent"),"{}: {:?}",case["id"],facts);
+        if let Some(fact)=found{
+            assert!(fact["proof"].is_object());
+            if fact["proof"]["type"]=="legal_variation"{assert_eq!(fact["proof"]["forced"],false);let mut witness=board.clone();for uci in texts(&fact["proof"]["moves"]).unwrap(){let movement=chess::mv(&witness,&uci).unwrap();witness.play_unchecked(movement);}}
+            if fact["concept"]=="prophylaxis"{assert_eq!(fact["proof"]["pass_is_legal_move"],false);assert_eq!(fact["proof"]["player_intention_inferred"],false);assert_eq!(fact["proof"]["long_term_safety_proven"],false);assert!(!list(&fact["proof"]["mate_moves_before"]).is_empty());}
+        }
+        observations.push(json!({"case":case,"after_fen":chess::fen(&after),"fact":found}));
+    }
+    if let Some(path)=std::env::var_os("CCL_STRATEGY_REPORT"){std::fs::write(path,serde_json::to_vec_pretty(&json!({"status":"passed","observations":observations})).unwrap()).unwrap();}
+}
+
+#[test]
+fn contextual_report_preserves_denominators_mate_limits_and_real_results(){
+    let entry=|ply,color,phase,loss,cp:Value|json!({"ply":ply,"san":"test","mover":color,"phase":phase,"classification":{"key":if loss>=0.11{"mistake"}else{"best"},"expected_loss":loss,"cp_loss":cp,"depth":16},"before":{"cp":600},"after":{"cp":600},"position_before":{"check":false,"legal":["one","two"],"captures":[]},"facts":[]});
+    let mut a=entry(1,"white","Abertura",0.,json!(0));a["opening"]=json!({"name":"Test source"});a["facts"]=json!([{"concept":"center"},{"concept":"center"}]);
+    let mut b=entry(2,"black","Final",0.2,Value::Null);b["position_before"]["check"]=json!(true);b["before"]=json!({"mate":-2});b["after"]=json!({"mate":-1});b["facts"]=json!([{"concept":"tablebase","kind":"tablebase"}]);
+    let partial=mind_report::build(&[a.clone(),b.clone()],&json!({"history":[1,2,3],"result":"*"}),false);
+    assert_eq!(partial["coverage"],2);assert_eq!(partial["total"],3);assert_eq!(partial["complete"],false);
+    assert_eq!(partial["phases"][0]["sides"]["black"]["moves"],0);assert_eq!(partial["phases"][0]["sides"]["black"]["accuracy"],Value::Null);
+    assert_eq!(partial["phases"][1]["observed"]["cp_loss_samples"],0);assert_eq!(partial["phases"][1]["observed"]["mean_cp_loss"],Value::Null);
+    assert_eq!(partial["defense"]["in_check_moves"],1);assert_eq!(partial["defense"]["small_search_loss"],0);
+    assert_eq!(partial["opportunities"]["candidates"],1);assert_eq!(partial["opportunities"]["missed_search_value"],1);
+    assert_eq!(partial["endgame"]["exact_positions"][0]["ply"],2);
+    assert!(list(&partial["themes"]).iter().any(|theme|theme["concept"]=="center"&&theme["moves"]==1));
+    assert!(list(&partial["conversion"]).iter().all(|v|v["converted"].is_null()));
+    let finished=mind_report::build(&[a,b],&json!({"history":[1,2],"result":"0-1"}),true);
+    assert_eq!(finished["conversion"][0]["converted"],false);assert_eq!(finished["conversion"][1]["converted"],true);
+    assert_eq!(finished["methodology"]["causal"],false);assert_eq!(finished["methodology"]["human_elo_estimated"],false);
+}
+
+#[test]
+fn consequences_distinguish_geometric_defense_loss_from_material_loss(){
+    let board=p("6k1/8/8/8/8/8/8/2QR2K1 w - - 0 1");let m=chess::mv(&board,"d1d2").unwrap();let mut after=board.clone();after.play_unchecked(m);
+    let score=json!({"cp":500,"best":"d1d2","best_san":"Rd2","depth":16,"lines":[]});
+    let reply=json!({"cp":500,"best":"g8h8","best_san":"Kh8","depth":16,"lines":[]});
+    let evidence=mind::evidence(&board,&after,&json!({"uci":"d1d2"}),&score,&reply,1,"refined",false).unwrap();
+    let reduced=list(&evidence["consequences"]["defense_reductions"]).iter().find(|v|v["square"]=="c1").unwrap();
+    assert_eq!(reduced["before"],1);assert_eq!(reduced["after"],0);assert_eq!(reduced["material_loss_proven"],false);
+    assert_eq!(evidence["position_after"]["pieces"]["c1"]["piece"],"Q");assert_eq!(evidence["consequences"]["intention_inferred"],false);
 }
 
 #[test]

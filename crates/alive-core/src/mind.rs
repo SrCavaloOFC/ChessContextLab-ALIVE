@@ -6,7 +6,7 @@ use sha2::{Digest, Sha256};
 use shakmaty::{Chess, Position};
 use std::sync::atomic::{AtomicBool, Ordering};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-const RULES: &str = "mind-evidence-5";
+const RULES: &str = "mind-evidence-6";
 pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     let exists: bool = db
         .query_row(
@@ -369,13 +369,23 @@ pub(super) fn evidence(
         })
         .map(|f| f["text"].clone())
         .collect::<Vec<_>>();
-    let lost = if classification["expected_loss"].as_f64().unwrap_or(0.) >= 0.045 {
+    let mut lost = if classification["expected_loss"].as_f64().unwrap_or(0.) >= 0.045 {
         vec![json!(format!("Perda de expectativa na busca: {:.1} pontos percentuais. Isso não é probabilidade pessoal de vitória.",classification["expected_loss"].as_f64().unwrap()*100.))]
     } else {
         vec![]
     };
+    let mut defense_reductions=vec![];
+    for (square,piece) in p.board(){
+        if piece.color!=p.turn()||piece.role==shakmaty::Role::King||q.board().piece_at(square)!=Some(piece){continue;}
+        let old=p.board().attacks_to(square,p.turn(),p.board().occupied()).count();
+        let new=q.board().attacks_to(square,p.turn(),q.board().occupied()).count();
+        if new<old{defense_reductions.push(json!({"square":square.to_string(),"role":super::mind_semantic::name(piece.role),"value":super::mind_semantic::value(piece.role),"before":old,"after":new,"kind":"geometric","material_loss_proven":false}));}
+    }
+    defense_reductions.sort_by_key(|v|-integer(v,"value",0));defense_reductions.truncate(3);
+    for reduced in &defense_reductions{lost.push(json!(format!("O {} em {} passa de {} para {} defensoras geométricas. Isso não comprova perda da peça: legalidade e sequência de trocas importam.",string(reduced,"role"),string(reduced,"square"),reduced["before"],reduced["after"])));}
+    let strategic=facts.iter().filter(|f|["weak_square","prophylaxis","favorable_trade","simplification","outpost","king_safety","coordination","space","backward_pawn","passed_pawn"].contains(&string(f,"concept"))).take(8).cloned().collect::<Vec<_>>();
     Ok(
-        json!({"ply":ply,"fen_before":chess::fen(p),"fen_after":chess::fen(q),"uci":record["uci"],"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"mover":chess::color(p.turn()),"perspective":"white","phase":semantic::phase(p),"before":a,"after":b,"classification":classification,"badges":badges,"opening":opening,"facts":facts,"threats":threats,"position_before":before,"position_after":after,"consequences":{"gained":gained,"lost":lost,"allowed":allowed,"alternative":a["best_san"]},"stage":stage}),
+        json!({"ply":ply,"fen_before":chess::fen(p),"fen_after":chess::fen(q),"uci":record["uci"],"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"mover":chess::color(p.turn()),"perspective":"white","phase":semantic::phase(p),"before":a,"after":b,"classification":classification,"badges":badges,"opening":opening,"facts":facts,"threats":threats,"position_before":before,"position_after":after,"consequences":{"gained":gained,"lost":lost,"allowed":allowed,"alternative":a["best_san"],"alternative_line":list(&a["lines"]).first(),"strategic":strategic,"defense_reductions":defense_reductions,"intention_inferred":false},"stage":stage}),
     )
 }
 fn summary(r: &Value, g: &Value) -> Value {
@@ -432,7 +442,7 @@ fn summary(r: &Value, g: &Value) -> Value {
             json!(losses.iter().sum::<f64>() / losses.len() as f64)
         }
     }
-    json!({"counts":counts,"accuracy":accuracy,"average_cp":average,"phases":phases,"critical":critical,"coverage":entries.len(),"total":list(&g["history"]).len(),"result":g["result"],"partial_game":g["result"]=="*"})
+    json!({"counts":counts,"accuracy":accuracy,"average_cp":average,"phases":phases,"critical":critical,"coverage":entries.len(),"total":list(&g["history"]).len(),"result":g["result"],"partial_game":g["result"]=="*","context":super::mind_report::build(entries,g,flag(r,"complete"))})
 }
 fn fingerprint(path: &std::path::Path, tables: &str) -> Result<Value> {
     let digest = format!("{:x}", Sha256::digest(std::fs::read(path).map_err(error)?));
