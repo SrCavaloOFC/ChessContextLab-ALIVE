@@ -5,8 +5,8 @@ use rusqlite::{params, OptionalExtension};
 use sha2::{Digest, Sha256};
 use shakmaty::{Chess, Position};
 use std::sync::atomic::{AtomicBool, Ordering};
-const VERSION: &str = "5.1.0";
-const RULES: &str = "mind-evidence-2";
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+const RULES: &str = "mind-evidence-4";
 pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     let exists: bool = db
         .query_row(
@@ -31,7 +31,7 @@ pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     }
     let extended: bool = db
         .query_row(
-            "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE name='mind_custom_coaches')",
+            "SELECT count(*)=2 FROM sqlite_master WHERE name IN ('mind_custom_coaches','mind_plans')",
             [],
             |r| r.get(0),
         )
@@ -95,7 +95,7 @@ pub fn board_at(g: &Value, ply: usize) -> Result<Chess> {
     }
     Ok(p)
 }
-fn get_review(a: &Alive, game: &str) -> Result<Option<Value>> {
+pub(super) fn get_review(a: &Alive, game: &str) -> Result<Option<Value>> {
     let raw: Option<String> =
         a.db.query_row(
             "SELECT body FROM mind_reviews WHERE game=? ORDER BY stamp DESC,id DESC LIMIT 1",
@@ -194,7 +194,7 @@ fn serialize(p: &Chess, lines: &[ccl_core::engine::Eval]) -> Result<Value> {
     result["lines"] = json!(values);
     Ok(result)
 }
-fn terminal(p: &Chess, g: &Value, ply: usize) -> Option<Value> {
+fn repetitions(p: &Chess, g: &Value, ply: usize) -> usize {
     let f = chess::fen(p);
     let canonical = |text: &str| {
         text.split_whitespace()
@@ -203,7 +203,7 @@ fn terminal(p: &Chess, g: &Value, ply: usize) -> Option<Value> {
             .join(" ")
     };
     let key = canonical(&f);
-    let repeats = std::iter::once(g["source"]["initial"].as_str().unwrap_or(chess::INITIAL))
+    std::iter::once(g["source"]["initial"].as_str().unwrap_or(chess::INITIAL))
         .chain(
             list(&g["history"])
                 .iter()
@@ -211,7 +211,10 @@ fn terminal(p: &Chess, g: &Value, ply: usize) -> Option<Value> {
                 .filter_map(|r| r["fen"].as_str()),
         )
         .filter(|f| canonical(f) == key)
-        .count();
+        .count()
+}
+fn terminal(p: &Chess, g: &Value, ply: usize) -> Option<Value> {
+    let repeats = repetitions(p, g, ply);
     if p.is_game_over() || p.halfmoves() >= 150 || repeats >= 5 {
         Some(
             json!({"terminal":true,"winner":if p.is_checkmate(){Some((!p.turn()).is_white())}else{None},"cp":if p.is_checkmate(){None}else{Some(0)},"mate":null,"depth":0,"nodes":0,"seconds":0,"wdl":null,"lines":[],"tbhits":0,"draw_claim_available":p.halfmoves()>=100||repeats>=3}),
@@ -272,8 +275,12 @@ impl Search<'_> {
             return Err("Análise interrompida; evidências já calculadas preservadas.".into());
         }
         let mut e = serialize(p, &lines)?;
-        e["draw_claim_available"] = json!(p.halfmoves() >= 100);
+        e["draw_claim_available"] = json!(p.halfmoves() >= 100 || repetitions(p, self.g, ply) >= 3);
         e["tablebase"] = json!(endtables::probe(p, string(&self.identity, "tables")));
+        e["endgame_facts"] = json!(super::mind_endgames::tablebase(
+            p,
+            string(&self.identity, "tables")
+        ));
         let a = self.state.lock().map_err(error)?;
         a.db.execute(
             "INSERT OR REPLACE INTO mind_cache VALUES(?,?)",
@@ -291,6 +298,7 @@ fn evidence(
     b: &Value,
     ply: usize,
     stage: &str,
+    chess960: bool,
 ) -> Result<Value> {
     let m = chess::mv(p, string(record, "uci"))?;
     let white = p.turn().is_white();
@@ -302,6 +310,18 @@ fn evidence(
         p.legal_moves().len(),
     );
     let mut facts = semantic::facts(p, m, q);
+    let opening = super::mind_openings::recognize(q, chess960);
+    if let Some(ref named) = opening { facts.push(super::mind_openings::fact(named)); }
+    let sequence = std::iter::once(string(record, "uci").to_owned())
+        .chain(
+            list(&b["moves"])
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_owned),
+        )
+        .collect::<Vec<_>>();
+    facts.extend(super::mind_patterns::sequence(p, &sequence));
+    facts.extend(list(&b["endgame_facts"]).iter().cloned());
     if let Some(text) = b["tablebase"].as_str().filter(|s| s.contains("WDL exato")) {
         facts.push(json!({"concept":"tablebase","kind":"tablebase","text":text,"squares":[]}));
     }
@@ -319,6 +339,10 @@ fn evidence(
         } else if reply.is_capture() {
             facts.insert(0,json!({"concept":"engine_capture","kind":"calculated","text":format!("Na variante calculada, a resposta é {san}. A captura legal, isoladamente, não prova ganho material forçado."),"squares":[source,target]}));
         }
+    }
+    let mut badges = super::mind_special::labels(p, m, q, a, b, &classification);
+    if let Some(ref named) = opening {
+        badges.insert(0, json!({"key":"theory","label":"Teoria · referência de abertura","text":"Posição reconhecida no catálogo local. Não altera a avaliação objetiva do lance.","proof":named}));
     }
     let before = semantic::snapshot(p);
     let after = semantic::snapshot(q);
@@ -343,7 +367,7 @@ fn evidence(
         vec![]
     };
     Ok(
-        json!({"ply":ply,"fen_before":chess::fen(p),"fen_after":chess::fen(q),"uci":record["uci"],"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"mover":chess::color(p.turn()),"perspective":"white","phase":semantic::phase(p),"before":a,"after":b,"classification":classification,"facts":facts,"threats":threats,"position_before":before,"position_after":after,"consequences":{"gained":gained,"lost":lost,"allowed":allowed,"alternative":a["best_san"]},"stage":stage}),
+        json!({"ply":ply,"fen_before":chess::fen(p),"fen_after":chess::fen(q),"uci":record["uci"],"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"mover":chess::color(p.turn()),"perspective":"white","phase":semantic::phase(p),"before":a,"after":b,"classification":classification,"badges":badges,"opening":opening,"facts":facts,"threats":threats,"position_before":before,"position_after":after,"consequences":{"gained":gained,"lost":lost,"allowed":allowed,"alternative":a["best_san"]},"stage":stage}),
     )
 }
 fn summary(r: &Value, g: &Value) -> Value {
@@ -480,7 +504,7 @@ pub fn work(state: State, key: String) {
             let mut q = p.clone();
             q.play_unchecked(chess::mv(&p, string(record, "uci"))?);
             let ev = search.evaluate(&q, i + 1, &quick, flag(&job, "force"))?;
-            let e = evidence(&p, &q, record, &previous, &ev, i + 1, "quick")?;
+            let e = evidence(&p, &q, record, &previous, &ev, i + 1, "quick", flag(&g, "chess960"))?;
             review["entries"].as_array_mut().unwrap().push(e);
             review["seconds"] = json!(stamp() - start);
             review["summary"] = summary(&review, &g);
@@ -496,8 +520,9 @@ pub fn work(state: State, key: String) {
             let mut q = p.clone();
             q.play_unchecked(chess::mv(&p, string(record, "uci"))?);
             let ev = search.evaluate(&q, i + 1, s, flag(&job, "force"))?;
-            let mut e = evidence(&p, &q, record, &previous, &ev, i + 1, "refined")?;
+            let mut e = evidence(&p, &q, record, &previous, &ev, i + 1, "refined", flag(&g, "chess960"))?;
             e["previous_classification"] = review["entries"][i]["classification"].clone();
+            e["stability"] = super::mind_special::stability(&review["entries"][i], &e, &quick, s);
             review["entries"][i] = e;
             review["seconds"] = json!(stamp() - start);
             review["summary"] = summary(&review, &g);
@@ -511,7 +536,7 @@ pub fn work(state: State, key: String) {
         review["summary"] = summary(&review, &g);
         persist(&state, &key, &review, &g)?;
         // Automatic personal errors only for the recorded player's side; imported/local games have no attributed player.
-        if !flag(&g, "local") {
+        if super::mind_learning::eligible(&g) {
             let a = state.lock().map_err(error)?;
             for e in list(&review["entries"]) {
                 if e["mover"] == if flag(&g, "side") { "white" } else { "black" }
@@ -808,14 +833,48 @@ fn memory(a: &Alive, d: &Value) -> Result<Value> {
     let mut games = vec![];
     let mut patterns = json!({});
     let mut examples = vec![];
+    let mut observations = vec![];
+    if ["from", "until"]
+        .iter()
+        .any(|key| !d[*key].is_null() && !d[*key].is_number())
+        || d["from"].as_f64().is_some_and(|v| v < 0.)
+    {
+        return Err("Período inválido.".into());
+    }
+    let from = d["from"]
+        .as_f64()
+        .unwrap_or(0.)
+        .max(stamp() - days as f64 * 86400.);
+    let until = d["until"].as_f64().unwrap_or(f64::MAX);
+    if from < 0. || until < from {
+        return Err("Período inválido.".into());
+    }
+    let mut candidates = vec![];
     for r in reviews {
         let gid = string(&r, "game");
         if !seen.insert(gid.to_owned()) {
             continue;
         };
         let Ok(g) = a.get_game(gid) else { continue };
+        if let Some(played) = super::mind_learning::played_stamp(&g) {
+            if played < from || played > until {
+                continue;
+            }
+        } else if days < 36500 || !d["from"].is_null() || !d["until"].is_null() {
+            continue;
+        }
+        candidates.push((g, r));
+    }
+    candidates.sort_by(|(a, _), (b, _)| {
+        super::mind_learning::played_stamp(b)
+            .unwrap_or(0.)
+            .total_cmp(&super::mind_learning::played_stamp(a).unwrap_or(0.))
+    });
+    for (g, r) in candidates.into_iter().take(n as usize) {
+        let gid = string(&g, "id");
+        observations.push(super::mind_learning::observe(&g, &r));
         games.push(json!({"id":gid,"stamp":g["stamp"],"result":g["result"],"reviewed":list(&r["entries"]).len(),"total":list(&g["history"]).len(),"accuracy":r["summary"]["accuracy"]}));
-        if !flag(&g, "local") {
+        if super::mind_learning::eligible(&g) {
             for e in list(&r["entries"]) {
                 if e["mover"] != if flag(&g, "side") { "white" } else { "black" }
                     || !["inaccuracy", "mistake", "blunder"]
@@ -865,7 +924,7 @@ fn memory(a: &Alive, d: &Value) -> Result<Value> {
         a.db.query_row("SELECT count(*) FROM mind_attempts", [], |r| r.get(0))
             .map_err(error)?;
     Ok(
-        json!({"sample":games.len(),"games":games,"patterns":patterns,"examples":examples,"exercises":exercises,"notes":notes,"visits":visits,"attempts":attempts,"plans":rows(a,"SELECT body FROM mind_plans ORDER BY stamp DESC",[])?}),
+        json!({"concepts":semantic::concepts(),"sample":games.len(),"games":games,"patterns":patterns,"examples":examples,"exercises":exercises,"notes":notes,"visits":visits,"attempts":attempts,"plans":rows(a,"SELECT body FROM mind_plans ORDER BY stamp DESC",[])?,"longitudinal":super::mind_learning::longitudinal(&observations)}),
     )
 }
 fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Result<String> {
@@ -887,7 +946,7 @@ fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Resu
     };
     let mut job = json!({"kind":kind,"game":g["id"],"status":"queued","priority":0,"submitted":stamp(),"token":token,"settings":s,"force":flag(d,"force"),"error":"","done":0});
     if kind == "mind-review" {
-        job["result"] = json!({"id":id(),"game":g["id"],"version":VERSION,"profile":d["profile"].as_str().unwrap_or("balanced"),"settings":s,"entries":[],"complete":false,"stage":"queued","engine":null,"seconds":0,"started":stamp()});
+        job["result"] = json!({"id":id(),"game":g["id"],"version":VERSION,"rules":RULES,"profile":d["profile"].as_str().unwrap_or("balanced"),"settings":s,"entries":[],"complete":false,"stage":"queued","engine":null,"seconds":0,"started":stamp()});
     } else {
         let ply = integer(d, "ply", 0);
         if ply < 1 || ply as usize > list(&g["history"]).len() {
@@ -909,10 +968,19 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
     let cmd = string(d, "cmd");
     match cmd {
         "catalogue" => {
-            return Ok(json!({"version":VERSION,"coaches":catalogue(a)?,"profiles":profiles()}))
+            return Ok(
+                json!({"version":VERSION,"coaches":catalogue(a)?,"profiles":profiles(),"concepts":semantic::concepts(),"usage":rows(a,"SELECT json_object('coach',coach,'sessions',count(*),'last_used',max(stamp)) FROM mind_visits GROUP BY coach",[])?}),
+            )
         }
         "import" => return import(a, string(d, "pgn")),
         "memory" => return memory(a, d),
+        "curriculum" => {
+            let m = memory(a, d)?;
+            return super::mind_curriculum::create(a, d, &m);
+        }
+        "planActivity" => return super::mind_curriculum::activity(a, d),
+        "completeActivity" => return super::mind_curriculum::complete(a, d),
+        "getPlan" => return super::mind_curriculum::load(a, string(d, "plan")),
         "clearMemory" => {
             a.db.execute_batch("BEGIN IMMEDIATE;DELETE FROM mind_visits;DELETE FROM mind_attempts;DELETE FROM mind_exercises;DELETE FROM mind_plans;COMMIT;").map_err(error)?;
             a.put("mind_memory_since", &json!(stamp()))?;
@@ -943,27 +1011,41 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
                 return Err("Limite de 20 treinadores personalizados.".into());
             };
             let base = coach(a, c["base"].as_str().unwrap_or("helena"))?;
+            let methods = [
+                "viktor", "elena", "arthur", "akira", "leonard", "nexus", "marcus", "sofia",
+                "adrian", "helena", "darius", "elias",
+            ];
+            let preferred_method = c["method"]
+                .as_str()
+                .or(base["method"].as_str())
+                .or(base["base"].as_str())
+                .unwrap_or(string(&base, "id"));
+            let method = if methods.contains(&preferred_method) {
+                preferred_method
+            } else {
+                "helena"
+            };
+            let communication = c["communication"].as_str().unwrap_or("balanced");
+            if !["balanced", "gentle", "direct", "technical"].contains(&communication) {
+                return Err("Estilo de comunicação desconhecido.".into());
+            }
+            let details = c["details"].as_str().unwrap_or("intermediate");
+            if !["beginner", "intermediate", "advanced", "master"].contains(&details) {
+                return Err("Nível de explicação desconhecido.".into());
+            }
+            let supported = semantic::concepts();
+            if list(&c["focus"]).len() > 8
+                || list(&c["focus"])
+                    .iter()
+                    .any(|v| !list(&supported).iter().any(|s| s[0] == *v))
+            {
+                return Err("Selecione até oito especialidades reconhecidas.".into());
+            }
             let focus = list(&c["focus"])
                 .iter()
                 .filter(|v| {
-                    v.as_str().is_some_and(|s| {
-                        [
-                            "center",
-                            "development",
-                            "check",
-                            "mate",
-                            "mate_threat",
-                            "legal_capture",
-                            "pin",
-                            "double_attack",
-                            "passed_pawn",
-                            "promotion",
-                            "capture",
-                            "open_file",
-                            "discovered_attack",
-                        ]
-                        .contains(&s)
-                    })
+                    v.as_str()
+                        .is_some_and(|s| list(&supported).iter().any(|row| row[0] == s))
                 })
                 .take(8)
                 .cloned()
@@ -981,7 +1063,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             {
                 return Err("Use uma imagem PNG/JPEG/WebP de até 220 KB.".into());
             };
-            c = json!({"id":key,"name":name,"specialty":limit_text(&c["specialty"],80),"intro":limit_text(&c["intro"],250),"question":limit_text(&c["question"],200),"focus":if focus.is_empty(){base["focus"].clone()}else{json!(focus)},"avatar":avatar,"base":base["id"],"rigor":integer(&c,"rigor",2).clamp(1,5),"details":c["details"].as_str().unwrap_or("intermediate"),"voice":limit_text(&c["voice"],200),"rate":c["rate"].as_f64().unwrap_or(1.).clamp(0.6,1.5)});
+            c = json!({"id":key,"name":name,"specialty":limit_text(&c["specialty"],80),"intro":limit_text(&c["intro"],250),"question":limit_text(&c["question"],200),"focus":if focus.is_empty(){base["focus"].clone()}else{json!(focus)},"avatar":avatar,"base":base["id"],"method":method,"rigor":integer(&c,"rigor",2).clamp(1,5),"details":details,"communication":communication,"question_frequency":integer(&c,"question_frequency",60).clamp(0,100),"demonstrations":flag(&c,"demonstrations"),"variants":c["variants"].as_bool().unwrap_or(true),"personality":limit_text(&c["personality"],200),"voice":limit_text(&c["voice"],200),"rate":c["rate"].as_f64().unwrap_or(1.).clamp(0.6,1.5)});
             a.db.execute(
                 "INSERT OR REPLACE INTO mind_custom_coaches VALUES(?,?)",
                 params![key, c.to_string()],
@@ -1014,13 +1096,10 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
                 .first()
                 .map(|(k, _)| k.as_str())
                 .unwrap_or("observation");
-            let examples = list(&m["examples"])
-                .iter()
-                .filter(|e| e["concept"] == target)
-                .take((duration / 5).max(1) as usize)
-                .cloned()
-                .collect::<Vec<_>>();
-            let plan = json!({"id":id(),"stamp":stamp(),"minutes":duration,"sample":m["sample"],"concept":target,"positions":examples,"steps":["Verifique xeques, capturas e ameaças sem revelar a solução.","Resolva as posições pessoais indicadas e registre a assistência utilizada.","Compare sua decisão com a busca e descreva o que mudou."],"limited_sample":integer(&m,"sample",0)<5});
+            let examples = super::mind_curriculum::sources(a, &m, target)?
+                .into_iter().take((duration / 5).max(1) as usize).collect::<Vec<_>>();
+            let fallback = if examples.is_empty() { super::mind_curriculum::schedule("short",stamp(),1,duration,&[],target)[0]["activities"].clone() } else { json!([]) };
+            let plan = json!({"id":id(),"stamp":stamp(),"minutes":duration,"sample":m["sample"],"attributed_sample":m["longitudinal"]["attributed_games"],"concept":target,"positions":examples,"activities":fallback,"steps":["Verifique xeques, capturas e ameaças sem revelar a solução.","Pratique as posições indicadas ou as aulas da Academia. Revisões importadas e lances adversários são exemplos de estudo, não erros pessoais.","Compare sua decisão com a busca e descreva o que mudou."],"limited_sample":integer(&m["longitudinal"],"attributed_games",0)<5});
             a.db.execute(
                 "INSERT INTO mind_plans VALUES(?,?,?)",
                 params![string(&plan, "id"), stamp(), plan.to_string()],
@@ -1050,7 +1129,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             let s = settings(d)?;
             if !flag(d, "force") {
                 if let Some(r) = get_review(a, game)? {
-                    if flag(&r, "complete") && r["settings"] == s {
+                    if flag(&r, "complete") && r["settings"] == s && r["version"]==VERSION && r["rules"]==RULES {
                         a.jobs.remove(&key);
                         a.review_cancel.remove(&key);
                         return Ok(json!({"token":null}));
@@ -1061,17 +1140,32 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             Ok(json!({"token":token}))
         }
         "get" => {
-            let c = coach(a, d["coach"].as_str().unwrap_or("helena"))?;
+            let auto = d["coach"] == "auto";
+            let available = catalogue(a)?;
+            let c = coach(
+                a,
+                if auto {
+                    "helena"
+                } else {
+                    d["coach"].as_str().unwrap_or("helena")
+                },
+            )?;
             a.db.execute(
                 "INSERT OR REPLACE INTO mind_visits VALUES(?,?,?)",
-                params![game, string(&c, "id"), stamp()],
+                params![game, if auto { "auto" } else { string(&c, "id") }, stamp()],
             )
             .map_err(error)?;
             let mut r = current_review(a, game)?.unwrap_or(Value::Null);
             if let Some(es) = r["entries"].as_array_mut() {
                 for e in es {
+                    let tutor = if auto {
+                        coaches::automatic(e, &available)
+                    } else {
+                        c.clone()
+                    };
                     e["explanation"] =
-                        coaches::explain(e, &c, d["level"].as_str().unwrap_or("intermediate"))
+                        coaches::explain(e, &tutor, d["level"].as_str().unwrap_or("intermediate"));
+                    e["explanation"]["automatic"] = json!(auto);
                 }
             };
             let j = a.jobs.get(&key);
@@ -1151,6 +1245,23 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             .map_err(error)?;
             Ok(json!({"ok":true}))
         }
+        "coachChallenge" => {
+            let e = entry(a, &g, ply as usize)?;
+            let mut c = if d["coach"] == "auto" {
+                coaches::automatic(&e, &catalogue(a)?)
+            } else {
+                coach(a, d["coach"].as_str().unwrap_or("helena"))?
+            };
+            c["question_frequency"] = json!(100);
+            let teaching = coaches::explain(&e, &c, "beginner");
+            let question = &teaching["exercise"];
+            if question.is_null() {
+                return Err(
+                    "Nenhuma pergunta verificável foi identificada para essa posição.".into(),
+                );
+            }
+            a.question("mind_coach",json!({"game":game,"ply":ply,"fen":e["fen_after"],"origin":"mind","coach":c["id"],"prompt":question["text"],"answer_kind":question["kind"],"options":question["options"],"plan":d["plan"],"step":d["step"],"review_context":true}),question["answer"].clone(),"Resposta conferida com a posição e as evidências. Essa verificação em contexto de revisão não comprova domínio independente e não altera rating.".into())
+        }
         "exercise" => {
             let e = entry(a, &g, ply as usize)?;
             a.db.execute(
@@ -1186,7 +1297,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
                 .collect::<Vec<_>>();
             targets.sort();
             targets.dedup();
-            a.question("investigate",json!({"fen":e["fen_after"],"game":game,"ply":ply,"origin":"mind"}),json!(targets),"Posição real da revisão. O critério é geométrico: estar atacado e sem defesa geométrica não prova perda forçada. A resposta não altera rating.".into())
+            a.question("investigate",json!({"fen":e["fen_after"],"game":game,"ply":ply,"origin":"mind","plan":d["plan"],"step":d["step"]}),json!(targets),"Posição real da revisão. O critério é geométrico: estar atacado e sem defesa geométrica não prova perda forçada. A resposta não altera rating.".into())
         }
         "socratic" => {
             let e = entry(a, &g, ply as usize)?;

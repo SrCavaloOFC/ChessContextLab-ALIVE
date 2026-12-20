@@ -10,6 +10,14 @@ mod mind_classification;
 mod mind_coaches;
 mod mind_local_ai;
 mod mind_semantic;
+mod mind_patterns;
+mod mind_strategy;
+mod mind_pedagogy;
+mod mind_learning;
+mod mind_endgames;
+mod mind_curriculum;
+mod mind_openings;
+mod mind_special;
 #[cfg(test)]
 mod mind_tests;
 mod review;

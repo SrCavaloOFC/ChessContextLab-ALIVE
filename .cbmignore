@@ -1,0 +1,11 @@
+target/
+node_modules/
+.tools/
+dist/
+vendor/
+.git/
+.ecc/
+reports/
+src-alive/resources/engine/stockfish/
+src-alive/resources/collections/
+src-alive/gen/

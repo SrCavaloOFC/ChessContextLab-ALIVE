@@ -22,42 +22,42 @@
     "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
   ],
   "measurements": {
-    "d2a4758fa7ca41e18c22ad4d98c8a691": {
-      "firstEvidenceMs": 230.40970000000016,
-      "totalMs": 345.84320000000025,
+    "e500547a8df749e2b86694f581af4446": {
+      "firstEvidenceMs": 48.473699999998644,
+      "totalMs": 48.47439999999915,
       "entries": 4
     },
-    "f1231ae6c7b14b8da5239506b04ddfd2": {
-      "firstEvidenceMs": 236.07690000000002,
-      "totalMs": 236.08079999999973,
+    "d4728d720dea45758e4cc449b69a40b8": {
+      "firstEvidenceMs": 1027.4251999999997,
+      "totalMs": 1027.4309999999996,
       "entries": 1
     },
-    "debf852cb72d4618a788205a70393bc5": {
-      "firstEvidenceMs": 237.27520000000004,
-      "totalMs": 465.6285000000007,
+    "2d7aa4187b9d4b04b9786c4b6d02a362": {
+      "firstEvidenceMs": 1088.5158000000001,
+      "totalMs": 1437.0326000000005,
       "entries": 5
     },
-    "de96913337074fc7aa777db106e5a181": {
-      "firstEvidenceMs": 227.83340000000044,
-      "totalMs": 287.4975000000004,
+    "5fe3edcec7b048af9657d24777fe9416": {
+      "firstEvidenceMs": 1032.7844000000005,
+      "totalMs": 1032.7852999999996,
       "entries": 1
     },
-    "dc01f7f76e654258aea9b8cf222421f1": {
-      "firstEvidenceMs": 244.92559999999958,
-      "totalMs": 436.52729999999974,
+    "91ea7b1673d4486c8f7f9fe8c5e19677": {
+      "firstEvidenceMs": 1025.223,
+      "totalMs": 1096.4778999999999,
       "entries": 5
     },
-    "74a3b5d190b146a6931250f05ffaa5e7": {
-      "firstEvidenceMs": 291.4965999999995,
-      "totalMs": 291.4975999999997,
+    "28576ae19f0747d58f3f75a5c6a96a78": {
+      "firstEvidenceMs": 1047.5386000000017,
+      "totalMs": 1047.5395000000008,
       "entries": 1
     },
-    "7e3a58f57c864cf1bfc2f30a53d025f5": {
-      "firstEvidenceMs": 286.7599,
-      "totalMs": 339.70589999999993,
+    "12925d9ec2bc4264a5528cbb2e766942": {
+      "firstEvidenceMs": 1841.4714999999997,
+      "totalMs": 1906.8014999999996,
       "entries": 1
     },
-    "uiNavigationMeanMs": 1.0919999998807908
+    "uiNavigationMeanMs": 1.1880000001192093
   },
   "review": {
     "complete": true,
@@ -71,6 +71,7 @@
           "cp": -70,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": -70,
@@ -103,7 +104,7 @@
                 "Nf3",
                 "Ba7"
               ],
-              "seconds": 0.031,
+              "seconds": 0.033,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -142,7 +143,7 @@
                 "Qxd4",
                 "Nc6"
               ],
-              "seconds": 0.031,
+              "seconds": 0.033,
               "tbhits": 0,
               "wdl": [
                 4,
@@ -179,7 +180,7 @@
             "Nf3",
             "Ba7"
           ],
-          "seconds": 0.031,
+          "seconds": 0.033,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -189,6 +190,22 @@
             258
           ]
         },
+        "badges": [
+          {
+            "key": "theory",
+            "label": "Teoria · referência de abertura",
+            "proof": {
+              "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+              "eco": "A00",
+              "license": "CC0-1.0",
+              "name": "Barnes Opening",
+              "position": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq -",
+              "quality_verdict": false,
+              "source": "lichess-org/chess-openings"
+            },
+            "text": "Posição reconhecida no catálogo local. Não altera a avaliação objetiva do lance."
+          }
+        ],
         "before": {
           "best": "e2e4",
           "best_san": "e4",
@@ -196,6 +213,7 @@
           "cp": 38,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": 38,
@@ -234,7 +252,7 @@
                 "Qxd8+",
                 "Kxd8"
               ],
-              "seconds": 0.024,
+              "seconds": 0.025,
               "tbhits": 0,
               "wdl": [
                 98,
@@ -267,7 +285,7 @@
                 "Nf3",
                 "dxc4"
               ],
-              "seconds": 0.024,
+              "seconds": 0.025,
               "tbhits": 0,
               "wdl": [
                 86,
@@ -310,7 +328,7 @@
             "Qxd8+",
             "Kxd8"
           ],
-          "seconds": 0.024,
+          "seconds": 0.025,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -341,15 +359,79 @@
           ]
         },
         "explanation": {
+          "automatic": false,
           "coach": "helena",
+          "demonstrate": false,
           "evidence_ids": [
-            0
+            0,
+            1
           ],
-          "expression": "attention",
+          "exercise": {
+            "answer": [],
+            "coach": "helena",
+            "kind": "squares",
+            "limits": "Não comprova perda forçada.",
+            "source": "board_attack_map",
+            "text": "Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma."
+          },
+          "expression": "concerned",
           "intro": "Observe as linhas e as peças expostas.",
+          "level": "intermediate",
           "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
-          "question": "Quais casas passaram a ser atacadas?",
-          "text": "A peça em f3 controla geometricamente e4. Quais casas passaram a ser atacadas?"
+          "method": "helena",
+          "question": "Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+          "question_first": false,
+          "rigor": 2,
+          "sections": [
+            {
+              "text": "A peça em f3 controla geometricamente e4. A posição coincide com A00 — Barnes Opening no catálogo local de aberturas. A coincidência, inclusive por transposição, não garante a qualidade do lance nem que toda continuação seja teórica.",
+              "title": "Observe as casas destacadas"
+            },
+            {
+              "text": "Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade.",
+              "title": "Antes de decidir"
+            }
+          ],
+          "text": "Observe as casas destacadas: A peça em f3 controla geometricamente e4. A posição coincide com A00 — Barnes Opening no catálogo local de aberturas. A coincidência, inclusive por transposição, não garante a qualidade do lance nem que toda continuação seja teórica. Antes de decidir: Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade. Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+          "variant": {
+            "cp": -70,
+            "depth": 10,
+            "mate": null,
+            "moves": [
+              "e7e5",
+              "b1c3",
+              "b8c6",
+              "e2e4",
+              "f8c5",
+              "d2d3",
+              "a7a6",
+              "f3f4",
+              "d7d6",
+              "g1f3",
+              "c5a7"
+            ],
+            "nodes": 22942,
+            "san": [
+              "e5",
+              "Nc3",
+              "Nc6",
+              "e4",
+              "Bc5",
+              "d3",
+              "a6",
+              "f4",
+              "d6",
+              "Nf3",
+              "Ba7"
+            ],
+            "seconds": 0.033,
+            "tbhits": 0,
+            "wdl": [
+              2,
+              740,
+              258
+            ]
+          }
         },
         "facts": [
           {
@@ -360,11 +442,35 @@
               "e4"
             ],
             "text": "A peça em f3 controla geometricamente e4."
+          },
+          {
+            "concept": "opening_theory",
+            "kind": "reference",
+            "proof": {
+              "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+              "eco": "A00",
+              "license": "CC0-1.0",
+              "name": "Barnes Opening",
+              "position": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq -",
+              "quality_verdict": false,
+              "source": "lichess-org/chess-openings"
+            },
+            "squares": [],
+            "text": "A posição coincide com A00 — Barnes Opening no catálogo local de aberturas. A coincidência, inclusive por transposição, não garante a qualidade do lance nem que toda continuação seja teórica."
           }
         ],
         "fen_after": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1",
         "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
         "mover": "white",
+        "opening": {
+          "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+          "eco": "A00",
+          "license": "CC0-1.0",
+          "name": "Barnes Opening",
+          "position": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq -",
+          "quality_verdict": false,
+          "source": "lichess-org/chess-openings"
+        },
         "perspective": "white",
         "phase": "Abertura",
         "ply": 1,
@@ -777,6 +883,15 @@
           "tags": []
         },
         "san": "f3",
+        "stability": {
+          "expected_drift": 0,
+          "independent_repetition": false,
+          "kind": "same_or_incomparable_budget",
+          "note": "Comparação de duas passagens do mesmo motor, sem inferência estatística. Orçamentos iguais não comprovam estabilidade adicional.",
+          "same_best": true,
+          "same_class": true,
+          "stable_observation": false
+        },
         "stage": "refined",
         "threats": [],
         "uci": "f2f3"
@@ -789,6 +904,7 @@
           "cp": -63,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": -63,
@@ -811,7 +927,7 @@
                 "d3",
                 "Nge7"
               ],
-              "seconds": 0.027,
+              "seconds": 0.029,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -846,7 +962,7 @@
                 "Bd6",
                 "Nge2"
               ],
-              "seconds": 0.027,
+              "seconds": 0.029,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -873,7 +989,7 @@
             "d3",
             "Nge7"
           ],
-          "seconds": 0.027,
+          "seconds": 0.029,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -883,6 +999,7 @@
             211
           ]
         },
+        "badges": [],
         "before": {
           "best": "e7e5",
           "best_san": "e5",
@@ -890,6 +1007,7 @@
           "cp": -70,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": -70,
@@ -922,7 +1040,7 @@
                 "Nf3",
                 "Ba7"
               ],
-              "seconds": 0.031,
+              "seconds": 0.033,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -961,7 +1079,7 @@
                 "Qxd4",
                 "Nc6"
               ],
-              "seconds": 0.031,
+              "seconds": 0.033,
               "tbhits": 0,
               "wdl": [
                 4,
@@ -998,7 +1116,7 @@
             "Nf3",
             "Ba7"
           ],
-          "seconds": 0.031,
+          "seconds": 0.033,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1027,15 +1145,62 @@
           "lost": []
         },
         "explanation": {
+          "automatic": false,
           "coach": "helena",
+          "demonstrate": false,
           "evidence_ids": [
-            0
+            0,
+            1
           ],
+          "exercise": null,
           "expression": "focused",
           "intro": "Observe as linhas e as peças expostas.",
+          "level": "intermediate",
           "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
-          "question": "Quais casas passaram a ser atacadas?",
-          "text": "A peça em e5 controla geometricamente d4. Quais casas passaram a ser atacadas?"
+          "method": "helena",
+          "question": "",
+          "question_first": false,
+          "rigor": 2,
+          "sections": [
+            {
+              "text": "A peça em e5 controla geometricamente d4. As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição.",
+              "title": "Observe as casas destacadas"
+            },
+            {
+              "text": "Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade.",
+              "title": "Antes de decidir"
+            }
+          ],
+          "text": "Observe as casas destacadas: A peça em e5 controla geometricamente d4. As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição. Antes de decidir: Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade.",
+          "variant": {
+            "cp": -63,
+            "depth": 10,
+            "mate": null,
+            "moves": [
+              "e2e4",
+              "b8c6",
+              "f1c4",
+              "f8c5",
+              "d2d3",
+              "g8e7"
+            ],
+            "nodes": 20766,
+            "san": [
+              "e4",
+              "Nc6",
+              "Bc4",
+              "Bc5",
+              "d3",
+              "Nge7"
+            ],
+            "seconds": 0.029,
+            "tbhits": 0,
+            "wdl": [
+              3,
+              786,
+              211
+            ]
+          }
         },
         "facts": [
           {
@@ -1046,11 +1211,29 @@
               "d4"
             ],
             "text": "A peça em e5 controla geometricamente d4."
+          },
+          {
+            "certainty": "conditional",
+            "concept": "space",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+              "type": "board_premises"
+            },
+            "squares": [
+              "a3",
+              "b4",
+              "d4",
+              "f4",
+              "h4"
+            ],
+            "text": "As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição."
           }
         ],
         "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
         "fen_before": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1",
         "mover": "black",
+        "opening": null,
         "perspective": "white",
         "phase": "Abertura",
         "ply": 2,
@@ -1463,6 +1646,15 @@
           "tags": []
         },
         "san": "e5",
+        "stability": {
+          "expected_drift": 0,
+          "independent_repetition": false,
+          "kind": "same_or_incomparable_budget",
+          "note": "Comparação de duas passagens do mesmo motor, sem inferência estatística. Orçamentos iguais não comprovam estabilidade adicional.",
+          "same_best": true,
+          "same_class": true,
+          "stable_observation": false
+        },
         "stage": "refined",
         "threats": [],
         "uci": "e7e5"
@@ -1475,6 +1667,7 @@
           "cp": null,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": null,
@@ -1535,6 +1728,7 @@
             1000
           ]
         },
+        "badges": [],
         "before": {
           "best": "e2e4",
           "best_san": "e4",
@@ -1542,6 +1736,7 @@
           "cp": -63,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": -63,
@@ -1564,7 +1759,7 @@
                 "d3",
                 "Nge7"
               ],
-              "seconds": 0.027,
+              "seconds": 0.029,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1599,7 +1794,7 @@
                 "Bd6",
                 "Nge2"
               ],
-              "seconds": 0.027,
+              "seconds": 0.029,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -1626,7 +1821,7 @@
             "d3",
             "Nge7"
           ],
-          "seconds": 0.027,
+          "seconds": 0.029,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1659,16 +1854,59 @@
           ]
         },
         "explanation": {
+          "automatic": false,
           "coach": "helena",
+          "demonstrate": false,
           "evidence_ids": [
             0,
             1
           ],
-          "expression": "attention",
+          "exercise": {
+            "answer": [],
+            "coach": "helena",
+            "kind": "squares",
+            "limits": "Não comprova perda forçada.",
+            "source": "board_attack_map",
+            "text": "Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma."
+          },
+          "expression": "concerned",
           "intro": "Observe as linhas e as peças expostas.",
+          "level": "intermediate",
           "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
-          "question": "Quais casas passaram a ser atacadas?",
-          "text": "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque. O peão se desloca de g2 para g4. Nenhum motivo adicional foi confirmado pelos detectores nesta posição. Quais casas passaram a ser atacadas?"
+          "method": "helena",
+          "question": "Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+          "question_first": false,
+          "rigor": 2,
+          "sections": [
+            {
+              "text": "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque. A mobilidade geométrica da peça muda de 1 para 2 casas não ocupadas por peças próprias. Cravadas e segurança do rei ainda podem restringir jogadas legais.",
+              "title": "Observe as casas destacadas"
+            },
+            {
+              "text": "Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade.",
+              "title": "Antes de decidir"
+            }
+          ],
+          "text": "Observe as casas destacadas: A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque. A mobilidade geométrica da peça muda de 1 para 2 casas não ocupadas por peças próprias. Cravadas e segurança do rei ainda podem restringir jogadas legais. Antes de decidir: Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade. Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+          "variant": {
+            "cp": null,
+            "depth": 10,
+            "mate": -1,
+            "moves": [
+              "d8h4"
+            ],
+            "nodes": 1254,
+            "san": [
+              "Qh4#"
+            ],
+            "seconds": 0.001,
+            "tbhits": 0,
+            "wdl": [
+              0,
+              0,
+              1000
+            ]
+          }
         },
         "facts": [
           {
@@ -1681,18 +1919,24 @@
             "text": "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque."
           },
           {
-            "concept": "relocation",
-            "kind": "fact",
+            "certainty": "conditional",
+            "concept": "mobility",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+              "type": "board_premises"
+            },
             "squares": [
               "g2",
               "g4"
             ],
-            "text": "O peão se desloca de g2 para g4. Nenhum motivo adicional foi confirmado pelos detectores nesta posição."
+            "text": "A mobilidade geométrica da peça muda de 1 para 2 casas não ocupadas por peças próprias. Cravadas e segurança do rei ainda podem restringir jogadas legais."
           }
         ],
         "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
         "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
         "mover": "white",
+        "opening": null,
         "perspective": "white",
         "phase": "Abertura",
         "ply": 3,
@@ -2118,6 +2362,15 @@
           ]
         },
         "san": "g4",
+        "stability": {
+          "expected_drift": 0,
+          "independent_repetition": false,
+          "kind": "same_or_incomparable_budget",
+          "note": "Comparação de duas passagens do mesmo motor, sem inferência estatística. Orçamentos iguais não comprovam estabilidade adicional.",
+          "same_best": true,
+          "same_class": true,
+          "stable_observation": false
+        },
         "stage": "refined",
         "threats": [
           {
@@ -2143,6 +2396,22 @@
           "wdl": null,
           "winner": false
         },
+        "badges": [
+          {
+            "key": "theory",
+            "label": "Teoria · referência de abertura",
+            "proof": {
+              "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+              "eco": "A00",
+              "license": "CC0-1.0",
+              "name": "Barnes Opening: Fool's Mate",
+              "position": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -",
+              "quality_verdict": false,
+              "source": "lichess-org/chess-openings"
+            },
+            "text": "Posição reconhecida no catálogo local. Não altera a avaliação objetiva do lance."
+          }
+        ],
         "before": {
           "best": "d8h4",
           "best_san": "Qh4#",
@@ -2150,6 +2419,7 @@
           "cp": null,
           "depth": 10,
           "draw_claim_available": false,
+          "endgame_facts": [],
           "lines": [
             {
               "cp": null,
@@ -2227,17 +2497,42 @@
           "lost": []
         },
         "explanation": {
+          "automatic": false,
           "coach": "helena",
+          "demonstrate": false,
           "evidence_ids": [
             0,
             1,
             2
           ],
+          "exercise": {
+            "answer": [],
+            "coach": "helena",
+            "kind": "squares",
+            "limits": "Não comprova perda forçada.",
+            "source": "board_attack_map",
+            "text": "Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma."
+          },
           "expression": "focused",
           "intro": "Observe as linhas e as peças expostas.",
+          "level": "intermediate",
           "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
-          "question": "Quais casas passaram a ser atacadas?",
-          "text": "O lance dá xeque-mate: não existe resposta legal ao xeque. A peça em h4 alcança 13 casas geometricamente, contra 8 antes. Isso sugere maior atividade, sem provar vantagem. A mudança de ocupação abre a linha do dama em h4 até e1. A legalidade das capturas depende da vez e da segurança do rei. Quais casas passaram a ser atacadas?"
+          "method": "helena",
+          "question": "Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+          "question_first": false,
+          "rigor": 2,
+          "sections": [
+            {
+              "text": "O lance dá xeque-mate: não existe resposta legal ao xeque. A peça em h4 alcança 13 casas geometricamente, contra 8 antes. Isso sugere maior atividade, sem provar vantagem. A mudança de ocupação abre a linha do dama em h4 até e1. A legalidade das capturas depende da vez e da segurança do rei.",
+              "title": "Observe as casas destacadas"
+            },
+            {
+              "text": "Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade.",
+              "title": "Antes de decidir"
+            }
+          ],
+          "text": "Observe as casas destacadas: O lance dá xeque-mate: não existe resposta legal ao xeque. A peça em h4 alcança 13 casas geometricamente, contra 8 antes. Isso sugere maior atividade, sem provar vantagem. A mudança de ocupação abre a linha do dama em h4 até e1. A legalidade das capturas depende da vez e da segurança do rei. Antes de decidir: Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade. Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+          "variant": null
         },
         "facts": [
           {
@@ -2264,11 +2559,129 @@
               "e1"
             ],
             "text": "A mudança de ocupação abre a linha do dama em h4 até e1. A legalidade das capturas depende da vez e da segurança do rei."
+          },
+          {
+            "certainty": "conditional",
+            "concept": "xray",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+              "squares": [
+                "h4",
+                "h2",
+                "h1"
+              ],
+              "type": "board_premises"
+            },
+            "squares": [
+              "h4",
+              "h2",
+              "h1"
+            ],
+            "text": "O dama em h4 tem uma linha de raios X até h1, atualmente bloqueada pela peça em h2. A peça de trás ainda não é uma captura disponível nessa linha."
+          },
+          {
+            "certainty": "conditional",
+            "concept": "relative_pin",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+              "squares": [
+                "h4",
+                "h2",
+                "h1"
+              ],
+              "type": "board_premises"
+            },
+            "squares": [
+              "h4",
+              "h2",
+              "h1"
+            ],
+            "text": "O peão em h2 está entre o dama em h4 e a peça de maior valor em h1. É uma cravada relativa: a peça pode mover legalmente, mas pode expor a de trás."
+          },
+          {
+            "certainty": "conditional",
+            "concept": "king_safety",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+              "squares": [
+                "e1",
+                "f2"
+              ],
+              "type": "board_premises"
+            },
+            "squares": [
+              "e1",
+              "f2"
+            ],
+            "text": "Na vizinhança do rei em e1, 1 casas passam a estar atacadas geometricamente, contra 0 antes. A mudança descreve pressão, não uma conclusão de mate."
+          },
+          {
+            "certainty": "conditional",
+            "concept": "mobility",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+              "type": "board_premises"
+            },
+            "squares": [
+              "d8",
+              "h4"
+            ],
+            "text": "A mobilidade geométrica da peça muda de 4 para 12 casas não ocupadas por peças próprias. Cravadas e segurança do rei ainda podem restringir jogadas legais."
+          },
+          {
+            "certainty": "conditional",
+            "concept": "space",
+            "kind": "geometric",
+            "proof": {
+              "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+              "type": "board_premises"
+            },
+            "squares": [
+              "e1",
+              "f2",
+              "h2",
+              "a3",
+              "g3",
+              "h3",
+              "b4",
+              "d4",
+              "f4",
+              "g4"
+            ],
+            "text": "As peças dessa cor atacam geometricamente 10 casas na metade adversária do tabuleiro, contra 5 antes. Esse indicador de espaço não substitui a avaliação da posição."
+          },
+          {
+            "concept": "opening_theory",
+            "kind": "reference",
+            "proof": {
+              "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+              "eco": "A00",
+              "license": "CC0-1.0",
+              "name": "Barnes Opening: Fool's Mate",
+              "position": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -",
+              "quality_verdict": false,
+              "source": "lichess-org/chess-openings"
+            },
+            "squares": [],
+            "text": "A posição coincide com A00 — Barnes Opening: Fool's Mate no catálogo local de aberturas. A coincidência, inclusive por transposição, não garante a qualidade do lance nem que toda continuação seja teórica."
           }
         ],
         "fen_after": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
         "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
         "mover": "black",
+        "opening": {
+          "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+          "eco": "A00",
+          "license": "CC0-1.0",
+          "name": "Barnes Opening: Fool's Mate",
+          "position": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -",
+          "quality_verdict": false,
+          "source": "lichess-org/chess-openings"
+        },
         "perspective": "white",
         "phase": "Abertura",
         "ply": 4,
@@ -2709,15 +3122,25 @@
           "tags": []
         },
         "san": "Qh4#",
+        "stability": {
+          "expected_drift": 0,
+          "independent_repetition": false,
+          "kind": "same_or_incomparable_budget",
+          "note": "Comparação de duas passagens do mesmo motor, sem inferência estatística. Orçamentos iguais não comprovam estabilidade adicional.",
+          "same_best": true,
+          "same_class": true,
+          "stable_observation": false
+        },
         "stage": "refined",
         "threats": [],
         "uci": "d8h4"
       }
     ],
-    "game": "d2a4758fa7ca41e18c22ad4d98c8a691",
-    "id": "6503bb30c2b74a53b0763836480d5b97",
+    "game": "e500547a8df749e2b86694f581af4446",
+    "id": "8e05009b7f754d4b96c1acd2ac550580",
     "profile": "eco",
-    "seconds": 0.4855327606201172,
+    "rules": "mind-evidence-4",
+    "seconds": 1.1623399257659912,
     "settings": {
       "depth": 10,
       "hash": 32,
@@ -2726,7 +3149,7 @@
       "threads": 1
     },
     "stage": "complete",
-    "started": 1797772975.6609237,
+    "started": 1797788386.1254716,
     "summary": {
       "accuracy": {
         "black": 94.3,
@@ -2759,11 +3182,9 @@
       "result": "0-1",
       "total": 4
     },
-    "version": "5.1.0"
+    "version": "5.1.1"
   },
-  "profile": "Temporary isolated test profile",
-  "exe": "Windows x64 MIND executable",
-  "timestamp": "2026-12-20T13:23:14.843Z",
+  "timestamp": "2026-12-20T17:40:20.284Z",
   "uiErrors": [],
   "externalRequests": []
 }

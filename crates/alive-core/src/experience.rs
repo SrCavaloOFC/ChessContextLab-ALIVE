@@ -32,7 +32,7 @@ impl Alive {
         }
         let kind = string(&q, "kind").to_owned();
         let mut value = d["value"].clone();
-        if kind == "investigate" {
+        if kind == "investigate" || kind == "mind_coach" && q["data"]["answer_kind"] == "squares" {
             let mut squares = texts(&value)?;
             if squares.iter().any(|s| s.parse::<Square>().is_err()) {
                 return Err("Escolha casas válidas.".into());
@@ -73,7 +73,7 @@ impl Alive {
                     kind,
                     item,
                     ok,
-                    json!({"answer":value,"goal":q["answer"],"fen":q["data"]["fen"]}).to_string()
+                    json!({"answer":value,"goal":q["answer"],"fen":q["data"]["fen"],"origin":q["data"]["origin"],"game":q["data"]["game"],"ply":q["data"]["ply"],"plan":q["data"]["plan"],"step":q["data"]["step"],"review_context":q["data"]["review_context"]}).to_string()
                 ],
             )
             .map_err(error)?;
@@ -294,6 +294,18 @@ impl Alive {
                 .execute(
                     "INSERT OR IGNORE INTO lessons VALUES(?,?)",
                     params![row[0].as_str(), stamp()],
+                )
+                .map_err(error)?;
+            self.db
+                .execute(
+                    "INSERT INTO events5(stamp,kind,item,ok,detail) VALUES(?,?,?,?,?)",
+                    params![
+                        stamp(),
+                        "academy_answer",
+                        row[0].as_str(),
+                        true,
+                        json!({"lesson":i,"fen":chess::fen(&p),"uci":uci}).to_string()
+                    ],
                 )
                 .map_err(error)?;
             return Ok(json!({"ok":true,"why":row[6],"fen":chess::fen(&p)}));

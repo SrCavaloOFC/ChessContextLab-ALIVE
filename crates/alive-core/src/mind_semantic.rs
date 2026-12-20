@@ -2,6 +2,62 @@
 use super::*;
 use shakmaty::{Chess, Color, Move, Position, Role, Square};
 
+pub fn concepts() -> Value {
+    json!([
+        ["capture", "Captura"],
+        ["castling", "Roque"],
+        ["promotion", "Promoção"],
+        ["mate", "Xeque-mate"],
+        ["check", "Xeque"],
+        ["development", "Desenvolvimento"],
+        ["opening_theory", "Referência de abertura"],
+        ["center", "Centro"],
+        ["double_attack", "Ataque duplo"],
+        ["activity", "Atividade"],
+        ["pin", "Cravada absoluta"],
+        ["relative_pin", "Cravada relativa"],
+        ["skewer", "Espeto"],
+        ["xray", "Raios X"],
+        ["discovered_attack", "Ataque descoberto"],
+        ["discovered_check", "Xeque descoberto"],
+        ["double_check", "Xeque duplo"],
+        ["legal_capture", "Captura legal favorável nas trocas locais"],
+        ["engine_capture", "Captura na variante"],
+        ["isolated_pawn", "Peão isolado"],
+        ["doubled_pawn", "Peões dobrados"],
+        ["backward_pawn", "Peão atrasado"],
+        ["passed_pawn", "Peão passado"],
+        ["open_file", "Coluna aberta"],
+        ["semiopen_file", "Coluna semiaberta"],
+        ["exchange", "Trocas locais"],
+        ["mate_threat", "Resposta de mate"],
+        ["back_rank_mate", "Mate de corredor"],
+        ["tablebase", "Resultado Syzygy"],
+        ["battery", "Bateria"],
+        ["overload", "Sobrecarga"],
+        ["deflection", "Desvio"],
+        ["attraction", "Atração"],
+        ["interference", "Interferência"],
+        ["remove_defender", "Remoção do defensor"],
+        ["trapped_piece", "Mobilidade restrita"],
+        ["outpost", "Posto avançado"],
+        ["interposition", "Interposição"],
+        ["king_safety", "Segurança do rei"],
+        ["opposition", "Oposição"],
+        ["long_range", "Longo alcance"],
+        ["mobility", "Mobilidade"],
+        ["coordination", "Coordenação"],
+        ["sacrifice", "Oferta de material"],
+        ["space", "Espaço"],
+        ["underdefended", "Contagem de ataques e defesas"],
+        ["key_squares", "Casas-chave"],
+        ["rook_behind_passer", "Torre atrás do passado"],
+        ["fortress", "Fortaleza verificada"],
+        ["zugzwang", "Zugzwang verificado"],
+        ["relocation", "Deslocamento"]
+    ])
+}
+
 pub fn value(r: Role) -> i64 {
     match r {
         Role::Pawn => 100,
@@ -337,6 +393,11 @@ pub fn facts(p: &Chess, m: Move, q: &Chess) -> Vec<Value> {
     }
     if m.is_capture() {
         add(&mut out,"exchange","local_exchange",format!("O saldo das trocas legais na casa {dst}, com limite de cinco recapturas, é {:+.2} peões. Essa conta ignora recursos intermediários.",exchange(p,m,5) as f64/100.),vec![dst.clone()]);
+    }
+    out.extend(super::mind_patterns::facts(p, m, q));
+    out.extend(super::mind_strategy::facts(p, m, q));
+    if phase(q) == "Final" {
+        out.extend(super::mind_endgames::facts(q));
     }
     if out.is_empty() {
         add(&mut out,"relocation","fact",format!("O {} se desloca de {src} para {dst}. Nenhum motivo adicional foi confirmado pelos detectores nesta posição.",name(role)),vec![src,dst]);

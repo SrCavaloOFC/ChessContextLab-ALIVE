@@ -124,6 +124,21 @@ fn allowed(request: &Request, port: u16) -> bool {
         .map(|h| h.value.as_str());
     valid && origin.is_none_or(|v| v == format!("http://{host}"))
 }
+// Opt-in diagnostics contain only the route, timing, and response outcome.
+// Neither query strings, posted data, nor authorization headers are logged.
+struct HttpTrace { id: u64, at: std::time::Instant }
+impl HttpTrace {
+    fn start(request: &Request) -> Option<Self> {
+        if std::env::var_os("CCL_HTTP_TRACE").is_none() { return None; }
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let id = NEXT.fetch_add(1,Ordering::Relaxed);
+        eprintln!("HTTP {id} begin {} {}",request.method(),request.url().split('?').next().unwrap_or(""));
+        Some(Self { id, at:std::time::Instant::now() })
+    }
+}
+impl Drop for HttpTrace {
+    fn drop(&mut self) { eprintln!("HTTP {} end {}us",self.id,self.at.elapsed().as_micros()); }
+}
 fn handle(
     mut request: Request,
     state: &State,
@@ -132,6 +147,7 @@ fn handle(
     stop: &Arc<AtomicBool>,
     upload: &UploadProgress,
 ) {
+    let trace = HttpTrace::start(&request);
     if !allowed(&request, port) {
         let _ = request.respond(json_response(
             &json!({"error":"Origem não permitida."}),
@@ -191,7 +207,8 @@ fn handle(
                     Some("woff2") => "font/woff2",
                     _ => "application/octet-stream",
                 };
-                let _ = request.respond(response(body, 200, mime));
+                let sent = request.respond(response(body, 200, mime));
+                if let Some(ref trace) = trace { eprintln!("HTTP {} static_response {:?}",trace.id,sent); }
             }
             Err(_) => {
                 let _ = request.respond(json_response(
