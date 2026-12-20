@@ -1,6 +1,6 @@
 # Code signing policy
 
-The Chess Context Lab ALIVE project is preparing an application for free code signing through SignPath Foundation. Public production signing will be enabled after the Foundation approves the project and reviews the release workflow.
+The Chess Context Lab ALIVE application for free code signing was submitted to SignPath Foundation on December 20, 2026. The official form confirmed receipt. The Foundation's assessment and production certificate are pending. Public production signing will be enabled after the Foundation approves the project and reviews the release workflow.
 
 ## Roles
 
