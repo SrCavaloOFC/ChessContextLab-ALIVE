@@ -14,6 +14,7 @@ As partes de terceiros mantêm suas licenças e atribuições:
 | Coleções de partidas e problemas Lichess | CC0 1.0, conforme [Lichess Open Database](https://database.lichess.org/) e os registros de origem do projeto. |
 | Partidas clássicas | Registros históricos de lances, com as referências de origem nos cabeçalhos PGN. |
 | Tauri e demais dependências | Licenças de seus respectivos projetos, identificáveis nos arquivos Cargo.lock e package-lock.json. |
+| Microsoft Edge WebView2 Evergreen Runtime | Componente proprietário redistribuível da Microsoft, incluído no instalador completo e sujeito aos [termos próprios do WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Não é relicenciado sob GPL. O recibo da dependência assinada está em `reports/webview2-dependency.json`. |
 
 Os avisos de proveniência e de terceiros da distribuição original estão em `src-alive/resources/LICENSE-original.txt` e no diretório `src-alive/resources/original-docs/`.
 

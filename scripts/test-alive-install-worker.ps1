@@ -16,6 +16,10 @@ function Add-Check($Name) {
 function Require($Condition, $Description) {
     if (-not $Condition) { throw $Description }
 }
+function Set-Phase($Name) {
+    $report['phase']=$Name
+    $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8
+}
 function Test-InstallerSignature {
     if (-not $ExpectedSignerThumbprint) { return }
     $before = Get-AuthenticodeSignature -LiteralPath $installer
@@ -65,6 +69,7 @@ function Get-Installation {
         Where-Object { $_.DisplayName -eq 'Chess Context Lab ALIVE' } | Select-Object -First 1
 }
 function Run-Setup {
+    Set-Phase ('Installing ' + [IO.Path]::GetFileName($installer))
     $p = Start-Process -FilePath $installer -ArgumentList '/S' -WindowStyle Hidden -PassThru -Wait
     Require ($p.ExitCode -eq 0) "Installer exit code $($p.ExitCode)"
     $entry = Get-Installation
@@ -81,6 +86,7 @@ function Post-Api($Route, $Body) {
 }
 function Set-Prefs($Prefs) { Post-Api 'prefs' $Prefs }
 function Start-Installed($Exe) {
+    Set-Phase 'Starting installed application and waiting for native UI validation'
     $script:app = Start-Process -FilePath $Exe -ArgumentList '--desktop-test' -WindowStyle Hidden -PassThru
     $deadline = (Get-Date).AddSeconds(90)
     while ((Get-Date) -lt $deadline) {
@@ -131,9 +137,23 @@ try {
         Add-Check 'Fresh standard Windows user, no application data or registration'
     }
     Test-InstallerSignature
+    $offlineRuntime=Join-Path $WorkDir 'webview2-offline.exe'
+    if (Test-Path -LiteralPath $offlineRuntime) {
+        Require $Sandbox 'Offline dependency preparation is restricted to the disposable Sandbox'
+        Set-Phase 'Preparing Microsoft offline WebView2 runtime in the fresh OS'
+        $runtimeSignature=Get-AuthenticodeSignature -LiteralPath $offlineRuntime
+        Require ($runtimeSignature.Status -eq 'Valid' -and $runtimeSignature.SignerCertificate.Subject -match 'Microsoft Corporation') 'Offline WebView2 signature is not valid'
+        $report['offlineWebView2Sha256']=(Get-FileHash -LiteralPath $offlineRuntime -Algorithm SHA256).Hash.ToLowerInvariant()
+        $runtimeProcess=Start-Process -FilePath $offlineRuntime -ArgumentList '/silent /install' -WindowStyle Hidden -PassThru
+        if (-not $runtimeProcess.WaitForExit(240000)) { Stop-Process -Id $runtimeProcess.Id -Force; throw 'Offline runtime installation timed out' }
+        Require ($runtimeProcess.ExitCode -eq 0 -or $runtimeProcess.ExitCode -eq 3010) "Offline runtime exit code $($runtimeProcess.ExitCode)"
+        $report['webviewProvidedOffline']=$true
+        Add-Check 'Prepared the fresh OS with the officially signed Microsoft offline WebView2 dependency'
+    }
     $previousInstaller = Join-Path $WorkDir 'previous-setup.exe'
     $legacyGame = $null
     if (Test-Path -LiteralPath $previousInstaller) {
+        $report['previousInstallerSha256']=(Get-FileHash -LiteralPath $previousInstaller -Algorithm SHA256).Hash.ToLowerInvariant()
         $newInstaller = $installer
         $installer = $previousInstaller
         $legacyExe = Run-Setup
@@ -182,7 +202,10 @@ try {
     Require ($result.table -match 'DTZ' -and ($result.lines | Where-Object tbhits -GT 0)) 'Installed Stockfish did not access external tables'
     $report.syzygy = @{ table = $result.table; hits = ($result.lines | Measure-Object -Property tbhits -Sum).Sum }
     Add-Check 'Installed app used external WDL and DTZ tables in a Unicode folder'
-    $null = Set-Prefs @{ name = 'Qualification persistence' }
+    $learningBefore = Post-Api 'mind' @{ cmd = 'memory' }
+    Require ($learningBefore.games.Count -ge 1) 'Installed MIND did not persist a review session'
+    $preservedReviewId = $learningBefore.games[0].id
+    $null = Set-Prefs @{ name = 'Qualification persistence'; __native_test = $null }
     Stop-Installed
     Uninstall-App
     Require (Test-Path -LiteralPath (Join-Path $dataPath 'data\training.sqlite3')) 'Player data was removed by uninstall'
@@ -190,6 +213,9 @@ try {
     $exe = Run-Setup
     $dash = Start-Installed $exe
     Require ($dash.profile.name -eq 'Qualification persistence') 'Player profile not recovered after reinstall'
+    $savedReview = Post-Api 'mind' @{ cmd = 'get'; id = $preservedReviewId }
+    Require ($savedReview.review.complete -and $savedReview.review.entries.Count -eq 2) 'MIND review was not preserved across reinstall'
+    Add-Check 'Previously analyzed MIND session and evidence survived uninstall and reinstall'
     Add-Check 'Reinstalled executable recovered player profile and data'
     Stop-Installed
     Uninstall-App

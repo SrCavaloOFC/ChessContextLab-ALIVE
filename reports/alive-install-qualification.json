@@ -7,6 +7,7 @@
     "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
     "Installed app used external WDL and DTZ tables in a Unicode folder",
     "Uninstalled binaries and registration, preserved player database",
+    "Previously analyzed MIND session and evidence survived uninstall and reinstall",
     "Reinstalled executable recovered player profile and data",
     "Second uninstall succeeded"
   ],
@@ -16,8 +17,9 @@
     "build": "19045",
     "version": "10.0.19045"
   },
-  "installerSha256": "51a433f31e36b1f29f293b565944ae6c989925308b39e9ba87ac93a2b56f5cbe",
+  "installerSha256": "9ffc4f23ab89f0b0da215137de2bce4669a2d54aeb0a45cf4b32c793be848bee",
   "webviewBeforeInstall": "152.0.4191.62",
+  "phase": "Starting installed application and waiting for native UI validation",
   "native": {
     "bank": 102347,
     "board": 64,
@@ -38,7 +40,7 @@
     },
     "moves": [
       "e4",
-      "e5"
+      "c5"
     ],
     "status": "passed",
     "title": "Chess Context Lab — MIND Desktop Edition",

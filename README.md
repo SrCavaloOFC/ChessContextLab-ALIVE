@@ -10,7 +10,9 @@ Os instaladores e respectivos hashes serão publicados na página oficial de [Re
 
 ## Iniciar
 
-Windows x64 com Microsoft Edge WebView2. Instale pelo Setup.exe ou extraia todo o ZIP portátil e execute chess-context-lab-alive.exe. Mantenha a pasta resources junto ao executável. O motor Stockfish 17.1, peças, fontes, sons sintetizados, coleções e documentação original acompanham o produto. O runtime Python foi substituído pelo núcleo Rust.
+Windows x64 com Microsoft Edge WebView2. O instalador completo inclui o runtime Evergreen oficial da Microsoft e pode instalá-lo sem baixar essa dependência durante a instalação. Extraia todo o ZIP portátil e execute chess-context-lab-alive.exe; nessa modalidade, WebView2 deve estar instalado no Windows. Mantenha a pasta resources junto ao executável. O motor Stockfish 17.1, peças, fontes, sons sintetizados, coleções e documentação original acompanham o produto. O runtime Python foi substituído pelo núcleo Rust.
+
+O nome técnico do produto, o executável e o identificador de dados ALIVE foram mantidos para que o instalador atualize a instalação 5.0 e preserve o perfil. A janela apresenta o nome MIND Desktop Edition. Consulte o [relatório da entrega](MIND_DELIVERY_REPORT.md) para os testes e limites dos arquivos 5.1.
 
 O perfil desta edição fica em `%LOCALAPPDATA%\lab.chesscontext.alive`. Os três bancos SQLite e o formato ZIP de backup seguem o esquema da edição ALIVE. Para importar um perfil fechado de uma edição anterior, antes da primeira execução deste perfil use a ferramenta indicada abaixo. A origem é aberta somente para leitura.
 
@@ -27,7 +29,7 @@ Ao migrar, use um perfil de destino vazio; `--data-dir` permite indicar outro pe
 
 ## Compilar fontes
 
-Pré-requisitos Windows: Rust estável x86_64-pc-windows-msvc, Microsoft C++ Build Tools, Windows SDK, Node.js e WebView2. Execute `npm ci` e `npm run build:alive`. O build prepara o utilitário console, o executável Tauri e o instalador NSIS.
+Pré-requisitos Windows: Rust estável x86_64-pc-windows-msvc, Microsoft C++ Build Tools, Windows SDK, Node.js e WebView2. Execute `npm ci` e `npm run build:alive`. O build prepara o utilitário console, o executável Tauri e o instalador NSIS completo. Na primeira compilação, Tauri obtém o redistribuível WebView2 oficial; a execução padrão do aplicativo continua offline.
 
 Use `npm run test:alive` após um build de desenvolvimento do pacote `chess-context-lab-alive`. A suíte utiliza um perfil temporário, Chrome local para regressão do frontend e WebView2 para o teste desktop. `CCL_ALIVE_APP` e `CCL_ALIVE_RESOURCES` permitem testar o próprio pacote extraído.
 

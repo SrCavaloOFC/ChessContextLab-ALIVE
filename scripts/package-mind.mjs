@@ -9,15 +9,18 @@ const stage=await fs.mkdtemp(path.join(dist,'.mind-package-'));const portableNam
 await fs.mkdir(portable,{recursive:true});await fs.mkdir(source,{recursive:true});
 const hash=async file=>crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex');
 const installer=path.join(root,'target/release/bundle/nsis',`${cfg.productName}_${version}_x64-setup.exe`);
-const qualification=JSON.parse((await fs.readFile(path.join(root,'reports/alive-mind-sandbox-qualification.json'),'utf8')).replace(/^\uFEFF/,''));
-if(qualification.status!=='passed'||qualification.installerSha256!==await hash(installer))throw Error('The current installer has not passed matching Sandbox qualification');
+const installerHash=await hash(installer);
+for(const name of ['alive-install-qualification.json','alive-mind-sandbox-qualification.json','alive-mind-upgrade-qualification.json']){
+ const qualification=JSON.parse((await fs.readFile(path.join(root,'reports',name),'utf8')).replace(/^\uFEFF/,''));
+ if(qualification.status!=='passed'||qualification.installerSha256!==installerHash)throw Error('The current installer has not passed matching qualification: '+name);
+}
 for(const name of ['mind-integration.json','mind-performance.json','alive-api-integration.json','alive-integration.json','alive-native.json','alive-syzygy.json']){const r=JSON.parse((await fs.readFile(path.join(root,'reports',name),'utf8')).replace(/^\uFEFF/,''));if(r.status!=='passed')throw Error('Missing passing report: '+name)}
 await fs.copyFile(path.join(root,'target/release/chess-context-lab-alive.exe'),path.join(portable,'chess-context-lab-alive.exe'));await fs.cp(path.join(root,'src-alive/resources'),path.join(portable,'resources'),{recursive:true});
-for(const name of ['README.md','LICENSE','LICENSE-NOTICES.md','PRIVACY.md','CODE_SIGNING.md','REVIEW_USER_GUIDE.md','FEATURE_MATRIX.md','KNOWN_ISSUES.md','TEST_REPORT.md','PERFORMANCE_REPORT.md'])await fs.copyFile(path.join(root,name),path.join(portable,name));
+for(const name of ['README.md','LICENSE','LICENSE-NOTICES.md','PRIVACY.md','CODE_SIGNING.md','REVIEW_USER_GUIDE.md','FEATURE_MATRIX.md','KNOWN_ISSUES.md','TEST_REPORT.md','PERFORMANCE_REPORT.md','MIND_DELIVERY_REPORT.md'])await fs.copyFile(path.join(root,name),path.join(portable,name));
 await fs.writeFile(path.join(portable,'iniciar.bat'),'@echo off\r\nstart "" "%~dp0chess-context-lab-alive.exe"\r\n');
 const files=run('git',['ls-files','--cached','--others','--exclude-standard','-z']).split('\0').filter(Boolean);
 for(const relative of files){if(relative.startsWith('reports/'))continue;const from=path.join(root,relative);if(!(await fs.stat(from)).isFile())continue;const to=path.join(source,relative);await fs.mkdir(path.dirname(to),{recursive:true});await fs.copyFile(from,to)}
-const proof=path.join(source,'reports');await fs.mkdir(proof,{recursive:true});for(const name of ['ALIVE_ASSET_MANIFEST.json','syzygy-test-manifest.json','mind-preservation.json','mind-integration.json','mind-performance.json','alive-api-integration.json','alive-integration.json','alive-native.json','alive-syzygy.json','alive-install-qualification.json','alive-mind-sandbox-qualification.json']){
+const proof=path.join(source,'reports');await fs.mkdir(proof,{recursive:true});for(const name of ['ALIVE_ASSET_MANIFEST.json','syzygy-test-manifest.json','mind-preservation.json','mind-integration.json','mind-performance.json','alive-api-integration.json','alive-integration.json','alive-native.json','alive-syzygy.json','alive-install-qualification.json','alive-mind-sandbox-qualification.json','alive-mind-upgrade-qualification.json','alive-mind-bootstrap-timeout.json','webview2-dependency.json']){
  const data=JSON.parse((await fs.readFile(path.join(root,'reports',name),'utf8')).replace(/^\uFEFF/,''));for(const key of ['profile','app','exe'])if(data[key])data[key]=key==='profile'?'Temporary isolated test profile':'Windows x64 MIND executable';await fs.writeFile(path.join(proof,name),JSON.stringify(data,null,2)+'\n');
 }
 async function manifest(folder){const result=[];async function walk(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){const file=path.join(dir,e.name);if(e.isDirectory())await walk(file);else if(e.isFile())result.push({file:path.relative(folder,file).replaceAll('\\','/'),bytes:(await fs.stat(file)).size,sha256:await hash(file)})}}await walk(folder);await fs.writeFile(path.join(folder,'MIND-MANIFEST.json'),JSON.stringify({version,files:result},null,2)+'\n')}

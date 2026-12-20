@@ -39,7 +39,9 @@ Esta matriz descreve o escopo efetivamente entregue. A especificação ampla per
 | Importação/exportação PGN e metadados | Implementada e testada | roundtrip, comentários, variantes e original preservado |
 | Acessibilidade | Implementada parcialmente | teclado, foco, redução de movimento, fonte, texto; leitor de tela não auditado |
 | Privacidade e offline | Implementada e testada | caminho padrão sem rede externa; modelo local explicitamente opcional |
-| Instalador, portátil e fontes | Implementada sem validação completa | compilação existente; consultar TEST_REPORT.md para homologação final do artefato |
+| Instalador Windows x64 | Implementada e testada | mesmo SHA-256 aprovado em usuário padrão, Windows limpo e upgrade 5.0→5.1; WebView2 oficial incluído |
+| Portátil Windows x64 | Implementada e testada | ZIP extraído executou sete grupos API, 19 MIND e WebView2 real; manifestos e CRC conferidos |
+| Código-fonte distribuído | Implementada e testada | ZIP/manifestos, Cargo metadata locked/offline e 37 testes com cache compartilhado; build completo anterior, sem rebuild limpo de todas as dependências do ZIP |
 | Assinatura pública Windows | Não implementada | candidatura SignPath não aprovada; nenhum certificado de produção emitido |
 
 As observações do relatório de testes complementam esta matriz, especialmente quando um pacote final ainda aguarda execução. Preservação por hash não substitui teste manual de cada possibilidade de todas as modalidades.
