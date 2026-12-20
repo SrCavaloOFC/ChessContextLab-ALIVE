@@ -1,47 +1,40 @@
-# Matriz de funcionalidades — MIND 5.1
+# Matriz de funcionalidades — MIND 5.1.1 em desenvolvimento
 
-Esta matriz descreve o escopo efetivamente entregue. A especificação ampla permanece parcialmente implementada.
+Checkpoint de conclusão do MIND, antes do FLOW. A homologação dos arquivos 5.1.0 não homologa estas alterações. Nenhum instalador 5.1.1 ou FLOW 5.2 foi gerado.
 
-| Recurso | Estado | Evidência / limite |
+| Recurso | Estado atual | Evidência / limite |
 |---|---|---|
-| Núcleo Rust + Tauri v2 e recursos ALIVE | Implementada e testada | regressões API/UI/WebView2; coleções e scripts originais preservados |
-| Backup e extensão SQLite aditiva | Implementada e testada | backup pre-mind, esquema legado 5, reabertura e restauração |
-| Tela dedicada, navegação SAN/gráfico/teclado | Implementada e testada | 64 casas, atualização incremental, teste em 390px |
-| Revisão de ambos os jogadores e PGN/Chess960 | Implementada e testada | integração e oracle independente de SAN/FEN/PV |
-| Análise rápida/refinada, confiança e cache com histórico | Implementada e testada | testes de cache, cancelamento, refinamento e 220 meios-lances |
-| Classificação contextual, mates e precisão própria | Implementada e testada | regras documentadas, perspectiva por cor, saturação |
-| Brilhante/Teórico/Defesa extraordinária | Não implementada | nenhum rótulo especial sem detector suficiente |
-| Semântica completa de todos os motivos pedidos | Implementada parcialmente | cobertura e limites em SEMANTIC_ENGINE.md |
-| Move Consequences e Threat Vision | Implementada parcialmente | fatos, capturas locais/mate, setas e camadas; estratégia longa pendente |
-| Doze treinadores, seleção, favoritos e aleatório | Implementada e testada | catálogo, fatos idênticos, vocabulário/perguntas distintos |
-| Arte original dos doze personagens | Implementada e testada | atlas local renderizado na UI e WebView2 |
-| Nove expressões e microanimações faciais | Implementada parcialmente | atenção/fala por indicação visual; expressões independentes pendentes |
-| Coach Creator | Implementada parcialmente | base, foco, nome, texto, imagem explícita e voz; todos os controles avançados pendentes |
-| Second Chance / Why Not | Implementada e testada | busca comparativa, SAN/UCI, alternativa de mate equivalente aceita, original intacto |
-| Dicas progressivas e assistência | Implementada parcialmente | seis níveis e registro; demonstração visual detalhada de cada nível pendente |
-| Debate com dois treinadores selecionáveis | Implementada e testada | mesmas evidências, sem discordância inventada |
-| Thinking Mirror / modo socrático | Implementada parcialmente | intenção voluntária, casa objetiva e anotações; texto livre não julgado |
-| Memória, exercícios e repetição espaçada | Implementada e testada | origem real, deduplicação, dicas/tentativas/agenda, sem rating |
-| Detecção longitudinal de todos os pontos cegos | Implementada parcialmente | padrões observados com links; causalidade e lista completa pendentes |
-| Meu aprendizado, favoritos, notas e busca | Implementada e testada | sessões, fontes, pesquisa textual e persistência |
-| Relatório por partida e fases | Implementada parcialmente | cobertura, precisão, erros/fases e críticos; síntese estratégica completa pendente |
-| Planos de minutos com posições pessoais | Implementada e testada | 5/10/20/30/60 minutos, fonte/amostra e aviso de dados limitados |
-| Planos de 7/30 dias e tendências estatísticas | Não implementada | sem evolução ou domínio inventado |
-| Estudos e exercício pessoal de visão | Implementada e testada | posição real no sistema de respostas Blind e estudo com variante |
-| Multiverse | Implementada e testada | ramificação padrão independente no fluxo; limitação Chess960 legada |
-| Journey/Academia/diário/Studio aprofundados | Implementada parcialmente | recursos legados preservados e atalhos; currículo/exportação MIND não concluídos |
-| Coach Voice | Implementada sem validação completa | vozes PT-BR reais detectadas; leitura SAN/controles; áudio físico não auditado |
-| Reprodução guiada | Implementada sem validação completa | temporizador/fala por posição; sincronização por palavra e vídeo pendentes |
-| Ollama opcional e conversa | Implementada parcialmente | seleção de evidências validada, mock HTTP e fallback; modelo real/conversa livre pendentes |
-| Sessões educacionais ao vivo / checklist pré-lance | Não implementada | guarda continua bloqueando assistência em partida ativa |
-| Perfis de cálculo e hardware | Implementada parcialmente | perfis seguros/customizados; sem controle global de GPU/VRAM |
-| Syzygy externas | Implementada e testada | suíte independente 3–7 peças e exposição diferenciada de tablebase |
-| Importação/exportação PGN e metadados | Implementada e testada | roundtrip, comentários, variantes e original preservado |
-| Acessibilidade | Implementada parcialmente | teclado, foco, redução de movimento, fonte, texto; leitor de tela não auditado |
-| Privacidade e offline | Implementada e testada | caminho padrão sem rede externa; modelo local explicitamente opcional |
-| Instalador Windows x64 | Implementada e testada | mesmo SHA-256 aprovado em usuário padrão, Windows limpo e upgrade 5.0→5.1; WebView2 oficial incluído |
-| Portátil Windows x64 | Implementada e testada | ZIP extraído executou sete grupos API, 19 MIND e WebView2 real; manifestos e CRC conferidos |
-| Código-fonte distribuído | Implementada e testada | ZIP/manifestos, Cargo metadata locked/offline e 37 testes com cache compartilhado; build completo anterior, sem rebuild limpo de todas as dependências do ZIP |
-| Assinatura pública Windows | Não implementada | candidatura SignPath não aprovada; nenhum certificado de produção emitido |
+| Rust + Tauri v2, recursos e dados ALIVE | Preservados; regressão final pendente | Identificador e migração aditiva mantidos; WebView2/instaladores desta revisão ainda precisam de homologação |
+| Backup e reparo da extensão SQLite MIND | Implementados; regressão final pendente | Testes existentes de esquema legado, extensão incompleta, reabertura e restauração |
+| Revisão dedicada, SAN, gráfico, filtros e teclado | Implementados; Chrome testado | 64 casas, filtros rápidos/personalizados,390 px; auditoria assistiva final pendente |
+| Ambos os jogadores, PGN e Chess960 | Implementados; regressão final pendente | Oráculos SAN/FEN/PV; referência de abertura padrão não é aplicada a Chess960 |
+| Análise rápida/refinada e cache histórico | Implementados; integração testada | Limites efetivos registrados; estabilidade só com passagem comparável realmente mais profunda |
+| Categorias contextuais | Implementadas com critérios delimitados | Brilhante exige árvore legal de sacrifício e mate em três meios-lances; defesa extraordinária distingue mate imediato; não são detectores universais de dificuldade |
+| Aberturas locais | Implementadas e testadas | 3.865 posições CC0, posição/transposição; referência teórica não muda qualidade |
+| Semântica e Move Consequences | Ampliadas; ainda parciais | Testemunhas legais, geometria qualificada e casos Syzygy; cobertura estratégica/síntese e relatório ainda em conclusão |
+| Threat Vision | Implementado; integração testada | Capturas legais, mate, setas e camadas; geometria não equivale a peça perdida |
+| Doze métodos didáticos e escolha automática | Implementados e testados | Prioridades, seções, perguntas verificáveis, detalhe e adaptação aos fatos; não alteram avaliação |
+| Retratos e nove expressões | Implementados; Chrome testado | Original preservado,108 combinações conferidas; COACH_ART_PROVENANCE.md |
+| Coach Creator | Implementado; Chrome testado | Foco, base, rigor didático, frequência, variantes, demonstrações, detalhe, comunicação, descrição, voz, edição e exclusão |
+| Second Chance / Why Not | Implementados; regressão final pendente | Comparação, original preservado e ajuda registrada; aprimoramento visual dos níveis de dica na revisão ainda pendente |
+| Thinking Mirror / Socrático / Challenge | Implementados; integração testada | Intenção voluntária e gabaritos objetivos; texto livre não recebe julgamento inventado |
+| Memória e repetição espaçada | Implementadas; integração testada | Fontes/denominadores/recorrência; assistência/importação/local excluídos da performance própria |
+| Evolução e pontos cegos | Implementados com limites estatísticos | Comparações descritivas entre coortes compatíveis e mínimos de amostra; sem causalidade/domínio presumido |
+| Planos de minutos, 7/30 dias/customizados | Implementados; integração testada | Atividades reais, resultados, reflexão, Academia e fontes pessoais quando existentes |
+| Journey / diário / Academia / desafio diário | Implementados; integração testada | Dez nós anteriores preservados, contagens separadas e atribuição diária persistida com vínculos reais |
+| Estudos / Blind / Multiverse | Implementados; regressão final pendente | Posição real e variantes; limitação Chess960 do ramo legado mantida |
+| Coach Voice nativo | Implementado; síntese e Chrome testados | Rust/SAPI,PCM e tempos nativos UTF-16, pausa/retomar/cancelar/prévia; audição física/WebView2 pendentes |
+| Reprodução guiada e variantes narradas | Implementadas; Chrome testado | Espera áudio real, pausa não avança; posições legais/destaque do lance; palavra pelo relógio de áudio |
+| Studio narrado | Implementado; teste Chrome inicial passou | WebM VP8/Opus com áudio/vídeo decodificados e quadro inspecionado, legendas/posição, cancelamento e formatos antigos; QA nativa pendente |
+| Ollama opcional | Implementado; modelo real testado | Seis grupos Ollama 0.40.25/Qwen 2.5:0.5b-instruct em CPU; schema FEN/IDs e fallback; composição factual validada, sem conversa livre irrestrita |
+| Sessões educacionais e checklist | Implementados; integração testada | Assistência desde criação, seis níveis, perguntas/revisões,undo/restart registrados; sem rating competitivo |
+| Recursos globais de cálculo | Implementados; estresse real testado | CPU/fila cancelável/prioridade, processos/hash; quatro Stockfish, quinta instância recusada e liberação; não é cota de RSS/GPU |
+| HTTP sob conexões simultâneas | Correção reproduzida/testada | Regressão determinística tiny_http e 30 aberturas Chrome; patch e licenças vendorizados |
+| Personalização e acessibilidade | Parciais | Fonte/largura/camadas/teclado/redução de movimento/transcrição; organização de painéis/auditoria assistiva pendentes |
+| Syzygy externas | Implementadas; regressão final pendente | Casos adicionais com oráculo passaram; suíte legada completa deve ser repetida nesta revisão |
+| Privacidade / offline | Padrão local preservado | Sem rede externa no caminho padrão; Ollama explícito; voz/Studio sem microfone/captura do áudio do sistema |
+| Distribuições Windows e fonte | Pendentes para 5.1.1 | Exigir regressões atuais, Tauri/WebView2, instalação padrão/Sandbox e upgrade 5.1.0→5.1.1 |
+| Assinatura pública Windows | Indisponível | SignPath não aprovou; nenhum certificado de produção emitido |
+| FLOW 5.2 | Não iniciado | Documento/auditoria recebidos; implementação após concluir/homologar MIND |
 
-As observações do relatório de testes complementam esta matriz, especialmente quando um pacote final ainda aguarda execução. Preservação por hash não substitui teste manual de cada possibilidade de todas as modalidades.
+Os JSON em reports/ registram testes específicos; não comprovam todas as configurações nem auditoria física de áudio/FPS. DEVELOPMENT_STATUS.md acompanha o checkpoint; TEST_REPORT.md será consolidado na homologação final.

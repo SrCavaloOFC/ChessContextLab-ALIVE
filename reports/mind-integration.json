@@ -22,42 +22,42 @@
     "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
   ],
   "measurements": {
-    "d60d909f89b04e9294307b707a3b17ff": {
-      "firstEvidenceMs": 1292.1720999999961,
-      "totalMs": 4544.4793999999965,
+    "93c2d98e0fa84dd08b6b68958d7d6235": {
+      "firstEvidenceMs": 1575.9501000000018,
+      "totalMs": 6777.456400000003,
       "entries": 4
     },
-    "34981c2491eb4d03b14de524933a03e2": {
-      "firstEvidenceMs": 2388.585600000006,
-      "totalMs": 4080.490699999995,
+    "6b862845a9a1444ea7f84fe256491451": {
+      "firstEvidenceMs": 1591.7187000000013,
+      "totalMs": 2608.1532000000007,
       "entries": 1
     },
-    "46b2ce90bdbe4394a9ebae8c4a98dd87": {
-      "firstEvidenceMs": 1793.3609999999899,
-      "totalMs": 7095.88459999999,
+    "9ee24e589ad1468b83aa83c833f59f47": {
+      "firstEvidenceMs": 1633.5119000000013,
+      "totalMs": 6619.6384,
       "entries": 5
     },
-    "4ce8fe6bea32469b84b369144dfd38c8": {
-      "firstEvidenceMs": 2076.395599999989,
-      "totalMs": 3126.1392999999953,
+    "e2546eb4e29a4d76a5c25c982f343b46": {
+      "firstEvidenceMs": 2008.5512000000017,
+      "totalMs": 2891.8168000000005,
       "entries": 1
     },
-    "9ab7a79ab52e480ca5b2f27fcfa3f7d5": {
-      "firstEvidenceMs": 1249.9503000000113,
-      "totalMs": 5193.420000000013,
+    "dd2e0047dfeb4792b96861a5aa1afb51": {
+      "firstEvidenceMs": 1258.7232000000004,
+      "totalMs": 5403.290999999997,
       "entries": 5
     },
-    "c276087fabcd4adbb0f0fc9a2b5df421": {
-      "firstEvidenceMs": 1983.7284999999974,
-      "totalMs": 3058.609599999996,
+    "9c41ef11af524dd5a620dee50e7473e6": {
+      "firstEvidenceMs": 1962.8329000000012,
+      "totalMs": 3004.7630999999965,
       "entries": 1
     },
-    "8482f253461c4ae39be6b2222a9783e0": {
-      "firstEvidenceMs": 2220.525600000008,
-      "totalMs": 3287.4254999999976,
+    "6910fe4799c9491dacd82b0c77bffadd": {
+      "firstEvidenceMs": 2942.4585000000006,
+      "totalMs": 4666.940999999999,
       "entries": 1
     },
-    "uiNavigationMeanMs": 1.1819999998807906
+    "uiNavigationMeanMs": 1.2339999997615814
   },
   "review": {
     "complete": true,
@@ -113,7 +113,7 @@
                 "Bxd7+",
                 "Qxd7"
               ],
-              "seconds": 0.04,
+              "seconds": 0.039,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -157,7 +157,7 @@
                 "Bb5+",
                 "Bd7"
               ],
-              "seconds": 0.04,
+              "seconds": 0.039,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -203,7 +203,7 @@
             "Bxd7+",
             "Qxd7"
           ],
-          "seconds": 0.04,
+          "seconds": 0.039,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -471,7 +471,7 @@
               "Bxd7+",
               "Qxd7"
             ],
-            "seconds": 0.04,
+            "seconds": 0.039,
             "tbhits": 0,
             "wdl": [
               2,
@@ -971,7 +971,7 @@
                 "e4",
                 "Bc5"
               ],
-              "seconds": 0.015,
+              "seconds": 0.02,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1017,7 +1017,7 @@
                 "exf5",
                 "Bxf5"
               ],
-              "seconds": 0.015,
+              "seconds": 0.02,
               "tbhits": 0,
               "wdl": [
                 1,
@@ -1041,7 +1041,7 @@
             "e4",
             "Bc5"
           ],
-          "seconds": 0.015,
+          "seconds": 0.02,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1101,7 +1101,7 @@
                 "Bxd7+",
                 "Qxd7"
               ],
-              "seconds": 0.04,
+              "seconds": 0.039,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -1145,7 +1145,7 @@
                 "Bb5+",
                 "Bd7"
               ],
-              "seconds": 0.04,
+              "seconds": 0.039,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1191,7 +1191,7 @@
             "Bxd7+",
             "Qxd7"
           ],
-          "seconds": 0.04,
+          "seconds": 0.039,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1265,7 +1265,7 @@
               "e4",
               "Bc5"
             ],
-            "seconds": 0.015,
+            "seconds": 0.02,
             "tbhits": 0,
             "wdl": [
               3,
@@ -1851,7 +1851,7 @@
                 "e4",
                 "Bc5"
               ],
-              "seconds": 0.015,
+              "seconds": 0.02,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1897,7 +1897,7 @@
                 "exf5",
                 "Bxf5"
               ],
-              "seconds": 0.015,
+              "seconds": 0.02,
               "tbhits": 0,
               "wdl": [
                 1,
@@ -1921,7 +1921,7 @@
             "e4",
             "Bc5"
           ],
-          "seconds": 0.015,
+          "seconds": 0.02,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -3264,11 +3264,11 @@
         "uci": "d8h4"
       }
     ],
-    "game": "d60d909f89b04e9294307b707a3b17ff",
-    "id": "39adca71ca7a493a829c3f5d6132b163",
+    "game": "93c2d98e0fa84dd08b6b68958d7d6235",
+    "id": "2d96e3ed67fa4aceab0a0e368131b956",
     "profile": "eco",
     "rules": "mind-evidence-5",
-    "seconds": 31.321630716323853,
+    "seconds": 9.583060503005981,
     "settings": {
       "depth": 10,
       "hash": 32,
@@ -3277,7 +3277,7 @@
       "threads": 1
     },
     "stage": "complete",
-    "started": 1797790738.1206193,
+    "started": 1797806404.4820352,
     "summary": {
       "accuracy": {
         "black": 92.1,
@@ -3313,7 +3313,7 @@
     },
     "version": "5.1.1"
   },
-  "timestamp": "2026-12-20T18:20:54.972Z",
+  "timestamp": "2026-12-20T22:41:35.501Z",
   "uiErrors": [],
   "externalRequests": []
 }

@@ -139,7 +139,7 @@ pub(super) fn coach(a: &Alive, key: &str) -> Result<Value> {
         .cloned()
         .ok_or_else(|| "Treinador não encontrado.".into())
 }
-fn entry(a: &Alive, g: &Value, ply: usize) -> Result<Value> {
+pub(super) fn entry(a: &Alive, g: &Value, ply: usize) -> Result<Value> {
     let current=current_review(a,string(g,"id"))?.unwrap_or(Value::Null);
     if let Some(e)=list(&current["entries"]).iter().find(|e|integer(e,"ply",0)==ply as i64) {return Ok(e.clone());}
     // A new profile can temporarily have fewer entries than the saved review.

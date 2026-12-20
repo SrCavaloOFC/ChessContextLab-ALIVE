@@ -168,6 +168,11 @@ fn handle(
         query[k.as_ref()] = json!(v.as_ref());
     }
     let get = request.method() == &Method::Get;
+    if get && path=="/api/speech" {
+        let clip=(||{let a=state.lock().map_err(error)?;let file=super::mind_voice::file(&a,string(&query,"clip"))?;std::fs::read(file).map_err(error)})();
+        match clip {Ok(bytes)=>{let _=request.respond(response(bytes,200,"audio/wav"));},Err(error)=>{let _=request.respond(json_response(&json!({"error":error}),400));}}
+        return;
+    }
     if get && path=="/api/resources" {
         let _=request.respond(json_response(&ccl_core::budget::snapshot(),200));
         return;
@@ -344,6 +349,7 @@ fn handle(
         if matches!(path.as_str(), "/api/start" | "/api/settings") {
             cancel_study(upload);
         }
+        if path=="/api/mind" && matches!(data["cmd"].as_str(),Some("speech"|"speechPreview"|"speechVoices")) { return super::mind_voice::request(state,&data); }
         if path == "/api/mind" && data["cmd"] == "chat" {
             return mind_local_ai::respond(state, &data);
         }

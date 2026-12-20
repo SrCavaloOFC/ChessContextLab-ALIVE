@@ -19,6 +19,8 @@ mod mind_curriculum;
 mod mind_openings;
 mod mind_special;
 mod mind_education;
+mod native_speech;
+mod mind_voice;
 #[cfg(test)]
 mod mind_tests;
 mod review;

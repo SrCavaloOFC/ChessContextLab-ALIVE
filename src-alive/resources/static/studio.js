@@ -225,7 +225,7 @@ async function studio5(g, start) {
             : ["custom", "branch", "odds", "ending", "engine"].includes(g.mode)
               ? "Stockfish"
               : "Context")
-      : modes[g.mode];
+      : modes[g.mode] || (g.source ? "PGN importado" : "Context");
     label(
       names + "   ·   " + (g.result === "*" ? "Encerrada" : g.result),
       wide ? 0.39 * h : oy * 0.79,
@@ -330,4 +330,5 @@ async function studio5(g, start) {
   }
   $("#gif5").onclick = () => movie(false);
   if (media) $("#webm5").onclick = () => movie(true);
+  window.dispatchEvent(new CustomEvent('studio:ready',{detail:{modal,canvas,game:g,start,draw,moveTo,stop,controls:ctrl,get aborted(){return aborted;}}}));
 }

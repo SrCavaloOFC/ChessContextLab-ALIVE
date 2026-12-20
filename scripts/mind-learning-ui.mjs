@@ -28,11 +28,11 @@ export async function runLearningUI(base,gameId,root){
     await page.fill('#mcName','UI didática completa');await page.fill('#mcSpecialty','Finais verificados');await page.selectOption('#mcBase','leonard');
     await page.selectOption('#mcCommunication','gentle');await page.focus('#mcRigor');await page.keyboard.press('End');await page.fill('#mcFrequency','0');await page.selectOption('#mcDetails','beginner');
     await page.check('#mcDemonstrations');await page.uncheck('#mcVariants');await page.click('#mindCreatorAdvanced details > summary');await page.check('[data-mfocus="fortress"]');await page.check('[data-mfocus="zugzwang"]');
-    await page.click('#mindCoachForm button');await page.waitForFunction(()=>document.querySelector('.mindTrainerGrid')?.textContent.includes('UI didática completa'));
+    await page.click('#mindCoachForm button.primary');await page.waitForFunction(()=>document.querySelector('.mindTrainerGrid')?.textContent.includes('UI didática completa'));
     let coach=await page.evaluate(async()=>{const c=(await api('mind',{cmd:'catalogue'})).coaches.filter(c=>c.name==='UI didática completa');if(c.length!==1)throw Error('Duplicate Creator submission');return c[0];});
     assert.equal(coach.rigor,5);assert.equal(coach.question_frequency,0);assert.equal(coach.variants,false);assert.equal(coach.details,'beginner');assert.deepEqual(coach.focus,['fortress','zugzwang']);
     await page.locator('section.mindCard').filter({has:page.getByRole('heading',{name:'UI didática completa',exact:true})}).getByRole('button',{name:'Editar treinador',exact:true}).click();
-    await page.fill('#mcName','UI editada');await page.selectOption('#mcCommunication','direct');await page.click('#mindCoachForm button');
+    await page.fill('#mcName','UI editada');await page.selectOption('#mcCommunication','direct');await page.click('#mindCoachForm button.primary');
     await page.waitForFunction(()=>document.querySelector('.mindTrainerGrid')?.textContent.includes('UI editada'));
     const edited=await page.evaluate(async id=>(await api('mind',{cmd:'catalogue'})).coaches.find(c=>c.id===id),coach.id);assert.equal(edited.communication,'direct');assert.equal(edited.name,'UI editada');
     checks.push('UI: Creator salva e edita ajustes sem duplicar treinadores');

@@ -86,7 +86,7 @@ const MindTeaching=(()=>{
   document.addEventListener('click',boardQuestion,true);
   async function trainers(){
     const form=q('#mindCoachForm');if(!form||form.dataset.advanced)return;form.dataset.advanced='true';
-    const submit=form.querySelector('button');submit.disabled=true;
+    const submit=form.querySelector('button.primary');submit.disabled=true;
     const data=await call({cmd:'catalogue'});if(!form.isConnected)return;
     const extra=document.createElement('fieldset');extra.id='mindCreatorAdvanced';
     extra.innerHTML='<legend>Estilo didático</legend><label>Comunicação<select id="mcCommunication"><option value="balanced">Equilibrada</option><option value="gentle">Acolhedora</option><option value="direct">Direta</option><option value="technical">Técnica</option></select></label><label>Rigor na apresentação de evidências<input id="mcRigor" type="range" min="1" max="5" value="2"></label><label>Frequência de perguntas (%)<input id="mcFrequency" type="number" min="0" max="100" value="60"></label><label>Detalhamento automático<select id="mcDetails"><option value="beginner">Iniciante</option><option value="intermediate" selected>Intermediário</option><option value="advanced">Avançado</option><option value="master">Mestre</option></select></label><label>Personalidade (descrição pessoal)<textarea id="mcPersonality" maxlength="200"></textarea></label><label><input id="mcDemonstrations" type="checkbox"> Preferir demonstrações</label><label><input id="mcVariants" type="checkbox" checked> Incluir variantes nas explicações</label><details><summary>Especialidades · até oito</summary><div class="mindConceptChoices">'+data.concepts.map(([id,name])=>'<label><input type="checkbox" data-mfocus="'+esc(id)+'"> '+esc(name)+'</label>').join('')+'</div></details><small>O rigor muda a ordem e o cuidado das explicações. Avaliações e aceitação de lances continuam objetivas.</small>';
@@ -96,12 +96,8 @@ const MindTeaching=(()=>{
       const usage=data.usage?.find(v=>v.coach===coach.id),note=document.createElement('small');
       note.textContent=usage?usage.sessions+' partidas revisadas com esta abordagem':'Ainda sem revisões registradas com esta abordagem';card.append(note);
       if(coach.personality){const p=document.createElement('p');p.textContent='Descrição do perfil: '+coach.personality;card.append(p);}
-      card.append(button('Ouvir prévia da voz',()=>{
-        if(!window.speechSynthesis)throw Error('Voz local indisponível neste sistema.');
-        const voices=speechSynthesis.getVoices().filter(v=>v.localService),voice=voices.find(v=>v.voiceURI===coach.voice)||voices.find(v=>v.lang.startsWith('pt'))||voices[0];
-        if(!voice)throw Error('Nenhuma voz local disponível.');speechSynthesis.cancel();
-        const u=new SpeechSynthesisUtterance(coach.intro);u.voice=voice;u.rate=coach.rate||1;u.volume=state().prefs.volume??.8;speechSynthesis.speak(u);
-      }));
+      const voicePreview=document.createElement('button');voicePreview.type='button';voicePreview.textContent='Ouvir prévia da voz';
+      voicePreview.onclick=()=>{MindNarration.activate();MindNarration.stop();MindNarration.read({cmd:'speechPreview',text:coach.intro,voice:coach.voice||'',rate:coach.rate||1}).catch(error=>message(error.message));};card.append(voicePreview);
       card.append(button('Prévia na última posição',async()=>{
         const s=state();if(!s.g?.id||!s.r?.entries.length)throw Error('Revise uma partida para uma prévia com evidências reais.');
         const result=await call({cmd:'get',id:s.g.id,coach:coach.id,level:'beginner'});if(!card.isConnected)return;

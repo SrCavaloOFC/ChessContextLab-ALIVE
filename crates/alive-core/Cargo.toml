@@ -22,3 +22,7 @@ unicode-normalization = "0.1"
 encoding_rs = "0.8"
 encoding_rs_io = "0.1"
 url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = {version="0.62",features=["Win32_Foundation","Win32_Media_Audio","Win32_Media_Speech","Win32_System_Com"]}
+windows-core = "0.62"

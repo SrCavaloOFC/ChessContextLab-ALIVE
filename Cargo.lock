@@ -317,6 +317,8 @@ dependencies = [
  "unicode-normalization",
  "url",
  "uuid",
+ "windows",
+ "windows-core",
  "zip",
 ]
 
