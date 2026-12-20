@@ -1,0 +1,2769 @@
+{
+  "status": "passed",
+  "checks": [
+    "Migração aditiva com backup e 12 treinadores",
+    "Ambos os jogadores, mate real, WDL e refinamento sem alterar a partida",
+    "Doze abordagens com evidências factuais idênticas",
+    "Coach Creator persistente e recusa de avatar executável",
+    "Second Chance, comparação equivalente, dicas, Debate e repetição espaçada",
+    "PGN anotado legal, metadados, Estudos e plano com origem real",
+    "Context Blind usa posição pessoal e valida casas sem alterar rating",
+    "Why Not aceita um mate alternativo equivalente",
+    "Ollama compatível: ativação explícita, evidências aceitas e texto inventado rejeitado (provedor simulado)",
+    "Legalidade, limites e variantes incompatíveis",
+    "Cache separa histórico e reutiliza buscas compatíveis",
+    "Assistência bloqueada durante partida ativa",
+    "Revisão Chess960 com posição inicial preservada",
+    "Cancelamento preserva evidências e permite reiniciar",
+    "Persistência após fechar e reabrir o processo",
+    "MIND diferencia resultado exato de tablebase e avaliação do motor com Syzygy externa",
+    "UI completa, 64 casas, Threat Vision, tentativa, Debate, teclado, Creator e plano sem rede externa",
+    "Limpar memória preserva partidas, análises e anotações",
+    "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
+  ],
+  "measurements": {
+    "d2a4758fa7ca41e18c22ad4d98c8a691": {
+      "firstEvidenceMs": 230.40970000000016,
+      "totalMs": 345.84320000000025,
+      "entries": 4
+    },
+    "f1231ae6c7b14b8da5239506b04ddfd2": {
+      "firstEvidenceMs": 236.07690000000002,
+      "totalMs": 236.08079999999973,
+      "entries": 1
+    },
+    "debf852cb72d4618a788205a70393bc5": {
+      "firstEvidenceMs": 237.27520000000004,
+      "totalMs": 465.6285000000007,
+      "entries": 5
+    },
+    "de96913337074fc7aa777db106e5a181": {
+      "firstEvidenceMs": 227.83340000000044,
+      "totalMs": 287.4975000000004,
+      "entries": 1
+    },
+    "dc01f7f76e654258aea9b8cf222421f1": {
+      "firstEvidenceMs": 244.92559999999958,
+      "totalMs": 436.52729999999974,
+      "entries": 5
+    },
+    "74a3b5d190b146a6931250f05ffaa5e7": {
+      "firstEvidenceMs": 291.4965999999995,
+      "totalMs": 291.4975999999997,
+      "entries": 1
+    },
+    "7e3a58f57c864cf1bfc2f30a53d025f5": {
+      "firstEvidenceMs": 286.7599,
+      "totalMs": 339.70589999999993,
+      "entries": 1
+    },
+    "uiNavigationMeanMs": 1.0919999998807908
+  },
+  "review": {
+    "complete": true,
+    "engine": "Stockfish 17.1",
+    "entries": [
+      {
+        "after": {
+          "best": "e7e5",
+          "best_san": "e5",
+          "cached": true,
+          "cp": -70,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": -70,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "e7e5",
+                "b1c3",
+                "b8c6",
+                "e2e4",
+                "f8c5",
+                "d2d3",
+                "a7a6",
+                "f3f4",
+                "d7d6",
+                "g1f3",
+                "c5a7"
+              ],
+              "nodes": 22942,
+              "san": [
+                "e5",
+                "Nc3",
+                "Nc6",
+                "e4",
+                "Bc5",
+                "d3",
+                "a6",
+                "f4",
+                "d6",
+                "Nf3",
+                "Ba7"
+              ],
+              "seconds": 0.031,
+              "tbhits": 0,
+              "wdl": [
+                2,
+                740,
+                258
+              ]
+            },
+            {
+              "cp": -55,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "d7d5",
+                "d2d4",
+                "e7e6",
+                "b1c3",
+                "g8f6",
+                "e2e4",
+                "c7c5",
+                "e4e5",
+                "c5d4",
+                "d1d4",
+                "b8c6"
+              ],
+              "nodes": 22942,
+              "san": [
+                "d5",
+                "d4",
+                "e6",
+                "Nc3",
+                "Nf6",
+                "e4",
+                "c5",
+                "e5",
+                "cxd4",
+                "Qxd4",
+                "Nc6"
+              ],
+              "seconds": 0.031,
+              "tbhits": 0,
+              "wdl": [
+                4,
+                826,
+                170
+              ]
+            }
+          ],
+          "mate": null,
+          "moves": [
+            "e7e5",
+            "b1c3",
+            "b8c6",
+            "e2e4",
+            "f8c5",
+            "d2d3",
+            "a7a6",
+            "f3f4",
+            "d7d6",
+            "g1f3",
+            "c5a7"
+          ],
+          "nodes": 22942,
+          "san": [
+            "e5",
+            "Nc3",
+            "Nc6",
+            "e4",
+            "Bc5",
+            "d3",
+            "a6",
+            "f4",
+            "d6",
+            "Nf3",
+            "Ba7"
+          ],
+          "seconds": 0.031,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            2,
+            740,
+            258
+          ]
+        },
+        "before": {
+          "best": "e2e4",
+          "best_san": "e4",
+          "cached": true,
+          "cp": 38,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": 38,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "e2e4",
+                "e7e5",
+                "b1c3",
+                "b8c6",
+                "g1f3",
+                "g8f6",
+                "d2d4",
+                "e5d4",
+                "f3d4",
+                "f8b4",
+                "d4c6",
+                "d7c6",
+                "d1d8",
+                "e8d8"
+              ],
+              "nodes": 17090,
+              "san": [
+                "e4",
+                "e5",
+                "Nc3",
+                "Nc6",
+                "Nf3",
+                "Nf6",
+                "d4",
+                "exd4",
+                "Nxd4",
+                "Bb4",
+                "Nxc6",
+                "dxc6",
+                "Qxd8+",
+                "Kxd8"
+              ],
+              "seconds": 0.024,
+              "tbhits": 0,
+              "wdl": [
+                98,
+                895,
+                7
+              ]
+            },
+            {
+              "cp": 34,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "d2d4",
+                "d7d5",
+                "c2c4",
+                "e7e6",
+                "b1c3",
+                "g8f6",
+                "g1f3",
+                "d5c4"
+              ],
+              "nodes": 17090,
+              "san": [
+                "d4",
+                "d5",
+                "c4",
+                "e6",
+                "Nc3",
+                "Nf6",
+                "Nf3",
+                "dxc4"
+              ],
+              "seconds": 0.024,
+              "tbhits": 0,
+              "wdl": [
+                86,
+                905,
+                9
+              ]
+            }
+          ],
+          "mate": null,
+          "moves": [
+            "e2e4",
+            "e7e5",
+            "b1c3",
+            "b8c6",
+            "g1f3",
+            "g8f6",
+            "d2d4",
+            "e5d4",
+            "f3d4",
+            "f8b4",
+            "d4c6",
+            "d7c6",
+            "d1d8",
+            "e8d8"
+          ],
+          "nodes": 17090,
+          "san": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nc6",
+            "Nf3",
+            "Nf6",
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Bb4",
+            "Nxc6",
+            "dxc6",
+            "Qxd8+",
+            "Kxd8"
+          ],
+          "seconds": 0.024,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            98,
+            895,
+            7
+          ]
+        },
+        "classification": {
+          "confidence": "preliminary",
+          "cp_loss": 108,
+          "depth": 10,
+          "expected_loss": 0.1735,
+          "key": "mistake",
+          "label": "Erro ?",
+          "same_best": false,
+          "tags": []
+        },
+        "consequences": {
+          "allowed": [],
+          "alternative": "e4",
+          "gained": [
+            "A peça em f3 controla geometricamente e4."
+          ],
+          "lost": [
+            "Perda de expectativa na busca: 17.3 pontos percentuais. Isso não é probabilidade pessoal de vitória."
+          ]
+        },
+        "explanation": {
+          "coach": "helena",
+          "evidence_ids": [
+            0
+          ],
+          "expression": "attention",
+          "intro": "Observe as linhas e as peças expostas.",
+          "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
+          "question": "Quais casas passaram a ser atacadas?",
+          "text": "A peça em f3 controla geometricamente e4. Quais casas passaram a ser atacadas?"
+        },
+        "facts": [
+          {
+            "concept": "center",
+            "kind": "geometric",
+            "squares": [
+              "f3",
+              "e4"
+            ],
+            "text": "A peça em f3 controla geometricamente e4."
+          }
+        ],
+        "fen_after": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1",
+        "fen_before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "mover": "white",
+        "perspective": "white",
+        "phase": "Abertura",
+        "ply": 1,
+        "position_after": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "a7a6",
+            "b7b6",
+            "c7c6",
+            "d7d6",
+            "e7e6",
+            "f7f6",
+            "g7g6",
+            "h7h6",
+            "a7a5",
+            "b7b5",
+            "c7c5",
+            "d7d5",
+            "e7e5",
+            "f7f5",
+            "g7g5",
+            "h7h5",
+            "b8a6",
+            "b8c6",
+            "g8f6",
+            "g8h6"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "a8",
+            "h8"
+          ]
+        },
+        "position_before": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "a2a3",
+            "b2b3",
+            "c2c3",
+            "d2d3",
+            "e2e3",
+            "f2f3",
+            "g2g3",
+            "h2h3",
+            "a2a4",
+            "b2b4",
+            "c2c4",
+            "d2d4",
+            "e2e4",
+            "f2f4",
+            "g2g4",
+            "h2h4",
+            "b1a3",
+            "b1c3",
+            "g1f3",
+            "g1h3"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "a8",
+            "h8"
+          ]
+        },
+        "previous_classification": {
+          "confidence": "preliminary",
+          "cp_loss": 108,
+          "depth": 10,
+          "expected_loss": 0.1735,
+          "key": "mistake",
+          "label": "Erro ?",
+          "same_best": false,
+          "tags": []
+        },
+        "san": "f3",
+        "stage": "refined",
+        "threats": [],
+        "uci": "f2f3"
+      },
+      {
+        "after": {
+          "best": "e2e4",
+          "best_san": "e4",
+          "cached": true,
+          "cp": -63,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": -63,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "e2e4",
+                "b8c6",
+                "f1c4",
+                "f8c5",
+                "d2d3",
+                "g8e7"
+              ],
+              "nodes": 20766,
+              "san": [
+                "e4",
+                "Nc6",
+                "Bc4",
+                "Bc5",
+                "d3",
+                "Nge7"
+              ],
+              "seconds": 0.027,
+              "tbhits": 0,
+              "wdl": [
+                3,
+                786,
+                211
+              ]
+            },
+            {
+              "cp": -74,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "b1c3",
+                "b8c6",
+                "e2e3",
+                "d7d5",
+                "d2d4",
+                "g8f6",
+                "f1b5",
+                "f8d6",
+                "g1e2"
+              ],
+              "nodes": 20766,
+              "san": [
+                "Nc3",
+                "Nc6",
+                "e3",
+                "d5",
+                "d4",
+                "Nf6",
+                "Bb5",
+                "Bd6",
+                "Nge2"
+              ],
+              "seconds": 0.027,
+              "tbhits": 0,
+              "wdl": [
+                2,
+                714,
+                284
+              ]
+            }
+          ],
+          "mate": null,
+          "moves": [
+            "e2e4",
+            "b8c6",
+            "f1c4",
+            "f8c5",
+            "d2d3",
+            "g8e7"
+          ],
+          "nodes": 20766,
+          "san": [
+            "e4",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "d3",
+            "Nge7"
+          ],
+          "seconds": 0.027,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            3,
+            786,
+            211
+          ]
+        },
+        "before": {
+          "best": "e7e5",
+          "best_san": "e5",
+          "cached": true,
+          "cp": -70,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": -70,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "e7e5",
+                "b1c3",
+                "b8c6",
+                "e2e4",
+                "f8c5",
+                "d2d3",
+                "a7a6",
+                "f3f4",
+                "d7d6",
+                "g1f3",
+                "c5a7"
+              ],
+              "nodes": 22942,
+              "san": [
+                "e5",
+                "Nc3",
+                "Nc6",
+                "e4",
+                "Bc5",
+                "d3",
+                "a6",
+                "f4",
+                "d6",
+                "Nf3",
+                "Ba7"
+              ],
+              "seconds": 0.031,
+              "tbhits": 0,
+              "wdl": [
+                2,
+                740,
+                258
+              ]
+            },
+            {
+              "cp": -55,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "d7d5",
+                "d2d4",
+                "e7e6",
+                "b1c3",
+                "g8f6",
+                "e2e4",
+                "c7c5",
+                "e4e5",
+                "c5d4",
+                "d1d4",
+                "b8c6"
+              ],
+              "nodes": 22942,
+              "san": [
+                "d5",
+                "d4",
+                "e6",
+                "Nc3",
+                "Nf6",
+                "e4",
+                "c5",
+                "e5",
+                "cxd4",
+                "Qxd4",
+                "Nc6"
+              ],
+              "seconds": 0.031,
+              "tbhits": 0,
+              "wdl": [
+                4,
+                826,
+                170
+              ]
+            }
+          ],
+          "mate": null,
+          "moves": [
+            "e7e5",
+            "b1c3",
+            "b8c6",
+            "e2e4",
+            "f8c5",
+            "d2d3",
+            "a7a6",
+            "f3f4",
+            "d7d6",
+            "g1f3",
+            "c5a7"
+          ],
+          "nodes": 22942,
+          "san": [
+            "e5",
+            "Nc3",
+            "Nc6",
+            "e4",
+            "Bc5",
+            "d3",
+            "a6",
+            "f4",
+            "d6",
+            "Nf3",
+            "Ba7"
+          ],
+          "seconds": 0.031,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            2,
+            740,
+            258
+          ]
+        },
+        "classification": {
+          "confidence": "preliminary",
+          "cp_loss": 7,
+          "depth": 10,
+          "expected_loss": 0.02400000000000002,
+          "key": "best",
+          "label": "Melhor ★",
+          "same_best": true,
+          "tags": []
+        },
+        "consequences": {
+          "allowed": [],
+          "alternative": "e5",
+          "gained": [
+            "A peça em e5 controla geometricamente d4."
+          ],
+          "lost": []
+        },
+        "explanation": {
+          "coach": "helena",
+          "evidence_ids": [
+            0
+          ],
+          "expression": "focused",
+          "intro": "Observe as linhas e as peças expostas.",
+          "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
+          "question": "Quais casas passaram a ser atacadas?",
+          "text": "A peça em e5 controla geometricamente d4. Quais casas passaram a ser atacadas?"
+        },
+        "facts": [
+          {
+            "concept": "center",
+            "kind": "geometric",
+            "squares": [
+              "e5",
+              "d4"
+            ],
+            "text": "A peça em e5 controla geometricamente d4."
+          }
+        ],
+        "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+        "fen_before": "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1",
+        "mover": "black",
+        "perspective": "white",
+        "phase": "Abertura",
+        "ply": 2,
+        "position_after": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "a2a3",
+            "b2b3",
+            "c2c3",
+            "d2d3",
+            "e2e3",
+            "g2g3",
+            "h2h3",
+            "f3f4",
+            "a2a4",
+            "b2b4",
+            "c2c4",
+            "d2d4",
+            "e2e4",
+            "g2g4",
+            "h2h4",
+            "b1a3",
+            "b1c3",
+            "g1h3",
+            "e1f2"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e5": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "e5",
+            "a8",
+            "h8"
+          ]
+        },
+        "position_before": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "a7a6",
+            "b7b6",
+            "c7c6",
+            "d7d6",
+            "e7e6",
+            "f7f6",
+            "g7g6",
+            "h7h6",
+            "a7a5",
+            "b7b5",
+            "c7c5",
+            "d7d5",
+            "e7e5",
+            "f7f5",
+            "g7g5",
+            "h7h5",
+            "b8a6",
+            "b8c6",
+            "g8f6",
+            "g8h6"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "a8",
+            "h8"
+          ]
+        },
+        "previous_classification": {
+          "confidence": "preliminary",
+          "cp_loss": 7,
+          "depth": 10,
+          "expected_loss": 0.02400000000000002,
+          "key": "best",
+          "label": "Melhor ★",
+          "same_best": true,
+          "tags": []
+        },
+        "san": "e5",
+        "stage": "refined",
+        "threats": [],
+        "uci": "e7e5"
+      },
+      {
+        "after": {
+          "best": "d8h4",
+          "best_san": "Qh4#",
+          "cached": true,
+          "cp": null,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": null,
+              "depth": 10,
+              "mate": -1,
+              "moves": [
+                "d8h4"
+              ],
+              "nodes": 1254,
+              "san": [
+                "Qh4#"
+              ],
+              "seconds": 0.001,
+              "tbhits": 0,
+              "wdl": [
+                0,
+                0,
+                1000
+              ]
+            },
+            {
+              "cp": -273,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "f7f5",
+                "e2e3"
+              ],
+              "nodes": 1254,
+              "san": [
+                "f5",
+                "e3"
+              ],
+              "seconds": 0.001,
+              "tbhits": 0,
+              "wdl": [
+                0,
+                2,
+                998
+              ]
+            }
+          ],
+          "mate": -1,
+          "moves": [
+            "d8h4"
+          ],
+          "nodes": 1254,
+          "san": [
+            "Qh4#"
+          ],
+          "seconds": 0.001,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            0,
+            0,
+            1000
+          ]
+        },
+        "before": {
+          "best": "e2e4",
+          "best_san": "e4",
+          "cached": true,
+          "cp": -63,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": -63,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "e2e4",
+                "b8c6",
+                "f1c4",
+                "f8c5",
+                "d2d3",
+                "g8e7"
+              ],
+              "nodes": 20766,
+              "san": [
+                "e4",
+                "Nc6",
+                "Bc4",
+                "Bc5",
+                "d3",
+                "Nge7"
+              ],
+              "seconds": 0.027,
+              "tbhits": 0,
+              "wdl": [
+                3,
+                786,
+                211
+              ]
+            },
+            {
+              "cp": -74,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "b1c3",
+                "b8c6",
+                "e2e3",
+                "d7d5",
+                "d2d4",
+                "g8f6",
+                "f1b5",
+                "f8d6",
+                "g1e2"
+              ],
+              "nodes": 20766,
+              "san": [
+                "Nc3",
+                "Nc6",
+                "e3",
+                "d5",
+                "d4",
+                "Nf6",
+                "Bb5",
+                "Bd6",
+                "Nge2"
+              ],
+              "seconds": 0.027,
+              "tbhits": 0,
+              "wdl": [
+                2,
+                714,
+                284
+              ]
+            }
+          ],
+          "mate": null,
+          "moves": [
+            "e2e4",
+            "b8c6",
+            "f1c4",
+            "f8c5",
+            "d2d3",
+            "g8e7"
+          ],
+          "nodes": 20766,
+          "san": [
+            "e4",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "d3",
+            "Nge7"
+          ],
+          "seconds": 0.027,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            3,
+            786,
+            211
+          ]
+        },
+        "classification": {
+          "confidence": "preliminary",
+          "cp_loss": null,
+          "depth": 10,
+          "expected_loss": 0.396,
+          "key": "blunder",
+          "label": "Erro grave ??",
+          "same_best": false,
+          "tags": [
+            "Permite mate na busca"
+          ]
+        },
+        "consequences": {
+          "allowed": [
+            "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque."
+          ],
+          "alternative": "e4",
+          "gained": [],
+          "lost": [
+            "Perda de expectativa na busca: 39.6 pontos percentuais. Isso não é probabilidade pessoal de vitória."
+          ]
+        },
+        "explanation": {
+          "coach": "helena",
+          "evidence_ids": [
+            0,
+            1
+          ],
+          "expression": "attention",
+          "intro": "Observe as linhas e as peças expostas.",
+          "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
+          "question": "Quais casas passaram a ser atacadas?",
+          "text": "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque. O peão se desloca de g2 para g4. Nenhum motivo adicional foi confirmado pelos detectores nesta posição. Quais casas passaram a ser atacadas?"
+        },
+        "facts": [
+          {
+            "concept": "mate_threat",
+            "kind": "calculated",
+            "squares": [
+              "d8",
+              "h4"
+            ],
+            "text": "A resposta legal Qh4# dá xeque-mate: não existe resposta legal ao xeque."
+          },
+          {
+            "concept": "relocation",
+            "kind": "fact",
+            "squares": [
+              "g2",
+              "g4"
+            ],
+            "text": "O peão se desloca de g2 para g4. Nenhum motivo adicional foi confirmado pelos detectores nesta posição."
+          }
+        ],
+        "fen_after": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+        "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+        "mover": "white",
+        "perspective": "white",
+        "phase": "Abertura",
+        "ply": 3,
+        "position_after": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "e5e4",
+            "a7a6",
+            "b7b6",
+            "c7c6",
+            "d7d6",
+            "f7f6",
+            "g7g6",
+            "h7h6",
+            "a7a5",
+            "b7b5",
+            "c7c5",
+            "d7d5",
+            "f7f5",
+            "g7g5",
+            "h7h5",
+            "b8a6",
+            "b8c6",
+            "g8f6",
+            "g8h6",
+            "g8e7",
+            "f8a3",
+            "f8b4",
+            "f8c5",
+            "f8d6",
+            "f8e7",
+            "d8h4",
+            "d8g5",
+            "d8f6",
+            "d8e7",
+            "e8e7"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e5": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g4": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "e5",
+            "a8",
+            "h8"
+          ]
+        },
+        "position_before": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "a2a3",
+            "b2b3",
+            "c2c3",
+            "d2d3",
+            "e2e3",
+            "g2g3",
+            "h2h3",
+            "f3f4",
+            "a2a4",
+            "b2b4",
+            "c2c4",
+            "d2d4",
+            "e2e4",
+            "g2g4",
+            "h2h4",
+            "b1a3",
+            "b1c3",
+            "g1h3",
+            "e1f2"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e5": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "e5",
+            "a8",
+            "h8"
+          ]
+        },
+        "previous_classification": {
+          "confidence": "preliminary",
+          "cp_loss": null,
+          "depth": 10,
+          "expected_loss": 0.396,
+          "key": "blunder",
+          "label": "Erro grave ??",
+          "same_best": false,
+          "tags": [
+            "Permite mate na busca"
+          ]
+        },
+        "san": "g4",
+        "stage": "refined",
+        "threats": [
+          {
+            "kind": "mate",
+            "source": "d8",
+            "target": "h4",
+            "uci": "d8h4"
+          }
+        ],
+        "uci": "g2g4"
+      },
+      {
+        "after": {
+          "cp": null,
+          "depth": 0,
+          "draw_claim_available": false,
+          "lines": [],
+          "mate": null,
+          "nodes": 0,
+          "seconds": 0,
+          "tbhits": 0,
+          "terminal": true,
+          "wdl": null,
+          "winner": false
+        },
+        "before": {
+          "best": "d8h4",
+          "best_san": "Qh4#",
+          "cached": true,
+          "cp": null,
+          "depth": 10,
+          "draw_claim_available": false,
+          "lines": [
+            {
+              "cp": null,
+              "depth": 10,
+              "mate": -1,
+              "moves": [
+                "d8h4"
+              ],
+              "nodes": 1254,
+              "san": [
+                "Qh4#"
+              ],
+              "seconds": 0.001,
+              "tbhits": 0,
+              "wdl": [
+                0,
+                0,
+                1000
+              ]
+            },
+            {
+              "cp": -273,
+              "depth": 10,
+              "mate": null,
+              "moves": [
+                "f7f5",
+                "e2e3"
+              ],
+              "nodes": 1254,
+              "san": [
+                "f5",
+                "e3"
+              ],
+              "seconds": 0.001,
+              "tbhits": 0,
+              "wdl": [
+                0,
+                2,
+                998
+              ]
+            }
+          ],
+          "mate": -1,
+          "moves": [
+            "d8h4"
+          ],
+          "nodes": 1254,
+          "san": [
+            "Qh4#"
+          ],
+          "seconds": 0.001,
+          "tablebase": null,
+          "tbhits": 0,
+          "terminal": false,
+          "wdl": [
+            0,
+            0,
+            1000
+          ]
+        },
+        "classification": {
+          "confidence": "preliminary",
+          "cp_loss": null,
+          "depth": 10,
+          "expected_loss": 0,
+          "key": "best",
+          "label": "Melhor ★",
+          "same_best": true,
+          "tags": []
+        },
+        "consequences": {
+          "allowed": [],
+          "alternative": "Qh4#",
+          "gained": [],
+          "lost": []
+        },
+        "explanation": {
+          "coach": "helena",
+          "evidence_ids": [
+            0,
+            1,
+            2
+          ],
+          "expression": "focused",
+          "intro": "Observe as linhas e as peças expostas.",
+          "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
+          "question": "Quais casas passaram a ser atacadas?",
+          "text": "O lance dá xeque-mate: não existe resposta legal ao xeque. A peça em h4 alcança 13 casas geometricamente, contra 8 antes. Isso sugere maior atividade, sem provar vantagem. A mudança de ocupação abre a linha do dama em h4 até e1. A legalidade das capturas depende da vez e da segurança do rei. Quais casas passaram a ser atacadas?"
+        },
+        "facts": [
+          {
+            "concept": "mate",
+            "kind": "fact",
+            "squares": [
+              "e1"
+            ],
+            "text": "O lance dá xeque-mate: não existe resposta legal ao xeque."
+          },
+          {
+            "concept": "activity",
+            "kind": "heuristic",
+            "squares": [
+              "h4"
+            ],
+            "text": "A peça em h4 alcança 13 casas geometricamente, contra 8 antes. Isso sugere maior atividade, sem provar vantagem."
+          },
+          {
+            "concept": "discovered_attack",
+            "kind": "geometric",
+            "squares": [
+              "h4",
+              "e1"
+            ],
+            "text": "A mudança de ocupação abre a linha do dama em h4 até e1. A legalidade das capturas depende da vez e da segurança do rei."
+          }
+        ],
+        "fen_after": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+        "fen_before": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+        "mover": "black",
+        "perspective": "white",
+        "phase": "Abertura",
+        "ply": 4,
+        "position_after": {
+          "attacked": [
+            {
+              "attackers": [
+                "h4"
+              ],
+              "defenders": [
+                "d1"
+              ],
+              "kind": "geometric",
+              "piece": "K",
+              "square": "e1"
+            },
+            {
+              "attackers": [
+                "h4"
+              ],
+              "defenders": [
+                "h1"
+              ],
+              "kind": "geometric",
+              "piece": "P",
+              "square": "h2"
+            },
+            {
+              "attackers": [
+                "h4"
+              ],
+              "defenders": [
+                "f3"
+              ],
+              "kind": "geometric",
+              "piece": "P",
+              "square": "g4"
+            }
+          ],
+          "captures": [],
+          "check": true,
+          "legal": [],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e5": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g4": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h4": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "h4",
+            "e5",
+            "c7",
+            "a8",
+            "c8",
+            "h8"
+          ]
+        },
+        "position_before": {
+          "attacked": [],
+          "captures": [],
+          "check": false,
+          "legal": [
+            "e5e4",
+            "a7a6",
+            "b7b6",
+            "c7c6",
+            "d7d6",
+            "f7f6",
+            "g7g6",
+            "h7h6",
+            "a7a5",
+            "b7b5",
+            "c7c5",
+            "d7d5",
+            "f7f5",
+            "g7g5",
+            "h7h5",
+            "b8a6",
+            "b8c6",
+            "g8f6",
+            "g8h6",
+            "g8e7",
+            "f8a3",
+            "f8b4",
+            "f8c5",
+            "f8d6",
+            "f8e7",
+            "d8h4",
+            "d8g5",
+            "d8f6",
+            "d8e7",
+            "e8e7"
+          ],
+          "material": {
+            "black": 4000,
+            "white": 4000
+          },
+          "pieces": {
+            "a1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "a2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "a7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "a8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            },
+            "b1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "b2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "b7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "b8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "c1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "c2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "c7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "c8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "d1": {
+              "color": "white",
+              "name": "dama",
+              "piece": "Q"
+            },
+            "d2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "d7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "d8": {
+              "color": "black",
+              "name": "dama",
+              "piece": "q"
+            },
+            "e1": {
+              "color": "white",
+              "name": "rei",
+              "piece": "K"
+            },
+            "e2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "e5": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "e8": {
+              "color": "black",
+              "name": "rei",
+              "piece": "k"
+            },
+            "f1": {
+              "color": "white",
+              "name": "bispo",
+              "piece": "B"
+            },
+            "f3": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "f7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "f8": {
+              "color": "black",
+              "name": "bispo",
+              "piece": "b"
+            },
+            "g1": {
+              "color": "white",
+              "name": "cavalo",
+              "piece": "N"
+            },
+            "g4": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "g7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "g8": {
+              "color": "black",
+              "name": "cavalo",
+              "piece": "n"
+            },
+            "h1": {
+              "color": "white",
+              "name": "torre",
+              "piece": "R"
+            },
+            "h2": {
+              "color": "white",
+              "name": "peão",
+              "piece": "P"
+            },
+            "h7": {
+              "color": "black",
+              "name": "peão",
+              "piece": "p"
+            },
+            "h8": {
+              "color": "black",
+              "name": "torre",
+              "piece": "r"
+            }
+          },
+          "undefended": [
+            "a1",
+            "h1",
+            "e5",
+            "a8",
+            "h8"
+          ]
+        },
+        "previous_classification": {
+          "confidence": "preliminary",
+          "cp_loss": null,
+          "depth": 10,
+          "expected_loss": 0,
+          "key": "best",
+          "label": "Melhor ★",
+          "same_best": true,
+          "tags": []
+        },
+        "san": "Qh4#",
+        "stage": "refined",
+        "threats": [],
+        "uci": "d8h4"
+      }
+    ],
+    "game": "d2a4758fa7ca41e18c22ad4d98c8a691",
+    "id": "6503bb30c2b74a53b0763836480d5b97",
+    "profile": "eco",
+    "seconds": 0.4855327606201172,
+    "settings": {
+      "depth": 10,
+      "hash": 32,
+      "multipv": 2,
+      "search_ms": 100,
+      "threads": 1
+    },
+    "stage": "complete",
+    "started": 1797772975.6609237,
+    "summary": {
+      "accuracy": {
+        "black": 94.3,
+        "white": 27.9
+      },
+      "average_cp": {
+        "black": 7,
+        "white": 108
+      },
+      "counts": {
+        "best": 2,
+        "blunder": 1,
+        "mistake": 1
+      },
+      "coverage": 4,
+      "critical": [
+        1,
+        3,
+        4
+      ],
+      "partial_game": false,
+      "phases": {
+        "Abertura": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "result": "0-1",
+      "total": 4
+    },
+    "version": "5.1.0"
+  },
+  "profile": "Temporary isolated test profile",
+  "exe": "Windows x64 MIND executable",
+  "timestamp": "2026-12-20T13:23:14.843Z",
+  "uiErrors": [],
+  "externalRequests": []
+}

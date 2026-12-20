@@ -12,5 +12,6 @@
 !/reports/alive-sandbox-qualification.json
 !/reports/alive-signing.json
 /src-alive/resources/tools/
+/src-alive/resources/mind-docs/
 /src-alive/gen/
 /dist/

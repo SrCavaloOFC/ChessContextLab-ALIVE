@@ -9,6 +9,6 @@
     "Análise MultiPV, repertório, importação PGN e CSV",
     "Backup no formato ALIVE, restauração em nova abertura e persistência"
   ],
-  "profile": "Perfil temporário",
-  "app": "Executável ALIVE Windows x64"
+  "profile": "Temporary isolated test profile",
+  "app": "Windows x64 MIND executable"
 }

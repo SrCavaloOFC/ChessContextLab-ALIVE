@@ -1,13 +1,28 @@
 {
-  "profile": "Perfil temporário",
-  "app": "Executável ALIVE Windows x64",
+  "profile": "Temporary isolated test profile",
+  "app": "Windows x64 MIND executable",
   "bank": 102347,
   "board": 64,
+  "mind": {
+    "learning": true,
+    "localVoices": [
+      {
+        "lang": "pt-BR",
+        "name": "Microsoft Daniel - Portuguese (Brazil)"
+      },
+      {
+        "lang": "pt-BR",
+        "name": "Microsoft Maria - Portuguese (Brazil)"
+      }
+    ],
+    "perspective": "white",
+    "reviewed": 2
+  },
   "moves": [
     "e4",
-    "c5"
+    "e5"
   ],
   "status": "passed",
-  "title": "Chess Context Lab 5.0 ALIVE Alpha",
+  "title": "Chess Context Lab — MIND Desktop Edition",
   "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
 }

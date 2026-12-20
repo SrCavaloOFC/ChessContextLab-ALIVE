@@ -33,7 +33,7 @@ fn main() {
             let url = format!("http://127.0.0.1:{port}").parse()?;
             app.manage(server);
             let mut window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
-                .title("Chess Context Lab")
+                .title("Chess Context Lab — MIND Desktop Edition")
                 .inner_size(1400.0, 920.0)
                 .min_inner_size(800.0, 600.0)
                 .on_navigation(move |url| {

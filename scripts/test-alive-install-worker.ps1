@@ -131,6 +131,22 @@ try {
         Add-Check 'Fresh standard Windows user, no application data or registration'
     }
     Test-InstallerSignature
+    $previousInstaller = Join-Path $WorkDir 'previous-setup.exe'
+    $legacyGame = $null
+    if (Test-Path -LiteralPath $previousInstaller) {
+        $newInstaller = $installer
+        $installer = $previousInstaller
+        $legacyExe = Run-Setup
+        $legacyDash = Start-Installed $legacyExe
+        Require ($legacyDash.profile.__native_test.status -eq 'passed') 'Legacy version could not create its profile'
+        $null = Set-Prefs @{ name = 'Legacy upgrade profile'; autoReview = $false; __native_test = $null }
+        if ($legacyDash.active.id) {
+            $legacyGame = Post-Api 'finish' @{ id = $legacyDash.active.id; revision = $legacyDash.active.revision }
+        }
+        Stop-Installed
+        $installer = $newInstaller
+        Add-Check 'Installed original 5.0 and created a real legacy profile before upgrade'
+    }
     $exe = Run-Setup
     Add-Check 'Silent current-user NSIS installation and installed resource resolution'
     $dash = Start-Installed $exe
@@ -139,6 +155,16 @@ try {
     Require ($native.board -eq 64 -and $native.bank -eq 102347 -and $native.moves.Count -eq 2) 'Native WebView2 results incorrect'
     Require (Test-Path -LiteralPath (Join-Path $dataPath 'data\training.sqlite3')) 'Default profile database missing'
     $report.native = $native
+    Require ($native.mind.reviewed -eq 2 -and $native.mind.learning) 'MIND review or learning failed in installed WebView2'
+    Add-Check 'MIND review, real evidence, trainer artwork and learning worked in installed WebView2'
+    if ($legacyGame) {
+        Require ($dash.profile.name -eq 'Legacy upgrade profile') 'Upgrade lost legacy preferences'
+        $preserved = Get-Api ('state?id=' + $legacyGame.id)
+        Require ($preserved.history.Count -eq $legacyGame.history.Count -and $preserved.history[0].uci -eq $legacyGame.history[0].uci) 'Upgrade lost legacy moves'
+        Require ((Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count -ge 1) 'Upgrade did not back up the legacy database'
+        Require ((Get-Installation).DisplayVersion -eq '5.1.0') 'Unexpected version after upgrade'
+        Add-Check 'Upgraded 5.0 to MIND 5.1, preserved preferences and game, and backed up SQLite'
+    }
     $health = Get-Api 'health'
     Require ($health.total -eq 5004 -and $health.engine) 'Engine or game library missing'
     $report.engine = $health.engine

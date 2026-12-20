@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "source": "Authored synthetic legal positions, deterministic python-chess generator",
+  "seed": 100,
+  "samples": [
+    {
+      "plies": 4,
+      "firstEvidenceMs": 1474.1004000000003,
+      "totalMs": 2653.4196999999995,
+      "maxPollingResponseMs": 390.9971999999998,
+      "cpuSeconds": 0.125,
+      "workingSetBytes": 13443072,
+      "peakWorkingSetBytes": 90951680,
+      "profile": "eco",
+      "forcedReanalysis": true
+    },
+    {
+      "plies": 40,
+      "firstEvidenceMs": 455.8191999999999,
+      "totalMs": 11161.650300000001,
+      "maxPollingResponseMs": 406.5206999999991,
+      "cpuSeconds": 1,
+      "workingSetBytes": 25219072,
+      "peakWorkingSetBytes": 92688384,
+      "profile": "eco",
+      "forcedReanalysis": true
+    },
+    {
+      "plies": 220,
+      "firstEvidenceMs": 373.83729999999923,
+      "totalMs": 90895.9601,
+      "maxPollingResponseMs": 869.1319000000003,
+      "cpuSeconds": 20.765625,
+      "workingSetBytes": 63918080,
+      "peakWorkingSetBytes": 152498176,
+      "profile": "eco",
+      "forcedReanalysis": true
+    }
+  ],
+  "notes": "One run per size, synthetic game, local CPU only. CPU time is backend process time; Stockfish child CPU and GPU/FPS/TTS are not measured.",
+  "timestamp": "2026-12-20T04:32:58.802Z"
+}

@@ -299,7 +299,7 @@ dependencies = [
 
 [[package]]
 name = "ccl-alive"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "ccl-core",
  "csv",
@@ -370,7 +370,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "chess-context-lab-alive"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "ccl-alive",
  "tauri",

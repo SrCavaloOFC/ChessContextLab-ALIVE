@@ -185,6 +185,8 @@ fn handle(
                     Some("js") => "text/javascript; charset=utf-8",
                     Some("css") => "text/css; charset=utf-8",
                     Some("svg") => "image/svg+xml",
+                    Some("png") => "image/png",
+                    Some("webp") => "image/webp",
                     Some("html") => "text/html; charset=utf-8",
                     Some("woff2") => "font/woff2",
                     _ => "application/octet-stream",
@@ -257,7 +259,7 @@ fn handle(
                 "/api/dashboard" => a.dashboard(),
                 "/api/state" => a.state(query["id"].as_str()),
                 "/api/health" => Ok(
-                    json!({"engine":a.engine_name,"queue":a.jobs.len(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
+                    json!({"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
                 ),
                 "/api/games" => a.library_search(&query),
                 "/api/attempts" => a.attempts(integer(&query, "page", 0)),
@@ -321,6 +323,9 @@ fn handle(
         if matches!(path.as_str(), "/api/start" | "/api/settings") {
             cancel_study(upload);
         }
+        if path == "/api/mind" && data["cmd"] == "chat" {
+            return mind_local_ai::respond(state, &data);
+        }
         launch_arena = path == "/api/experience" && data["cmd"] == "arena" && data["op"] == "run";
         let mut a = state.lock().map_err(error)?;
         match path.as_str() {
@@ -328,6 +333,7 @@ fn handle(
             "/api/move" | "/api/resign" | "/api/peek" | "/api/undo" | "/api/restart"
             | "/api/finish" | "/api/continue" | "/api/reanalyse" => a.action(&path[5..], &data),
             "/api/experience" => a.experience(&data),
+            "/api/mind" => mind::request(&mut a, &data),
             "/api/study" => a.inspect(&data),
             "/api/stop" => {
                 let id = string(&data, "id");
@@ -352,7 +358,7 @@ fn handle(
             "/api/probe" => {
                 let _ = a.probe();
                 Ok(
-                    json!({"engine":a.engine_name,"queue":a.jobs.len(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
+                    json!({"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
                 )
             }
             _ if path.starts_with("/api/tactic/") => a.tactic(&path[12..], &data),
@@ -485,6 +491,9 @@ fn study_search(state: &State, d: &Value, tasks: &UploadProgress) -> Result<Valu
     result
 }
 fn schedule_reviews(state: &State) {
+    if mind_local_ai::busy() {
+        return;
+    }
     let key = state.lock().ok().and_then(|mut a| {
         if a.jobs
             .values()
@@ -513,7 +522,11 @@ fn schedule_reviews(state: &State) {
     if let Some(key) = key {
         let state = state.clone();
         thread::spawn(move || {
-            review::work(state.clone(), key);
+            if key.starts_with("mind:") {
+                mind::work(state.clone(), key);
+            } else {
+                review::work(state.clone(), key);
+            }
             schedule_reviews(&state);
         });
     }

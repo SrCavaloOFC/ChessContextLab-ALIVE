@@ -1,6 +1,8 @@
-# Chess Context Lab 5.0 ALIVE — Rust + Tauri v2
+# Chess Context Lab — MIND Desktop Edition 5.1
 
-Esta edição utiliza a interface do ZIP ChessContextLab-5.0-ALIVE-Windows-x64.zip. Os 19 arquivos de interface e os 9 arquivos de coleções, problemas e partidas foram conferidos byte a byte. O aplicativo desktop abre essas páginas em WebView2 através de Tauri v2 e um serviço Rust local ligado exclusivamente a 127.0.0.1.
+MIND acrescenta a revisão com Context Coach 3.0 à edição ALIVE em Rust/Tauri v2: análise progressiva dos dois jogadores, fatos do tabuleiro, doze treinadores, novas tentativas, comparação de alternativas e memória local. Leia o [guia da revisão](REVIEW_USER_GUIDE.md), a [matriz de funcionalidades](FEATURE_MATRIX.md) e os [limites conhecidos](KNOWN_ISSUES.md). A especificação completa continua em evolução.
+
+A interface e as coleções originais foram preservadas como base. Somente index.html recebe o carregamento dos novos recursos MIND; os demais arquivos originais mantêm os hashes da base 5.0. A janela usa WebView2/Tauri v2 e um serviço Rust exclusivo em 127.0.0.1. Nenhum runtime Python é necessário para executar o aplicativo.
 
 O projeto é publicado sob a licença [GPL-3.0-or-later](LICENSE), com as [licenças e atribuições de terceiros](LICENSE-NOTICES.md) preservadas. Consulte também a [política de privacidade](PRIVACY.md) e a [política de assinatura de código](CODE_SIGNING.md).
 
@@ -48,12 +50,12 @@ Em um host com Windows Sandbox habilitado, `powershell -ExecutionPolicy Bypass -
 
 ## Assinatura digital do instalador
 
-A assinatura de desenvolvimento Authenticode e a instalação foram homologadas localmente. Os instaladores de lançamento serão construídos por GitHub Actions a partir deste código-fonte. A assinatura pública de produção será realizada pelo SignPath Foundation após aprovação da candidatura e da configuração técnica. Consulte a [política de assinatura](CODE_SIGNING.md) para acompanhar a situação de cada lançamento.
+A candidatura SignPath não foi aprovada. O instalador MIND 5.1 não possui assinatura pública de produção. Relatórios de assinatura da edição 5.0 não se aplicam a esse novo arquivo. Consulte a [política de assinatura](CODE_SIGNING.md).
 
 ## Fidelidade e validação
 
 Todos os menus da interface original foram mantidos. Os recursos de regras, 32 adversários, relógio, Context, partidas locais e às cegas, Chess960, Arena, Multiverse, Academia, Journey, Universe, Rivals, Coach, estudos, diário e repertório foram reimplementados em Rust. O Studio, áudio e preferências visuais continuam usando os scripts originais da interface. Acompanhamentos de problemas, desafios diários, rating, corrida, sobrevivência, filtros de biblioteca, importação PGN/CSV e backups utilizam SQLite local.
 
-A sexta posição de finais no ZIP original tinha sete fileiras FEN. Foi adicionada a oitava fileira vazia, tornando o mesmo exercício utilizável em Rust. A interface e os arquivos originais conservam os hashes registrados no relatório de ativos. A consulta Syzygy usa arquivos locais opcionais; o ZIP original não fornece esses arquivos.
+A sexta posição de finais no ZIP original tinha sete fileiras FEN. A correção da oitava fileira foi preservada na lógica Rust. A consulta Syzygy usa arquivos locais opcionais; não são exigidos downloads grandes.
 
 A documentação histórica e as capturas originais permanecem em resources/original-docs. Para instalação e compilação desta edição Rust, use este guia.

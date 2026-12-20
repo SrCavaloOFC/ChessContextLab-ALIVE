@@ -62,6 +62,7 @@ impl Alive {
         db.execute_batch(include_str!("schema.sql"))
             .map_err(error)?;
         db.execute_batch("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY,settings TEXT); CREATE INDEX IF NOT EXISTS session_status ON sessions(finished,stamp);").map_err(error)?;
+        mind::initialize(&db, root)?;
         db.execute(
             "ATTACH DATABASE ? AS bank",
             [root.join("data/tactics.sqlite3").to_string_lossy().as_ref()],
@@ -325,7 +326,8 @@ impl Alive {
             return Err("Cópia ausente.".into());
         }
         self.no_game()?;
-        if !self.jobs.is_empty()
+        if self.pending_jobs() > 0
+            || mind_local_ai::busy()
             || self
                 .db
                 .query_row(
