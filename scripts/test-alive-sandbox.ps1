@@ -4,7 +4,8 @@ $ErrorActionPreference = 'Stop'
 if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
 if (-not (Test-Path -LiteralPath $sandbox -PathType Leaf)) { throw 'Windows Sandbox is not enabled on this host' }
-$work = Join-Path $PSScriptRoot ("..\reports\sandbox-qualification\run-" + [guid]::NewGuid().ToString('N'))
+$qualificationRoot = Join-Path $PSScriptRoot '..\dist\.test-profiles\sandbox-qualification'
+$work = Join-Path $qualificationRoot ('run-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $work -Force
 $work = (Resolve-Path -LiteralPath $work).Path
 Copy-Item -LiteralPath (Resolve-Path -LiteralPath $Installer).Path -Destination (Join-Path $work 'setup.exe') -Force

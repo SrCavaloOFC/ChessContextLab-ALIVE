@@ -54,12 +54,18 @@ try{
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('data:'))external.push(r.url());});
   page.on('response',async response=>{if(!response.ok())console.error('HTTP_ERROR',response.url(),await response.text());});
   await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!dash);
+  await page.evaluate(id=>api('state?id='+id).then(show),id);await page.waitForSelector('#summary4 h2');
+  assert.equal(await page.locator('#summary4 h2').innerText(),'Vitória das negras');
+  await page.evaluate(()=>document.querySelector('#history').click());await page.waitForSelector('#past strong');
+  assert.ok((await page.locator('#past strong').allTextContents()).includes('Posição livre · Brancas × Negras'));
+  await page.evaluate(()=>document.querySelector('#historyModal').close());
   await page.evaluate(id=>api('state?id='+id).then(g=>MindReview.open(g,3)),id);await page.waitForSelector('#mindNarrationStatus',{state:'attached'});
   await page.click('#mindSpeak');await page.waitForFunction(()=>MindNarration.playback.playing);await page.waitForSelector('#mindNarrationTranscript mark');
   await page.click('#mindPause');const paused=await page.evaluate(()=>MindNarration.playback);assert.equal(paused.paused,true);
   await pause(700);assert.ok(Math.abs((await page.evaluate(()=>MindNarration.playback.position))-paused.position)<.02);
   await page.click('#mindPause');await page.waitForFunction(()=>MindNarration.playback.playing);await page.click('#mindNext');
   assert.equal(await page.evaluate(()=>MindNarration.playback.playing),false);
+  assert.equal(await page.locator('#mindNarrationTranscript').innerText(),'');
   pass('Chrome: destaque de palavra usa o relógio de áudio; pausa congela o tempo, retomar funciona e navegar cancela');
   await page.evaluate(()=>{MindReview.jumpTo(3);MindReview.state.prefs.narrate=true;});
   await page.click('#mindCinema');await page.waitForFunction(()=>MindNarration.playback.playing&&MindNarration.playback.cinema);

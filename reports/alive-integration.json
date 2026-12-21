@@ -9,7 +9,5 @@
     "Blind, percepção, SAN, retomada e ajuda registrada",
     "Odds Chess, FEN, navegação nas sete áreas e quatro larguras",
     "Configuração Syzygy e exibição WDL/DTZ na interface original"
-  ],
-  "profile": "Temporary isolated test profile",
-  "exe": "Windows x64 MIND executable"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "timestamp": "2026-12-20T22:42:14.628Z",
+  "timestamp": "2026-12-21T03:35:10.317Z",
   "checks": [
     "Demonstração narrada apresenta a primeira posição legal e destaca o lance correto; sair cancela e restaura a revisão",
     "Studio mantém PNG/JPEG/GIF/WebM existentes e recusa intervalo inválido sem bloquear controles",
@@ -9,7 +9,7 @@
   ],
   "report": {
     "formatVersion": 1,
-    "game": "e1d4006694724f9fbf75e91ec09ed25e",
+    "game": "8f61f9e8847c4c7094d7b571d4c02188",
     "from": 4,
     "to": 4,
     "coach": "helena",
@@ -22,7 +22,7 @@
     "rate": 1.5,
     "volume": 0.8,
     "mime": "video/webm;codecs=vp8,opus",
-    "bytes": 2997936,
+    "bytes": 2909909,
     "width": 960,
     "height": 960,
     "audioTracks": 1,
@@ -30,7 +30,7 @@
     "requestedFrameRate": 24,
     "renderCallbacks": 457,
     "maxRenderGapMs": 45,
-    "elapsedSeconds": 20.27859999999404,
+    "elapsedSeconds": 20.275,
     "sourceAudioSeconds": 20.23325,
     "microphoneUsed": false,
     "systemAudioCaptured": false,
@@ -372,7 +372,7 @@
             "text": "nenhuma"
           }
         ],
-        "startSeconds": 0.04070000001788139,
+        "startSeconds": 0.04040000000596047,
         "durationSeconds": 20.23325
       }
     ]

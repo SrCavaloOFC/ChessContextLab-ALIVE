@@ -16,7 +16,7 @@ const MindNarration=(()=>{
   function stopClip(){
     generation++;const old=clip;clip=null;
     if(old){old.source.onended=null;try{old.source.stop()}catch{}old.source.disconnect();old.gain.disconnect();old.resolve(false);}
-    clearVisual();
+    clearVisual();if(q('#mindNarrationTranscript'))q('#mindNarrationTranscript').textContent='';
   }
   function stopCinema(){
     cinema=false;cinemaGeneration++;clearTimeout(waitTimer);resolveWait?.();resolveWait=null;

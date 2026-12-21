@@ -19,7 +19,7 @@ Antes das alterações foi criado um Git bundle da base e um worktree na branch 
 | Superfície | static/mind.js, mind-plus.js, mind.css | revisão dedicada, tabuleiro incremental, exercícios, treinadores, narração |
 | Persistência | mind_schema.sql | revisões, cache, notas, tentativas, exercícios, treinadores e planos |
 
-O cálculo pesado usa o escalonador de revisões existente. Uma análise MIND e uma revisão tradicional não executam simultaneamente nessa fila. Estudos e partidas possuem seus processos legados; não há um escalonador global de todos os recursos do aplicativo. O provedor local é limitado a uma consulta de cada vez e adia a fila de revisão enquanto está ativo.
+O cálculo pesado usa o escalonador de revisões existente. Uma análise MIND e uma revisão tradicional não executam simultaneamente nessa fila. Estudos, partidas, revisão e síntese compartilham orçamento de threads de cálculo, processos de motor e hash em resource_budget.rs. Filas possuem prioridade e cancelamento. Esse orçamento não limita RSS total, GPU nem programas externos. O provedor local é limitado a uma consulta de cada vez e adia a fila de revisão enquanto está ativo.
 
 ## Recursos confirmados na base
 
@@ -38,4 +38,4 @@ O cálculo pesado usa o escalonador de revisões existente. Uma análise MIND e 
 
 Não foram encontrados Fairy-Stockfish, regras de variantes não ortodoxas ou contas competitivas humanas online. A revisão aceita Standard e Chess960. Não são anunciadas variantes não suportadas. A análise tradicional continua acessível pelo botão Análise avançada.
 
-O manifesto ALIVE registra a base histórica. O relatório de preservação MIND compara os recursos atuais com esses hashes: somente index.html recebe a integração; os demais recursos originais e as coleções são mantidos.
+O manifesto ALIVE registra a base histórica. O relatório de preservação MIND compara os recursos atuais com esses hashes: coleções, fontes, peças e arte original são mantidas. Integrações em index.html/alive.js/studio.js e correções de nomes ausentes em app.js/experience.js são alterações explícitas; hashes históricos não são substituídos.

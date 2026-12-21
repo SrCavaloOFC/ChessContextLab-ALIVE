@@ -1,5 +1,17 @@
 # Alterações
 
+## 5.1.1 — conclusão funcional MIND
+
+- Dicas visuais em seis níveis com assistência/revelação persistidas; layout opcional e restauração exata da ordem padrão.
+- Semântica estratégica com testemunhas legais, relatórios por fase/cor, referências de abertura e categorias especiais com provas delimitadas.
+- Didática adaptativa, Creator ampliado, currículo 7/30 dias, Journey/diário e sessões explicitamente assistidas.
+- Nove expressões por personagem, preservando a arte original.
+- Voz Rust/SAPI com PCM e marcadores UTF-16; pausa/retomar, demonstração narrada e Studio WebM com legendas.
+- Orçamento global de cálculo, integração Ollama testada com modelo real e correção do pool HTTP sob carga.
+- Coletor MultiPV mantém o último conjunto completo de raízes distintas, sem fabricar comparações a partir de evidência incompleta.
+- Correção de nomes ausentes no PGN, transcrição antiga após navegação e espaçamento dos controles de ajuda.
+- Identificador ALIVE, formato dos dados e migrações com backup preservados.
+
 ## 5.1.0 — MIND Desktop Edition
 
 - Revisão dedicada com Context Coach 3.0, progressiva e persistente, para ambos os jogadores.

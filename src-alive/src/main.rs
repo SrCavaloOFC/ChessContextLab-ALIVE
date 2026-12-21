@@ -18,8 +18,17 @@ fn main() {
             .and_then(|i| args.get(i + 1))
             .map(PathBuf::from)
     };
-    let test_data = desktop_test.then(|| arg("--data-dir")).flatten();
-    let test_resources = desktop_test.then(|| arg("--resources")).flatten();
+    let desktop_ui_test = args.iter().any(|a| a == "--desktop-ui-test");
+    let test_mode = desktop_test || desktop_ui_test;
+    let test_path = |name: &str| {
+        let path = arg(name).filter(|p| p.is_absolute()).unwrap_or_else(|| {
+            eprintln!("Modo de homologação exige {name} com caminho absoluto");
+            std::process::exit(2);
+        });
+        path
+    };
+    let test_data = test_mode.then(|| test_path("--data-dir"));
+    let test_resources = test_mode.then(|| test_path("--resources"));
     tauri::Builder::default()
         .setup(move |app| {
             let data = test_data
@@ -30,10 +39,17 @@ fn main() {
                 .unwrap_or(app.path().resource_dir()?.join("resources"));
             let server = ccl_alive::serve(&data, &resources).map_err(std::io::Error::other)?;
             let port = server.port();
+            if test_mode {
+                std::fs::write(data.join("desktop-test-port"), port.to_string())?;
+            }
             let url = format!("http://127.0.0.1:{port}").parse()?;
             app.manage(server);
             let mut window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
-                .title("Chess Context Lab — MIND Desktop Edition")
+                .title(if desktop_ui_test {
+                    "Chess Context Lab — MIND · Homologação"
+                } else {
+                    "Chess Context Lab — MIND Desktop Edition"
+                })
                 .inner_size(1400.0, 920.0)
                 .min_inner_size(800.0, 600.0)
                 .on_navigation(move |url| {
@@ -54,9 +70,11 @@ fn main() {
                     }
                     tauri::webview::NewWindowResponse::Deny
                 });
+            if test_mode {
+                window = window.data_directory(data.join("webview-test"));
+            }
             if desktop_test {
                 window = window
-                    .data_directory(data.join("webview-test"))
                     .visible(false)
                     .initialization_script(include_str!("desktop-test.js"));
             }

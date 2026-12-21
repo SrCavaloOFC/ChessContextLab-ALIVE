@@ -1,3 +1,4 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -8,7 +9,7 @@ import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const resources=process.env.CCL_ALIVE_RESOURCES||path.join(root,'src-alive/resources');
 const exe=process.env.CCL_ALIVE_APP||path.join(root,'target/debug/chess-context-lab-alive.exe');
-const profile=await fs.mkdtemp(path.join(root,'reports','alive-api-profile-'));
+const profile=await testProfile(root,'alive-api-profile-');
 const steps=[];
 let child,base;
 async function open(){

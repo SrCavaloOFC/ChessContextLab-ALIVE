@@ -22,42 +22,42 @@
     "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
   ],
   "measurements": {
-    "d72e050312fb4d6aaf21b1ee76264330": {
-      "firstEvidenceMs": 1308.8395000000019,
-      "totalMs": 4460.8825,
+    "1459f5c585504a069971adc46308b8cc": {
+      "firstEvidenceMs": 1384.4140999999945,
+      "totalMs": 4645.313300000002,
       "entries": 4
     },
-    "1fb9002d57024f6183dc140b1c3689e6": {
-      "firstEvidenceMs": 1773.446100000001,
-      "totalMs": 2831.8286000000007,
+    "c37bfd2c479d498f80f4a21198b71dfa": {
+      "firstEvidenceMs": 1961.392899999999,
+      "totalMs": 2619.8155000000006,
       "entries": 1
     },
-    "0b94c27629e643bea5a33215323ef7d7": {
-      "firstEvidenceMs": 1725.522100000002,
-      "totalMs": 6952.599800000004,
+    "fb3c97de89104596bdced5f07bf9113e": {
+      "firstEvidenceMs": 1726.509900000001,
+      "totalMs": 7253.718799999999,
       "entries": 5
     },
-    "c833d44e3ff4462d83f1a5237e7c85a5": {
-      "firstEvidenceMs": 2024.8496000000014,
-      "totalMs": 3083.2113000000027,
+    "8183dae5505d46cd922e91b0ff1bf657": {
+      "firstEvidenceMs": 2026.8826000000045,
+      "totalMs": 2976.7332000000024,
       "entries": 1
     },
-    "dc161215258a425fab7a3169d9c7c877": {
-      "firstEvidenceMs": 1291.6906999999992,
-      "totalMs": 5161.782400000004,
+    "203dc60e193e48e5bdfe276c307430e6": {
+      "firstEvidenceMs": 1309.5930999999982,
+      "totalMs": 5204.337899999999,
       "entries": 5
     },
-    "0b7cd41991de4645889b702febc22a37": {
-      "firstEvidenceMs": 2108.0458,
-      "totalMs": 3215.9182999999975,
+    "0c08c4b9caa341d093f56e2990bd84f9": {
+      "firstEvidenceMs": 2083.9135000000024,
+      "totalMs": 3067.266500000005,
       "entries": 1
     },
-    "63629957133f41e5b330a11dcddaa3a2": {
-      "firstEvidenceMs": 2008.6319000000003,
-      "totalMs": 3100.6103000000003,
+    "a30cff4bbc854914be7fcfba8c045947": {
+      "firstEvidenceMs": 2034.4565999999977,
+      "totalMs": 3159.433100000002,
       "entries": 1
     },
-    "uiNavigationMeanMs": 1.4119999998807906
+    "uiNavigationMeanMs": 1.4760000002384186
   },
   "review": {
     "complete": true,
@@ -3526,11 +3526,11 @@
         "uci": "d8h4"
       }
     ],
-    "game": "d72e050312fb4d6aaf21b1ee76264330",
-    "id": "8de81cec7f1f4739af89637eadec5597",
+    "game": "1459f5c585504a069971adc46308b8cc",
+    "id": "f5f6deb2f7994fc0a07dbc7a916c22dd",
     "profile": "eco",
-    "rules": "mind-evidence-6",
-    "seconds": 8.904759168624878,
+    "rules": "mind-evidence-7",
+    "seconds": 10.077997207641602,
     "settings": {
       "depth": 10,
       "hash": 32,
@@ -3539,7 +3539,7 @@
       "threads": 1
     },
     "stage": "complete",
-    "started": 1797808835.294114,
+    "started": 1797810444.0654702,
     "summary": {
       "accuracy": {
         "black": 92.1,
@@ -4010,7 +4010,7 @@
     },
     "version": "5.1.1"
   },
-  "timestamp": "2026-12-20T23:22:02.688Z",
+  "timestamp": "2026-12-20T23:49:04.161Z",
   "uiErrors": [],
   "externalRequests": []
 }

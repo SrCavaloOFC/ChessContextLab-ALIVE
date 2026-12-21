@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "timestamp": "2026-12-20T22:54:51.687Z",
+  "timestamp": "2026-12-20T23:49:35.225Z",
   "checks": [
     "Relatório real preserva cobertura, denominadores por fase/cor e média cp sem converter mate em centipawns",
     "Oportunidades, recomendações e conversão apontam para posições existentes, sem dupla contagem de motivos",

@@ -1,8 +1,8 @@
-# Chess Context Lab — MIND Desktop Edition 5.1
+# Chess Context Lab — MIND Desktop Edition 5.1.1
 
 MIND acrescenta a revisão com Context Coach 3.0 à edição ALIVE em Rust/Tauri v2: análise progressiva dos dois jogadores, fatos do tabuleiro, doze treinadores, novas tentativas, comparação de alternativas e memória local. Leia o [guia da revisão](REVIEW_USER_GUIDE.md), a [matriz de funcionalidades](FEATURE_MATRIX.md) e os [limites conhecidos](KNOWN_ISSUES.md). A especificação completa continua em evolução.
 
-A interface e as coleções originais foram preservadas como base. Somente index.html recebe o carregamento dos novos recursos MIND; os demais arquivos originais mantêm os hashes da base 5.0. A janela usa WebView2/Tauri v2 e um serviço Rust exclusivo em 127.0.0.1. Nenhum runtime Python é necessário para executar o aplicativo.
+A interface e as coleções originais foram preservadas como base. As coleções, peças, fontes e recursos de referência mantêm os hashes da base. A integração adiciona módulos MIND e pequenos pontos de ligação em index.html/alive.js/studio.js; app.js e experience.js tratam nomes ausentes em PGNs importados. O manifesto histórico não é reescrito para ocultar essas alterações. A janela usa WebView2/Tauri v2 e um serviço Rust exclusivo em 127.0.0.1. Nenhum runtime Python é necessário para executar o aplicativo.
 
 O projeto é publicado sob a licença [GPL-3.0-or-later](LICENSE), com as [licenças e atribuições de terceiros](LICENSE-NOTICES.md) preservadas. Consulte também a [política de privacidade](PRIVACY.md) e a [política de assinatura de código](CODE_SIGNING.md).
 

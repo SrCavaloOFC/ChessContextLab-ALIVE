@@ -24,16 +24,16 @@ Checkpoint de conclusão do MIND, antes do FLOW. A homologação dos arquivos 5.
 | Planos de minutos, 7/30 dias/customizados | Implementados; integração testada | Atividades reais, resultados, reflexão, Academia e fontes pessoais quando existentes |
 | Journey / diário / Academia / desafio diário | Implementados; integração testada | Dez nós anteriores preservados, contagens separadas e atribuição diária persistida com vínculos reais |
 | Estudos / Blind / Multiverse | Implementados; regressão final pendente | Posição real e variantes; limitação Chess960 do ramo legado mantida |
-| Coach Voice nativo | Implementado; síntese e Chrome testados | Rust/SAPI,PCM e tempos nativos UTF-16, pausa/retomar/cancelar/prévia; audição física/WebView2 pendentes |
+| Coach Voice nativo | Implementado; síntese e Chrome testados | Rust/SAPI,PCM e tempos nativos UTF-16, pausa/retomar/cancelar/prévia; WebView2/controles passaram; audição física não validada |
 | Reprodução guiada e variantes narradas | Implementadas; Chrome testado | Espera áudio real, pausa não avança; posições legais/destaque do lance; palavra pelo relógio de áudio |
-| Studio narrado | Implementado; teste Chrome inicial passou | WebM VP8/Opus com áudio/vídeo decodificados e quadro inspecionado, legendas/posição, cancelamento e formatos antigos; QA nativa pendente |
+| Studio narrado | Implementado; teste Chrome inicial passou | WebM VP8/Opus com áudio/vídeo decodificados e quadro inspecionado, legendas/posição, cancelamento e formatos antigos; WebView2 exportou/baixou WebM; áudio/vídeo decodificados e quadro inspecionado |
 | Ollama opcional | Implementado; modelo real testado | Seis grupos Ollama 0.40.25/Qwen 2.5:0.5b-instruct em CPU; schema FEN/IDs e fallback; composição factual validada, sem conversa livre irrestrita |
 | Sessões educacionais e checklist | Implementados; integração testada | Assistência desde criação, seis níveis, perguntas/revisões,undo/restart registrados; sem rating competitivo |
 | Recursos globais de cálculo | Implementados; estresse real testado | CPU/fila cancelável/prioridade, processos/hash; quatro Stockfish, quinta instância recusada e liberação; não é cota de RSS/GPU |
 | HTTP sob conexões simultâneas | Correção reproduzida/testada | Regressão determinística tiny_http e 30 aberturas Chrome; patch e licenças vendorizados |
 | Personalização da revisão | Implementada; Chrome testado | Densidade/largura/posição dos painéis, default preservado, 64 células conservadas, persistência e restauração em quatro grupos |
 | Acessibilidade | Em homologação | Teclado/foco/redução de movimento/transcrição/descrições/responsividade; auditoria nativa ainda pendente |
-| Syzygy externas | Implementadas; regressão final pendente | Casos adicionais com oráculo passaram; suíte legada completa deve ser repetida nesta revisão |
+| Syzygy externas | Implementadas; regressão final pendente | Casos adicionais com oráculo passaram; 80 posições legadas e seis grupos passaram novamente nesta revisão |
 | Privacidade / offline | Padrão local preservado | Sem rede externa no caminho padrão; Ollama explícito; voz/Studio sem microfone/captura do áudio do sistema |
 | Distribuições Windows e fonte | Pendentes para 5.1.1 | Exigir regressões atuais, Tauri/WebView2, instalação padrão/Sandbox e upgrade 5.1.0→5.1.1 |
 | Assinatura pública Windows | Indisponível | SignPath não aprovou; nenhum certificado de produção emitido |

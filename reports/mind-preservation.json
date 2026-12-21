@@ -1,16 +1,56 @@
 {
   "status": "passed",
+  "version": "5.1.1",
+  "timestamp": "2026-12-21T03:34:30.270Z",
   "baseline": "ChessContextLab-5.0-ALIVE-Windows-x64.zip",
-  "preserved": 27,
+  "baselineManifestUnmodified": true,
+  "preserved": 23,
   "total": 28,
   "changes": [
+    {
+      "file": "static/alive.js",
+      "bytes": 37827,
+      "sha256": "7333968ea4b63ddcb2f2270ec3ce280f43356c5c99a37db2b97fbdfd29b3150e",
+      "actualSha256": "85b58557a91e474c8709f7d607955a21155a05fc1c9964dee716b60eccc8f2de",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Append curriculum section and Journey event; preserve ten original nodes"
+    },
+    {
+      "file": "static/app.js",
+      "bytes": 32808,
+      "sha256": "41832a68909d4d64a9e8ef21b5a385923379cbbba348151fad9d2a3bd34d107f",
+      "actualSha256": "bdecda3a0864be09fbe2d748a9161e83e86f76ed780f1684a9ae27f9878a3f17",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display color names when PGN player tags are absent"
+    },
+    {
+      "file": "static/experience.js",
+      "bytes": 29930,
+      "sha256": "e9d5cea3d8d3ee72bd93dc27d1a597f69f12bce19ac9099533a8691e98d82888",
+      "actualSha256": "936dc4ee41b7026ea2035de12f1d65fabae4d2b61ddccc2642fd2b3d5681907b",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display a result when PGN player names are absent"
+    },
     {
       "file": "static/index.html",
       "bytes": 16343,
       "sha256": "fb018b0e4ec920c6b465f8d117f03b56bad9f4c0c863e6e8316bdbf58593e123",
-      "actualSha256": "09500b973ab1d5555a5fd7700f44e9b735416a709518f22d96ad8775001e71c3",
+      "actualSha256": "0264cdadbc6564d21d3b664fdd050d8f62daf9fdf74e32dcab30e33c57e5f7e3",
       "preserved": false,
-      "expectedChange": true
+      "expectedChange": true,
+      "reason": "Load MIND modules"
+    },
+    {
+      "file": "static/studio.js",
+      "bytes": 11851,
+      "sha256": "3e339f037b5f0b9bb6d71386e2b401c67816f914cb3342b2f3a02b65ffeec9e3",
+      "actualSha256": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Publish Studio integration event and handle missing PGN title"
     }
   ],
   "checked": [
@@ -106,17 +146,19 @@
       "file": "static/alive.js",
       "bytes": 37827,
       "sha256": "7333968ea4b63ddcb2f2270ec3ce280f43356c5c99a37db2b97fbdfd29b3150e",
-      "actualSha256": "7333968ea4b63ddcb2f2270ec3ce280f43356c5c99a37db2b97fbdfd29b3150e",
-      "preserved": true,
-      "expectedChange": false
+      "actualSha256": "85b58557a91e474c8709f7d607955a21155a05fc1c9964dee716b60eccc8f2de",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Append curriculum section and Journey event; preserve ten original nodes"
     },
     {
       "file": "static/app.js",
       "bytes": 32808,
       "sha256": "41832a68909d4d64a9e8ef21b5a385923379cbbba348151fad9d2a3bd34d107f",
-      "actualSha256": "41832a68909d4d64a9e8ef21b5a385923379cbbba348151fad9d2a3bd34d107f",
-      "preserved": true,
-      "expectedChange": false
+      "actualSha256": "bdecda3a0864be09fbe2d748a9161e83e86f76ed780f1684a9ae27f9878a3f17",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display color names when PGN player tags are absent"
     },
     {
       "file": "static/art.js",
@@ -146,17 +188,19 @@
       "file": "static/experience.js",
       "bytes": 29930,
       "sha256": "e9d5cea3d8d3ee72bd93dc27d1a597f69f12bce19ac9099533a8691e98d82888",
-      "actualSha256": "e9d5cea3d8d3ee72bd93dc27d1a597f69f12bce19ac9099533a8691e98d82888",
-      "preserved": true,
-      "expectedChange": false
+      "actualSha256": "936dc4ee41b7026ea2035de12f1d65fabae4d2b61ddccc2642fd2b3d5681907b",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display a result when PGN player names are absent"
     },
     {
       "file": "static/index.html",
       "bytes": 16343,
       "sha256": "fb018b0e4ec920c6b465f8d117f03b56bad9f4c0c863e6e8316bdbf58593e123",
-      "actualSha256": "09500b973ab1d5555a5fd7700f44e9b735416a709518f22d96ad8775001e71c3",
+      "actualSha256": "0264cdadbc6564d21d3b664fdd050d8f62daf9fdf74e32dcab30e33c57e5f7e3",
       "preserved": false,
-      "expectedChange": true
+      "expectedChange": true,
+      "reason": "Load MIND modules"
     },
     {
       "file": "static/knight.svg",
@@ -202,9 +246,10 @@
       "file": "static/studio.js",
       "bytes": 11851,
       "sha256": "3e339f037b5f0b9bb6d71386e2b401c67816f914cb3342b2f3a02b65ffeec9e3",
-      "actualSha256": "3e339f037b5f0b9bb6d71386e2b401c67816f914cb3342b2f3a02b65ffeec9e3",
-      "preserved": true,
-      "expectedChange": false
+      "actualSha256": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Publish Studio integration event and handle missing PGN title"
     },
     {
       "file": "static/study.js",

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "timestamp": "2026-12-20T23:36:42.180Z",
+  "timestamp": "2026-12-21T03:31:03.221Z",
   "checks": [
     "Extensão aditiva recria a tabela ausente com backup e preserva sessão, anotações e esquema legado",
     "Seis níveis têm payloads próprios; região não revela peça, peça não revela destino e demonstração usa a posição correta",
@@ -16,7 +16,7 @@
         "level": 1,
         "requests": 1,
         "solution_revealed": false,
-        "stamp": 1797809777.14666
+        "stamp": 1797823838.7434
       },
       "evidence": "6e32702bfab5d0565ccdc110b5b2cac4357d925c33c50001c49d6e6b26a7e620",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
@@ -34,7 +34,7 @@
         "level": 2,
         "requests": 2,
         "solution_revealed": false,
-        "stamp": 1797809777.31707
+        "stamp": 1797823839.14587
       },
       "concept": "center",
       "evidence": "6e32702bfab5d0565ccdc110b5b2cac4357d925c33c50001c49d6e6b26a7e620",
@@ -53,7 +53,7 @@
         "level": 3,
         "requests": 3,
         "solution_revealed": false,
-        "stamp": 1797809777.48884
+        "stamp": 1797823839.41953
       },
       "evidence": "6e32702bfab5d0565ccdc110b5b2cac4357d925c33c50001c49d6e6b26a7e620",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
@@ -88,7 +88,7 @@
         "level": 4,
         "requests": 4,
         "solution_revealed": false,
-        "stamp": 1797809777.61433
+        "stamp": 1797823839.65759
       },
       "evidence": "6e32702bfab5d0565ccdc110b5b2cac4357d925c33c50001c49d6e6b26a7e620",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
@@ -108,7 +108,7 @@
         "level": 5,
         "requests": 5,
         "solution_revealed": false,
-        "stamp": 1797809777.8293
+        "stamp": 1797823840.40228
       },
       "demo_kind": "reply_after_original_move",
       "evidence": "6e32702bfab5d0565ccdc110b5b2cac4357d925c33c50001c49d6e6b26a7e620",
@@ -132,7 +132,7 @@
         "level": 6,
         "requests": 6,
         "solution_revealed": true,
-        "stamp": 1797809778.091
+        "stamp": 1797823840.80324
       },
       "demo_kind": "calculated_solution",
       "evidence": "6e32702bfab5d0565ccdc110b5b2cac4357d925c33c50001c49d6e6b26a7e620",

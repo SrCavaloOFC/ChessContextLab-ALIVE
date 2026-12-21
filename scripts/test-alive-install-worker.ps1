@@ -1,4 +1,4 @@
-param([string]$WorkDir, [switch]$AllowAdministrator, [switch]$Sandbox, [string]$ExpectedSignerThumbprint, [switch]$TrustLocalCertificate)
+param([string]$WorkDir, [switch]$AllowAdministrator, [switch]$Sandbox, [string]$ExpectedSignerThumbprint, [switch]$TrustLocalCertificate, [string]$ExpectedVersion = '5.1.1')
 $ErrorActionPreference = 'Stop'
 $report = [ordered]@{ status = 'running'; checks = @(); standardUser = $false }
 $reportPath = Join-Path $WorkDir 'result.json'
@@ -87,7 +87,8 @@ function Post-Api($Route, $Body) {
 function Set-Prefs($Prefs) { Post-Api 'prefs' $Prefs }
 function Start-Installed($Exe) {
     Set-Phase 'Starting installed application and waiting for native UI validation'
-    $script:app = Start-Process -FilePath $Exe -ArgumentList '--desktop-test' -WindowStyle Hidden -PassThru
+    $resourcePath = Join-Path (Split-Path -Parent $Exe) 'resources'
+    $script:app = Start-Process -FilePath $Exe -ArgumentList @('--desktop-test', '--data-dir', "`"$dataPath`"", '--resources', "`"$resourcePath`"") -WindowStyle Hidden -PassThru
     $deadline = (Get-Date).AddSeconds(90)
     while ((Get-Date) -lt $deadline) {
         $script:app.Refresh()
@@ -160,12 +161,17 @@ try {
         $legacyDash = Start-Installed $legacyExe
         Require ($legacyDash.profile.__native_test.status -eq 'passed') 'Legacy version could not create its profile'
         $null = Set-Prefs @{ name = 'Legacy upgrade profile'; autoReview = $false; __native_test = $null }
-        if ($legacyDash.active.id) {
-            $legacyGame = Post-Api 'finish' @{ id = $legacyDash.active.id; revision = $legacyDash.active.revision }
-        }
+        $legacyMemory = Post-Api 'mind' @{ cmd = 'memory' }
+        Require ($legacyMemory.games.Count -ge 1) 'Previous release has no saved MIND session'
+        $legacyGame = Get-Api ('state?id=' + $legacyMemory.games[0].id)
+        $legacyReview = Post-Api 'mind' @{ cmd = 'get'; id = $legacyGame.id }
+        Require $legacyReview.review.complete 'Previous release review is incomplete'
+        $null = Post-Api 'mind' @{ cmd = 'note'; id = $legacyGame.id; ply = 1; note = 'Upgrade keeps my review note'; intent = 'Intent from previous release'; star = $true }
+        $legacyBackupCount = @(Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count
+        $report['previousVersion'] = (Get-Installation).DisplayVersion
         Stop-Installed
         $installer = $newInstaller
-        Add-Check 'Installed original 5.0 and created a real legacy profile before upgrade'
+        Add-Check 'Installed the previous release and created a real legacy profile before upgrade'
     }
     $exe = Run-Setup
     Add-Check 'Silent current-user NSIS installation and installed resource resolution'
@@ -181,9 +187,12 @@ try {
         Require ($dash.profile.name -eq 'Legacy upgrade profile') 'Upgrade lost legacy preferences'
         $preserved = Get-Api ('state?id=' + $legacyGame.id)
         Require ($preserved.history.Count -eq $legacyGame.history.Count -and $preserved.history[0].uci -eq $legacyGame.history[0].uci) 'Upgrade lost legacy moves'
-        Require ((Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count -ge 1) 'Upgrade did not back up the legacy database'
-        Require ((Get-Installation).DisplayVersion -eq '5.1.0') 'Unexpected version after upgrade'
-        Add-Check 'Upgraded 5.0 to MIND 5.1, preserved preferences and game, and backed up SQLite'
+        $upgradedReview = Post-Api 'mind' @{ cmd = 'get'; id = $legacyGame.id }
+        Require ($upgradedReview.review.entries.Count -eq $legacyReview.review.entries.Count) 'Upgrade lost previous MIND evidence'
+        Require (@($upgradedReview.notes | Where-Object { $_.ply -eq 1 -and $_.note -eq 'Upgrade keeps my review note' -and $_.intent -eq 'Intent from previous release' }).Count -eq 1) 'Upgrade lost review note or intent'
+        Require (@(Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count -gt $legacyBackupCount) 'Upgrade did not create an additional database backup'
+        Require ((Get-Installation).DisplayVersion -eq $ExpectedVersion) 'Unexpected version after upgrade'
+        Add-Check ('Upgraded the previous release to '+$ExpectedVersion+', preserved preferences and game, and backed up SQLite')
     }
     $health = Get-Api 'health'
     Require ($health.total -eq 5004 -and $health.engine) 'Engine or game library missing'

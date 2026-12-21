@@ -1,3 +1,4 @@
+import {testProfile} from './test-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
@@ -5,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');const python=process.env.CCL_PYTHON||'python';
 const fixture=spawnSync(python,[path.join(root,'scripts/mind-benchmark-fixtures.py')],{encoding:'utf8',windowsHide:true});assert.equal(fixture.status,0,fixture.stderr);const games=JSON.parse(fixture.stdout);
-const profile=await fs.mkdtemp(path.join(root,'reports','mind-benchmark-'));const exe=process.env.CCL_ALIVE_APP||path.join(root,'target/release/chess-context-lab-alive.exe');const child=spawn(exe,['--server-test','--data-dir',profile,'--resources',path.join(root,'src-alive/resources')],{windowsHide:true,stdio:['pipe','pipe','pipe']});child.stderr.on('data',b=>process.stderr.write(b));
+const profile=await testProfile(root,'mind-benchmark-');const exe=process.env.CCL_ALIVE_APP||path.join(root,'target/release/chess-context-lab-alive.exe');const child=spawn(exe,['--server-test','--data-dir',profile,'--resources',path.join(root,'src-alive/resources')],{windowsHide:true,stdio:['pipe','pipe','pipe']});child.stderr.on('data',b=>process.stderr.write(b));
 const port=await new Promise((resolve,reject)=>{createInterface({input:child.stdout}).once('line',resolve);child.once('exit',v=>reject(Error('Exited '+v)))});const base=`http://127.0.0.1:${port}`;
 async function api(cmd,data={}){const r=await fetch(base+'/api/mind',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({cmd,...data})});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
 function processUsage(){const r=spawnSync('powershell',['-NoProfile','-Command',`Get-Process -Id ${child.pid} | Select-Object CPU,WorkingSet64,PeakWorkingSet64 | ConvertTo-Json -Compress`],{encoding:'utf8',windowsHide:true});return r.status?null:JSON.parse(r.stdout)}

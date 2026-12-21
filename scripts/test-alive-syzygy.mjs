@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {testProfile} from './test-profile.mjs';
 import {spawn, spawnSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import fs from 'node:fs/promises';
@@ -16,7 +17,7 @@ for(const [file,expected] of Object.entries(manifest))assert.equal(await digest(
 const oracle = spawnSync(python, [path.join(root, 'scripts/syzygy-oracle.py'), fixture], {encoding:'utf8', windowsHide:true});
 assert.equal(oracle.status, 0, oracle.stderr || String(oracle.error));
 const cases = JSON.parse(oracle.stdout);
-const profile = await fs.mkdtemp(path.join(root, 'reports', 'syzygy-profile-'));
+const profile = await testProfile(root, 'syzygy-profile-');
 const tables = path.join(profile, 'Tabelas de finais ação');
 await fs.cp(fixture, tables, {recursive:true,dereference:true});
 assert.equal((await fs.lstat(tables)).isSymbolicLink(),false,'Fault injection must use independent files, never a junction to the reference tables');
