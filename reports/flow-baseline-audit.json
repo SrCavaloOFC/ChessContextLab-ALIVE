@@ -1,0 +1,226 @@
+{
+  "baseline": "5c153c6",
+  "observedAt": "2026-12-21T04:38:14.096Z",
+  "findings": [
+    {
+      "id": "B",
+      "priority": "P1",
+      "description": "Arraste legal retorna à origem enquanto aguarda o backend",
+      "observed": {
+        "busy": true,
+        "history": 0,
+        "transform": "",
+        "drag": false
+      }
+    },
+    {
+      "id": "C/F",
+      "priority": "P1",
+      "description": "Resposta com dois meios-lances apresenta só uma animação e som do último lance antes da chegada",
+      "observed": {
+        "events": [
+          {
+            "kind": "animation",
+            "square": "e4",
+            "start": 1303,
+            "duration": 180
+          },
+          {
+            "kind": "sound",
+            "uci": "e7e5",
+            "at": 1304
+          }
+        ],
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "pieces": 32
+      }
+    },
+    {
+      "id": "D",
+      "priority": "P2",
+      "description": "Renderização repetida substitui jogadores e histórico sem alteração de estado",
+      "observed": {
+        "playerReplaced": true,
+        "moveReplaced": true
+      }
+    },
+    {
+      "id": "A",
+      "priority": "P1",
+      "description": "Resposta inicia outra apresentação sem aguardar o fim da primeira",
+      "observed": {
+        "samples": [
+          [
+            {
+              "kind": "animation",
+              "square": "e4",
+              "start": 1948,
+              "duration": 180,
+              "finish": 2134.0999999940395
+            },
+            {
+              "kind": "sound",
+              "uci": "e2e4",
+              "at": 1949.2999999821186
+            },
+            {
+              "kind": "animation",
+              "square": "e5",
+              "start": 2191,
+              "duration": 180,
+              "finish": 2378.5
+            },
+            {
+              "kind": "sound",
+              "uci": "e7e5",
+              "at": 2192.0999999940395
+            }
+          ],
+          [
+            {
+              "kind": "animation",
+              "square": "e4",
+              "start": 3273.699999988079,
+              "duration": 180,
+              "finish": 3456.5999999940395
+            },
+            {
+              "kind": "sound",
+              "uci": "e2e4",
+              "at": 3274.7999999821186
+            },
+            {
+              "kind": "animation",
+              "square": "e5",
+              "start": 3532.899999976158,
+              "duration": 180,
+              "finish": 3717.7999999821186
+            },
+            {
+              "kind": "sound",
+              "uci": "e7e5",
+              "at": 3534
+            }
+          ],
+          [
+            {
+              "kind": "animation",
+              "square": "e4",
+              "start": 4606.399999976158,
+              "duration": 180,
+              "finish": 4795.899999976158
+            },
+            {
+              "kind": "sound",
+              "uci": "e2e4",
+              "at": 4607.399999976158
+            },
+            {
+              "kind": "animation",
+              "square": "e5",
+              "start": 4865.699999988079,
+              "duration": 180,
+              "finish": 5051.399999976158
+            },
+            {
+              "kind": "sound",
+              "uci": "e7e5",
+              "at": 4866.699999988079
+            }
+          ],
+          [
+            {
+              "kind": "animation",
+              "square": "e4",
+              "start": 5973.5999999940395,
+              "duration": 180,
+              "finish": 6162.899999976158
+            },
+            {
+              "kind": "sound",
+              "uci": "e2e4",
+              "at": 5974.5999999940395
+            },
+            {
+              "kind": "animation",
+              "square": "e5",
+              "start": 6232.799999982119,
+              "duration": 180,
+              "finish": 6418.5
+            },
+            {
+              "kind": "sound",
+              "uci": "e7e5",
+              "at": 6234
+            }
+          ],
+          [
+            {
+              "kind": "animation",
+              "square": "e4",
+              "start": 7374.399999976158,
+              "duration": 450,
+              "finish": 7835.5
+            },
+            {
+              "kind": "sound",
+              "uci": "e2e4",
+              "at": 7375.5
+            },
+            {
+              "kind": "animation",
+              "square": "e5",
+              "start": 7632.299999982119,
+              "duration": 450,
+              "finish": 8085.5999999940395
+            },
+            {
+              "kind": "sound",
+              "uci": "e7e5",
+              "at": 7633.199999988079
+            }
+          ]
+        ],
+        "simultaneous": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "cancelled": 0,
+        "default180": "Four samples did not overlap; controlled450ms preference reproduced overlap"
+      }
+    },
+    {
+      "id": "E",
+      "priority": "P2",
+      "description": "Motores de movimento separados na partida e no MIND",
+      "observed": {
+        "source": [
+          "surface.js:animateBoard",
+          "mind.js:draw"
+        ],
+        "durations": {
+          "main": 180,
+          "mind": 150
+        },
+        "runtimeMainObserved": [
+          180
+        ],
+        "mindRuntimeReproduction": "pending; source establishes separate code paths, not visual failure"
+      }
+    },
+    {
+      "id": "G",
+      "priority": "P2",
+      "description": "Ritmo configurável ausente; hipótese de estilos apenas decorativos foi descartada",
+      "observed": {
+        "source": "crates/alive-core/src/chess.rs:397 bot_reply already selects legal MultiPV candidates with style weights, level loss budgets and clock-aware engine budget",
+        "dialogue": "experience.js:updateGameTools has opening greeting, persisted duel count, check and capture observations; frequency control absent",
+        "runtime": "No strength or repetition conclusion from these context games; style validation still required"
+      }
+    }
+  ],
+  "status": "audit-recorded"
+}

@@ -1,3 +1,13 @@
+# FLOW 5.2 — implementação em homologação
+
+- Context Motion Engine compartilhado, fila por meio-lance e conclusão real de animação.
+- Drag mantém a peça solta durante HTTP; identidade das casas, peças, jogadores e lista de lances preservada.
+- Capturas, roques/Chess960, promoção, revisão, estudos e problemas usam o mesmo ciclo de apresentação.
+- Context Resonance 2.0 com PCM original, cache, canais e eventos de chegada; pacote anterior preservado.
+- Ritmo sem relógio, estados honestos de cálculo/preparação e cancelamento de buscas obsoletas.
+- Preferências rápidas, prévia interativa, frequência de diálogo e reconhecimento local opcional.
+- Política explícita de apresentação instantânea em partidas cronometradas, sem ajustes ocultos nos relógios.
+
 # Alterações
 
 ## 5.1.1 — conclusão funcional MIND

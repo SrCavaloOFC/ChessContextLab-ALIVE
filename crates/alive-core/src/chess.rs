@@ -404,6 +404,14 @@ pub fn bot_reply(
     initial: &str,
     remaining: Option<f64>,
 ) -> Result<String> {
+    bot_reply_cancellable(engine,settings,prefs,p,bot,history,initial,remaining,&AtomicBool::new(false))
+}
+
+pub fn bot_reply_cancellable(
+    engine: &mut Engine, settings: &Value, prefs: &Value, p: &Chess,
+    bot: Option<usize>, history: &[String], initial: &str, remaining: Option<f64>,
+    cancel: &AtomicBool,
+) -> Result<String> {
     engine.configure(
         integer(settings, "threads", 2) as u32,
         integer(settings, "hash", 128) as u32,
@@ -429,7 +437,7 @@ pub fn bot_reply(
             depth.min([3, 5, 7, 10, 13, 16, 22][level]),
             20,
             n,
-            &AtomicBool::new(false),
+            cancel,
         )?;
         let score = |e: &Eval| {
             let sign = if p.turn().is_white() { 1 } else { -1 };
@@ -485,7 +493,7 @@ pub fn bot_reply(
         depth,
         skill,
         1,
-        &AtomicBool::new(false),
+        cancel,
     )?;
     Ok(engine.last_best.clone())
 }

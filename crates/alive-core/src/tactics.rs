@@ -459,12 +459,13 @@ impl Alive {
             }
         }
         let p = self.puzzle(string(a, "pid"))?;
-        let (b, _) = chess::move_line(string(&p, "fen"), &texts(&a["done"])?, false)?;
+        let (b, frames) = chess::move_line(string(&p, "fen"), &texts(&a["done"])?, false)?;
         let mut state = a.clone();
         merge(&mut state, &p);
         state.as_object_mut().unwrap().remove("line");
         state["now"] = json!(now);
         state["current"] = json!(chess::fen(&b));
+        state["frames"] = json!(frames);
         state["check"] = chess::check(&b);
         state["legal"] = json!(if a["result"].is_null() {
             chess::legal(&b)

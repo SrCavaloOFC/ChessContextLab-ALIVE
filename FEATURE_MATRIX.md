@@ -1,3 +1,15 @@
+# Matriz FLOW 5.2 — homologação em andamento
+
+| Recurso | Situação atual |
+|---|---|
+| Fila única e drag | 14 grupos de integração passaram |
+| Roques Chess960, premoves e corridas | 11 grupos passaram, incluindo rei parado e troca de casas |
+| Som, canais, prévia e preferências | 8 grupos passaram, PCM/mix e cache verificados; audição física não auditada |
+| Bots, ritmo e cancelamento | 7 grupos passaram; 32 bots com lances legais; sem nova alegação de Elo humano |
+| Apresentação / estresse | 400 lances legais antes/depois; métricas em PERFORMANCE_REPORT |
+| Regressões | ALIVE 8, MIND central 19, assistência 9 e layout 4 passaram em perfis isolados |
+| Windows / instalador FLOW | Debug nativo passou: fila, configurações, PCM e MIND; distribuição/instalação ainda pendentes |
+
 # Matriz de funcionalidades — MIND 5.1.1
 
 Conclusão funcional MIND 5.1.1 antes do FLOW. O instalador desta revisão passou usuário padrão, Windows limpo e upgrade real de 5.1.0. Os recibos externos devem coincidir com seu SHA-256; as limitações de validação estão registradas abaixo.

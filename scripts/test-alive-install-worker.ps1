@@ -1,4 +1,4 @@
-param([string]$WorkDir, [switch]$AllowAdministrator, [switch]$Sandbox, [string]$ExpectedSignerThumbprint, [switch]$TrustLocalCertificate, [string]$ExpectedVersion = '5.1.1')
+param([string]$WorkDir, [switch]$AllowAdministrator, [switch]$Sandbox, [string]$ExpectedSignerThumbprint, [switch]$TrustLocalCertificate, [string]$ExpectedVersion = '5.2.0')
 $ErrorActionPreference = 'Stop'
 $report = [ordered]@{ status = 'running'; checks = @(); standardUser = $false }
 $reportPath = Join-Path $WorkDir 'result.json'
@@ -191,9 +191,11 @@ try {
         $upgradedReview = Post-Api 'mind' @{ cmd = 'get'; id = $legacyGame.id }
         Require ($upgradedReview.review.entries.Count -eq $legacyReview.review.entries.Count) 'Upgrade lost previous MIND evidence'
         Require (@($upgradedReview.notes | Where-Object { $_.ply -eq 1 -and $_.note -eq 'Upgrade keeps my review note' -and $_.intent -eq 'Intent from previous release' }).Count -eq 1) 'Upgrade lost review note or intent'
-        Require (@(Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count -gt $legacyBackupCount) 'Upgrade did not create an additional database backup'
+        $backupCount = @(Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count
+        Require ($backupCount -ge $legacyBackupCount) 'Upgrade removed an existing database backup'
+        if ($report.previousVersion -eq '5.1.0') { Require ($backupCount -gt $legacyBackupCount) 'MIND schema extension did not create its required backup' }
         Require ((Get-Installation).DisplayVersion -eq $ExpectedVersion) 'Unexpected version after upgrade'
-        Add-Check ('Upgraded the previous release to '+$ExpectedVersion+', preserved preferences and game, and backed up SQLite')
+        Add-Check ('Upgraded the previous release to '+$ExpectedVersion+', preserved preferences, game, evidence, notes and existing SQLite backups')
     }
     $health = Get-Api 'health'
     Require ($health.total -eq 5004 -and $health.engine) 'Engine or game library missing'

@@ -243,15 +243,26 @@ impl Alive {
         )
     }
     pub fn duel_info(&self, bot: usize) -> Result<Value> {
+        self.duel_since(bot, "")
+    }
+    pub fn duel_memory(&self, bot: usize) -> Result<Value> {
+        let prefs=self.prefs()?;
+        if prefs["flowMemory"]==false {return Ok(Value::Null);}
+        let since=string(&prefs,"flowMemorySince");
+        let mut value=self.duel_since(bot,since)?;
+        value["since"]=json!(since);
+        Ok(value)
+    }
+    fn duel_since(&self, bot: usize, since: &str) -> Result<Value> {
         if bot >= 32 {
             return Err("Rival desconhecido.".into());
         }
-        let mut stmt=self.db.prepare("SELECT summary,metrics FROM sessions s JOIN performance p ON s.id=p.id WHERE json_extract(metrics,'$.bot')=? AND json_extract(metrics,'$.mode')='bot' ORDER BY s.stamp,s.rowid").map_err(error)?;
+        let mut stmt=self.db.prepare("SELECT summary,metrics FROM sessions s JOIN performance p ON s.id=p.id WHERE json_extract(metrics,'$.bot')=? AND json_extract(metrics,'$.mode')='bot' AND s.stamp>=? ORDER BY s.stamp,s.rowid").map_err(error)?;
         let mut games = vec![];
         let (mut wins, mut losses, mut draws, mut chain, mut fall, mut record, mut down) =
             (0, 0, 0, 0, 0, 0, 0);
         for row in stmt
-            .query_map([bot as i64], |r| {
+            .query_map(params![bot as i64,since], |r| {
                 Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
             })
             .map_err(error)?

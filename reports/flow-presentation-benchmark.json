@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "frontend": "MIND5.1.1@5c153c6",
+      "measured": {
+        "elapsedMs": 15473.09999999404,
+        "moves": 400,
+        "animatedMoves": 120,
+        "animationCount": 120,
+        "domAdded": 86800,
+        "domRemoved": 86800,
+        "renderMeanMs": 5.355750000178814,
+        "renderP95Ms": 6.799999982118607,
+        "frameIntervals": {
+          "samples": 2515,
+          "meanMs": 5.565884691848906,
+          "p95Ms": 5.600000000000364,
+          "over25ms": 0
+        },
+        "stableCells": true,
+        "pieces": 32,
+        "cells": 64,
+        "pendingAnimations": 0
+      },
+      "metrics": {
+        "JSHeapUsedSize": {
+          "before": 1944256,
+          "after": 3425708
+        },
+        "Nodes": {
+          "before": 3442,
+          "after": 35923
+        },
+        "LayoutCount": {
+          "before": 7,
+          "after": 1328
+        },
+        "RecalcStyleCount": {
+          "before": 15,
+          "after": 4143
+        },
+        "TaskDuration": {
+          "before": 0.033815,
+          "after": 2.920441
+        }
+      }
+    },
+    {
+      "frontend": "FLOW working tree",
+      "measured": {
+        "elapsedMs": 14610.700000017881,
+        "moves": 400,
+        "animatedMoves": 120,
+        "animationCount": 120,
+        "domAdded": 19600,
+        "domRemoved": 19600,
+        "renderMeanMs": 1.2737500001490116,
+        "renderP95Ms": 1.800000011920929,
+        "frameIntervals": {
+          "samples": 2564,
+          "meanMs": 5.563572542901716,
+          "p95Ms": 5.600000000000364,
+          "over25ms": 0
+        },
+        "stableCells": true,
+        "pieces": 32,
+        "cells": 64,
+        "pendingAnimations": 0
+      },
+      "metrics": {
+        "JSHeapUsedSize": {
+          "before": 2604220,
+          "after": 4187124
+        },
+        "Nodes": {
+          "before": 3749,
+          "after": 8843
+        },
+        "LayoutCount": {
+          "before": 7,
+          "after": 807
+        },
+        "RecalcStyleCount": {
+          "before": 44,
+          "after": 4209
+        },
+        "TaskDuration": {
+          "before": 0.040788,
+          "after": 1.756285
+        }
+      }
+    }
+  ],
+  "scope": "Frontend snapshots on identical current Rust backend, Chrome headless Windows, 120 animated + 280 instant legal plies. RAF intervals are measured callback pacing, not a display refresh guarantee. JS heap is browser metric without forced GC. GPU use and full native RSS not measured here."
+}

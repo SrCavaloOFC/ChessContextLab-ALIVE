@@ -1,3 +1,17 @@
+# FLOW 5.2 — apresentação no navegador
+
+Comparação do frontend MIND em 5c153c6 e FLOW sobre o mesmo backend atual, Chrome headless no Windows. Foram 120 lances animados e 280 instantâneos, todos legais, com barreiras de conclusão iguais no ensaio.
+
+| Medida | MIND | FLOW |
+|---|---:|---:|
+| Render médio | 5,356 ms | 1,274 ms |
+| Render p95 | 6,8 ms | 1,8 ms |
+| Nós DOM adicionados no ensaio | 86.800 | 19.600 |
+| Layouts (delta CDP) | 1.321 | 800 |
+| Intervalo RAF médio | 5,566 ms | 5,564 ms |
+
+As 64 casas e 32 peças finais foram preservadas, sem animações restantes. RAF mede cadência de callbacks deste ambiente; não é garantia de FPS de exibição. Heap/CDP não usa GC forçado nem mede RSS nativo completo. Uso de GPU não foi medido. Resultado em reports/flow-presentation-benchmark.json; nova rodada nativa pendente.
+
 # Desempenho observado — MIND 5.1.1
 
 Ensaio de 21/12/2026 com o executável release de SHA-256 f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da, regras mind-evidence-7. Um ensaio por tamanho, perfil Econômico, reanálise forçada, jogos sintéticos legais e semente 100. Perfil temporário em C:, sem Sandbox ativo; compactação NSIS concorrente.

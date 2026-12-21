@@ -169,6 +169,7 @@ function updateGameTools() {
     return;
   }
   const list = [];
+  if (game.clock) list.push("Relógio contínuo · sem espera estética · apresentação instantânea");
   if (game.local && ply === moves().length)
     $("#turn").textContent =
       (game.side === "white" ? "Brancas" : "Negras") + " jogam" + (moves().at(-1)?.check ? " · Xeque" : "");
@@ -176,35 +177,7 @@ function updateGameTools() {
   if (game.cup) list.push("Arena · partida oficial da série");
   if (game.mode === "branch" && !moves().length) list.push("Explore outro lance nesta posição.");
   if (game.adaptation) list.push(game.adaptation);
-  if (game.bot != null && pref.dialogue) {
-    const bot = dash.bots[game.bot],
-      m = moves().at(-1);
-    const greetings = {
-      attack: "Vamos disputar a iniciativa.",
-      guard: "Tenho tempo para me defender.",
-      develop: "Hora de tirar as peças de casa.",
-      wild: "Vamos sair da rotina?",
-      end: "Cada peão conta.",
-      center: "Começamos pelo centro?",
-      tactic: "Que venham as combinações!",
-      care: "Um passo por vez.",
-      king: "Vamos colocar os reis em jogo.",
-      counter: "Vou esperar a minha vez.",
-      balance: "Vamos ver o que a posição pede.",
-      offer: "Que tal uma troca?",
-      max: "Pronto para jogar.",
-    };
-    const text = !m
-      ? game.memory5?.total
-        ? "Já jogamos " + countText(game.memory5.total) + ". " + greetings[bot.kind]
-        : greetings[bot.kind]
-      : m.check
-        ? "Xeque."
-        : m.taken
-          ? "Uma peça a menos no tabuleiro."
-          : "";
-    if (text) list.push(bot.name + " · " + text);
-  }
+  if(typeof FlowBots!=='undefined'){const text=FlowBots.line(game);if(text)list.push(text);}
   $("#liveNote").textContent = list.join(" · ");
   $("#finish").lastChild.textContent = pref.autoReview ? "Encerrar e analisar" : "Encerrar e salvar";
 }
@@ -418,7 +391,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     return lookup();
   }
-  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !live() || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ((e.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) || !live() || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key.toLowerCase() === "f") $("#focusBtn").click();
   if (e.key === "Escape") {
     if (queued || selected) {
@@ -574,11 +547,13 @@ async function submitTask(uci) {
           button("Outra decisão", () => decisionPage(), "primary"),
           button("Analisar posição", () => openStudy(old.fen, null, [uci]), "soft"),
         );
-      tone(ok ? "right" : "wrong");
+      busy = false;
+      await mainMotion.wait();
+      if (task === old && game?.aux === "task") tone(ok ? "right" : "wrong");
     }
     if (uncertain) box.append(button("Outra decisão", () => decisionPage(), "soft"));
   } finally {
-    busy = false;
+    if (task === old) busy = false;
     highlight();
   }
 }
@@ -680,6 +655,12 @@ function showFiches(ids, epoch) {
 }
 let replayTimer = 0;
 function stopReplay() {
+  if (replayTimer && game?.aux === "study") {
+    studyEpoch++;
+    busy = false;
+    mainMotion.cancel("replay-stop");
+    renderBoard();
+  }
   clearTimeout(replayTimer);
   replayTimer = 0;
   const b = $("#autoReplay");
@@ -702,6 +683,7 @@ function autoReplay() {
       const fen = rec.fen;
       // A busca de lances legais mantém o mesmo caminho usado pela navegação manual.
       studyJump(at)
+        .then(() => mainMotion.wait())
         .then(() => {
           if (!replayTimer || game?.aux !== "study" || study.fen !== fen || at >= study.all.length)
             return stopReplay();

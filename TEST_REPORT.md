@@ -1,3 +1,7 @@
+# FLOW 5.2 — homologação em andamento
+
+Novos testes: test-flow-motion (14 grupos), test-flow-settings-audio (8), test-flow-bots (7), test-flow-races (11) e benchmark-flow-presentation (400 meios-lances por frontend). Evidências em reports/flow-*.json. Regressão ALIVE completa passou após corrigir bloqueio de navegação na Academia. MIND central, modo assistido e layout também passaram. A rodada nativa de debug Tauri/WebView2 passou; os instaladores e os arquivos finais FLOW ainda precisam ser homologados. A síntese PCM não equivale à audição física.
+
 # Testes MIND 5.1.1
 
 A versão atual usa mind-evidence-7. Relatórios 5.1.0 permanecem históricos e não homologam um novo instalador. Perfis são isolados em dist/.test-profiles; Python é somente oráculo de desenvolvimento.

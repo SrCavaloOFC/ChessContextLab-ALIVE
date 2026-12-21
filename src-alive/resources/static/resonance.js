@@ -38,7 +38,7 @@ function tone(name, options = pref) {
     soundBus.set(ac, state);
   }
   const now = ac.currentTime;
-  if (now - (state.last.get(name) ?? -1) < 0.065 || state.voices.size > 12) return;
+  if ((!options.flowUnique && now - (state.last.get(name) ?? -1) < 0.065) || state.voices.size > 12) return;
   state.last.set(name, now);
   const notes = sounds[name].slice(1);
   const wooden = pack === "wood",
@@ -75,22 +75,32 @@ function tone(name, options = pref) {
 }
 function moveSound(m) {
   if (!m) return;
+  const san = m.san || "";
   tone(
-    m.san.includes("#")
+    san.includes("#")
       ? "mate"
-      : m.san.includes("+")
+      : san.includes("+")
         ? "check"
-        : m.san.startsWith("O-")
+        : san.startsWith("O-")
           ? "castle"
-          : m.san.includes("=")
+          : san.includes("=")
             ? "promo"
             : m.passant
               ? "passant"
-              : m.san.includes("x")
+              : san.includes("x")
                 ? "capture"
                 : "move",
   );
 }
+const flowSoundEvents = new Set();
+addEventListener("flow:land", e => {
+  const f = e.detail;
+  if (!f.sound || !f.move || flowSoundEvents.has(f.key) || document.hidden) return;
+  if (f.board === "chessboard" && !$("#portal").hidden) return;
+  flowSoundEvents.add(f.key);
+  if (flowSoundEvents.size > 256) flowSoundEvents.delete(flowSoundEvents.values().next().value);
+  moveSound(f.move);
+});
 function ambience5(mode) {
   if (!ac) return;
   if (ambient5) {

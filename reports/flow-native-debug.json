@@ -1,0 +1,109 @@
+{
+  "profile": "Isolated temporary test profile",
+  "app": "Windows x64 test executable",
+  "bank": 102347,
+  "board": 64,
+  "flow": {
+    "originalPcmPeak": 0.6237809062004089,
+    "physicalPlaybackAudited": false,
+    "queue": [
+      {
+        "board": "chessboard",
+        "context": "5f2850a25c8a41f1944288c15d053d48",
+        "duration": 0,
+        "key": "5f2850a25c8a41f1944288c15d053d48:3",
+        "time": 4488.199999988079,
+        "type": "flow:start",
+        "uci": "e2e4"
+      },
+      {
+        "at": 4490.0999999940395,
+        "board": "chessboard",
+        "context": "5f2850a25c8a41f1944288c15d053d48",
+        "key": "5f2850a25c8a41f1944288c15d053d48:3",
+        "move": {
+          "check": null,
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "passant": false,
+          "san": "e4",
+          "seconds": 0.228,
+          "taken": "",
+          "uci": "e2e4"
+        },
+        "sound": true,
+        "time": 4490.0999999940395,
+        "type": "flow:land",
+        "uci": "e2e4"
+      },
+      {
+        "board": "chessboard",
+        "context": "5f2850a25c8a41f1944288c15d053d48",
+        "duration": 0,
+        "key": "5f2850a25c8a41f1944288c15d053d48:4",
+        "time": 4490.699999988079,
+        "type": "flow:start",
+        "uci": "e7e6"
+      },
+      {
+        "at": 4490.699999988079,
+        "board": "chessboard",
+        "context": "5f2850a25c8a41f1944288c15d053d48",
+        "key": "5f2850a25c8a41f1944288c15d053d48:4",
+        "move": {
+          "check": null,
+          "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "passant": false,
+          "san": "e6",
+          "seconds": 0,
+          "taken": "",
+          "uci": "e7e6"
+        },
+        "sound": true,
+        "time": 4490.699999988079,
+        "type": "flow:land",
+        "uci": "e7e6"
+      }
+    ],
+    "quickSettingsSaved": true
+  },
+  "mind": {
+    "learning": true,
+    "localVoices": [
+      {
+        "lang": "pt-BR",
+        "name": "Microsoft Daniel - Portuguese (Brazil)"
+      },
+      {
+        "lang": "pt-BR",
+        "name": "Microsoft Maria - Portuguese (Brazil)"
+      }
+    ],
+    "perspective": "white",
+    "reviewed": 2
+  },
+  "moves": [
+    "e4",
+    "e6"
+  ],
+  "nativeExtensions": {
+    "duration": 2.0458125,
+    "hints": {
+      "level": 1,
+      "requests": 1,
+      "solution_revealed": false,
+      "stamp": 1797855028.88953
+    },
+    "layoutSaved": true,
+    "peak": 0.568530797958374,
+    "physicalPlaybackAudited": false,
+    "unavailableVoices": [],
+    "voice": "Microsoft Maria Desktop - Portuguese(Brazil)",
+    "wordMarkers": 6
+  },
+  "rules": "mind-evidence-7",
+  "status": "passed",
+  "title": "Chess Context Lab — 5.2 FLOW",
+  "uiErrors": [],
+  "version": "5.2.0",
+  "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
+}

@@ -1,3 +1,12 @@
+# FLOW 5.2 — limites de homologação
+
+- A rodada Windows/WebView2 e o novo instalador ainda estão pendentes neste checkpoint.
+- Com relógio, movimentos são apresentados instantaneamente; o ritmo estético é restrito a partidas sem relógio, conforme política visível.
+- A prévia é uma sequência guiada legal, separada da partida; não oferece análise competitiva.
+- O reconhecimento dos bots pode ser reiniciado sem apagar os resultados históricos. Níveis permanecem estimativas internas.
+- Medidas de navegador não garantem FPS nativo, GPU/VRAM ou acessibilidade universal. Audição física continua não auditada.
+- Os limites e recibos MIND históricos abaixo continuam como referência, sem homologar um novo binário.
+
 # Limites conhecidos — MIND 5.1.1
 
 - A ampliação funcional MIND foi implementada e testada com os critérios da matriz. Acessibilidade e desempenho possuem os limites de validação abaixo. FLOW 5.2 é a etapa seguinte.

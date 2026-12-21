@@ -28,5 +28,7 @@ try {
     }
     if(!status||status.status!=='passed') throw Error(JSON.stringify(status)||'WebView2 sem retorno');
     console.log(status);
-    await fs.writeFile(path.join(root,'reports','alive-native.json'),JSON.stringify({profile,app,...status},null,2));
+    const report=process.env.CCL_NATIVE_REPORT||'alive-native.json';
+    if(!/^[a-z0-9-]+\.json$/.test(report))throw Error('Invalid native report filename');
+    await fs.writeFile(path.join(root,'reports',report),JSON.stringify({profile,app,...status},null,2));
 } finally {if(!exited)child.kill();}
