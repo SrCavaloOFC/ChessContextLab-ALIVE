@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "version": "5.2.0",
+  "artifacts": [
+    {
+      "file": "ChessContextLab-5.2-FLOW-Setup-x64.exe",
+      "bytes": 466748778,
+      "sha256": "3d73b908f0963916c6a454eee3d4ddddd48d488810d33f37f7954fdd451d6b7d"
+    },
+    {
+      "file": "ChessContextLab-5.2-FLOW-Windows-x64.zip",
+      "bytes": 187920620,
+      "sha256": "409ae3eab939cd666ed80b770c800aa4d4bf523beccd0389c2355a7c287ba581"
+    },
+    {
+      "file": "ChessContextLab-5.2-FLOW-Source.zip",
+      "bytes": 181945809,
+      "sha256": "af6cebd558d1037d06d1ed3ca7d3f27f3d4de044193326ddd528b7490a2a116b"
+    }
+  ],
+  "archives": [
+    {
+      "archive": "ChessContextLab-5.2-FLOW-Windows-x64.zip",
+      "files": 242,
+      "crc": "passed",
+      "manifest": "passed"
+    },
+    {
+      "archive": "ChessContextLab-5.2-FLOW-Source.zip",
+      "files": 466,
+      "crc": "passed",
+      "manifest": "passed"
+    }
+  ]
+}

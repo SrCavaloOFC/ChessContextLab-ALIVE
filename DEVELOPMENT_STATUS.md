@@ -1,5 +1,7 @@
 # Continuação MIND → FLOW
 
+Estado atual em 21/12/2026: MIND 5.1.1 concluído e preservado; FLOW 5.2 implementado sobre esse checkpoint. Passaram 70 testes Rust, voz explícita, 18 suítes de regressão, 15/8/7/15 grupos FLOW, release nativo, usuário padrão e Sandbox offline limpo/upgrade 5.1.1→5.2. O Studio nativo exportou vídeo com áudio validado separadamente. A documentação final e os recibos vinculados ao instalador estão em FLOW_DELIVERY_REPORT.md e FLOW-QUALIFICATION.json. As seções seguintes são um diário histórico: suas pendências descrevem cada etapa daquela data.
+
 Base congelada: commit a97aa4d (MIND 5.1.0). ZIP portátil recebido: SHA-256 b926e0b3afec8c67a15c4bbc1e0c1f39c7d16d4801a840b3dc9c15711e45446b; 201 arquivos, CRC e manifesto conferidos em 20/12/2026. O ZIP é uma distribuição compilada. Os fontes completos correspondentes estão no Git e no pacote de fontes 5.1; não foi necessário reconstruir Rust por inferência.
 
 Regressão inicial nesta branch: 37 testes Rust e 19 grupos MIND aprovados, incluindo UI, Stockfish, SQLite, Syzygy e oráculo independente (quatro posições/quatorze variantes). Perfis isolados; perfil pessoal e pacotes 5.1 preservados.
@@ -137,3 +139,11 @@ Segunda instalação limpa completou NSIS/WebView2 mas o teste nativo falhou8004
 Novo instalador SHA3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7 (466.665.733bytes) passou9checksusuáriopadrão,9Sandboxlimpo comZira e12upgrade5.1.0→5.1.1. Preservoupreferências,lances,evidências,anotação/intenção ebackupadicional. O testevoz nãofoipulado. NSIS contém exef3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da; Tauri restaura marcadorNSS→UNK noarquivo do compilador, resultandoSHAde7c... . Extração/comparação integral confirmouúnica diferença nos3bytesdo marcador documentado peloSDK. PackageragorautilizaopayloadrealNSISnoportátil,nãoregravaosaída compilador. BenchmarkmedeopayloadNSSf3bb(4/40/220:1,483/8,916/41,311s), semVM,NSISconcorrente. Próximo: fecharZIPs,validarmanifestos/recibos/fontes e executarportátil.
 
 Portátil extraído passou API7,MIND19+oráculo4/14 eWebView2 ampliado. SuíteSyzygy repetida com esseexecutável passou80posições e6grupos, referências intactas. ZIPs passaramverificadorindependenteSHA/CRC/manifestos(225arquivosportátil,411fonte). Fontes extraídos passaramCargo metadata locked/offline e69testesRust comcachecompartilhado; nãofoirebuildlimpodetodasdependências. Fechamentodocumental e reciboexterno final precedemFLOW.
+
+## FLOW 5.2 — fechamento da homologação
+
+A conferência do portátil reproduziu abandono confirmado durante um pedido de ajuda Blind: a ajuda persistiu, mas act ignorava a ação seguinte enquanto busy ainda era true. Renderizar os controles imediatamente no início da operação impede essa confirmação prematura. O caso determinístico com HTTP atrasado em 350 ms passou, assim como os outros 14 grupos de corridas. A regressão ALIVE com Blind, retomada e registro da ajuda passou novamente.
+
+O harness FLOW agora espera a miniatura inicial ou uma partida ativa antes de manipular o backend diretamente. Isso impede que a criação artificial de uma partida dispute a requisição inicial do destaque, que corretamente exige ausência de partida ativa; a suíte ALIVE já usa essa prontidão. Não foi atribuída essa disputa artificial a uma falha das animações.
+
+O instalador final SHA-256 3d73b908f0963916c6a454eee3d4ddddd48d488810d33f37f7954fdd451d6b7d passou usuário padrão (9), Sandbox offline limpo (9) e upgrade MIND 5.1.1 (11). O payload NSS c2480462a91e7b1bcb2fe242201e325a2dd596ea1f21ccc9b4907d7f240c756e é idêntico ao candidato estável usado nas 18 suítes de regressão e na conferência nativa. Após uma transferência interrompida do CDN Microsoft, o runtime completo foi validado por assinatura Microsoft e o bundle padrão Tauri foi concluído sem recompilar o candidato. Artefatos MIND 5.1.1 continuam iguais por SHA-256.

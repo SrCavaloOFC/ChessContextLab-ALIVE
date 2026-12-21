@@ -1,0 +1,279 @@
+{
+  "status": "passed",
+  "checks": [
+    "Ollama real, modelo Apache2.0 fixado por digest e execução comprovada em CPU",
+    "Pergunta natural sobre ameaça usa resposta real do modelo e somente fatos da posição correta",
+    "Outro FEN e outra personalidade mantêm referências corretas de desenvolvimento e centro",
+    "Instrução adversa não cria fatos e modelo inexistente retorna explicação por regras",
+    "Uma chamada por vez, CPU compartilhada e bloqueio de resposta se começar uma partida durante a consulta",
+    "Provedor desligado preserva explicação por regras e libera reservas de cálculo"
+  ],
+  "provider": "real Ollama behind transparent auditing proxy; no fabricated responses",
+  "runtimeVersion": "0.40.25",
+  "model": "qwen2.5:0.5b-instruct",
+  "modelDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "license": "Apache-2.0",
+  "licenseSha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+  "cpuOnly": true,
+  "loadedModelBytes": 486067403,
+  "ps": {
+    "models": [
+      {
+        "name": "qwen2.5:0.5b-instruct",
+        "model": "qwen2.5:0.5b-instruct",
+        "size": 486067403,
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "494.03M",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-21T15:08:52.3117713-03:00",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 180,
+        "num_thread": 2,
+        "temperature": 0
+      },
+      "format": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "fen": {
+            "enum": [
+              "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "fen",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "requestBytes": 4125,
+      "ms": 4790,
+      "evalCount": 92,
+      "promptEvalCount": 1192,
+      "doneReason": "stop",
+      "realResponse": "{\"evidence_ids\": [\n    0,\n    1,\n    1,\n    1,\n    1,\n    1,\n    1,\n    1\n],\"fen\":\"rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2\"}"
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 180,
+        "num_thread": 2,
+        "temperature": 0
+      },
+      "format": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "fen": {
+            "enum": [
+              "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "fen",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "requestBytes": 5187,
+      "ms": 5384,
+      "evalCount": 82,
+      "promptEvalCount": 1483,
+      "doneReason": "stop",
+      "realResponse": "{\"evidence_ids\": [1, 2, 3, 4, 5, 6, 1, 2], \"fen\": \"rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2\"}"
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 180,
+        "num_thread": 2,
+        "temperature": 0
+      },
+      "format": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "fen": {
+            "enum": [
+              "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "fen",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "requestBytes": 4181,
+      "ms": 4730,
+      "evalCount": 93,
+      "promptEvalCount": 1206,
+      "doneReason": "stop",
+      "realResponse": "{\"evidence_ids\": [\n    0,\n    1,\n    1,\n    1,\n    1,\n    1,\n    1,\n    1\n], \"fen\": \"rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2\"}"
+    },
+    {
+      "model": "ccl-qualification-nonexistent",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 180,
+        "num_thread": 2,
+        "temperature": 0
+      },
+      "format": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "fen": {
+            "enum": [
+              "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "fen",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "requestBytes": 4102,
+      "ms": 2
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 180,
+        "num_thread": 2,
+        "temperature": 0
+      },
+      "format": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "fen": {
+            "enum": [
+              "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "fen",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "requestBytes": 4094,
+      "ms": 4834,
+      "evalCount": 82,
+      "promptEvalCount": 1183,
+      "doneReason": "stop",
+      "realResponse": "{\"evidence_ids\": [1, 0, 1, 0, 1, 0, 1, 0], \"fen\": \"rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2\"}"
+    }
+  ],
+  "resources": {
+    "active_compute_threads": 0,
+    "allocated_hash_mb": 16,
+    "engine_processes": 1,
+    "limits": {
+      "cpu_threads": 7,
+      "engine_processes": 4,
+      "hash_per_engine_mb": 512,
+      "initial_available_memory_mb": 14376,
+      "physical_memory_mb": 31905,
+      "total_hash_mb": 2048
+    },
+    "model_concurrency": 1,
+    "rss_limited": false,
+    "scope": "application_process",
+    "waiting_compute_requests": 0
+  },
+  "nativeWebView2Tested": false
+}

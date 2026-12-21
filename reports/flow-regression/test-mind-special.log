@@ -1,0 +1,7 @@
+OK sacrifice-mate
+OK sacrifice-mate-black
+OK no-mating-knight
+OK only-defense
+OK abertura local com fonte e sem alegação de maior profundidade no perfil eco
+OK repetição reclamável antes do lance de peão e sem persistência artificial depois dele
+{"status": "passed", "cases": 4, "oracle": "python-chess complete legal branches"}

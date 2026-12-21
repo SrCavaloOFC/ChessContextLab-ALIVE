@@ -1,0 +1,393 @@
+{
+  "status": "passed",
+  "timestamp": "2026-12-21T18:15:02.572Z",
+  "version": "5.2.0",
+  "rules": "mind-evidence-7",
+  "nativeWebView2Tested": true,
+  "actualNativeDownload": true,
+  "independentDecoder": "Separate Chrome page; application CSP unchanged",
+  "sha256": "bd91a19cc0e1854f19bcec2741bbc530c97a171fc501c120cdb2679f101eb78b",
+  "bytes": 4295990,
+  "report": {
+    "formatVersion": 1,
+    "game": "28604cb80f654f7390beca95b98e41bd",
+    "from": 4,
+    "to": 4,
+    "coach": "helena",
+    "voice": {
+      "gender": "Female",
+      "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_PT-BR_MARIA_11.0",
+      "language": "pt-BR",
+      "name": "Microsoft Maria Desktop - Portuguese(Brazil)"
+    },
+    "rate": 1,
+    "volume": 0.8,
+    "mime": "video/webm;codecs=vp8,opus",
+    "bytes": 4295990,
+    "width": 960,
+    "height": 960,
+    "audioTracks": 1,
+    "videoTracks": 1,
+    "requestedFrameRate": 24,
+    "renderCallbacks": 786,
+    "maxRenderGapMs": 46,
+    "elapsedSeconds": 34.893,
+    "sourceAudioSeconds": 34.86,
+    "microphoneUsed": false,
+    "systemAudioCaptured": false,
+    "systemVolumeChanged": false,
+    "timeline": [
+      {
+        "ply": 4,
+        "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+        "text": "dama para h4, xeque-mate. Observe as casas destacadas: O lance dá xeque-mate: não existe resposta legal ao xeque. Antes de decidir: Diferencie peças atacadas, sem defesa e realmente capturáveis. As marcações geométricas não substituem a legalidade. Quais peças da cor que acabou de jogar estão atacadas e sem defesa geométrica? Pode não haver nenhuma.",
+        "words": [
+          {
+            "length": 4,
+            "seconds": 0.097125,
+            "start": 0,
+            "text": "dama"
+          },
+          {
+            "length": 4,
+            "seconds": 0.46,
+            "start": 5,
+            "text": "para"
+          },
+          {
+            "length": 2,
+            "seconds": 0.730125,
+            "start": 10,
+            "text": "h4"
+          },
+          {
+            "length": 2,
+            "seconds": 1,
+            "start": 10,
+            "text": "h4"
+          },
+          {
+            "length": 10,
+            "seconds": 1.87,
+            "start": 14,
+            "text": "xeque-mate"
+          },
+          {
+            "length": 7,
+            "seconds": 3.8453125,
+            "start": 26,
+            "text": "Observe"
+          },
+          {
+            "length": 2,
+            "seconds": 4.569875,
+            "start": 34,
+            "text": "as"
+          },
+          {
+            "length": 5,
+            "seconds": 4.778,
+            "start": 37,
+            "text": "casas"
+          },
+          {
+            "length": 10,
+            "seconds": 5.2696875,
+            "start": 43,
+            "text": "destacadas"
+          },
+          {
+            "length": 1,
+            "seconds": 6.4555625,
+            "start": 55,
+            "text": "O"
+          },
+          {
+            "length": 5,
+            "seconds": 6.548,
+            "start": 57,
+            "text": "lance"
+          },
+          {
+            "length": 2,
+            "seconds": 7.0146875,
+            "start": 63,
+            "text": "dá"
+          },
+          {
+            "length": 10,
+            "seconds": 7.198,
+            "start": 66,
+            "text": "xeque-mate"
+          },
+          {
+            "length": 3,
+            "seconds": 8.4095,
+            "start": 78,
+            "text": "não"
+          },
+          {
+            "length": 6,
+            "seconds": 8.619875,
+            "start": 82,
+            "text": "existe"
+          },
+          {
+            "length": 8,
+            "seconds": 9.183375,
+            "start": 89,
+            "text": "resposta"
+          },
+          {
+            "length": 5,
+            "seconds": 10.024375,
+            "start": 98,
+            "text": "legal"
+          },
+          {
+            "length": 2,
+            "seconds": 10.49175,
+            "start": 104,
+            "text": "ao"
+          },
+          {
+            "length": 5,
+            "seconds": 10.62,
+            "start": 107,
+            "text": "xeque"
+          },
+          {
+            "length": 5,
+            "seconds": 12.2213125,
+            "start": 114,
+            "text": "Antes"
+          },
+          {
+            "length": 2,
+            "seconds": 12.651625,
+            "start": 120,
+            "text": "de"
+          },
+          {
+            "length": 7,
+            "seconds": 12.788,
+            "start": 123,
+            "text": "decidir"
+          },
+          {
+            "length": 10,
+            "seconds": 13.752,
+            "start": 132,
+            "text": "Diferencie"
+          },
+          {
+            "length": 5,
+            "seconds": 14.6298125,
+            "start": 143,
+            "text": "peças"
+          },
+          {
+            "length": 8,
+            "seconds": 15.22575,
+            "start": 149,
+            "text": "atacadas"
+          },
+          {
+            "length": 3,
+            "seconds": 16.268,
+            "start": 159,
+            "text": "sem"
+          },
+          {
+            "length": 6,
+            "seconds": 16.610375,
+            "start": 163,
+            "text": "defesa"
+          },
+          {
+            "length": 1,
+            "seconds": 17.367125,
+            "start": 170,
+            "text": "e"
+          },
+          {
+            "length": 9,
+            "seconds": 17.4681875,
+            "start": 172,
+            "text": "realmente"
+          },
+          {
+            "length": 11,
+            "seconds": 18.258,
+            "start": 182,
+            "text": "capturáveis"
+          },
+          {
+            "length": 2,
+            "seconds": 20.2124375,
+            "start": 195,
+            "text": "As"
+          },
+          {
+            "length": 9,
+            "seconds": 20.40625,
+            "start": 198,
+            "text": "marcações"
+          },
+          {
+            "length": 11,
+            "seconds": 21.145,
+            "start": 208,
+            "text": "geométricas"
+          },
+          {
+            "length": 3,
+            "seconds": 22.165,
+            "start": 220,
+            "text": "não"
+          },
+          {
+            "length": 10,
+            "seconds": 22.397625,
+            "start": 224,
+            "text": "substituem"
+          },
+          {
+            "length": 1,
+            "seconds": 23.314875,
+            "start": 235,
+            "text": "a"
+          },
+          {
+            "length": 10,
+            "seconds": 23.3765,
+            "start": 237,
+            "text": "legalidade"
+          },
+          {
+            "length": 5,
+            "seconds": 25.363,
+            "start": 249,
+            "text": "Quais"
+          },
+          {
+            "length": 5,
+            "seconds": 25.813,
+            "start": 255,
+            "text": "peças"
+          },
+          {
+            "length": 2,
+            "seconds": 26.3764375,
+            "start": 261,
+            "text": "da"
+          },
+          {
+            "length": 3,
+            "seconds": 26.539375,
+            "start": 264,
+            "text": "cor"
+          },
+          {
+            "length": 3,
+            "seconds": 26.863,
+            "start": 268,
+            "text": "que"
+          },
+          {
+            "length": 6,
+            "seconds": 27.0420625,
+            "start": 272,
+            "text": "acabou"
+          },
+          {
+            "length": 2,
+            "seconds": 27.56125,
+            "start": 279,
+            "text": "de"
+          },
+          {
+            "length": 5,
+            "seconds": 27.706125,
+            "start": 282,
+            "text": "jogar"
+          },
+          {
+            "length": 5,
+            "seconds": 28.1645625,
+            "start": 288,
+            "text": "estão"
+          },
+          {
+            "length": 8,
+            "seconds": 28.573,
+            "start": 294,
+            "text": "atacadas"
+          },
+          {
+            "length": 1,
+            "seconds": 29.2575625,
+            "start": 303,
+            "text": "e"
+          },
+          {
+            "length": 3,
+            "seconds": 29.323,
+            "start": 305,
+            "text": "sem"
+          },
+          {
+            "length": 6,
+            "seconds": 29.651375,
+            "start": 309,
+            "text": "defesa"
+          },
+          {
+            "length": 10,
+            "seconds": 30.295625,
+            "start": 316,
+            "text": "geométrica"
+          },
+          {
+            "length": 4,
+            "seconds": 32.2415625,
+            "start": 328,
+            "text": "Pode"
+          },
+          {
+            "length": 3,
+            "seconds": 32.6375,
+            "start": 333,
+            "text": "não"
+          },
+          {
+            "length": 5,
+            "seconds": 32.860125,
+            "start": 337,
+            "text": "haver"
+          },
+          {
+            "length": 7,
+            "seconds": 33.2835625,
+            "start": 343,
+            "text": "nenhuma"
+          }
+        ],
+        "startSeconds": 0.04080000001192093,
+        "durationSeconds": 34.86
+      }
+    ]
+  },
+  "decodedAudio": {
+    "duration": 34.86,
+    "channels": 2,
+    "sampleRate": 96000,
+    "peak": 0.46613752841949463
+  },
+  "decodedVideo": {
+    "width": 960,
+    "height": 960
+  },
+  "historyPreserved": true,
+  "physicalPlaybackAudited": false
+}

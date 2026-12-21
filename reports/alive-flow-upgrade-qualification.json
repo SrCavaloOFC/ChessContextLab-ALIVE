@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "checks": [
+    "Fresh Windows Sandbox, no application data or registration",
+    "Installed the previous release and created a real legacy profile before upgrade",
+    "Silent current-user NSIS installation and installed resource resolution",
+    "MIND review, real evidence, trainer artwork and learning worked in installed WebView2",
+    "Upgraded the previous release to 5.2.0, preserved preferences, game, evidence, notes and existing SQLite backups",
+    "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
+    "Installed app used external WDL and DTZ tables in a Unicode folder",
+    "Uninstalled binaries and registration, preserved player database",
+    "Previously analyzed MIND session and evidence survived uninstall and reinstall",
+    "Reinstalled executable recovered player profile and data",
+    "Second uninstall succeeded"
+  ],
+  "standardUser": false,
+  "windows": {
+    "caption": "Microsoft Windows 10 Enterprise",
+    "build": "19041",
+    "version": "10.0.19041"
+  },
+  "installerSha256": "3d73b908f0963916c6a454eee3d4ddddd48d488810d33f37f7954fdd451d6b7d",
+  "webviewBeforeInstall": null,
+  "previousInstallerSha256": "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7",
+  "phase": "Starting installed application and waiting for native UI validation",
+  "executableSha256": "c2480462a91e7b1bcb2fe242201e325a2dd596ea1f21ccc9b4907d7f240c756e",
+  "previousVersion": "5.1.1",
+  "native": {
+    "bank": 102347,
+    "board": 64,
+    "flow": {
+      "originalPcmPeak": 0.6237809062004089,
+      "physicalPlaybackAudited": false,
+      "queue": [
+        {
+          "board": "chessboard",
+          "context": "97b8aad494624b6da3dc884d75a3e965",
+          "duration": 0,
+          "key": "97b8aad494624b6da3dc884d75a3e965:3",
+          "time": 627.8999999999942,
+          "type": "flow:start",
+          "uci": "e2e4"
+        },
+        {
+          "at": 630.1999999999825,
+          "board": "chessboard",
+          "context": "97b8aad494624b6da3dc884d75a3e965",
+          "key": "97b8aad494624b6da3dc884d75a3e965:3",
+          "move": {
+            "check": null,
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+            "passant": false,
+            "san": "e4",
+            "seconds": 0.038,
+            "taken": "",
+            "uci": "e2e4"
+          },
+          "sound": true,
+          "time": 630.1999999999825,
+          "type": "flow:land",
+          "uci": "e2e4"
+        },
+        {
+          "board": "chessboard",
+          "context": "97b8aad494624b6da3dc884d75a3e965",
+          "duration": 0,
+          "key": "97b8aad494624b6da3dc884d75a3e965:4",
+          "time": 630.7999999999884,
+          "type": "flow:start",
+          "uci": "e7e5"
+        },
+        {
+          "at": 630.7999999999884,
+          "board": "chessboard",
+          "context": "97b8aad494624b6da3dc884d75a3e965",
+          "key": "97b8aad494624b6da3dc884d75a3e965:4",
+          "move": {
+            "check": null,
+            "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+            "passant": false,
+            "san": "e5",
+            "seconds": 0.349,
+            "taken": "",
+            "uci": "e7e5"
+          },
+          "sound": true,
+          "time": 630.7999999999884,
+          "type": "flow:land",
+          "uci": "e7e5"
+        }
+      ],
+      "quickSettingsSaved": true,
+      "terminalMate": {
+        "landingSound": true,
+        "resultSoundNotDuplicated": true,
+        "san": "Qh4#"
+      }
+    },
+    "mind": {
+      "learning": true,
+      "localVoices": [
+        {
+          "lang": "en-US",
+          "name": "Microsoft David - English (United States)"
+        },
+        {
+          "lang": "en-US",
+          "name": "Microsoft Mark - English (United States)"
+        },
+        {
+          "lang": "en-US",
+          "name": "Microsoft Zira - English (United States)"
+        }
+      ],
+      "perspective": "white",
+      "reviewed": 2
+    },
+    "moves": [
+      "e4",
+      "e5"
+    ],
+    "nativeExtensions": {
+      "duration": 1.65,
+      "hints": {
+        "level": 1,
+        "requests": 1,
+        "solution_revealed": false,
+        "stamp": 1797877062.20966
+      },
+      "layoutSaved": true,
+      "peak": 0.6009432077407837,
+      "physicalPlaybackAudited": false,
+      "unavailableVoices": [
+        {
+          "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+          "name": "Microsoft David Desktop - English (United States)",
+          "reason": "O motor da voz não iniciou: 0x8004503A"
+        }
+      ],
+      "voice": "Microsoft Zira Desktop - English (United States)",
+      "wordMarkers": 5
+    },
+    "rules": "mind-evidence-7",
+    "status": "passed",
+    "title": "Chess Context Lab — 5.2 FLOW",
+    "uiErrors": [],
+    "version": "5.2.0",
+    "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  },
+  "engine": "Stockfish 17.1",
+  "syzygy": {
+    "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
+    "hits": 52
+  },
+  "environment": "Windows Sandbox (fresh OS instance)",
+  "offlineNetworkingDisabled": true
+}

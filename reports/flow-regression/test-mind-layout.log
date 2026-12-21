@@ -1,0 +1,4 @@
+OK Layout padrão mantém colunas; personalização move os painéis e conserva as 64 células e seus controles
+OK Densidade e largura lateral têm efeito real, com largura de 600 px no desktop e sem transbordamento
+OK Preferências sobrevivem ao encerramento completo; detalhes podem anteceder o treinador na lateral
+OK 390px e movimento reduzido funcionam; restaurar devolve a ordem original sem perder dados ou gerar erros/rede externa
