@@ -1,13 +1,44 @@
 {
-  "profile": "Perfil temporário",
-  "app": "Executável ALIVE Windows x64",
   "bank": 102347,
   "board": 64,
+  "mind": {
+    "learning": true,
+    "localVoices": [
+      {
+        "lang": "pt-BR",
+        "name": "Microsoft Daniel - Portuguese (Brazil)"
+      },
+      {
+        "lang": "pt-BR",
+        "name": "Microsoft Maria - Portuguese (Brazil)"
+      }
+    ],
+    "perspective": "white",
+    "reviewed": 2
+  },
   "moves": [
     "e4",
     "c5"
   ],
+  "nativeExtensions": {
+    "duration": 2.0458125,
+    "hints": {
+      "level": 1,
+      "requests": 1,
+      "solution_revealed": false,
+      "stamp": 1797826998.21535
+    },
+    "layoutSaved": true,
+    "peak": 0.568530797958374,
+    "physicalPlaybackAudited": false,
+    "unavailableVoices": [],
+    "voice": "Microsoft Maria Desktop - Portuguese(Brazil)",
+    "wordMarkers": 6
+  },
+  "rules": "mind-evidence-7",
   "status": "passed",
-  "title": "Chess Context Lab 5.0 ALIVE Alpha",
+  "title": "Chess Context Lab — MIND Desktop Edition",
+  "uiErrors": [],
+  "version": "5.1.1",
   "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
 }

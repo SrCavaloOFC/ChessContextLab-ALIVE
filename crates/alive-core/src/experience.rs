@@ -7,7 +7,13 @@ use std::{
 };
 
 impl Alive {
-    fn question(&self, kind: &str, data: Value, answer: Value, why: String) -> Result<Value> {
+    pub(super) fn question(
+        &self,
+        kind: &str,
+        data: Value,
+        answer: Value,
+        why: String,
+    ) -> Result<Value> {
         let token = id();
         self.put(
             "question5",
@@ -17,7 +23,7 @@ impl Alive {
         merge(&mut data, &json!({"token":token,"kind":kind}));
         Ok(data)
     }
-    fn answer(&self, d: &Value) -> Result<Value> {
+    pub(super) fn answer(&self, d: &Value) -> Result<Value> {
         let mut q = self
             .kv("question5")?
             .ok_or("A pergunta mudou. Abra uma nova tentativa.")?;
@@ -26,7 +32,7 @@ impl Alive {
         }
         let kind = string(&q, "kind").to_owned();
         let mut value = d["value"].clone();
-        if kind == "investigate" {
+        if kind == "investigate" || matches!(kind.as_str(), "mind_coach" | "education") && q["data"]["answer_kind"] == "squares" {
             let mut squares = texts(&value)?;
             if squares.iter().any(|s| s.parse::<Square>().is_err()) {
                 return Err("Escolha casas válidas.".into());
@@ -67,10 +73,19 @@ impl Alive {
                     kind,
                     item,
                     ok,
-                    json!({"answer":value,"goal":q["answer"],"fen":q["data"]["fen"]}).to_string()
+                    json!({"answer":value,"goal":q["answer"],"fen":q["data"]["fen"],"origin":q["data"]["origin"],"game":q["data"]["game"],"ply":q["data"]["ply"],"plan":q["data"]["plan"],"step":q["data"]["step"],"review_context":q["data"]["review_context"],"assisted":q["data"]["assisted"],"revision":q["data"]["revision"]}).to_string()
                 ],
             )
             .map_err(error)?;
+        if flag(&q["data"],"daily") {
+            if let Some(mut daily)=self.kv("mind_daily")? {
+                if daily["date"]==date() && daily["token"]==q["token"] {
+                    daily["attempts"]=json!(integer(&daily,"attempts",0)+1);
+                    daily["correct"]=json!(flag(&daily,"correct")||ok);
+                    daily["last_answer"]=json!(stamp());self.put("mind_daily",&daily)?;
+                }
+            }
+        }
         self.remove("question5")?;
         Ok(json!({"ok":ok,"answer":q["answer"],"why":q["why"],"fen":q["data"]["fen"]}))
     }
@@ -258,6 +273,14 @@ impl Alive {
             .collect::<Vec<_>>();
         Ok(json!({"id":row["id"],"tags":row["tags"],"frames":frames}))
     }
+    fn academy_daily(&self,index:usize,ok:bool) -> Result<()> {
+        if let Some(mut daily)=self.kv("mind_daily")? {
+            if daily["date"]==date() && daily["source"]["kind"]=="academy" && daily["source"]["lesson"].as_u64()==Some(index as u64) {
+                daily["attempts"]=json!(integer(&daily,"attempts",0)+1);daily["correct"]=json!(flag(&daily,"correct")||ok);daily["last_answer"]=json!(stamp());self.put("mind_daily",&daily)?;
+            }
+        }
+        Ok(())
+    }
     fn academy(&self, d: &Value) -> Result<Value> {
         let lessons = list(&catalog()["lessons"]);
         if d["cmd"] == "academy" {
@@ -279,6 +302,7 @@ impl Alive {
                 .split_whitespace()
                 .any(|u| u == uci)
             {
+                self.academy_daily(i,false)?;
                 return Ok(
                     json!({"ok":false,"why":format!("O lance é legal, mas não cumpre o objetivo da aula. {}",row[3].as_str().unwrap_or(""))}),
                 );
@@ -290,6 +314,19 @@ impl Alive {
                     params![row[0].as_str(), stamp()],
                 )
                 .map_err(error)?;
+            self.db
+                .execute(
+                    "INSERT INTO events5(stamp,kind,item,ok,detail) VALUES(?,?,?,?,?)",
+                    params![
+                        stamp(),
+                        "academy_answer",
+                        row[0].as_str(),
+                        true,
+                        json!({"lesson":i,"fen":chess::fen(&p),"uci":uci}).to_string()
+                    ],
+                )
+                .map_err(error)?;
+            self.academy_daily(i,true)?;
             return Ok(json!({"ok":true,"why":row[6],"fen":chess::fen(&p)}));
         }
         Ok(
@@ -1074,7 +1111,7 @@ impl Alive {
                 |r| r.get(0),
             )
             .map_err(error)?;
-        Ok(json!({"nodes":nodes,"focus":focus,"due":due}))
+        Ok(json!({"nodes":nodes,"focus":focus,"due":due,"mind":super::mind_curriculum::journey(self)?}))
     }
     pub fn experience(&mut self, d: &Value) -> Result<Value> {
         self.no_game()?;

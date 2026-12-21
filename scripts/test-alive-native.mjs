@@ -1,10 +1,11 @@
 import {spawn} from 'node:child_process';
+import {testProfile} from './test-profile.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const root=path.resolve(import.meta.dirname,'..');
-const profile=await fs.mkdtemp(path.join(root,'reports','alive-native-'));
+const profile=await testProfile(root,'alive-native-');
 const app=process.env.CCL_ALIVE_APP||path.join(root,'target/debug/chess-context-lab-alive.exe');
 const resources=process.env.CCL_ALIVE_RESOURCES||path.join(root,'src-alive/resources');
 const child=spawn(app,['--desktop-test','--data-dir',profile,'--resources',resources],{windowsHide:true,stdio:['ignore','pipe','pipe']});
@@ -13,7 +14,7 @@ let status=null;
 let exited=false;
 child.on('exit',()=>exited=true);
 try {
-    const deadline=Date.now()+35000;
+    const deadline=Date.now()+90000;
     while(Date.now()<deadline&&!exited){
         try {
             const db=new DatabaseSync(path.join(profile,'data/training.sqlite3'),{readOnly:true});

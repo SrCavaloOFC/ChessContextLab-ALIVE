@@ -122,7 +122,7 @@ impl Alive {
         if g["stamp"].is_null() {
             g["stamp"] = json!(iso_stamp());
         }
-        let brief = json!({"id":g["id"],"date":g["stamp"],"side":chess::color(side(g)),"white":g["source"]["tags"]["White"],"black":g["source"]["tags"]["Black"],"result":g["result"],"message":g["message"],"plies":list(&g["history"]).len(),"mode":g["mode"],"assisted":integer(g,"aids",0)>0});
+        let brief = json!({"id":g["id"],"date":g["stamp"],"side":chess::color(side(g)),"white":g["source"]["tags"]["White"],"black":g["source"]["tags"]["Black"],"result":g["result"],"message":g["message"],"plies":list(&g["history"]).len(),"mode":g["mode"],"assisted":flag(g,"assisted")||integer(g,"aids",0)>0});
         self.db
             .execute(
                 "INSERT OR REPLACE INTO sessions VALUES(?,?,?,?,?)",
@@ -224,7 +224,7 @@ impl Alive {
                 initial = f;
                 label = "Context Multiverse".into();
             }
-            "custom" | "blindgame" => {
+            "custom" | "blindgame" | "education" => {
                 if mode == "blindgame"
                     && !matches!(
                         d["mask"].as_str().unwrap_or("all"),
@@ -242,6 +242,7 @@ impl Alive {
                     return Err("Use uma posição legal ainda em jogo.".into());
                 }
                 initial = chess::fen(&p);
+                if mode == "education" { label = "Treino com coach · assistido".into(); }
                 if mode == "custom" {
                     label = "Posição personalizada".into();
                 }
@@ -289,7 +290,7 @@ impl Alive {
         }
         let local = mode == "local" || mode == "chess960" && flag(d, "local");
         let bot = integer(d, "bot", 0);
-        let adversary = if matches!(mode.as_str(), "bot" | "blindgame" | "chess960") && !local {
+        let adversary = if matches!(mode.as_str(), "bot" | "blindgame" | "chess960" | "education") && !local {
             catalog()["bots"][bot as usize]["name"]
                 .as_str()
                 .ok_or("Bot inválido.")?
@@ -324,6 +325,10 @@ impl Alive {
         let mut d = d.clone();
         let mode = d["mode"].as_str().unwrap_or("context").to_owned();
         d["mode"] = json!(mode);
+        if mode == "education" {
+            if flag(&d,"local") || !d["cup"].is_null() { return Err("Treino com coach é individual e não participa de competições.".into()); }
+            d["base"]=json!(0);d["inc"]=json!(0);d["assisted"]=json!(true);
+        }
         let mut user = match d["side"].as_str().unwrap_or("random") {
             "white" => true,
             "black" => false,
@@ -344,7 +349,7 @@ impl Alive {
             adaptation = json!(note);
         }
         let source = self.make_source(&mut d, &mut user)?;
-        let bot = if matches!(mode.as_str(), "bot" | "chess960" | "blindgame") && !local {
+        let bot = if matches!(mode.as_str(), "bot" | "chess960" | "blindgame" | "education") && !local {
             let i = integer(&d, "bot", 0);
             if !(0..32).contains(&i) {
                 return Err("Bot inválido.".into());
@@ -356,13 +361,13 @@ impl Alive {
         let mut setup = json!({"mode":mode,"side":if user{"white"}else{"black"},"game_id":if source["id"].is_null(){json!("random")}else{source["id"].clone()},"index960":source["index960"]});
         for key in [
             "bot", "ending", "base", "inc", "white", "black", "mirror", "local", "imported",
-            "level", "omit", "fen", "parent", "fork", "mask",
+            "level", "omit", "fen", "parent", "fork", "mask", "assisted",
         ] {
             if !d[key].is_null() {
                 setup[key] = d[key].clone();
             }
         }
-        let mut game = json!({"id":id(),"revision":0,"source":source,"side":user,"history":[],"finished":false,"message":"","result":"*","error":"","analysis_error":"","review":null,"mode":mode,"bot":bot,"local":local,"chess960":mode=="chess960","index960":source["index960"],"mask":if mode=="blindgame"{d["mask"].as_str().unwrap_or("all")}else{""},"aids":0,"adaptation":adaptation,"cup":d["cup"],"roundID":d["roundID"],"memory5":if mode=="bot"{self.duel_info(bot.as_i64().unwrap_or(0) as usize)?}else{Value::Null},"setup":setup,"break_at":1+random(5),"clock":new_clock(integer(&d,"base",0),integer(&d,"inc",0))?,"since":stamp()});
+        let mut game = json!({"id":id(),"revision":0,"source":source,"side":user,"history":[],"finished":false,"message":"","result":"*","error":"","analysis_error":"","review":null,"mode":mode,"bot":bot,"local":local,"chess960":mode=="chess960","index960":source["index960"],"mask":if mode=="blindgame"{d["mask"].as_str().unwrap_or("all")}else{""},"aids":0,"assisted":mode=="education","education":if mode=="education"{json!({"hints":0,"questions":0,"checklists":0,"answers":0,"undo":0,"restart":0,"hint_level":0})}else{Value::Null},"adaptation":adaptation,"cup":d["cup"],"roundID":d["roundID"],"memory5":if mode=="bot"{self.duel_info(bot.as_i64().unwrap_or(0) as usize)?}else{Value::Null},"setup":setup,"break_at":1+random(5),"clock":new_clock(integer(&d,"base",0),integer(&d,"inc",0))?,"since":stamp()});
         let p = chess::replay(&game)?;
         self.respond(&mut game, p, flag(&d, "defer"))
     }
@@ -530,6 +535,10 @@ impl Alive {
         if !g["cup"].is_null() && matches!(command, "restart" | "undo") {
             return Err("Partidas de competição não permitem reiniciar ou desfazer.".into());
         }
+        if g["mode"]=="education" && matches!(command,"undo"|"restart") {
+            g["aids"]=json!(integer(&g,"aids",0)+1);
+            g["education"][command]=json!(integer(&g["education"],command,0)+1);
+        }
         g["error"] = json!("");
         if command == "restart" {
             g["history"] = json!([]);
@@ -615,7 +624,7 @@ impl Alive {
                 item
             })
             .collect::<Vec<_>>();
-        let mut state = json!({"id":g["id"],"revision":g["revision"],"history":history,"side":chess::color(if flag(g,"local")&&!finished{p.turn()}else{side(g)}),"local":g["local"],"names":if flag(g,"local"){g["source"]["tags"].clone()}else{Value::Null},"chess960":g["chess960"],"index960":g["index960"],"adaptation":g["adaptation"],"memory5":g["memory5"],"cup":g["cup"],"mask":g["mask"],"aids":g["aids"],"fork":g["setup"]["fork"],"finished":finished,"error":g["error"],"legal":[],"initial":g["source"]["initial"].as_str().unwrap_or(INITIAL),"mode":g["mode"],"bot":g["bot"],"clock":clock(g,&p),"pending":flag(g,"pending")&&!finished});
+        let mut state = json!({"id":g["id"],"revision":g["revision"],"history":history,"side":chess::color(if flag(g,"local")&&!finished{p.turn()}else{side(g)}),"local":g["local"],"names":if flag(g,"local"){g["source"]["tags"].clone()}else{Value::Null},"chess960":g["chess960"],"index960":g["index960"],"adaptation":g["adaptation"],"memory5":g["memory5"],"cup":g["cup"],"mask":g["mask"],"aids":g["aids"],"assisted":flag(g,"assisted")||integer(g,"aids",0)>0,"education":g["education"],"fork":g["setup"]["fork"],"finished":finished,"error":g["error"],"legal":[],"initial":g["source"]["initial"].as_str().unwrap_or(INITIAL),"mode":g["mode"],"bot":g["bot"],"clock":clock(g,&p),"pending":flag(g,"pending")&&!finished});
         if !finished {
             if flag(g, "local") || p.turn() == side(g) {
                 state["legal"] = json!(chess::legal(&p));
@@ -736,7 +745,7 @@ impl Alive {
         if self.jobs.contains_key(key) {
             return true;
         }
-        if self.jobs.len() < 24 {
+        if self.pending_jobs() < 24 {
             self.jobs.insert(
                 key.to_owned(),
                 json!({"done":0,"token":id(),"status":"queued","rev":g["revision"],"cancel":false,"priority":priority,"submitted":stamp(),"settings":self.settings}),

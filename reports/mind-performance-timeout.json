@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "timestamp": "2026-12-21T03:51:07.726Z",
+  "reason": "220-ply forced review exceeded 180-second deadline",
+  "executableVersion": "5.1.1",
+  "environment": "E: test profile, Windows Sandbox installer concurrently active",
+  "reviews": [
+    {
+      "stage": "quick",
+      "complete": 0,
+      "entries": 210,
+      "seconds": 180.29858326911926,
+      "bytes": 2247657
+    },
+    {
+      "stage": "complete",
+      "complete": 1,
+      "entries": 40,
+      "seconds": 53.746785163879395,
+      "bytes": 443763
+    },
+    {
+      "stage": "complete",
+      "complete": 1,
+      "entries": 4,
+      "seconds": 6.011583089828491,
+      "bytes": 40409
+    }
+  ],
+  "partialBenchmark": {
+    "status": "running",
+    "source": "Authored synthetic legal positions, deterministic python-chess generator",
+    "seed": 100,
+    "samples": [
+      {
+        "plies": 4,
+        "firstEvidenceMs": 1525.9451999999997,
+        "totalMs": 7030.845599999999,
+        "maxPollingResponseMs": 292.9396999999999,
+        "cpuSeconds": 0.125,
+        "workingSetBytes": 16027648,
+        "peakWorkingSetBytes": 90775552,
+        "profile": "eco",
+        "forcedReanalysis": true
+      },
+      {
+        "plies": 40,
+        "firstEvidenceMs": 1530.7003999999997,
+        "totalMs": 54912.737799999995,
+        "maxPollingResponseMs": 407.1573000000062,
+        "cpuSeconds": 2.390625,
+        "workingSetBytes": 24846336,
+        "peakWorkingSetBytes": 94793728,
+        "profile": "eco",
+        "forcedReanalysis": true
+      }
+    ]
+  }
+}

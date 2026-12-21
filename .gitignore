@@ -11,6 +11,11 @@
 !/reports/alive-install-qualification.json
 !/reports/alive-sandbox-qualification.json
 !/reports/alive-signing.json
+!/reports/alive-mind-sandbox-qualification.json
+!/reports/alive-mind-upgrade-qualification.json
+!/reports/alive-mind-bootstrap-timeout.json
+!/reports/webview2-dependency.json
 /src-alive/resources/tools/
+/src-alive/resources/mind-docs/
 /src-alive/gen/
 /dist/

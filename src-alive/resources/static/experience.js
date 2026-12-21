@@ -221,9 +221,9 @@ function renderSummary() {
   out.hidden = false;
   const label = g.local
     ? g.result === "1-0"
-      ? g.names.White + " venceu"
+      ? (g.names?.White ? g.names.White + " venceu" : "Vitória das brancas")
       : g.result === "0-1"
-        ? g.names.Black + " venceu"
+        ? (g.names?.Black ? g.names.Black + " venceu" : "Vitória das negras")
         : g.result === "*"
           ? "Partida encerrada"
           : "Empate"

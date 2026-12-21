@@ -1,0 +1,33 @@
+{
+  "stage": "development_checkpoint_not_final_installer",
+  "version": "5.1.1",
+  "rules": "mind-evidence-6",
+  "timestamp": "2026-12-20T22:58:33.890Z",
+  "rust": {
+    "passed": 66,
+    "ignoredNativeVoiceTests": 1,
+    "command": "cargo test --workspace --locked --offline"
+  },
+  "strategicProofs": {
+    "status": "passed",
+    "cases": 18,
+    "independentLegalPlies": 26,
+    "oracle": "scripts/mind-strategy-oracle.py"
+  },
+  "reportIntegration": {
+    "status": "passed",
+    "groups": 5
+  },
+  "sourceHashes": {
+    "crates/alive-core/src/mind_report.rs": "fdaa253ab1a7bd2ef282be2caa66bb894fe0fe875c20e54287eea4a49d5e3c87",
+    "crates/alive-core/src/mind_strategy.rs": "7f73b18d366aacd84b3baee63fa8e08c595dc8151685bc4c2b80643424113eb7",
+    "crates/alive-core/src/mind_classification.rs": "66debde9e8f87deb609e12ae498b349b5dab4e9c0abae2c896f1cf033f84c4f6",
+    "crates/alive-core/src/mind.rs": "0fda1cf431a509df60705229a2f9c824ac2fb04882185842ab85f262ec2a07ea",
+    "src-alive/resources/static/mind-report.js": "4d61c7d1327dd2e8ac25ae60a206560bfb93f0b94990e1f82b11c4d9db4f0cf6",
+    "src-alive/resources/static/mind.js": "840fc60a7aa80d950be7a495e86940c2bb39eb2072efd412dd76ea7d7bec0001"
+  },
+  "nativeWebView2Qualified": false,
+  "physicalPlaybackAudited": false,
+  "installerQualified": false,
+  "flowStarted": false
+}

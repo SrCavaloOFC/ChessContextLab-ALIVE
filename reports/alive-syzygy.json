@@ -650,5 +650,7 @@
       "actualDtz": -108,
       "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota evitável pela regra dos 50 lances. DTZ -108."
     }
-  ]
+  ],
+  "referencePreserved": true,
+  "independentFaultInjection": true
 }

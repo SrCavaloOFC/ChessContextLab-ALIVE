@@ -8,7 +8,5 @@
     "Problemas competitivos, favoritos, diário, sobrevivência, corrida e sessão",
     "Análise MultiPV, repertório, importação PGN e CSV",
     "Backup no formato ALIVE, restauração em nova abertura e persistência"
-  ],
-  "profile": "Perfil temporário",
-  "app": "Executável ALIVE Windows x64"
+  ]
 }

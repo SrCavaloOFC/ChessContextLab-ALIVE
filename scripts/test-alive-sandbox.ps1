@@ -1,12 +1,22 @@
 # Runs the installation qualification inside a new Windows Sandbox instance.
-param([string]$Installer = (Join-Path $PSScriptRoot '..\target\release\bundle\nsis\Chess Context Lab ALIVE_5.0.0_x64-setup.exe'), [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json')
+param([string]$Installer, [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json', [string]$PreviousInstaller, [string]$OfflineWebView2)
 $ErrorActionPreference = 'Stop'
+if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
 if (-not (Test-Path -LiteralPath $sandbox -PathType Leaf)) { throw 'Windows Sandbox is not enabled on this host' }
-$work = Join-Path $PSScriptRoot ("..\reports\sandbox-qualification\run-" + [guid]::NewGuid().ToString('N'))
+$systemDisk = Get-PSDrive -Name $env:SystemDrive.TrimEnd(':')
+if ($systemDisk.Free -lt 8GB) { throw 'Windows Sandbox qualification requires at least 8 GiB free on the system disk for its disposable OS and offline runtime' }
+$qualificationRoot = Join-Path $PSScriptRoot '..\dist\.test-profiles\sandbox-qualification'
+$work = Join-Path $qualificationRoot ('run-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $work -Force
 $work = (Resolve-Path -LiteralPath $work).Path
 Copy-Item -LiteralPath (Resolve-Path -LiteralPath $Installer).Path -Destination (Join-Path $work 'setup.exe') -Force
+if ($PreviousInstaller) { Copy-Item -LiteralPath (Resolve-Path -LiteralPath $PreviousInstaller).Path -Destination (Join-Path $work 'previous-setup.exe') }
+if ($OfflineWebView2) {
+    $signature=Get-AuthenticodeSignature -LiteralPath $OfflineWebView2
+    if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Microsoft Corporation') { throw 'The offline runtime must have a valid Microsoft signature' }
+    Copy-Item -LiteralPath (Resolve-Path -LiteralPath $OfflineWebView2).Path -Destination (Join-Path $work 'webview2-offline.exe')
+}
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'test-alive-install-worker.ps1') -Destination $work -Force
 $tables = Join-Path $PSScriptRoot '..\reports\syzygy-test-tables'
 Copy-Item -LiteralPath (Join-Path $tables 'KQvK.rtbw') -Destination $work -Force
@@ -36,6 +46,8 @@ try {
     Write-Output "Sandbox test directory: $work"
     $deadline = (Get-Date).AddMinutes(15)
     while ((Get-Date) -lt $deadline) {
+        $process.Refresh()
+        if ($process.HasExited) { throw ('Windows Sandbox exited before qualification completed: '+$process.ExitCode) }
         if (Test-Path -LiteralPath $result) {
             $report = $null
             try { $report = Get-Content -LiteralPath $result -Raw | ConvertFrom-Json } catch {}

@@ -130,6 +130,7 @@ pub fn work(state: State, key: String) {
     let result: Result<Value> = (|| {
         let time = stamp();
         let mut engine = Engine::spawn(&path)?;
+        engine.set_background(true);
         engine.configure(
             integer(&settings, "threads", 2).min(4) as u32,
             integer(&settings, "hash", 128).min(512) as u32,

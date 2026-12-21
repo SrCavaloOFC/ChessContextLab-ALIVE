@@ -1,4 +1,4 @@
-param([string]$WorkDir, [switch]$AllowAdministrator, [switch]$Sandbox, [string]$ExpectedSignerThumbprint, [switch]$TrustLocalCertificate)
+param([string]$WorkDir, [switch]$AllowAdministrator, [switch]$Sandbox, [string]$ExpectedSignerThumbprint, [switch]$TrustLocalCertificate, [string]$ExpectedVersion = '5.1.1')
 $ErrorActionPreference = 'Stop'
 $report = [ordered]@{ status = 'running'; checks = @(); standardUser = $false }
 $reportPath = Join-Path $WorkDir 'result.json'
@@ -15,6 +15,10 @@ function Add-Check($Name) {
 }
 function Require($Condition, $Description) {
     if (-not $Condition) { throw $Description }
+}
+function Set-Phase($Name) {
+    $report['phase']=$Name
+    $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8
 }
 function Test-InstallerSignature {
     if (-not $ExpectedSignerThumbprint) { return }
@@ -65,6 +69,7 @@ function Get-Installation {
         Where-Object { $_.DisplayName -eq 'Chess Context Lab ALIVE' } | Select-Object -First 1
 }
 function Run-Setup {
+    Set-Phase ('Installing ' + [IO.Path]::GetFileName($installer))
     $p = Start-Process -FilePath $installer -ArgumentList '/S' -WindowStyle Hidden -PassThru -Wait
     Require ($p.ExitCode -eq 0) "Installer exit code $($p.ExitCode)"
     $entry = Get-Installation
@@ -73,6 +78,7 @@ function Run-Setup {
     $exe = Join-Path $folder 'chess-context-lab-alive.exe'
     Require (Test-Path -LiteralPath $exe -PathType Leaf) 'Installed executable missing'
     Require (Test-Path -LiteralPath (Join-Path $folder 'resources\static\index.html')) 'Installed frontend missing'
+    $report['executableSha256'] = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
     return $exe
 }
 function Get-Api($Route) { Invoke-RestMethod -Uri ($base + $Route) -TimeoutSec 3 -ErrorAction Stop }
@@ -81,7 +87,9 @@ function Post-Api($Route, $Body) {
 }
 function Set-Prefs($Prefs) { Post-Api 'prefs' $Prefs }
 function Start-Installed($Exe) {
-    $script:app = Start-Process -FilePath $Exe -ArgumentList '--desktop-test' -WindowStyle Hidden -PassThru
+    Set-Phase 'Starting installed application and waiting for native UI validation'
+    $resourcePath = Join-Path (Split-Path -Parent $Exe) 'resources'
+    $script:app = Start-Process -FilePath $Exe -ArgumentList @('--desktop-test', '--data-dir', "`"$dataPath`"", '--resources', "`"$resourcePath`"") -WindowStyle Hidden -PassThru
     $deadline = (Get-Date).AddSeconds(90)
     while ((Get-Date) -lt $deadline) {
         $script:app.Refresh()
@@ -131,6 +139,41 @@ try {
         Add-Check 'Fresh standard Windows user, no application data or registration'
     }
     Test-InstallerSignature
+    $offlineRuntime=Join-Path $WorkDir 'webview2-offline.exe'
+    if (Test-Path -LiteralPath $offlineRuntime) {
+        Require $Sandbox 'Offline dependency preparation is restricted to the disposable Sandbox'
+        Set-Phase 'Preparing Microsoft offline WebView2 runtime in the fresh OS'
+        $runtimeSignature=Get-AuthenticodeSignature -LiteralPath $offlineRuntime
+        Require ($runtimeSignature.Status -eq 'Valid' -and $runtimeSignature.SignerCertificate.Subject -match 'Microsoft Corporation') 'Offline WebView2 signature is not valid'
+        $report['offlineWebView2Sha256']=(Get-FileHash -LiteralPath $offlineRuntime -Algorithm SHA256).Hash.ToLowerInvariant()
+        $runtimeProcess=Start-Process -FilePath $offlineRuntime -ArgumentList '/silent /install' -WindowStyle Hidden -PassThru
+        if (-not $runtimeProcess.WaitForExit(240000)) { Stop-Process -Id $runtimeProcess.Id -Force; throw 'Offline runtime installation timed out' }
+        Require ($runtimeProcess.ExitCode -eq 0 -or $runtimeProcess.ExitCode -eq 3010) "Offline runtime exit code $($runtimeProcess.ExitCode)"
+        $report['webviewProvidedOffline']=$true
+        Add-Check 'Prepared the fresh OS with the officially signed Microsoft offline WebView2 dependency'
+    }
+    $previousInstaller = Join-Path $WorkDir 'previous-setup.exe'
+    $legacyGame = $null
+    if (Test-Path -LiteralPath $previousInstaller) {
+        $report['previousInstallerSha256']=(Get-FileHash -LiteralPath $previousInstaller -Algorithm SHA256).Hash.ToLowerInvariant()
+        $newInstaller = $installer
+        $installer = $previousInstaller
+        $legacyExe = Run-Setup
+        $legacyDash = Start-Installed $legacyExe
+        Require ($legacyDash.profile.__native_test.status -eq 'passed') 'Legacy version could not create its profile'
+        $null = Set-Prefs @{ name = 'Legacy upgrade profile'; autoReview = $false; __native_test = $null }
+        $legacyMemory = Post-Api 'mind' @{ cmd = 'memory' }
+        Require ($legacyMemory.games.Count -ge 1) 'Previous release has no saved MIND session'
+        $legacyGame = Get-Api ('state?id=' + $legacyMemory.games[0].id)
+        $legacyReview = Post-Api 'mind' @{ cmd = 'get'; id = $legacyGame.id }
+        Require $legacyReview.review.complete 'Previous release review is incomplete'
+        $null = Post-Api 'mind' @{ cmd = 'note'; id = $legacyGame.id; ply = 1; note = 'Upgrade keeps my review note'; intent = 'Intent from previous release'; star = $true }
+        $legacyBackupCount = @(Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count
+        $report['previousVersion'] = (Get-Installation).DisplayVersion
+        Stop-Installed
+        $installer = $newInstaller
+        Add-Check 'Installed the previous release and created a real legacy profile before upgrade'
+    }
     $exe = Run-Setup
     Add-Check 'Silent current-user NSIS installation and installed resource resolution'
     $dash = Start-Installed $exe
@@ -139,6 +182,19 @@ try {
     Require ($native.board -eq 64 -and $native.bank -eq 102347 -and $native.moves.Count -eq 2) 'Native WebView2 results incorrect'
     Require (Test-Path -LiteralPath (Join-Path $dataPath 'data\training.sqlite3')) 'Default profile database missing'
     $report.native = $native
+    Require ($native.mind.reviewed -eq 2 -and $native.mind.learning) 'MIND review or learning failed in installed WebView2'
+    Add-Check 'MIND review, real evidence, trainer artwork and learning worked in installed WebView2'
+    if ($legacyGame) {
+        Require ($dash.profile.name -eq 'Legacy upgrade profile') 'Upgrade lost legacy preferences'
+        $preserved = Get-Api ('state?id=' + $legacyGame.id)
+        Require ($preserved.history.Count -eq $legacyGame.history.Count -and $preserved.history[0].uci -eq $legacyGame.history[0].uci) 'Upgrade lost legacy moves'
+        $upgradedReview = Post-Api 'mind' @{ cmd = 'get'; id = $legacyGame.id }
+        Require ($upgradedReview.review.entries.Count -eq $legacyReview.review.entries.Count) 'Upgrade lost previous MIND evidence'
+        Require (@($upgradedReview.notes | Where-Object { $_.ply -eq 1 -and $_.note -eq 'Upgrade keeps my review note' -and $_.intent -eq 'Intent from previous release' }).Count -eq 1) 'Upgrade lost review note or intent'
+        Require (@(Get-ChildItem -LiteralPath (Join-Path $dataPath 'backups') -Filter 'pre-mind-*.sqlite3').Count -gt $legacyBackupCount) 'Upgrade did not create an additional database backup'
+        Require ((Get-Installation).DisplayVersion -eq $ExpectedVersion) 'Unexpected version after upgrade'
+        Add-Check ('Upgraded the previous release to '+$ExpectedVersion+', preserved preferences and game, and backed up SQLite')
+    }
     $health = Get-Api 'health'
     Require ($health.total -eq 5004 -and $health.engine) 'Engine or game library missing'
     $report.engine = $health.engine
@@ -156,7 +212,10 @@ try {
     Require ($result.table -match 'DTZ' -and ($result.lines | Where-Object tbhits -GT 0)) 'Installed Stockfish did not access external tables'
     $report.syzygy = @{ table = $result.table; hits = ($result.lines | Measure-Object -Property tbhits -Sum).Sum }
     Add-Check 'Installed app used external WDL and DTZ tables in a Unicode folder'
-    $null = Set-Prefs @{ name = 'Qualification persistence' }
+    $learningBefore = Post-Api 'mind' @{ cmd = 'memory' }
+    Require ($learningBefore.games.Count -ge 1) 'Installed MIND did not persist a review session'
+    $preservedReviewId = $learningBefore.games[0].id
+    $null = Set-Prefs @{ name = 'Qualification persistence'; __native_test = $null }
     Stop-Installed
     Uninstall-App
     Require (Test-Path -LiteralPath (Join-Path $dataPath 'data\training.sqlite3')) 'Player data was removed by uninstall'
@@ -164,6 +223,9 @@ try {
     $exe = Run-Setup
     $dash = Start-Installed $exe
     Require ($dash.profile.name -eq 'Qualification persistence') 'Player profile not recovered after reinstall'
+    $savedReview = Post-Api 'mind' @{ cmd = 'get'; id = $preservedReviewId }
+    Require ($savedReview.review.complete -and $savedReview.review.entries.Count -eq 2) 'MIND review was not preserved across reinstall'
+    Add-Check 'Previously analyzed MIND session and evidence survived uninstall and reinstall'
     Add-Check 'Reinstalled executable recovered player profile and data'
     Stop-Installed
     Uninstall-App

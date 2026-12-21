@@ -91,7 +91,7 @@ async function journey5() {
     "Context Journey",
     "Seu mapa de treino. Selecione uma habilidade para conferir as evidências.",
     hub5() +
-      `<section class="panel map5"><div><div class="kicker">HABILIDADES · ACESSO LIVRE</div><div class="tree5">${[[0], [1, 2, 6], [3, 4, 7], [5, 9, 8]].map((level) => "<div>" + level.map(row).join("") + "</div>").join("")}</div><small>As ligações sugerem caminhos de estudo. Todas as áreas ficam abertas.</small></div><div id="node5"></div></section>`,
+      `<section class="panel map5"><div><div class="kicker">HABILIDADES · ACESSO LIVRE</div><div class="tree5">${[[0], [1, 2, 6], [3, 4, 7], [5, 9, 8]].map((level) => "<div>" + level.map(row).join("") + "</div>").join("")}</div><small>As ligações sugerem caminhos de estudo. Todas as áreas ficam abertas.</small></div><div id="node5"></div></section>` + MindCurriculum.journeySection(d.mind),
     linkTo("coach", d.due ? "Rever exercícios" : "Context Coach", "award"),
   );
   function chooseNode(i) {
@@ -108,6 +108,7 @@ async function journey5() {
   }
   for (const b of $$("[data-node]")) b.onclick = () => chooseNode(+b.dataset.node);
   chooseNode(d.focus);
+  window.dispatchEvent(new Event("mind:journey"));
 }
 const botOptions5 = () => Object.fromEntries(dash.bots.map((b) => [b.id, b.name + " · " + b.level]));
 async function rivals5() {

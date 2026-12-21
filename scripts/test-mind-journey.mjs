@@ -1,0 +1,51 @@
+import {testProfile} from './test-profile.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {createInterface} from 'node:readline';
+import {chromium} from 'playwright-core';
+const root=path.resolve(import.meta.dirname,'..'),profile=await testProfile(root,'mind-journey-test-');
+const child=spawn(path.join(root,'target/debug/ccl-alive-server-test.exe'),['--server-test','--data-dir',profile,'--resources',path.join(root,'src-alive/resources')],{windowsHide:true,env:{...process.env,CHESS_CONTEXT_PORT:'0'},stdio:['pipe','pipe','pipe']});
+child.stderr.on('data',data=>process.stderr.write(data));
+const port=await new Promise((resolve,reject)=>{createInterface({input:child.stdout}).once('line',resolve);child.once('exit',code=>reject(Error('Test backend exited '+code)));}),base='http://127.0.0.1:'+port;
+async function api(route,data){const r=await fetch(base+'/api/'+route,data===undefined?{}:{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(data)});const body=await r.json();if(!r.ok)throw Error(body.error);return body;}
+const mind=(cmd,data={})=>api('mind',{cmd,...data}),checks=[];let browser,page;const responses=[];
+const pass=text=>{checks.push(text);console.log('OK',text)};
+try{
+  await api('prefs',{autoReview:false});
+  const fallback=await mind('dailyCoach');assert.equal(fallback.action,'academy');assert.equal(fallback.challenge.correct,false);
+  const catalogue=JSON.parse(await fs.readFile(path.join(root,'crates/alive-core/src/catalog.json'),'utf8'));
+  await api('experience',{cmd:'lesson',id:fallback.lesson.id,uci:catalogue.lessons[fallback.lesson.id][5].split(' ')[0]});
+  const same=await mind('dailyCoach');assert.equal(same.challenge.created,fallback.challenge.created);assert.equal(same.challenge.correct,true);assert.equal(same.challenge.attempts,1);
+  pass('Desafio diário sem revisões usa aula real e preserva a conclusão sem gerar outra atribuição');
+  const short=await mind('plan',{minutes:5});assert.equal(short.positions.length,0);assert.ok(short.activities.some(a=>a.type==='academy'));assert.equal(short.limited_sample,true);
+  pass('Plano curto sem posições oferece atividades reais da Academia');
+  await mind('clearMemory');
+  const imported=await mind('import',{pgn:'[Event "Authored daily coach test"]\n1. f3 e5 2. g4 Qh4# 0-1'});
+  await mind('start',{id:imported.id,profile:'eco'});let reviewed;
+  for(let i=0;i<600;i++){reviewed=await mind('get',{id:imported.id});if(reviewed.error)throw Error(reviewed.error);if(reviewed.review?.complete)break;await new Promise(r=>setTimeout(r,50));}
+  assert.ok(reviewed.review.complete);
+  await mind('note',{id:imported.id,ply:1,intent:'Observei apenas o meu avanço de peão.',note:'',star:false});
+  const one=await mind('dailyCoach',{coach:'nexus'}),two=await mind('dailyCoach',{coach:'nexus'});
+  assert.equal(one.action,'question');assert.equal(one.challenge.created,two.challenge.created);assert.equal(one.challenge.source.game,imported.id);assert.equal(one.challenge.source.attributed,false);
+  await assert.rejects(api('experience',{cmd:'answer',token:one.question.token,value:'white'}));
+  assert.equal((await api('experience',{cmd:'answer',token:two.question.token,value:'white'})).ok,true);
+  const daily=await mind('dailyCoach',{coach:'nexus'});assert.equal(daily.challenge.correct,true);assert.equal(daily.challenge.attempts,1);
+  pass('Pergunta diária usa posição real, não atribui importação ao jogador e recusa token substituído');
+  const plan=await mind('curriculum',{duration_days:7,minutes:10});const first=plan.days[0].activities.find(a=>a.type==='observe');
+  const activity=await mind('planActivity',{plan:plan.id,step:first.id,coach:'nexus'});await api('experience',{cmd:'answer',token:activity.question.token,value:'white'});
+  await mind('completeActivity',{plan:plan.id,step:first.id});await assert.rejects(mind('planActivity',{plan:plan.id,step:first.id}),/registrada/);
+  const reflection=plan.days[0].activities.find(a=>a.type==='reflection');await mind('planActivity',{plan:plan.id,step:reflection.id});await mind('completeActivity',{plan:plan.id,step:reflection.id,note:'Vou conferir as respostas de xeque antes do avanço.'});
+  const journey=await api('experience',{cmd:'journey'});assert.equal(journey.nodes.length,10);assert.equal(journey.mind.verified_activities,1);assert.equal(journey.mind.reflections,1);assert.ok(journey.mind.questions.correct>=2);assert.equal(journey.mind.mastery_claimed,false);assert.equal(journey.mind.notes[0].intent,'Observei apenas o meu avanço de peão.');
+  pass('Jornada preserva os dez nós existentes e separa atividade verificada, reflexão, perguntas e diário');
+  browser=await chromium.launch({executablePath:process.env.CCL_TEST_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-background-networking']});page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('response',async r=>{if(r.url().includes('/api/mind')){const body=await r.json().catch(()=>null);responses.push({cmd:r.request().postDataJSON()?.cmd,status:r.status(),error:body?.error,action:body?.action,entries:body?.review?.entries?.length});}});page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base);await page.waitForFunction(()=>!!dash);await page.evaluate(()=>go('journey'));await page.waitForSelector('#mindJourneyEvidence');assert.equal(await page.locator('[data-node]').count(),10);assert.equal(await page.locator('[data-mjournal-game]').count(),1);
+  await page.click('[data-mjournal-game]');await page.waitForSelector('#mindCoachChallenge');assert.equal(await page.locator('#mindIntent').inputValue(),'Observei apenas o meu avanço de peão.');
+  await page.evaluate(()=>go('journey'));await page.waitForSelector('#mindJourneyEvidence');await page.click('[data-mjourney-plan]');await page.waitForSelector('#mindCurriculumBody .mindPlanDay');assert.ok(await page.locator('#mindCurriculumBody').innerText().then(t=>t.includes('2 atividades registradas')));
+  pass('UI abre anotação e currículo da Jornada nas posições e progresso corretos');
+  await page.click('#mindDailyCoach');await page.waitForSelector('#mindQuestionForm');assert.ok(await page.locator('#mindQuestionForm').isVisible());
+  assert.deepEqual(errors,[]);await page.screenshot({path:path.join(root,'reports/mind-journey-daily.png'),fullPage:true});
+  pass('UI do desafio diário abre o tabuleiro e a pergunta real sem erros JavaScript');
+  await fs.writeFile(path.join(root,'reports/mind-journey-integration.json'),JSON.stringify({status:'passed',checks,journey:journey.mind,nativeWebView2Tested:false},null,2)+'\n');
+}catch(error){await fs.writeFile(path.join(root,'reports/mind-journey-failure.json'),JSON.stringify({error:error.message,responses,state:page?await page.evaluate(()=>({scene,body:document.body.innerText.slice(-4000),workspace:!!document.querySelector('#mindWorkspace'),explore:document.querySelector('#mindExplore')?.outerHTML,index:MindReview.state.index,entries:MindReview.state.r?.entries?.length})):null},null,2)+'\n');if(page)await page.screenshot({path:path.join(root,'reports/mind-journey-failure.png'),fullPage:true});throw error;}finally{await browser?.close();child.stdin.end('quit\n');await new Promise(resolve=>{child.once('exit',resolve);setTimeout(()=>{child.kill();resolve();},4000).unref();});}

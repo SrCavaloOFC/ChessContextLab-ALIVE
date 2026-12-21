@@ -807,7 +807,7 @@ async function past(page = 0) {
       const title = document.createElement("strong"),
         info = document.createElement("span");
       title.textContent =
-        (item.star ? "★ " : "") + (modes[item.mode] || "Context") + " · " + item.white + " × " + item.black;
+        (item.star ? "★ " : "") + (modes[item.mode] || "Context") + " · " + (item.white || "Brancas") + " × " + (item.black || "Negras");
       info.className = "note";
       info.textContent = `${new Date(item.date).toLocaleDateString("pt-BR")} · ${item.side === "white" ? "Brancas" : "Negras"} · ${Math.ceil(item.plies / 2)} lances · ${item.message}`;
       b.append(title, info);

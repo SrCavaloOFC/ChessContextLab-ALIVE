@@ -178,6 +178,7 @@ mod tests {
             san: vec![],
             wdl: None,
             millis: 0,
+            resources:crate::engine::ResourceUse::default(),
         }
     }
     #[test]

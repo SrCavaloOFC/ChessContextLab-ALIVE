@@ -1,0 +1,263 @@
+{
+  "version": "5.1.1",
+  "rules": "mind-evidence-7",
+  "executableSha256": "f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da",
+  "installerSha256": "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7",
+  "sourceHashes": {
+    "Cargo.lock": "81cff9abdd4e3b348f6023b6e271055264386081cf6f07518b02655b23e8eeed",
+    "Cargo.toml": "60a4c229bcd4792da7b9bf4a6e6a69116551a5b99c3c0da67bb77e1a4837e87a",
+    "crates/alive-core/Cargo.toml": "2e4ad64739d64a0a5db2f23fba2d1e7ddf0af7ffdbf0d4fba9793e12c55035a5",
+    "crates/alive-core/src/arena.rs": "3f11426aad2f33aa141f2cf997ce0d2eb95cea05614518a7de755416970ff2b5",
+    "crates/alive-core/src/bin/ccl-alive-server-test.rs": "1bff650f2023960eb4228908b378d9c2b35a57d90653930d2bdfb251e33b62c1",
+    "crates/alive-core/src/bin/ccl-alive-tools.rs": "38fa351f2dd9798d65979f95a8de2aedb1471875c949475bd03ca202a1bebc75",
+    "crates/alive-core/src/chess.rs": "62a6c9c90e7881dd8646d404f50f4cdf6f444bfdacf0ebe524198aeceb6c8052",
+    "crates/alive-core/src/db.rs": "e4d301c7bb8972dd560fdb233ba4538fec42218ac5e25e2f67febb04b5a95633",
+    "crates/alive-core/src/endtables.rs": "97b9c67b1ad073ba5f4027b114786f817bc632e8fc5ef5bd29370c79826e4820",
+    "crates/alive-core/src/experience.rs": "c73327969429ddbfa077731267481f612f1119e61b88606118a95b3422ecf1a0",
+    "crates/alive-core/src/game.rs": "e562f5d1a89d903c35f3cbfa8258a802c64a96547b1c0d726d8581ebd0e14376",
+    "crates/alive-core/src/lib.rs": "3244e0fac040443f00387a68b3dfa0fc652fa1d206eb8da5084acc1467434da1",
+    "crates/alive-core/src/library.rs": "61ffb652d034ef31b5cc9af277b76dfc15ac023494a0f0c46b43e7c91281a5dd",
+    "crates/alive-core/src/mind.rs": "ce31f8b2ad6f6139942d95e4ec054e9d5a1fd10fa031874cba430e7448b488a2",
+    "crates/alive-core/src/mind_classification.rs": "66debde9e8f87deb609e12ae498b349b5dab4e9c0abae2c896f1cf033f84c4f6",
+    "crates/alive-core/src/mind_coaches.rs": "355935ff3b824968d51f88d92a2305430d270912cd841b9d38623c2cc17aa895",
+    "crates/alive-core/src/mind_curriculum.rs": "1bf437b91b3b88e046f62ab2a47e60ad5a675586dd825a9b142702e8d2dfd796",
+    "crates/alive-core/src/mind_education.rs": "b960200c271163776a5fd3dc29b1285cb6426934225d1975cce53b2c93dd3ce2",
+    "crates/alive-core/src/mind_endgames.rs": "6342982d54ba3c0f6d7b1e828686ad20063e614102c890f48a0775bedd99c7e7",
+    "crates/alive-core/src/mind_hints.rs": "34425e49e0f35b29fb81810f9049d1ad21e574efe29918d1f4c3a9fc44e9c44f",
+    "crates/alive-core/src/mind_learning.rs": "5cbcaac1f22af168e74b016a28c0dc97a6e9f76d0103ecbf4b35180bef26dc3a",
+    "crates/alive-core/src/mind_local_ai.rs": "d677db664de8c23aae910f7a25f7f27b4534d1b994e8d4fc9b6e900cecd4123e",
+    "crates/alive-core/src/mind_openings.rs": "f585f129f15be912836b221a1b9585057273a30dd715da26bc1a429f35cdb8ef",
+    "crates/alive-core/src/mind_patterns.rs": "02021ce82009ca8e926d931348a60db61224cb7ad412db46e38e82e55cc1c4b3",
+    "crates/alive-core/src/mind_pedagogy.rs": "a9c4cb3b79606559b90fafc756b98b3814c452b684040e60614a808fa4cd3997",
+    "crates/alive-core/src/mind_report.rs": "fdaa253ab1a7bd2ef282be2caa66bb894fe0fe875c20e54287eea4a49d5e3c87",
+    "crates/alive-core/src/mind_semantic.rs": "62bc1f37263e8927c5df9067195fa0634339d626bee84842eff9f59d283562a1",
+    "crates/alive-core/src/mind_special.rs": "b21e91eb9c85bd619321190fa8f5447bc20ff28a7851fdebdf468af5c6a00e41",
+    "crates/alive-core/src/mind_strategy.rs": "7f73b18d366aacd84b3baee63fa8e08c595dc8151685bc4c2b80643424113eb7",
+    "crates/alive-core/src/mind_tests.rs": "e05258240b8250073cd6c40bb81d4958c2146a134ad3b7709b63df2d33ae7929",
+    "crates/alive-core/src/mind_voice.rs": "12a1f2b6465e9e88558edece65991fc2717f98ff89766b2b0e81ae52c989a35d",
+    "crates/alive-core/src/native_speech.rs": "79aa1665c8f437f38f85393c04c7e393a776db63db5190b7ac94b9f41bd4cbb1",
+    "crates/alive-core/src/review.rs": "b1d09a04d8351535e364d0ab0d81d80e13cbc6260e62d7edb8c1a6fef69b1233",
+    "crates/alive-core/src/server.rs": "c4d1978339c5f470730ca15f915cf4d816f9004833af6e2df58ceb12a05e4156",
+    "crates/alive-core/src/stats.rs": "09a494158ac621387cb51bb950d2161866c07117ca92cfd3a7b14837de8c1951",
+    "crates/alive-core/src/tactics.rs": "492525d8baaaac62e6b2515934f035fd5cc533a0ec2838f0d4b5540c98097294",
+    "crates/alive-core/src/tools.rs": "698bb1ae43f24ccde59b571a0b8734dca5999d2c26a96746f71ab6ddf353487c",
+    "crates/alive-core/tests/http_pool.rs": "19e62ece5ab61b7d2ec79d54e8cee3878e0ab10d696ed192f9ae61f5f17e595c",
+    "crates/chess-core/Cargo.toml": "54f2d734eced0a582460f4ddce2c183826dee4206d195cb02d23236965728863",
+    "crates/chess-core/src/budget.rs": "0945e86762e719c319a1846da636debe2942a9b577bab024507ef80ee4867b55",
+    "crates/chess-core/src/collections.rs": "124f3ab7f24b6402bcdf98ae70429351af7d341214ad61b46ba074b9377eaf84",
+    "crates/chess-core/src/endings.rs": "a20e926bd2ffdc0518aee250b3550eaa0f2d8434eb01f0846a93b7053bf6fe0f",
+    "crates/chess-core/src/engine.rs": "68fa9cfcd72575dbc3a63023383f822454ffa72c11d38d7a9f58f2dd1d88eaa7",
+    "crates/chess-core/src/game.rs": "8756d390fd077eb2547afe2d6a4e6ac4d8e1e15012c0085618bde71ca9305cb9",
+    "crates/chess-core/src/job.rs": "1af17ded56149561e51c150d94f209e88526b75020bd5f58324499561fe26c4d",
+    "crates/chess-core/src/lib.rs": "4a4bc87011071e6c52fca05fbaa685d819d9c014754aae6579b0058d86933794",
+    "crates/chess-core/src/pgn.rs": "faaa25bbc3d2232bea43f95a55acb7a9070f785892486fa795208d0d84bbee6f",
+    "crates/chess-core/src/puzzles.rs": "ea79542d3f490410d3702b6190779a065098e724a6b56b124feb2ff5428fa2f4",
+    "crates/chess-core/src/review.rs": "9e53295d9ef352b9e794c7e33f36aafaba775d7321d71c5a0baf6150f79deb4b",
+    "crates/chess-core/src/store.rs": "370e47775acbe39789d39ea6b14eacb19f06d8dd1a2e2dcda02cbf19cc20a46a",
+    "crates/chess-core/tests/native_flow.rs": "76ffda5b43e190fd5b7d5856ebeb6902cf311f430710d652080f7188bfda0552",
+    "crates/chess-core/tests/resource_budget.rs": "e704d21186784b39deed62e25ba09583232fc942e9f5889b0ea935a17ca22975",
+    "crates/chess-core/tests/root_coverage.rs": "20464efcd6eb6842482cf7f200be94e1cb682c9248225cb3b3421884158d8c00",
+    "crates/chess-core/tests/security.rs": "48779027f5c74620b8f6f248bfb5c67536ce4ea9c0f8e0ce967b5f1580a67343",
+    "src-alive/Cargo.toml": "4a25aa86dd4202a29bf2ca1b0026d2e0eab11c921b312954a7f7c28a8819fbd1",
+    "src-alive/build.rs": "487059eaf8a947b80f20a9aacac038a5047b2ad69d2401b827376c67d6fe847f",
+    "src-alive/resources/static/alive.css": "58de50c7b72dcb2a4a65541ea9ae942bce40e288510cc0ca27d201f50f3bbed1",
+    "src-alive/resources/static/alive.js": "85b58557a91e474c8709f7d607955a21155a05fc1c9964dee716b60eccc8f2de",
+    "src-alive/resources/static/app.js": "bdecda3a0864be09fbe2d748a9161e83e86f76ed780f1684a9ae27f9878a3f17",
+    "src-alive/resources/static/art.js": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+    "src-alive/resources/static/boardfx.js": "c1900f36f8fc9eb5f772bc3b14fc07d8863e9020502d009ecae06dea3267f84e",
+    "src-alive/resources/static/experience.css": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+    "src-alive/resources/static/experience.js": "936dc4ee41b7026ea2035de12f1d65fabae4d2b61ddccc2642fd2b3d5681907b",
+    "src-alive/resources/static/index.html": "0264cdadbc6564d21d3b664fdd050d8f62daf9fdf74e32dcab30e33c57e5f7e3",
+    "src-alive/resources/static/mind-education.js": "f970c60bef4834404fe73332f4e82b3cbabaf05253413626d06702f11d6cc6f5",
+    "src-alive/resources/static/mind-expressions.css": "cdb095f5dd48e53ac8fc340a741b3765fad4a590fb1f32bf852562d2a3a84deb",
+    "src-alive/resources/static/mind-hints.js": "1f2e7d2702440f6433b6d06ced3524e8fae67b8e53305cc1538da916c912eb0e",
+    "src-alive/resources/static/mind-layout.js": "0fa40ed6617b53e6470f7a0aa793488a3e34d330a77e5c690eb378676f1a7cd9",
+    "src-alive/resources/static/mind-learning.css": "6601f7b091474b3344b8d3e3d6245fe6429600cf3e05cf8c537196e9287f8d6d",
+    "src-alive/resources/static/mind-learning.js": "fff1157f1706b31c13c2abda404032b7832f6c2df532c1aef053102934e0955b",
+    "src-alive/resources/static/mind-narration.css": "c59b0acde30467a4b9bcb63653715b11003262ee5172aff4c7717ffe7722fc63",
+    "src-alive/resources/static/mind-narration.js": "88b29c194ee1af9073ff3291b5e77c78972cc03cd97848ea95f70a062caadb20",
+    "src-alive/resources/static/mind-plus.js": "218aa8cf2ece24699e41f241fc4bbe7b0c9eec3f066f63f1a0e32bc86dca148c",
+    "src-alive/resources/static/mind-report.js": "4d61c7d1327dd2e8ac25ae60a206560bfb93f0b94990e1f82b11c4d9db4f0cf6",
+    "src-alive/resources/static/mind-studio.js": "9e968dfc9a07bb0e00742092163752255b8610c63db666d9b8a16c465dbd9570",
+    "src-alive/resources/static/mind-teaching.js": "aefb594596e30a468dbc8b56c837de81ebdcb97a76eaf9a50acf46d537a8115f",
+    "src-alive/resources/static/mind.css": "55cd2233dfb38b38edc8b800b3658c997350a1f2b10d7224e93b33ca1e622220",
+    "src-alive/resources/static/mind.js": "ef02c9c2a1d62f710a21b3750249b371a626a2d3a768eb6228c948e20190306e",
+    "src-alive/resources/static/portal.css": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+    "src-alive/resources/static/portal.js": "afad353515d985b41873da0713c796098912cf2e9c3214f50426999b1ed1685f",
+    "src-alive/resources/static/resonance.js": "7beb3ce1c434ac6d5c2a5b3b530a7056afbf8009bd6169078a66c479fd934894",
+    "src-alive/resources/static/studio.js": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+    "src-alive/resources/static/study.js": "cbca4206b4543b0c417fbee3367883b46a35caa82d02c85de88a8fe899d2e381",
+    "src-alive/resources/static/style.css": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+    "src-alive/resources/static/surface.js": "c8209d36b2d8da006965f540d9528eb0aa24b4788bb253b4eb7045493ac11d7e",
+    "src-alive/src/desktop-test.js": "5a867ac740cf235b6e03fc7104897ee823c009cc46d63a4c5180229f612582d0",
+    "src-alive/src/main.rs": "9226a17a1a8dccd9c84ceaa47fdb83c5664bb2059abd672da4a4daf75c50f9f1",
+    "src-alive/tauri.conf.json": "0f2397e9e5fd8a5a7f42ce58ede4287ed2f3971e0f7bcdd160b2b061c7405faa",
+    "vendor/tiny_http/Cargo.toml": "03c7dfc1df0bbf4274890d33e256baddd4c77e0f9eaee1035ef07a250d229db8",
+    "vendor/tiny_http/src/client.rs": "8fcc6344c2259e91677c267cd9e022a316463a1b03bb805c0a2ec692ef94c898",
+    "vendor/tiny_http/src/common.rs": "5cae33d9517acdf3f559488acbd4fd727b565ac5e10234b060d37f6398ef2c7b",
+    "vendor/tiny_http/src/connection.rs": "67dbb92f1d7b3edc8b9fb85b6d770bd50250fb08cde0fdc9e75ceacb68125ac0",
+    "vendor/tiny_http/src/lib.rs": "5545e94107ab9b4474ad8253d6367f0a20a696ad3f647c97136e21c2824b4a90",
+    "vendor/tiny_http/src/request.rs": "ef8fcf8d36706a0e1a146f3262917b4631ecf8db925408d4b6959a0d7423695a",
+    "vendor/tiny_http/src/response.rs": "946c4aa551b7a16cc2ea5f86f8ae2ce9b9bda3faecb2f9d1057d5bc17cb2dbdc",
+    "vendor/tiny_http/src/ssl.rs": "dd38964c51c5d9fe6dbafd383e172f89d0f62f8d52042e94247cc1d67e07c29e",
+    "vendor/tiny_http/src/ssl/openssl.rs": "7a7317d2d6d5e75b7e57caa282180a21ec0639e71813e5498a75dcba0dab7e7d",
+    "vendor/tiny_http/src/ssl/rustls.rs": "d39f329d74f611ec992c0a559a8ea32280b66981380f78683142102a0b758268",
+    "vendor/tiny_http/src/test.rs": "b6a2a4848acb46fbacc7593629cf6d2fac745e852ead9bf57e014e32623ca1b4",
+    "vendor/tiny_http/src/util/custom_stream.rs": "a6921b2eb16600070647c41a339c57eb2f616f24116b8b7135cf9a26b2e5ceec",
+    "vendor/tiny_http/src/util/equal_reader.rs": "7d7916b42316d745c12185509fa5719dd9a032fef1c19fe8057b154f48e8db55",
+    "vendor/tiny_http/src/util/fused_reader.rs": "2c92bf51a069ec7d6aa647fb44709bbb013131c43cd1667a4a0d1784a57eab6b",
+    "vendor/tiny_http/src/util/messages_queue.rs": "ac283569e0e24d4f5ff7515a4c74ea08a2cc8439152a17dd1121030429ebcb4f",
+    "vendor/tiny_http/src/util/mod.rs": "107ceae83c9a10672be797a1805e13772f9c25e68b74e02bef6f45af85018293",
+    "vendor/tiny_http/src/util/refined_tcp_stream.rs": "f1ee3a06ded63843209120d2d9bf94ae113bc781be91daedce7f5ce9e537a6a1",
+    "vendor/tiny_http/src/util/sequential.rs": "5ad84c87bd412edec8b289639d6d21486201e84f25a7edc1be4284be59c5570c",
+    "vendor/tiny_http/src/util/task_pool.rs": "705f4d39c2ec62773becaad0e318c14090addf2658b8202ac56d95b5f4d217f4"
+  },
+  "reports": [
+    {
+      "file": "mind-preservation.json",
+      "sha256": "2cebb8f124582abb520cc4a30ea4175cf54035c5c3838f2285d0398510edc16f",
+      "sourceReportSha256": "2cebb8f124582abb520cc4a30ea4175cf54035c5c3838f2285d0398510edc16f"
+    },
+    {
+      "file": "mind-integration.json",
+      "sha256": "ab99c4872fffab6942a3ccfddb29f543383cb0a952ae01efba0fecbe8ebd4e79",
+      "sourceReportSha256": "ab99c4872fffab6942a3ccfddb29f543383cb0a952ae01efba0fecbe8ebd4e79"
+    },
+    {
+      "file": "mind-performance.json",
+      "sha256": "be9d07636018ce2d781554314cee1d9700e6e9c0474930199460168f9b38975c",
+      "sourceReportSha256": "c830d9c4a9ed461dacba244189f75816fec0a9bfa83b9077b0c67d16f0234cee"
+    },
+    {
+      "file": "alive-api-integration.json",
+      "sha256": "583f27750f9f9ce04ec676fbfae166a551c5790a3ee51138637ad5ff16f3ddba",
+      "sourceReportSha256": "583f27750f9f9ce04ec676fbfae166a551c5790a3ee51138637ad5ff16f3ddba"
+    },
+    {
+      "file": "alive-integration.json",
+      "sha256": "1273fee4a12dc2d2dd9ebefdfac9d3562757db2ebb44f1934eb4b58cdeb39ce3",
+      "sourceReportSha256": "1273fee4a12dc2d2dd9ebefdfac9d3562757db2ebb44f1934eb4b58cdeb39ce3"
+    },
+    {
+      "file": "alive-native.json",
+      "sha256": "c3cc9334ef465aa4625cc8347a8db1440fa3414494814d8e0c179d00c9d98045",
+      "sourceReportSha256": "c3cc9334ef465aa4625cc8347a8db1440fa3414494814d8e0c179d00c9d98045"
+    },
+    {
+      "file": "alive-syzygy.json",
+      "sha256": "e2ee16e1f9cb9c172e9af005310e0573d622f51adcf8e4a79cb4dc585f1a8811",
+      "sourceReportSha256": "e2ee16e1f9cb9c172e9af005310e0573d622f51adcf8e4a79cb4dc585f1a8811"
+    },
+    {
+      "file": "mind-learning-integration.json",
+      "sha256": "0f458e82c43d119a946f9da25d5071a27bda2cbf6b249df861bcdf7c861edd9a",
+      "sourceReportSha256": "0f458e82c43d119a946f9da25d5071a27bda2cbf6b249df861bcdf7c861edd9a"
+    },
+    {
+      "file": "mind-education-integration.json",
+      "sha256": "1abd0a1721cb105354f1b7b2a6463e555a5b849929c930e09afb9aa439599ee0",
+      "sourceReportSha256": "1abd0a1721cb105354f1b7b2a6463e555a5b849929c930e09afb9aa439599ee0"
+    },
+    {
+      "file": "mind-journey-integration.json",
+      "sha256": "8dfc3f5a71bd8b91035472c272d57ff2be091c6200d8f27cb4520f95b0c43404",
+      "sourceReportSha256": "8dfc3f5a71bd8b91035472c272d57ff2be091c6200d8f27cb4520f95b0c43404"
+    },
+    {
+      "file": "mind-report-integration.json",
+      "sha256": "95b53829563cc378450692ef8d51e02909cfd10a6baf38741d0f30f881883330",
+      "sourceReportSha256": "95b53829563cc378450692ef8d51e02909cfd10a6baf38741d0f30f881883330"
+    },
+    {
+      "file": "mind-endgame-integration.json",
+      "sha256": "91e79f4890af0146fb15f69a964ca69a0a20451840273611b3463268ef0a01af",
+      "sourceReportSha256": "91e79f4890af0146fb15f69a964ca69a0a20451840273611b3463268ef0a01af"
+    },
+    {
+      "file": "mind-special-integration.json",
+      "sha256": "5cf9c0f5a7d83e18af2f14219106f37fc1ea8546049d38ff4822a5377030148f",
+      "sourceReportSha256": "5cf9c0f5a7d83e18af2f14219106f37fc1ea8546049d38ff4822a5377030148f"
+    },
+    {
+      "file": "mind-hints-integration.json",
+      "sha256": "ab4c6eb66bd5ad5e597908aa36844cd47cca0de54b1a7b860d5a5a679b15e58d",
+      "sourceReportSha256": "ab4c6eb66bd5ad5e597908aa36844cd47cca0de54b1a7b860d5a5a679b15e58d"
+    },
+    {
+      "file": "mind-layout-integration.json",
+      "sha256": "ff67f186d10d6ed7ed6f4fe0d7b747d90bc5fbc2541fde7db28dc3f138a8d405",
+      "sourceReportSha256": "ff67f186d10d6ed7ed6f4fe0d7b747d90bc5fbc2541fde7db28dc3f138a8d405"
+    },
+    {
+      "file": "mind-narration-integration.json",
+      "sha256": "596e3b91f25892eb25fb96e8de403dc11f92b42d18e65b554893b4f6ecd251b1",
+      "sourceReportSha256": "596e3b91f25892eb25fb96e8de403dc11f92b42d18e65b554893b4f6ecd251b1"
+    },
+    {
+      "file": "mind-studio-integration.json",
+      "sha256": "3ff6a54ee071816b1e9372418e12d3c27a43220daa3e882f834cfcca85fd4c3c",
+      "sourceReportSha256": "3ff6a54ee071816b1e9372418e12d3c27a43220daa3e882f834cfcca85fd4c3c"
+    },
+    {
+      "file": "mind-studio-native-integration.json",
+      "sha256": "a01c58d317520a633997184aa1b7308a47b23ad52214d57c3266b63b264f5461",
+      "sourceReportSha256": "a01c58d317520a633997184aa1b7308a47b23ad52214d57c3266b63b264f5461"
+    },
+    {
+      "file": "mind-expressions.json",
+      "sha256": "0f341861e1c3b61e4ac8800bc50660a6154782163101c3c1db38ed40a23386ff",
+      "sourceReportSha256": "0f341861e1c3b61e4ac8800bc50660a6154782163101c3c1db38ed40a23386ff"
+    },
+    {
+      "file": "mind-local-ai-real.json",
+      "sha256": "652721d532cf78526d531c28423ad6b2367a55a006a6a3b5c59261ea0e52f36b",
+      "sourceReportSha256": "652721d532cf78526d531c28423ad6b2367a55a006a6a3b5c59261ea0e52f36b"
+    },
+    {
+      "file": "mind-root-coverage.json",
+      "sha256": "0909274513e42e90e203a4175912eca68f4a154c174f8ae46459ccfa72921ef1",
+      "sourceReportSha256": "0909274513e42e90e203a4175912eca68f4a154c174f8ae46459ccfa72921ef1"
+    },
+    {
+      "file": "mind-strategy-proof.json",
+      "sha256": "9d5a1e803fb4b68bf45cb9841186e56834f1948a10feecfbeebf1795a7c9ea3a",
+      "sourceReportSha256": "46a6d37c0a5c54229debc82db93efb78ab5946ac94212f5159a67b948bbe9cd1"
+    },
+    {
+      "file": "ui-startup.json",
+      "sha256": "131f4a04ec991506d37775b44ec92b0a227441e6312b78cfa733f9646b05068e",
+      "sourceReportSha256": "131f4a04ec991506d37775b44ec92b0a227441e6312b78cfa733f9646b05068e"
+    },
+    {
+      "file": "mind-sandbox-speech-diagnostics.json",
+      "sha256": "d663333631320087ebe4dc5d07b391d863cc34418f76ca897e32236e664fde76",
+      "sourceReportSha256": "d663333631320087ebe4dc5d07b391d863cc34418f76ca897e32236e664fde76"
+    },
+    {
+      "file": "alive-install-qualification.json",
+      "sha256": "3d1aceceffb57e6831f79f8f1c700f0bc88d5e32a0bab18ba7cba004f3de1f5c",
+      "sourceReportSha256": "f667602357261e6830061dbd2ad28b4e7b3e0ca1f370e5c428f4c8ad6ea4a5d0"
+    },
+    {
+      "file": "alive-mind-sandbox-qualification.json",
+      "sha256": "7fadb51607a7ebbb11938bd44f9ba99cd2a4f74673fdfbf91f4e7afb78d8bfb5",
+      "sourceReportSha256": "d62c73391ff0ae1fa01cd3a746bf792e88b92a2d511ffd569262627332320172"
+    },
+    {
+      "file": "alive-mind-upgrade-qualification.json",
+      "sha256": "972381b350dd705da418a5ccf5641b910fa5dce876ad303e98de22ee47271941",
+      "sourceReportSha256": "b7c479d90c9d34d057fa6dae474f9c6a196d5c68cd4bf78ed0905c104fa25ef9"
+    }
+  ],
+  "physicalPlaybackAudited": false,
+  "payloadIdentity": {
+    "status": "passed",
+    "method": "Read-only NSIS extraction through 7-Zip; exact byte comparison allowing only Tauri bundle metadata",
+    "bytes": 16255488,
+    "compilerExecutableSha256": "de7c35d291464beb72831aec3ea7c3a062e919266e17e422dabe1016d30f8681",
+    "embeddedExecutableSha256": "f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da",
+    "compilerBundleType": "UNK",
+    "installedBundleType": "NSS",
+    "bundleMarkerOffset": 13159482
+  }
+}
