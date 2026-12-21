@@ -1,0 +1,4 @@
+OK Demonstração narrada apresenta a primeira posição legal e destaca o lance correto; sair cancela e restaura a revisão
+OK Studio mantém PNG/JPEG/GIF/WebM existentes e recusa intervalo inválido sem bloquear controles
+OK WebM baixado contém áudio decodificável e não silencioso, com duração compatível e posição final correspondente
+OK Cancelar restaura os controles e não salva vídeo parcial; histórico intacto e nenhuma rede externa ou erro JS

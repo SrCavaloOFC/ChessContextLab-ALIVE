@@ -14,14 +14,26 @@ window.addEventListener('load', async () => {
         await wait(() => !!dash && !!document.querySelector('.miniBoard5'));
         if (dash.bank !== 102347 || dash.bots.length !== 32) throw Error('Catálogo não carregou');
         await go('training');
-        await wait(() => document.querySelectorAll('.square').length === 64);
+        await wait(() => document.querySelectorAll('#chessboard .square').length === 64);
         document.querySelector('[data-color=white]').click();
         document.querySelector('#start').click();
         await wait(() => !!game && !busy && !game.pending && game.legal.includes('e2e4'));
+        const beforeFlowMove=structuredClone(game);
         const updated = await api('move', {id:game.id, revision:game.revision, uci:'e2e4'});
-        show(updated);
+        const flowEvents=[];const flowObserver=e=>{if(e.detail.board==='chessboard')flowEvents.push({type:e.type,...e.detail,time:performance.now()});};
+        for(const type of ['flow:start','flow:land'])addEventListener(type,flowObserver);
+        show(beforeFlowMove);await mainMotion.wait();flowEvents.length=0;
+        game=updated;ply=game.history.length;render(game.history[0].uci);await mainMotion.wait();
+        for(const type of ['flow:start','flow:land'])removeEventListener(type,flowObserver);
+        const landed=flowEvents.filter(e=>e.type==='flow:land');
+        if(landed.length!==2||landed.map(e=>e.uci).join(',')!==game.history.map(m=>m.uci).join(','))throw Error('FLOW perdeu ordem dos dois meios-lances nativos');
+        const starts=flowEvents.filter(e=>e.type==='flow:start');if(starts[1].time<landed[0].time)throw Error('FLOW sobrepôs apresentações nativas');
+        FlowUI.quickSettings();const flowProfile=document.querySelector('[data-quick=flowMotion]');flowProfile.value='smooth';flowProfile.dispatchEvent(new Event('input',{bubbles:true}));await FlowUI.pendingSave;
+        if(pref.flowMotion!=='smooth')throw Error('FLOW não salvou preferência nativa');document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
+        const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
+        const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
-        const nativeBoard=document.querySelectorAll('.square').length;
+        const nativeBoard=document.querySelectorAll('#chessboard .square').length;
         const finished=await api('finish',{id:game.id,revision:game.revision});
         show(finished);
         const reviewButton=[...document.querySelectorAll('button')].find(b=>b.textContent==='Revisão com treinador');
@@ -55,8 +67,25 @@ window.addEventListener('load', async () => {
         const nativeExtensions={hints:assistance,layoutSaved:true,unavailableVoices:voiceCatalogue.unavailable,voice:clip.voice.name,duration:pcm.duration,peak,wordMarkers:clip.words.length,physicalPlaybackAudited:false};
         await MindReview.learning();
         await wait(()=>!!document.querySelector('#mindPlan'));
+        // Exercise the actual terminal API transition, rather than a diagram
+        // whose finished flag is artificially kept false.
+        await api('prefs',{autoReview:false});
+        const nativeSettings=(await api('health')).settings;
+        await api('settings',{...nativeSettings,threads:1,hash:32,depth:8,skill:20,search_ms:80});
+        const setupMate=await api('study',{moves:['f2f3','e7e5','g2g4']});
+        let terminal=await api('start',{mode:'custom',side:'white',fen:setupMate.fen,defer:true});
+        show(terminal);clearTimeout(poll);await mainMotion.wait();
+        for(let i=0;i<150&&terminal.pending;i++){terminal=await api('state?id='+terminal.id);if(terminal.pending)await new Promise(resolve=>setTimeout(resolve,20));}
+        if(!terminal.finished||!terminal.history.at(-1)?.san.includes('#'))throw Error('A posição de mate nativa não terminou em mate legal');
+        const nativeTone=tone,terminalEffects=[];
+        try{
+            tone=function(name,...args){terminalEffects.push(name);return nativeTone(name,...args);};
+            game=terminal;ply=game.history.length;render(game.history.at(-1).uci);await mainMotion.wait();endSound();await Promise.resolve();
+        }finally{tone=nativeTone;}
+        if(terminalEffects.filter(n=>n==='mate').length!==1||terminalEffects.some(n=>['win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou seu evento sonoro');
+        flowNative.terminalMate={san:terminal.history.at(-1).san,landingSound:true,resultSoundNotDuplicated:true};
         if(errors.length)throw Error(errors.join('; '));
-        result = {status:'passed',version:'5.1.1',rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
+        result = {status:'passed',version:'5.2.0',flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
     await fetch('/api/prefs',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({__native_test:result})});
 });

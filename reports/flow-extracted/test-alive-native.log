@@ -1,0 +1,39 @@
+{
+  bank: 102347,
+  board: 64,
+  flow: {
+    originalPcmPeak: 0.6237809062004089,
+    physicalPlaybackAudited: false,
+    queue: [ [Object], [Object], [Object], [Object] ],
+    quickSettingsSaved: true,
+    terminalMate: { landingSound: true, resultSoundNotDuplicated: true, san: 'Qh4#' }
+  },
+  mind: {
+    learning: true,
+    localVoices: [ [Object], [Object] ],
+    perspective: 'white',
+    reviewed: 2
+  },
+  moves: [ 'e4', 'Nc6' ],
+  nativeExtensions: {
+    duration: 2.0458125,
+    hints: {
+      level: 1,
+      requests: 1,
+      solution_revealed: false,
+      stamp: 1797877451.24457
+    },
+    layoutSaved: true,
+    peak: 0.568530797958374,
+    physicalPlaybackAudited: false,
+    unavailableVoices: [],
+    voice: 'Microsoft Maria Desktop - Portuguese(Brazil)',
+    wordMarkers: 6
+  },
+  rules: 'mind-evidence-7',
+  status: 'passed',
+  title: 'Chess Context Lab — 5.2 FLOW',
+  uiErrors: [],
+  version: '5.2.0',
+  webview: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0'
+}

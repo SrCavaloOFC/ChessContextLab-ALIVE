@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "files": [
+    {
+      "file": "alive-api-integration.json",
+      "sha256": "8cfab1f0c265ce6d8b49c158d579c46dce3b59720b03fbad254b5c9fa76309b2"
+    },
+    {
+      "file": "alive-integration.json",
+      "sha256": "47d23a97c4fb976b90af611d987c98ccf3077d533bf145f11db8d4d17280cf87"
+    },
+    {
+      "file": "alive-syzygy.json",
+      "sha256": "e2ee16e1f9cb9c172e9af005310e0573d622f51adcf8e4a79cb4dc585f1a8811"
+    },
+    {
+      "file": "flow-extracted-native.json",
+      "sha256": "9d485a3e355278b0528ce9ac44a021e15b7df51a8d47b3a24bbc8ee2bf27a80b"
+    },
+    {
+      "file": "source-metadata.log",
+      "sha256": "a765e9aa07277293b3e1c3712c01c058c8f5b966f09e577c9247c12f89b5a427"
+    },
+    {
+      "file": "source-native-speech.log",
+      "sha256": "ee05b9eeb6300ed303f6cfab73194ca4841d2c4b67520af3f2c8cb6a3066fa7a"
+    },
+    {
+      "file": "source-rust-tests.log",
+      "sha256": "facdca27adf74c9b7cd35cdca4b3dfe786a667322d002c06260f75420dcdc95c"
+    },
+    {
+      "file": "test-alive-api.log",
+      "sha256": "bf7bd1163446039d47a2c83761dce857d87351d1cd8661f67f19f52dd1e4dbe5"
+    },
+    {
+      "file": "test-alive-native.log",
+      "sha256": "bd7a1a542b11e7030de9cb83e479055e26692c6d30978a72db21bcbbf9a79f24"
+    },
+    {
+      "file": "test-alive-syzygy.log",
+      "sha256": "5b6bea0ee199f33767ea10dac85bab4e110d4034269ae7f1d14ceb754e5713d8"
+    },
+    {
+      "file": "test-alive.log",
+      "sha256": "b1eb8aa1cf9ba19c0db780cfa3b205d8f04d35c2279059617856803e1be6f754"
+    }
+  ]
+}

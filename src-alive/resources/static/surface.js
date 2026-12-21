@@ -38,156 +38,40 @@ function grid5() {
   }
   turnBoard = flipped;
 }
-function reconcile5(set) {
-  const vacant = {},
-    next = {},
-    lost = [];
-  for (const [sq, symbol] of Object.entries(prevSet)) {
-    if (set[sq] === symbol) {
-      next[sq] = prevTokens[sq];
-      continue;
-    }
-    const el = prevTokens[sq];
-    el.getAnimations().forEach((a) => a.cancel());
-    el.remove();
-    (vacant[symbol] ??= []).push([sq, el]);
+let flowFrameSerial=0;
+const mainMotion=new ContextMotionEngine.Surface({element:board,cells:surface,piece:token5,getDuration:()=>live()&&game?.clock?0:ContextMotionEngine.duration(),onFrame:decorateBoard5,onIdle:()=>{if(mainMotion.current)decorateBoard5(mainMotion.current,mainMotion.set,mainMotion.tokens);}});
+function decorateBoard5(frame,set,tokens){
+  const old=prevSet;prevSet=set;prevTokens=tokens;cachedPosition=frame.fen.split(' ')[0];
+  const can=!!canPlay(),from=frame.move?.uci?.slice(0,2),to=frame.move?.uci?.slice(2,4),king=frame.move?.check||(!frame.at&&game?.check);
+  for(const [sq,cell] of surface){
+    const p=set[sq];if(p)cell.dataset.piece=p;else delete cell.dataset.piece;
+    cell.setAttribute('aria-label',p?sq+' · '+names[p.toLowerCase()]+' · '+(isWhite(p)?'brancas':'negras'):sq);
+    cell.classList.toggle('target5',!!(allows5()&&task.picks?.includes(sq)));
+    cell.classList.toggle('mine',!!(p&&can&&isWhite(p)===(game?.side==='white')));
+    cell.classList.toggle('last',sq===from||sq===to);cell.classList.toggle('check',king===sq);cell.classList.toggle('mate5',king===sq&&!!frame.move?.san?.includes('#'));
+    cell.tabIndex=(can||allows5())&&sq===cursorSquare?0:-1;
   }
-  for (const [sq, p] of Object.entries(set)) {
-    if (next[sq]) continue;
-    const pool = vacant[p];
-    const item = pool?.length === 1 ? pool.pop() : null;
-    next[sq] = item?.[1] || token5(p);
-    surface.get(sq).prepend(next[sq]);
-  }
-  for (const pool of Object.values(vacant)) lost.push(...pool);
-  prevSet = set;
-  prevTokens = next;
-  return lost;
+  paintMarks();highlight();
 }
-function renderBoard(animate = null) {
-  mask5();
-  const at = preview ? ply - 1 : ply,
-    fen = position(at),
-    last = moves()[at - 1] || game?.last;
-  const focus = board.contains(document.activeElement) ? document.activeElement.dataset.square : null;
-  const old = prevSet,
-    rotated = turnBoard !== flipped;
+function renderBoard(animate=null){
+  mask5();const at=preview?ply-1:ply,fen=position(at),last=moves()[at-1]||game?.last;
+  const focus=board.contains(document.activeElement)?document.activeElement.dataset.square:null,rotated=turnBoard!==flipped;
   grid5();
-  const layout = fen.split(" ")[0];
-  const changed = layout !== cachedPosition;
-  if (changed) {
-    if (drag?.token && drag.token.isConnected) {
-      drag.token.style.transform = "";
-      drag.token.classList.remove("drag");
-      drag = null;
+  const context=game?.aux==='puzzle'?'puzzle:'+attempt?.token:game?.aux==='study'?'study:'+navigation+':'+study?.initial:game?.aux==='task'?'task:'+task?.id+':'+task?.token:game?.id||'start';
+  const history=game?.aux==='puzzle'?(attempt?.frames||[]):game?.aux==='study'?(study?.records||[]):moves();
+  const frameAt=game?.aux==='puzzle'?(attempt?.done.length||0):game?.aux==='study'?(study?.index||0):at;
+  const requested=mainMotion.requested,same=requested?.context===context;
+  const liveArrival=same&&requested.live===true&&frameAt>requested.at;
+  const make=(m,n,uci,play=true)=>({fen:m?.fen||fen,move:m||last,uci,context,at:n,key:context+':'+(++flowFrameSerial),animate:play,live:!!game&&!game.finished&&!game.aux,sound:!!uci&&(liveArrival||!game?.finished||pref.flowReviewSound===true)});
+  if(rotated||!same){mainMotion.present([make({fen,...last},frameAt,null,false)],{replace:true});}
+  else if(requested.fen!==fen||requested.at!==frameAt){
+    if(animate&&frameAt>requested.at&&history.length>=frameAt&&(requested.at===0||history[requested.at-1]?.fen===requested.fen)){
+      mainMotion.present(history.slice(requested.at,frameAt).map((m,i)=>make(m,requested.at+i+1,m.uci)));
+    }else{
+      const f=make({fen,...last},frameAt,animate,!!animate);f.reverse=frameAt<requested.at;if(f.reverse&&animate){f.move=history[requested.at-1];f.sound=pref.flowReviewSound===true;}mainMotion.present([f],{replace:true});
     }
-    reconcile5(parseFen(fen));
-    cachedPosition = layout;
-  }
-  const can = !!canPlay(),
-    from = last?.uci?.slice(0, 2),
-    to = last?.uci?.slice(2, 4),
-    king = last?.check || (!at && game?.check);
-  for (const [sq, cell] of surface) {
-    const p = prevSet[sq];
-    if (p !== old[sq]) {
-      if (p) cell.dataset.piece = p;
-      else delete cell.dataset.piece;
-      cell.setAttribute(
-        "aria-label",
-        p ? sq + " · " + names[p.toLowerCase()] + " · " + (isWhite(p) ? "brancas" : "negras") : sq,
-      );
-    }
-    cell.classList.toggle("target5", !!(allows5() && task.picks?.includes(sq)));
-    cell.classList.toggle("mine", !!(p && can && isWhite(p) === (game.side === "white")));
-    cell.classList.toggle("last", sq === from || sq === to);
-    cell.classList.toggle("check", king === sq);
-    cell.classList.toggle("mate5", king === sq && !!last?.san?.includes("#"));
-    const tab = (can || allows5()) && sq === (focus || cursorSquare) ? 0 : -1;
-    if (cell.tabIndex !== tab) cell.tabIndex = tab;
-  }
-  if (focus && rotated) surface.get(focus)?.focus({ preventScroll: true });
-  if (changed && !rotated) animateBoard(old, animate);
-  paintMarks();
-  highlight();
-  const key = [
-    game?.id,
-    game?.revision,
-    game?.pending,
-    game?.finished,
-    game?.aux,
-    game?.side,
-    at,
-    side,
-    flipped,
-    layout,
-    pref.avatar,
-    pref.name,
-    pref.adv,
-    pref.taken,
-    pref.expressions,
-  ].join("|");
-  if (key !== cachedLabels || game?.aux) {
-    renderPlayers();
-    cachedLabels = key;
-  }
-}
-function animateBoard(old, u) {
-  const duration = speed();
-  if (!u || !duration) return;
-  const f = u.slice(0, 2),
-    to = u.slice(2, 4),
-    p = old[f],
-    sz = board.clientWidth / 8;
-  if (!p) return;
-  const travel = (start, end) => {
-    const token = prevTokens[end];
-    if (!token || start === end) return;
-    const [a, b] = xy(start),
-      [c, d] = xy(end);
-    token.getAnimations().forEach((t) => t.cancel());
-    const tr = `translate3d(${(a - c) * sz}px,${(b - d) * sz}px,0)`;
-    token.animate(
-      [
-        { transform: tr, zIndex: 5 },
-        { transform: "translate3d(0,0,0)", zIndex: 5 },
-      ],
-      { duration, easing: "cubic-bezier(.23,.78,.25,1)" },
-    );
-    if (p.toLowerCase() === "p" && prevSet[end]?.toLowerCase() !== "p")
-      token.animate([{ transform: "scale(.74)" }, { transform: "scale(1.06)" }, { transform: "none" }], {
-        delay: duration,
-        duration: duration * 0.76,
-      });
-  };
-  if (
-    p.toLowerCase() === "k" &&
-    game?.chess960 &&
-    old[to]?.toLowerCase() === "r" &&
-    isWhite(p) === isWhite(old[to])
-  ) {
-    const right = f[0] < to[0];
-    travel(f, (right ? "g" : "c") + f[1]);
-    travel(to, (right ? "f" : "d") + f[1]);
-    return;
-  }
-  const target = p.toLowerCase() === "p" && !old[to] && f[0] !== to[0] ? to[0] + f[1] : to;
-  if (old[target] && isWhite(old[target]) !== isWhite(p) && prevSet[target] !== old[target]) {
-    const victim = token5(old[target]);
-    victim.classList.add("ghost5");
-    surface.get(target).append(victim);
-    const a = victim.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.52)" }], {
-      duration: duration * 0.8,
-      fill: "forwards",
-    });
-    a.onfinish = a.oncancel = () => victim.remove();
-  }
-  travel(f, to);
-  if (p.toLowerCase() === "k" && Math.abs(files.indexOf(f[0]) - files.indexOf(to[0])) === 2) {
-    const right = f[0] === "g" || to[0] === "g",
-      rank = f[1],
-      rook = right ? "h" : "a",
-      dest = right ? "f" : "d";
-    travel((f[0] === "e" ? rook : dest) + rank, (f[0] === "e" ? dest : rook) + rank);
-  }
+  }else {decorateBoard5(mainMotion.current||requested,mainMotion.set,mainMotion.tokens);if(game?.finished)requested.live=false;}
+  if(focus&&rotated)surface.get(focus)?.focus({preventScroll:true});
+  const key=[game?.id,game?.revision,game?.pending,game?.finished,game?.aux,game?.side,at,side,flipped,fen,pref.avatar,pref.name,pref.adv,pref.taken,pref.expressions,game?.flow_phase].join('|');
+  if(key!==cachedLabels||game?.aux){renderPlayers();cachedLabels=key;}
 }

@@ -22,7 +22,7 @@ export async function runLearningUI(base,gameId,root){
     await page.waitForFunction(()=>document.querySelector('#mindQuestionFeedback')?.textContent.includes('Resposta conferida'));
     checks.push('UI: seleção automática, modo socrático, revelação explícita e resposta conferida');
     await page.selectOption('#mindFilter','custom');await page.click('#mindCustomReview > summary');await page.locator('[data-mreview-concept="mate"]').check();
-    assert.equal(await page.locator('#mindMoves [data-mply]').count(),1);await page.locator('#mindPrev').focus();await page.keyboard.press('Home');assert.equal(await page.locator('#mindAt').innerText(),'0 / 4');await page.click('#mindNext');assert.equal(await page.locator('#mindAt').innerText(),'4 / 4');
+    assert.equal(await page.locator('#mindMoves [data-mply]:visible').count(),1);await page.locator('#mindPrev').focus();await page.keyboard.press('Home');assert.equal(await page.locator('#mindAt').innerText(),'0 / 4');await page.click('#mindNext');assert.equal(await page.locator('#mindAt').innerText(),'4 / 4');
     checks.push('UI: filtros personalizados controlam lista, teclado e navegação');
     await page.evaluate(()=>MindReview.trainers());await page.waitForSelector('#mindCreator');await page.click('#mindCreator > summary');await page.waitForSelector('#mindCreatorAdvanced');
     await page.fill('#mcName','UI didática completa');await page.fill('#mcSpecialty','Finais verificados');await page.selectOption('#mcBase','leonard');

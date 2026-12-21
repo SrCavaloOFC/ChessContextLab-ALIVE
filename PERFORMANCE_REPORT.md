@@ -1,3 +1,29 @@
+# FLOW 5.2 — apresentação no navegador
+
+Comparação do frontend MIND em 5c153c6 e FLOW sobre o mesmo backend atual, Chrome headless no Windows. Foram 120 lances animados e 280 instantâneos, todos legais, com barreiras de conclusão iguais no ensaio.
+
+| Medida | MIND | FLOW |
+|---|---:|---:|
+| Render médio | 6,260 ms | 1,374 ms |
+| Render p95 | 7,9 ms | 1,9 ms |
+| Nós DOM adicionados no ensaio | 86.800 | 19.600 |
+| Layouts (delta CDP) | 1320 | 800 |
+| Intervalo RAF médio | 5,784 ms | 5,872 ms |
+
+As 64 casas e 32 peças finais foram preservadas, sem animações restantes. RAF mede cadência de callbacks deste ambiente; não é garantia de FPS de exibição. Heap/CDP não usa GC forçado nem mede RSS nativo completo. Uso de GPU não foi medido. Resultado em reports/flow-presentation-benchmark.json.
+
+## Revisão MIND no executável FLOW final
+
+Payload NSIS SHA-256 c2480462a91e7b1bcb2fe242201e325a2dd596ea1f21ccc9b4907d7f240c756e, perfil Econômico em C:, um ensaio por tamanho, sem Sandbox, compactação NSIS, Ollama ou outro aplicativo de teste ativo. Resultados em reports/flow-mind-performance.json.
+
+| Meios-lances | Primeira evidência | Total | Maior consulta | Pico working set do backend |
+|---:|---:|---:|---:|---:|
+| 4 | 0,598 s | 1,592 s | 50 ms | 87,1 MiB |
+| 40 | 0,336 s | 6,709 s | 111 ms | 91,1 MiB |
+| 220 | 0,283 s | 50,524 s | 456 ms | 175,2 MiB |
+
+CPU do backend: 0,063 / 0,813 / 23,344 s. Não inclui CPU/memória dos filhos Stockfish/WebView2, nem GPU, síntese de voz ou audição física. Jogos sintéticos legais, semente 100, reanálise forçada; não é um limite de desempenho nem uma comparação controlada entre versões Rust.
+
 # Desempenho observado — MIND 5.1.1
 
 Ensaio de 21/12/2026 com o executável release de SHA-256 f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da, regras mind-evidence-7. Um ensaio por tamanho, perfil Econômico, reanálise forçada, jogos sintéticos legais e semente 100. Perfil temporário em C:, sem Sandbox ativo; compactação NSIS concorrente.

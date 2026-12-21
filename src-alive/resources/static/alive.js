@@ -753,7 +753,6 @@ $("#fog5").onsubmit = async (e) => {
   await act("move", { notation });
   if (moves().length > count) {
     input.value = "";
-    moveSound(moves()[count]);
   } else input.select();
 };
 $("#peek5").onclick = async () => {

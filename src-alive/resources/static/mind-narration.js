@@ -84,6 +84,8 @@ const MindNarration=(()=>{
     audio();if(cinema){stop();return;}stopClip();cinema=true;const run=++cinemaGeneration;q('#mindCinema')?.setAttribute('aria-pressed','true');
     try{
       while(cinema&&run===cinemaGeneration&&q('#mindWorkspace')){
+        await MindReview.waitForMotion();
+        if(!cinema||run!==cinemaGeneration||!q('#mindWorkspace'))break;
         const s=state(),at=s.index,id=s.g.id,e=s.r?.entries.find(e=>e.ply===at);
         if(!e){status('Aguardando a análise desta posição.');stopCinema();break;}
         if(s.prefs.narrate&&s.prefs.coach!==false){
@@ -94,7 +96,7 @@ const MindNarration=(()=>{
         const next=MindReview.nextIndex(1);if(next===at)break;
         advancing=true;try{MindReview.jumpTo(next);}finally{advancing=false;}
         // Let the board and transcript render before beginning the next clip.
-        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        await MindReview.waitForMotion();
       }
     }catch(error){message(error.message);}finally{if(run===cinemaGeneration)stopCinema();}
   }
@@ -106,7 +108,8 @@ const MindNarration=(()=>{
       const start=original.index===original.positions.length-1?1:original.index+1;
       for(let n=start;n<original.positions.length&&run===demoGeneration;n++){
         if(!q('#mindWorkspace')||state().g.id!==game||state().index!==ply||MindReview.demonstration?.line!==original.line)break;
-        MindReview.demoTo(n,true);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        MindReview.demoTo(n,true);await MindReview.waitForMotion();
+        if(run!==demoGeneration||!q('#mindWorkspace'))break;
         if(!await read({...request('move'),line:original.line,step:n}))break;
       }
     }catch(error){message(error.message);}finally{if(button?.isConnected)button.textContent='Narrar demonstração';}

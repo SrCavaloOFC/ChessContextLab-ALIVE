@@ -1,3 +1,15 @@
+# Matriz FLOW 5.2
+
+| Recurso | Situação atual |
+|---|---|
+| Fila única e drag | 15 grupos de integração passaram, incluindo som do mate terminal |
+| Roques Chess960, premoves e corridas | 15 grupos passaram, incluindo ações durante ajuda Blind, rei parado, troca de casas e cancelamento de partida/revisão |
+| Som, canais, prévia e preferências | 8 grupos passaram, PCM/mix e cache verificados; audição física não auditada |
+| Bots, ritmo e cancelamento | 7 grupos passaram; 32 bots com lances legais; sem nova alegação de Elo humano |
+| Apresentação / estresse | 400 lances legais antes/depois; métricas em PERFORMANCE_REPORT |
+| Regressões | 18 suítes ALIVE/MIND completas passaram, com oráculos independentes e modelo local real |
+| Windows / instalador FLOW | Release nativo, usuário padrão, Sandbox limpo e upgrade 5.1.1→5.2 passaram; exigir SHA coincidente em FLOW-QUALIFICATION |
+
 # Matriz de funcionalidades — MIND 5.1.1
 
 Conclusão funcional MIND 5.1.1 antes do FLOW. O instalador desta revisão passou usuário padrão, Windows limpo e upgrade real de 5.1.0. Os recibos externos devem coincidir com seu SHA-256; as limitações de validação estão registradas abaixo.
@@ -37,6 +49,6 @@ Conclusão funcional MIND 5.1.1 antes do FLOW. O instalador desta revisão passo
 | Privacidade / offline | Padrão local preservado | Sem rede externa no caminho padrão; Ollama explícito; voz/Studio sem microfone/captura do áudio do sistema |
 | Distribuições Windows e fonte | Instalador e ZIPs verificados | Regressões atuais, Tauri/WebView2 e instalação padrão/Sandbox/upgrade 5.1.0→5.1.1; exigir recibos com hash |
 | Assinatura pública Windows | Indisponível | SignPath não aprovou; nenhum certificado de produção emitido |
-| FLOW 5.2 | Não iniciado | Documento/auditoria recebidos; implementação após concluir/homologar MIND |
+| FLOW 5.2 | Implementado após a conclusão MIND | Matriz atual acima; 37 cenários em FLOW_QUALIFICATION_MATRIX.md |
 
 Os JSON em reports/ registram testes específicos; não comprovam todas as configurações nem auditoria física de áudio/FPS. DEVELOPMENT_STATUS.md acompanha o checkpoint; TEST_REPORT.md registra os resultados atuais.

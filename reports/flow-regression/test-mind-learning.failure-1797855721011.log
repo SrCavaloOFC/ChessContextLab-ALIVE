@@ -1,0 +1,28 @@
+OK Currículo sem histórico usa a Academia real, verifica a resposta e não duplica progresso
+OK Aula já praticada exige e aceita uma resposta nova para a nova atividade
+OK Reflexão é registro pessoal, com persistência após reabrir e sem alegar domínio
+OK Amostra segue a data ISO da partida, não a reanálise; importações não viram desempenho pessoal
+OK Seleção automática e controles completos do Creator mudam a didática sem alterar fatos
+OK Plano de 30 dias usa posições reais; desafios ocultam o gabarito e exigem resultado correto
+OK Integração de Estudos salva a posição e preserva limites do currículo
+OK Context Blind entrega resultado real ao progresso do currículo
+OK Second Chance só conclui a atividade após tentativa nova aceita pelo motor
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+4 !== 1
+
+    at runLearningUI (<repository>/scripts/mind-learning-ui.mjs:25:12)
+    at async <repository>/scripts/test-mind-learning.mjs:65:80 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 4,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

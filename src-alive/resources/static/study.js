@@ -1,5 +1,11 @@
 "use strict";
 let studyEpoch = 0;
+let studySearching = false;
+function cancelStudySearch() {
+  if (!studySearching) return;
+  studySearching = false; searchToken++;
+  api("stop", {}).catch(() => {});
+}
 let puzzleRequest = {},
   puzzleWait = false,
   study = null,
@@ -146,6 +152,8 @@ async function tacticAction(cmd, more = {}) {
     if (game?.aux !== "puzzle" || previous.token !== attempt.token) return;
     busy = false;
     displayAttempt(a, cmd === "move" ? a.done.at(-1) : null);
+    await mainMotion.wait();
+    if (game?.aux !== "puzzle" || attempt?.token !== a.token) return a;
     if (a.result && !previous.result) {
       if (a.result === "solved") tone(a.completed ? "daily" : "right");
       if (a.result === "wrong" || a.result === "timeout") tone("wrong");
@@ -466,7 +474,7 @@ async function studyMove(uci) {
     if (study.index < study.all.length) branch.push(study);
     const all = [...study.all.slice(0, study.index), uci];
     await loadBranch(all, all.length, uci);
-    moveSound(study.history.at(-1));
+    await mainMotion.wait();
   } finally {
     busy = false;
   }
@@ -484,6 +492,7 @@ async function analyseStudy() {
     ref = study,
     target = $("#lines");
   const b = $("#evaluate");
+  studySearching = true;
   b.textContent = "Cancelar busca";
   b.onclick = () => api("stop", {});
   target.textContent = "Stockfish analisando…";
@@ -521,10 +530,13 @@ async function analyseStudy() {
     paintMarks();
     meter(obj.lines?.[0], "para as brancas");
   } catch (e) {
-    target.textContent = e.message;
+    if (id === searchToken && target.isConnected) target.textContent = e.message;
   } finally {
-    b.textContent = "Analisar";
-    b.onclick = analyseStudy;
+    if (id === searchToken) {
+      studySearching = false;
+      b.textContent = "Analisar";
+      b.onclick = analyseStudy;
+    }
   }
 }
 function editorPanel() {

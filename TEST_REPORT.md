@@ -1,3 +1,7 @@
+# FLOW 5.2 — testes e escopo
+
+Testes finais: test-flow-motion (15 grupos), test-flow-settings-audio (8), test-flow-bots (7), test-flow-races (15) e benchmark-flow-presentation (400 meios-lances por frontend). Evidências em reports/flow-*.json. As 18 suítes da regressão ALIVE/MIND passaram novamente, incluindo Syzygy externas e Ollama real. Os 70 testes Rust e o teste explícito de voz passaram. Release Tauri/WebView2, usuário padrão, Sandbox limpo e upgrade real 5.1.1→5.2 passaram; ambos os Sandbox sem rede. O mate terminal produz um único efeito na chegada, sem sobreposição de resultado. Studio nativo exportou WebM com áudio/vídeo decodificados independentemente. Os testes de distribuição e instalação são identificados por SHA-256 no recibo FLOW-QUALIFICATION; recibos históricos não homologam outro binário. A síntese PCM não equivale à audição física.
+
 # Testes MIND 5.1.1
 
 A versão atual usa mind-evidence-7. Relatórios 5.1.0 permanecem históricos e não homologam um novo instalador. Perfis são isolados em dist/.test-profiles; Python é somente oráculo de desenvolvimento.

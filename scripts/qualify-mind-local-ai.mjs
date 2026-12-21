@@ -25,8 +25,12 @@ const mind=(cmd,data={})=>api('mind',{cmd,...data});
 async function review(pgn){const game=await mind('import',{pgn});await mind('start',{id:game.id,profile:'eco'});for(let i=0;i<600;i++){const result=await mind('get',{id:game.id});if(result.error)throw Error(result.error);if(result.review?.complete)return result.review;await new Promise(r=>setTimeout(r,50));}throw Error('Review timed out');}
 try{
   for(let i=0;i<120;i++){if(server.exitCode!==null)throw Error('Ollama exited '+server.exitCode);try{version=await ollama('version');break;}catch{}await new Promise(r=>setTimeout(r,250));}assert.ok(version);
+  const cached=(await ollama('tags')).models.some(m=>m.name===model||m.model===model);
+  if(process.env.CCL_OLLAMA_OFFLINE==='1')assert.ok(cached,'Offline qualification needs the preinstalled pinned model');
+  if(!cached){
   const pull=await fetch(ollamaBase+'/api/pull',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:true}),signal:AbortSignal.timeout(600000)});assert.ok(pull.ok);
   let pending='',last='';for await(const bytes of pull.body){pending+=Buffer.from(bytes).toString('utf8');let n;while((n=pending.indexOf('\n'))>=0){const line=pending.slice(0,n);pending=pending.slice(n+1);if(!line)continue;const data=JSON.parse(line);if(data.error)throw Error(data.error);const status=data.total?data.status+' '+Math.floor((data.completed||0)/data.total*10)*10+'%':data.status;if(status!==last){console.log('MODEL',status);last=status;}}}
+  }
   const tags=await ollama('tags');modelDigest=tags.models.find(m=>m.name===model||m.model===model)?.digest;assert.ok(modelDigest);
   show=await ollama('show',{model});assert.ok(show.license.includes('Apache License'));
   await ollama('generate',{model,prompt:'Reply with OK.',stream:false,keep_alive:60,options:{num_predict:4,num_ctx:4096,num_thread:2,num_gpu:0}});

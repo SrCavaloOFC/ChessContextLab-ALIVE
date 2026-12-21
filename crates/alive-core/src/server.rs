@@ -34,6 +34,9 @@ impl Drop for AliveServer {
             for signal in a.review_cancel.values() {
                 signal.store(true, Ordering::Relaxed);
             }
+            for signal in a.bot_cancel.values() {
+                signal.store(true, Ordering::Relaxed);
+            }
         }
     }
 }
@@ -404,7 +407,6 @@ fn handle(
                 let stop = stop.clone();
                 let id = key.clone();
                 thread::spawn(move || {
-                    thread::sleep(Duration::from_millis(120));
                     if stop.load(Ordering::Relaxed) {
                         return;
                     }

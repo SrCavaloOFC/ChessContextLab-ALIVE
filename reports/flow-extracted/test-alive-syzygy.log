@@ -1,0 +1,6 @@
+OK 80 posições independentes com 3 a 7 peças, WDL, DTZ e ambos os lados
+OK Stockfish confirma acessos Syzygy reais (tbhits) com espaços, acentos e caracteres Unicode
+OK Regra dos 50 lances, roque, limite de peças e material sem tabela
+OK Pasta somente WDL, pasta somente DTZ e extensões maiúsculas
+OK Pasta vazia, ausente, relativa, arquivo truncado, cabeçalho inválido e recuperação sem travar o motor
+OK Persistência após reinício, desaparecimento da pasta, retorno e desativação

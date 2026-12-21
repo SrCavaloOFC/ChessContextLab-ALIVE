@@ -46,9 +46,9 @@ fn main() {
             app.manage(server);
             let mut window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
                 .title(if desktop_ui_test {
-                    "Chess Context Lab — MIND · Homologação"
+                    "Chess Context Lab — FLOW · Homologação"
                 } else {
-                    "Chess Context Lab — MIND Desktop Edition"
+                    "Chess Context Lab — 5.2 FLOW"
                 })
                 .inner_size(1400.0, 920.0)
                 .min_inner_size(800.0, 600.0)

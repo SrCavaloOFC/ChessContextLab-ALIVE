@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {installerExecutable} from './mind-installer-payload.mjs';
+const root=path.resolve(import.meta.dirname,'..'),cfg=JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.conf.json'),'utf8'));
+if(cfg.version!=='5.2.0')throw Error('FLOW staging requires version 5.2.0');
+const stage=await fs.mkdtemp(path.join(root,'dist/.flow-package-')),name='ChessContextLab-5.2-FLOW-Windows-x64',portable=path.join(stage,name);await fs.mkdir(portable);
+const installer=path.join(root,'target/release/bundle/nsis',`${cfg.productName}_${cfg.version}_x64-setup.exe`),executable=path.join(portable,'chess-context-lab-alive.exe');
+const payloadIdentity=await installerExecutable(root,installer,executable);await fs.cp(path.join(root,'src-alive/resources'),path.join(portable,'resources'),{recursive:true});
+const docs=['README.md','LICENSE','LICENSE-NOTICES.md','PRIVACY.md','CODE_SIGNING.md','REVIEW_USER_GUIDE.md','FEATURE_MATRIX.md','KNOWN_ISSUES.md','TEST_REPORT.md','PERFORMANCE_REPORT.md','MIND_DELIVERY_REPORT.md','FLOW_USER_GUIDE.md','ARCHITECTURE.md','BUILD.md','MIGRATION.md','CHANGELOG.md'];
+for(const name of docs)await fs.copyFile(path.join(root,name),path.join(portable,name));
+await fs.writeFile(path.join(portable,'iniciar.bat'),'@echo off\r\nstart "" "%~dp0chess-context-lab-alive.exe"\r\n');
+const info={version:cfg.version,stage,portable,installer,executable,payloadIdentity,docs,createdAt:new Date().toISOString()};await fs.writeFile(path.join(root,'reports/flow-stage.json'),JSON.stringify(info,null,2)+'\n');console.log(JSON.stringify(info,null,2));

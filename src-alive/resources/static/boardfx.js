@@ -50,6 +50,13 @@ const defaults = {
   spaced: true,
   dialogue: false,
   pack: "original",
+  capturesVolume: 80,
+  reviewVolume: 50,
+  interfaceVolume: 35,
+  flowMotion: "custom",
+  flowReviewSound: false,
+  flowDialogue: "balanced",
+  flowMemory: true,
   clockVolume: 68,
   resultVolume: 68,
   puzzleVolume: 68,
@@ -83,8 +90,10 @@ const defaults = {
 };
 let pref = { ...defaults };
 function wake() {
-  if (!ac && window.AudioContext) ac = new AudioContext();
-  if (ac?.state === "suspended") ac.resume();
+  try {
+    if (!ac && window.AudioContext) ac = new AudioContext();
+    if (ac?.state === "suspended") ac.resume().catch(() => {});
+  } catch (_) { /* Written UI and chess remain available without an audio device. */ }
 }
 for (const event of ["pointerdown", "keydown"]) window.addEventListener(event, wake, { passive: true });
 function winState() {
@@ -100,10 +109,12 @@ function winState() {
 function endSound() {
   const key = winState();
   const id = game.id;
-  if (key)
-    setTimeout(() => {
-      if (game?.id === id) tone(key);
-    }, 240);
+  if (key) mainMotion.wait().then(() => {
+    if (game?.id === id && game.finished && endSound.played !== id) {
+      endSound.played = id;
+      if (endSound.mateGame !== id) tone(key);
+    }
+  });
   refreshDashboard(true);
 }
 function finishPrompt(resign) {
@@ -117,10 +128,7 @@ function finishPrompt(resign) {
     run,
   );
 }
-const speed = () =>
-  pref.motion && !matchMedia("(prefers-reduced-motion:reduce)").matches && pref.motionStyle !== "off"
-    ? Math.min(+pref.speed, { reduced: 95, min: 50 }[pref.motionStyle] || 450)
-    : 0;
+const speed = () => ContextMotionEngine.duration(pref);
 const orientation = (s) => (pref.orient === "auto" ? s === "black" : pref.orient === "black");
 function reverseMove(u) {
   return u.slice(2, 4) + u.slice(0, 2);
@@ -217,8 +225,8 @@ function playerExtras(container, white, me) {
   const id = white ? "white" : "black";
   if (game?.local) container.querySelector("b").textContent = game.names[white ? "White" : "Black"];
   else if (me) container.querySelector("b").textContent = pref.name || "Você";
-  if (!game?.local && (me || game?.bot != null))
-    container.querySelector(".avatar").innerHTML = avatar(
+  if (!game?.local && (me || game?.bot != null)) {
+    const art = avatar(
       me ? pref.avatar : game.bot,
       me || !pref.expressions
         ? null
@@ -232,6 +240,9 @@ function playerExtras(container, white, me) {
               ? 1
               : null,
     );
+    const node = container.querySelector(".avatar");
+    if (node.dataset.art !== art) { node.innerHTML = art; node.dataset.art = art; }
+  }
   if (!game) return;
   const set = parseFen(position(ply)),
     v = { p: 1, b: 3, n: 3, r: 5, q: 9, k: 0 };
@@ -242,13 +253,14 @@ function playerExtras(container, white, me) {
   const taken = moves()
     .slice(0, ply)
     .filter((m) => m.taken && isWhite(m.taken) !== white);
-  if (pref.taken || pref.adv)
-    container.insertAdjacentHTML(
-      "beforeend",
-      `<div class="material">${pref.taken ? taken.map((m) => piece(m.taken)).join("") : ""}${pref.adv && value > 0 ? " +" + value : ""}</div>`,
-    );
-  if (game.clock)
-    container.insertAdjacentHTML("beforeend", `<strong class="timer" data-time="${id}"></strong>`);
+  let material = container.querySelector('.material');
+  if (!material) { material = document.createElement('div'); material.className = 'material'; container.append(material); }
+  material.hidden = !pref.taken && !pref.adv;
+  const html = `${pref.taken ? taken.map((m) => piece(m.taken)).join("") : ""}${pref.adv && value > 0 ? " +" + value : ""}`;
+  if (material.innerHTML !== html) material.innerHTML = html;
+  let timer = container.querySelector('.timer');
+  if (!timer) { timer = document.createElement('strong'); timer.className = 'timer'; container.append(timer); }
+  timer.hidden = !game.clock; timer.dataset.time = id;
 }
 function syncTime() {
   if (game?.clock) {
@@ -300,14 +312,20 @@ function pendingReply(id) {
     try {
       const g = await api("state?id=" + id);
       if (game?.id !== id || !game.pending || g.revision < game.revision) return;
-      if (g.pending) return pendingReply(id);
+      if (g.pending) {
+        game = g;
+        renderPlayers(); updateGameTools(); syncTime();
+        $("#turn").textContent = g.flow_phase === "waiting" ? "Adversário · preparando jogada" : "Adversário · calculando";
+        return pendingReply(id);
+      }
       const q = queued;
       queued = selected = null;
       game = g;
       ply = moves().length;
       const m = moves().at(-1);
       render(m?.uci);
-      moveSound(m);
+      await mainMotion.wait();
+      if (game?.id !== id || game.revision !== g.revision) return;
       track();
       if (g.finished) endSound();
       else if (q && g.legal.includes(q)) sendMove(q);

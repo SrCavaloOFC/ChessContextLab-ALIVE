@@ -1,0 +1,707 @@
+{
+  "status": "passed",
+  "states": 9,
+  "portraits": 108,
+  "originalPreserved": true,
+  "inspected": {
+    "images": [
+      {
+        "state": "neutral",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "focused",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "explaining",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "surprised",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "pleased",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "concerned",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "investigating",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "reflecting",
+        "width": 1448,
+        "height": 1086
+      },
+      {
+        "state": "demonstrating",
+        "width": 1448,
+        "height": 1086
+      }
+    ],
+    "portraits": [
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%",
+        "label": "Retrato de Viktor Volkov · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%",
+        "label": "Retrato de Elena Voss · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%",
+        "label": "Retrato de Akira Mori · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%",
+        "label": "Retrato de Leonard Fischer · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%",
+        "label": "Retrato de NEXUS · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%",
+        "label": "Retrato de Marcus Vale · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%",
+        "label": "Retrato de Sofia Laurent · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%",
+        "label": "Retrato de Adrian Cross · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%",
+        "label": "Retrato de Helena Ward · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%",
+        "label": "Retrato de Darius Kane · neutro"
+      },
+      {
+        "state": "neutral",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%",
+        "label": "Retrato de Elias Moreau · neutro"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · concentrado"
+      },
+      {
+        "state": "focused",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-focused.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · concentrado"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · explicando"
+      },
+      {
+        "state": "explaining",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-explaining.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · explicando"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · surpreso"
+      },
+      {
+        "state": "surprised",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-surprised.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · surpreso"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · satisfeito"
+      },
+      {
+        "state": "pleased",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-pleased.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · satisfeito"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · atento a uma dificuldade"
+      },
+      {
+        "state": "concerned",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-concerned.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · atento a uma dificuldade"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · investigando"
+      },
+      {
+        "state": "investigating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-investigating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · investigando"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · refletindo"
+      },
+      {
+        "state": "reflecting",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-reflecting.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · refletindo"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 0%, 0% 0%",
+        "label": "Retrato de Viktor Volkov · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 0%, 33.3333% 0%",
+        "label": "Retrato de Elena Voss · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 0%, 66.6667% 0%",
+        "label": "Retrato de Arthur Blackwood · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 0%, 100% 0%",
+        "label": "Retrato de Akira Mori · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 50%, 0% 50%",
+        "label": "Retrato de Leonard Fischer · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 50%, 33.3333% 50%",
+        "label": "Retrato de NEXUS · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 50%, 66.6667% 50%",
+        "label": "Retrato de Marcus Vale · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 50%, 100% 50%",
+        "label": "Retrato de Sofia Laurent · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "0% 100%, 0% 100%",
+        "label": "Retrato de Adrian Cross · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "33.3333% 100%, 33.3333% 100%",
+        "label": "Retrato de Helena Ward · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "66.6667% 100%, 66.6667% 100%",
+        "label": "Retrato de Darius Kane · demonstrando"
+      },
+      {
+        "state": "demonstrating",
+        "image": "url(\"http://127.0.0.1:51361/static/mind-coaches-demonstrating.png\"), url(\"http://127.0.0.1:51361/static/mind-coaches-atlas.png\")",
+        "position": "100% 100%, 100% 100%",
+        "label": "Retrato de Elias Moreau · demonstrando"
+      }
+    ],
+    "fallback": "<span class=\"mindPortrait mindAtlas\" data-expression=\"neutral\" role=\"img\" aria-label=\"Retrato de Viktor Volkov · neutro\" style=\"background-position:0% 0%\"></span>"
+  },
+  "nativeWebView2Tested": false
+}

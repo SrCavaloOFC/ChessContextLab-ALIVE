@@ -1,10 +1,11 @@
 # Run from an elevated PowerShell. Creates and removes one disposable standard user.
-param([string]$Installer)
+param([string]$Installer, [string]$ReportName = 'alive-install-qualification.json')
 $ErrorActionPreference = 'Stop'
 if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Run from an elevated PowerShell' }
-$reportPath = Join-Path $PSScriptRoot '..\reports\alive-install-qualification.json'
+if ($ReportName -notmatch '^alive-[a-z0-9-]+\.json$') { throw 'Invalid qualification report filename' }
+$reportPath = Join-Path $PSScriptRoot "..\reports\$ReportName"
 $id = [guid]::NewGuid().ToString('N').Substring(0, 10)
 $name = "CCLTest_$id"
 $work = Join-Path $env:ProgramData "CCL-Qualification-$id"

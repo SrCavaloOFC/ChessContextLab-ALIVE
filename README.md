@@ -1,4 +1,6 @@
-# Chess Context Lab — MIND Desktop Edition 5.1.1
+# Chess Context Lab — 5.2 FLOW
+
+FLOW acrescenta apresentação sequencial de lances, áudio na chegada, ritmo configurável sem relógio e configurações rápidas, preservando os recursos MIND. Consulte o [guia FLOW](FLOW_USER_GUIDE.md), a [arquitetura](ARCHITECTURE.md), a [compilação](BUILD.md) e a [migração](MIGRATION.md). Os resultados de cada distribuição FLOW são vinculados aos seus hashes no manifesto de qualificação; os recibos MIND 5.1.1 são históricos.
 
 MIND acrescenta a revisão com Context Coach 3.0 à edição ALIVE em Rust/Tauri v2: análise progressiva dos dois jogadores, fatos do tabuleiro, doze treinadores, novas tentativas, comparação de alternativas e memória local. Leia o [guia da revisão](REVIEW_USER_GUIDE.md), a [matriz de funcionalidades](FEATURE_MATRIX.md) e os [limites conhecidos](KNOWN_ISSUES.md). Os critérios e os limites de validação estão documentados na matriz.
 
@@ -12,7 +14,7 @@ Os instaladores e respectivos hashes serão publicados na página oficial de [Re
 
 Windows x64 com Microsoft Edge WebView2. O instalador completo inclui o runtime Evergreen oficial da Microsoft e pode instalá-lo sem baixar essa dependência durante a instalação. Extraia todo o ZIP portátil e execute chess-context-lab-alive.exe; nessa modalidade, WebView2 deve estar instalado no Windows. Mantenha a pasta resources junto ao executável. O motor Stockfish 17.1, peças, fontes, sons sintetizados, coleções e documentação original acompanham o produto. O runtime Python foi substituído pelo núcleo Rust.
 
-O nome técnico do produto, o executável e o identificador de dados ALIVE foram mantidos para que o instalador atualize a instalação 5.0 e preserve o perfil. A janela apresenta o nome MIND Desktop Edition. Consulte o [relatório da entrega](MIND_DELIVERY_REPORT.md) para os testes e limites dos arquivos 5.1.
+O nome técnico do produto, o executável e o identificador de dados ALIVE foram mantidos para que o instalador atualize a instalação 5.0 e preserve o perfil. A janela apresenta o nome 5.2 FLOW. Consulte o [relatório da entrega](MIND_DELIVERY_REPORT.md) para os testes e limites dos arquivos 5.1.
 
 O perfil desta edição fica em `%LOCALAPPDATA%\lab.chesscontext.alive`. Os três bancos SQLite e o formato ZIP de backup seguem o esquema da edição ALIVE. Para importar um perfil fechado de uma edição anterior, antes da primeira execução deste perfil use a ferramenta indicada abaixo. A origem é aberta somente para leitura.
 

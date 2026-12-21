@@ -23,6 +23,7 @@ mod native_speech;
 mod mind_voice;
 mod mind_report;
 mod mind_hints;
+mod flow;
 #[cfg(test)]
 mod mind_tests;
 mod review;
@@ -136,6 +137,7 @@ struct Alive {
     engine_error: Option<String>,
     jobs: std::collections::HashMap<String, Value>,
     review_cancel: std::collections::HashMap<String, Arc<std::sync::atomic::AtomicBool>>,
+    bot_cancel: std::collections::HashMap<String, Arc<std::sync::atomic::AtomicBool>>,
     _lock: std::fs::File,
 }
 type State = Arc<Mutex<Alive>>;

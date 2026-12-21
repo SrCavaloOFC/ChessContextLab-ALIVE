@@ -1,6 +1,15 @@
+# FLOW 5.2 — limites de homologação
+
+- A homologação Windows/WebView2 e do instalador aplica-se somente ao artefato de SHA-256 identificado nos recibos daquela distribuição.
+- Com relógio, movimentos são apresentados instantaneamente; o ritmo estético é restrito a partidas sem relógio, conforme política visível.
+- A prévia é uma sequência guiada legal, separada da partida; não oferece análise competitiva.
+- O reconhecimento dos bots pode ser reiniciado sem apagar os resultados históricos. Níveis permanecem estimativas internas.
+- Medidas de navegador não garantem FPS nativo, GPU/VRAM ou acessibilidade universal. Audição física continua não auditada.
+- Os limites e recibos MIND históricos abaixo continuam como referência, sem homologar um novo binário.
+
 # Limites conhecidos — MIND 5.1.1
 
-- A ampliação funcional MIND foi implementada e testada com os critérios da matriz. Acessibilidade e desempenho possuem os limites de validação abaixo. FLOW 5.2 é a etapa seguinte.
+- A ampliação funcional MIND foi concluída antes do FLOW 5.2. Acessibilidade e desempenho possuem os limites de validação abaixo; os recibos MIND preservados identificam somente a distribuição 5.1.1.
 - Detectores usam fatos, testemunhas legais e heurísticas qualificadas. Não há verificador universal de brilhantismo, fortaleza, zugzwang ou planos longos. Casos reconhecidos expõem critérios; ausência de rótulo não prova ausência do tema.
 - Aprendizado longitudinal é descritivo. Coortes/denominadores reais não comprovam causalidade, aprendizado independente ou força humana. Tentativa sem dica não comprova que a solução nunca foi vista.
 - Ollama foi validado com modelo real, mas a resposta continua composição de evidências verificadas. Não oferece conversa generativa irrestrita. Runtime/modelo são opcionais, instalados separadamente.
