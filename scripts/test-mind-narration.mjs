@@ -17,7 +17,7 @@ const pass=text=>{checks.push(text);console.log('OK',text);};
 try{
   await api('prefs',{autoReview:false,mind:{profile:'eco',volume:0,rate:1.5}});
   const voices=await mind('speechVoices');assert.equal(voices.offline,true);assert.ok(voices.voices.length>0);
-  const voice=voices.voices.find(v=>v.language==='pt-BR')||voices.voices[0];observations.voices=voices.voices;
+  const voice=voices.voices.find(v=>v.language==='pt-BR')||voices.voices[0];observations.voices=voices.voices;assert.ok(Array.isArray(voices.unavailable));assert.ok(voices.unavailable.every(item=>!voices.voices.some(voice=>voice.id===item.id)));observations.unavailable=voices.unavailable;
   const text='O cavalo salta para f3. A dama dá xeque.';
   const request={text,voice:'sapi:'+voice.id,rate:1};
   const clip=await mind('speechPreview',request);assert.equal(clip.text,text);assert.equal(clip.cached,false);
@@ -27,6 +27,10 @@ try{
   assert.equal(clip.microphone_used,false);assert.equal(clip.system_volume_changed,false);observations.clip=clip;
   assert.equal((await mind('speechPreview',request)).cached,true);
   const unicode=await mind('speechPreview',{...request,text:'Olá 😀. O cavalo é útil.'});for(const word of unicode.words)assert.equal(unicode.text.slice(word.start,word.start+word.length),word.text);
+  for(const other of voices.voices.filter(item=>item.id!==voice.id)){
+    const additional=await mind('speechPreview',{voice:'sapi:'+other.id,text:other.language==='en-US'?'The knight moves to f3.':'O cavalo salta para f3.',rate:1});
+    assert.ok(additional.wave.peak>0);assert.ok(additional.words.length>0);console.log('OK installed voice',other.name);
+  }
   pass('Voz Windows real gera PCM não silencioso, palavras com índices UTF-16 e cache reutilizável');
   const slow=await mind('speechPreview',{...request,rate:.6}),fast=await mind('speechPreview',{...request,rate:1.5});
   assert.ok(slow.wave.duration_seconds>clip.wave.duration_seconds);assert.ok(fast.wave.duration_seconds<clip.wave.duration_seconds);

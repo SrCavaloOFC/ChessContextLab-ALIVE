@@ -174,8 +174,9 @@ fn prune(root: &Path, keep: &str) {
 }
 pub fn request(state: &State, d: &Value) -> Result<Value> {
     if d["cmd"] == "speechVoices" {
+        let (voices, unavailable) = super::native_speech::inventory()?;
         return Ok(
-            json!({"voices":super::native_speech::voices()?,"engine":"Windows SAPI","offline":true}),
+            json!({"voices":voices,"unavailable":unavailable,"engine":"Windows SAPI","offline":true}),
         );
     }
     let voices = super::native_speech::voices()?;

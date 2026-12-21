@@ -55,21 +55,36 @@ mod sapi {
         let category: ISpObjectTokenCategory =
             unsafe { CoCreateInstance(&SpObjectTokenCategory, None, CLSCTX_INPROC_SERVER) }
                 .map_err(error)?;
-        unsafe { category.SetId(SPCAT_VOICES, false) }.map_err(error)?;
-        let items =
-            unsafe { category.EnumTokens(PCWSTR::null(), PCWSTR::null()) }.map_err(error)?;
+        unsafe { category.SetId(SPCAT_VOICES, false) }
+            .map_err(|e| format!("Abrir categoria de vozes SAPI: {e}"))?;
+        let items = unsafe { category.EnumTokens(PCWSTR::null(), PCWSTR::null()) }
+            .map_err(|e| format!("Enumerar vozes SAPI: {e}"))?;
         let mut result = vec![];
         loop {
             let mut fetched = 0;
             let mut item = None;
-            unsafe { items.Next(1, &mut item, Some(&mut fetched)) }.map_err(error)?;
+            unsafe { items.Next(1, &mut item, Some(&mut fetched)) }
+                .map_err(|e| format!("Ler próxima voz SAPI: {e}"))?;
             if fetched == 0 {
                 break;
             }
             let token = item.ok_or("Token de voz ausente.")?;
-            let id = unsafe { take_string(token.GetId().map_err(error)?) };
-            let name = unsafe { take_string(token.GetStringValue(PCWSTR::null()).map_err(error)?) };
-            let attributes = unsafe { token.OpenKey(w!("Attributes")) }.map_err(error)?;
+            let id = unsafe {
+                take_string(
+                    token
+                        .GetId()
+                        .map_err(|e| format!("Ler identificador da voz SAPI: {e}"))?,
+                )
+            };
+            let name = unsafe {
+                take_string(
+                    token
+                        .GetStringValue(PCWSTR::null())
+                        .map_err(|e| format!("Ler nome da voz SAPI: {e}"))?,
+                )
+            };
+            let attributes = unsafe { token.OpenKey(w!("Attributes")) }
+                .map_err(|e| format!("Ler atributos da voz SAPI: {e}"))?;
             let language = unsafe {
                 attributes
                     .GetStringValue(w!("Language"))
@@ -212,12 +227,34 @@ mod sapi {
             Ok(())
         }
     }
-    pub fn voices() -> Result<Vec<Voice>> {
+    pub fn inventory() -> Result<(Vec<Voice>, Vec<Value>)> {
         let _apartment = Apartment::new()?;
-        Ok(unsafe { tokens() }?
-            .into_iter()
-            .map(|(voice, _)| voice)
-            .collect())
+        let mut available = vec![];
+        let mut unavailable = vec![];
+        for (voice, token) in unsafe { tokens() }? {
+            // A registered token may point to missing voice data. Probe the
+            // required export interface without speaking or opening a device.
+            let mut raw = std::ptr::null_mut();
+            let initialized = unsafe {
+                token.CreateInstance(None, CLSCTX_INPROC_SERVER.0, &ISpTTSEngine::IID, &mut raw)
+            };
+            match initialized {
+                Ok(()) if !raw.is_null() => {
+                    // Successful CreateInstance transfers one owned COM reference.
+                    let engine = unsafe { ISpTTSEngine::from_raw(raw) };
+                    drop(engine);
+                    available.push(voice);
+                }
+                result => {
+                    let reason = result
+                        .err()
+                        .map(|error| format!("O motor da voz não iniciou: {error}"))
+                        .unwrap_or_else(|| "A voz não oferece um motor SAPI exportável.".into());
+                    unavailable.push(json!({"id":voice.id,"name":voice.name,"reason":reason}));
+                }
+            }
+        }
+        Ok((available, unavailable))
     }
     pub fn synthesize(text: &str, voice_id: &str, rate: f64, file: &Path) -> Result<Value> {
         if text.trim().is_empty()
@@ -247,7 +284,7 @@ mod sapi {
                 .1
                 .CreateInstance(None, CLSCTX_INPROC_SERVER.0, &ISpTTSEngine::IID, &mut raw)
         }
-        .map_err(error)?;
+        .map_err(|e| format!("Instanciar motor da voz {}: {e}", chosen.0.name))?;
         if raw.is_null() {
             return Err("A voz não forneceu um motor SAPI.".into());
         }
@@ -268,7 +305,7 @@ mod sapi {
         unsafe {
             engine.GetOutputFormat(&wave_format, &requested, &mut actual_guid, &mut actual_ptr)
         }
-        .map_err(error)?;
+        .map_err(|e| format!("Negociar formato da voz {}: {e}", chosen.0.name))?;
         if actual_ptr.is_null() {
             return Err("Formato de voz ausente.".into());
         }
@@ -314,7 +351,8 @@ mod sapi {
         };
         // Submit an explicit plain-text fragment, with no XML parser, filenames,
         // output device, microphone or system-volume interaction.
-        unsafe { engine.Speak(0, &actual_guid, &format, &fragment, &site) }.map_err(error)?;
+        unsafe { engine.Speak(0, &actual_guid, &format, &fragment, &site) }
+            .map_err(|e| format!("Sintetizar com a voz {}: {e}", chosen.0.name))?;
         if std::time::Instant::now() > deadline {
             return Err(
                 "A síntese excedeu o tempo limite; nenhum clipe parcial será usado.".into(),
@@ -385,15 +423,18 @@ mod sapi {
         )
     }
 }
-pub fn voices() -> Result<Vec<Voice>> {
+pub fn inventory() -> Result<(Vec<Voice>, Vec<Value>)> {
     #[cfg(windows)]
     {
-        sapi::voices()
+        sapi::inventory()
     }
     #[cfg(not(windows))]
     {
-        Ok(vec![])
+        Ok((vec![], vec![]))
     }
+}
+pub fn voices() -> Result<Vec<Voice>> {
+    inventory().map(|(voices, _)| voices)
 }
 pub fn synthesize(text: &str, voice_id: &str, rate: f64, file: &Path) -> Result<Value> {
     #[cfg(windows)]
@@ -460,7 +501,10 @@ mod tests {
     #[test]
     #[ignore = "requires an installed local Windows voice; explicit native qualification"]
     fn local_voice_produces_pcm_and_native_word_offsets() {
-        let voices = voices().unwrap();
+        let (voices, unavailable) = inventory().unwrap();
+        assert!(voices
+            .iter()
+            .all(|voice| unavailable.iter().all(|item| item["id"] != voice.id)));
         let voice = voices
             .iter()
             .find(|v| v.language == "pt-BR")
@@ -470,7 +514,7 @@ mod tests {
         let text = "O cavalo salta para f3. A dama dá xeque.";
         let result = synthesize(text, &voice.id, 1., &file).unwrap();
         if let Some(report) = std::env::var_os("CCL_SPEECH_REPORT") {
-            std::fs::write(report,serde_json::to_vec_pretty(&json!({"status":"observed_before_assertions","voices":voices,"clip":result,"file":file,"physical_playback_tested":false})).unwrap()).unwrap();
+            std::fs::write(report,serde_json::to_vec_pretty(&json!({"status":"observed_before_assertions","voices":voices,"unavailable":unavailable,"clip":result,"file":file,"physical_playback_tested":false})).unwrap()).unwrap();
         }
         assert!(result["wave"]["peak"].as_u64().unwrap() > 0);
         assert!(result["wave"]["duration_seconds"].as_f64().unwrap() > 1.);
@@ -485,7 +529,7 @@ mod tests {
         assert!(words.last().unwrap()["seconds"].as_f64().unwrap() <= duration);
         assert!(words.last().unwrap()["seconds"].as_f64().unwrap() > duration * 0.5);
         if let Some(report) = std::env::var_os("CCL_SPEECH_REPORT") {
-            std::fs::write(report,serde_json::to_vec_pretty(&json!({"status":"passed","voices":voices,"clip":result,"file":file,"physical_playback_tested":false})).unwrap()).unwrap();
+            std::fs::write(report,serde_json::to_vec_pretty(&json!({"status":"passed","voices":voices,"unavailable":unavailable,"clip":result,"file":file,"physical_playback_tested":false})).unwrap()).unwrap();
         }
     }
 }

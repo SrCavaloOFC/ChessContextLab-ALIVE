@@ -45,14 +45,14 @@ window.addEventListener('load', async () => {
         await MindLayout.flush();
         if(document.querySelector('#mindWorkspace').dataset.density!=='compact')throw Error('Layout nativo não aplicou');
         document.querySelector('#mindLayoutReset').click();await MindLayout.flush();
-        const voices=await MindNarration.getVoices();if(!voices.length)throw Error('Voz nativa não encontrada');
+        const voiceCatalogue=await api('mind',{cmd:'speechVoices'});const voices=await MindNarration.getVoices();if(!voices.length)throw Error('Voz nativa não encontrada');
         const clip=await api('mind',{cmd:'speechPreview',text:'O cavalo salta para f3.',rate:1.5});
         const wave=await (await fetch(clip.audio_url)).arrayBuffer(),ctx=new AudioContext();
         const pcm=await ctx.decodeAudioData(wave);let peak=0;for(const value of pcm.getChannelData(0))peak=Math.max(peak,Math.abs(value));
         await ctx.close();
         if(!(pcm.duration>0&&peak>0&&clip.words.length>0))throw Error('PCM nativo silencioso ou sem palavras');
         if(JSON.stringify((await api('state?id='+sourceGame.id)).history)!==sourceHistory)throw Error('Homologação alterou a partida');
-        const nativeExtensions={hints:assistance,layoutSaved:true,voice:clip.voice.name,duration:pcm.duration,peak,wordMarkers:clip.words.length,physicalPlaybackAudited:false};
+        const nativeExtensions={hints:assistance,layoutSaved:true,unavailableVoices:voiceCatalogue.unavailable,voice:clip.voice.name,duration:pcm.duration,peak,wordMarkers:clip.words.length,physicalPlaybackAudited:false};
         await MindReview.learning();
         await wait(()=>!!document.querySelector('#mindPlan'));
         if(errors.length)throw Error(errors.join('; '));
