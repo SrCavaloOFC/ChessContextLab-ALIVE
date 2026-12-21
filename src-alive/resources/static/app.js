@@ -506,6 +506,7 @@ async function act(action, data = {}) {
   busy = true;
   const previousCount = moves().length;
   try {
+    render();
     const result = await api(action, { id: game?.id, revision: game?.revision, defer: true, ...data });
     busy = false;
     show(result, action === "start", action === "move" ? result.history[previousCount]?.uci : null);
