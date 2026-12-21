@@ -1,4 +1,4 @@
-# Homologação MIND 5.1.1 em andamento
+# Testes MIND 5.1.1
 
 A versão atual usa mind-evidence-7. Relatórios 5.1.0 permanecem históricos e não homologam um novo instalador. Perfis são isolados em dist/.test-profiles; Python é somente oráculo de desenvolvimento.
 
@@ -29,4 +29,6 @@ A auditoria visual encontrou nomes null/undefined em PGNs sem jogadores, transcr
 
 Audição física não foi validada. A ferramenta de gravação recusou a sessão por falta de suporte de entrada de áudio no modelo. PCM não silencioso, decodificação e controles observados não substituem escuta. Volume/mute do Windows foram preservados. Não há afirmação de FPS/GPU ou auditoria universal de tecnologias assistivas.
 
-Instalação padrão, Sandbox, upgrade 5.1.0→5.1.1 e integridade dos pacotes finais ainda precisam de novos recibos correspondentes ao hash atual. Os arquivos 5.1.0 preservados em E:/ChessContextLab-MIND-5.1-Release não são sobrescritos. SignPath recusou a candidatura; não há assinatura pública de produção.
+O instalador SHA-256 3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7 passou 9 verificações em usuário padrão, 9 em Sandbox inicialmente sem WebView2 e 12 no upgrade real 5.1.0→5.1.1. O upgrade preservou preferências, lances, evidências, anotação/intenção e criou backup adicional. CRC/manifestações internas dos ZIPs possuem recibo separado. Os arquivos 5.1.0 preservados em E:/ChessContextLab-MIND-5.1-Release não são sobrescritos. SignPath recusou a candidatura; não há assinatura pública de produção.
+
+O primeiro ensaio Sandbox foi interrompido por espaço insuficiente no C:. Um segundo identificou token David registrado porém não inicializável (falha equivalente na API SAPI padrão). O catálogo passou a verificar inicialização do motor sem falar; Zira gerou PCM e os novos ensaios de instalação/upgrade passaram sem pular a checagem de voz. Os diagnósticos/falhas anteriores são preservados como contexto, não como aprovações.

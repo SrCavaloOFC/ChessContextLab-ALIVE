@@ -1,6 +1,6 @@
-# Limites conhecidos — checkpoint MIND 5.1.1
+# Limites conhecidos — MIND 5.1.1
 
-- Ainda não encerra toda a especificação MIND: acessibilidade nativa, desempenho e homologação final continuam em trabalho. FLOW 5.2 não começou. FEATURE_MATRIX.md distingue recursos e pendências.
+- A ampliação funcional MIND foi implementada e testada com os critérios da matriz. Acessibilidade e desempenho possuem os limites de validação abaixo. FLOW 5.2 é a etapa seguinte.
 - Detectores usam fatos, testemunhas legais e heurísticas qualificadas. Não há verificador universal de brilhantismo, fortaleza, zugzwang ou planos longos. Casos reconhecidos expõem critérios; ausência de rótulo não prova ausência do tema.
 - Aprendizado longitudinal é descritivo. Coortes/denominadores reais não comprovam causalidade, aprendizado independente ou força humana. Tentativa sem dica não comprova que a solução nunca foi vista.
 - Ollama foi validado com modelo real, mas a resposta continua composição de evidências verificadas. Não oferece conversa generativa irrestrita. Runtime/modelo são opcionais, instalados separadamente.
@@ -12,5 +12,7 @@
 - Organização de painéis possui indicador de gravação; confirmar o estado salvo evita fechar durante um pedido pendente. Dados antigos de assistência não permitem reconstruir pedidos nunca registrados.
 - Respostas antigas são descartadas ao trocar de tela; cálculo iniciado pode terminar no backend. Não compilar/sobrescrever runner enquanto ele executa testes no Windows.
 - Perfis instalados/portáteis compartilham o identificador original. Backups e migração aditiva preservados; abrir versão antiga sobre dados mais novos não está qualificado.
-- Homologação dos pacotes 5.1.0 não vale automaticamente para 5.1.1. Instalação padrão/Sandbox/upgrade e testes nativos desta revisão estão pendentes. O instalador anterior inclui WebView2 oficial completo; a variante pequena com download atingiu timeout no Windows limpo, sem causa exata determinada.
+- Homologação dos pacotes 5.1.0 não vale automaticamente para 5.1.1. O instalador 5.1.1 passou instalação padrão/Sandbox/upgrade e os testes nativos; somente recibos que coincidam com o hash comprovam o artefato. O instalador anterior inclui WebView2 oficial completo; a variante pequena com download atingiu timeout no Windows limpo, sem causa exata determinada.
 - SignPath recusou por falta de adoção pública suficiente. Nenhum certificado público foi emitido nem certificado autoassinado instalado como raiz confiável. Não há promessa de instalador com assinatura oficial nesta revisão.
+
+- Tokens de voz registrados podem falhar ao iniciar. O catálogo separa os motores não operacionais; a preferência antiga é preservada para nova escolha. No Sandbox, David falhou também na API padrão, e Zira passou na síntese e nos testes instalados.

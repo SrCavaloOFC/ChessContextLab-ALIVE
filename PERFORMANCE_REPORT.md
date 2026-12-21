@@ -1,17 +1,17 @@
-# Desempenho observado — 20/12/2026
+# Desempenho observado — MIND 5.1.1
 
-Um ensaio por tamanho, perfil Econômico, reanálise forçada. Jogos sintéticos legais com semente 100, gerados por `mind-benchmark-fixtures.py`. Não representam força ou estilo de jogadores humanos. O primeiro ensaio teve concorrência de um teste WebView2 no mesmo host.
+Ensaio de 21/12/2026 com o executável release de SHA-256 f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da, regras mind-evidence-7. Um ensaio por tamanho, perfil Econômico, reanálise forçada, jogos sintéticos legais e semente 100. Perfil temporário em C:, sem Sandbox ativo; compactação NSIS concorrente.
 
-| Meios-lances | Primeira evidência | Total de dois estágios | Maior resposta de consulta | Pico RSS do backend |
+| Meios-lances | Primeira evidência | Total de dois estágios | Maior resposta de consulta | Pico working set do backend |
 |---:|---:|---:|---:|---:|
-| 4 | 1,474 s | 2,653 s | 391 ms | 86,7 MiB |
-| 40 | 0,456 s | 11,162 s | 407 ms | 88,4 MiB |
-| 220 | 0,374 s | 90,896 s | 869 ms | 145,4 MiB |
+| 4 | 0,493 s | 1,483 s | 137 ms | 86,5 MiB |
+| 40 | 0,324 s | 8,916 s | 855 ms | 90,3 MiB |
+| 220 | 0,330 s | 41,311 s | 1009 ms | 169,7 MiB |
 
-O total inclui a coleta final de métricas do processo. A CPU acumulada do backend nesses ensaios foi 0,125/1,000/20,766 s. Esses números excluem CPU e memória dos subprocessos Stockfish e do WebView2; não representam o consumo total do aplicativo desktop. O Hash do perfil Econômico é 32 MiB e a busca usa uma thread.
+CPU acumulada somente no backend: 0,094 / 1,203 / 23,781 s. Não inclui CPU/memória de Stockfish ou WebView2. O teste não mede FPS, GPU/VRAM ou audição física. Working set não é limite garantido de RSS. Total inclui a coleta final das métricas de processo.
 
-Na integração UI, cinquenta navegações sequenciais tiveram média observada de aproximadamente 1,07 ms na primeira medição. Essa medida é tempo de atualização JavaScript, não latência visual completa nem FPS. Consulte o JSON da execução mais recente para valores exatos atualizados.
+Um ensaio anterior, com perfil no E: e instalação Sandbox concorrente, excedeu 180 s na partida de 220 meios-lances, ainda na etapa rápida (210/220). O espaço do C: caiu a 0,46 GiB durante a instalação da VM, que foi interrompida para preservar o host. O cache de compilação release foi movido para E: e uma junção manteve os caminhos; nenhum dado pessoal foi alterado. O ensaio aprovado alterou volume do perfil e carga concorrente: não isola a contribuição de cada fator. O timeout permanece documentado em reports/mind-performance-timeout.json.
 
-Host observado: Ryzen 7 9800X3D, oito processadores lógicos disponíveis, aproximadamente 32 GB de RAM, Radeon RX 580 2048SP; WMI informou cerca de 4 GiB de memória do adaptador, informação insuficiente para inferir limites de todos os modelos locais. O motor é Stockfish 17.1, CPU. Não foram medidos consumo de GPU, VRAM efetiva, qualidade/tempo de TTS ou inferência de modelo real.
+A revisão permanece progressiva e cancelável; transmitir snapshots completos ainda custa mais em partidas longas. Não se garante o mesmo tempo em discos, hardware ou cargas diferentes. A política de recursos cobre threads de cálculo, motores e hash por processo do aplicativo, sem limitar o sistema inteiro.
 
-O envio integral da revisão em cada consulta ainda tem custo crescente em partidas longas. Cache, análise progressiva e tabuleiro incremental permitem começar antes da conclusão, mas não garantem os mesmos tempos em outro hardware ou numa sessão com vários processos concorrentes. Próxima otimização: respostas incrementais por revisão e orçamento global de processos.
+Na regressão de inicialização, 30 aberturas em três processos passaram. Tempos de navegação JavaScript nos relatórios não são FPS ou latência visual completa. O Studio solicita 24 fps e registra callbacks/maior intervalo; isso não garante a taxa real de todos os quadros do arquivo.

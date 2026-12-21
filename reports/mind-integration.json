@@ -22,42 +22,42 @@
     "Backup e restauração continuam funcionando após trabalhos MIND concluídos"
   ],
   "measurements": {
-    "1459f5c585504a069971adc46308b8cc": {
-      "firstEvidenceMs": 1384.4140999999945,
-      "totalMs": 4645.313300000002,
+    "6907fa282df54424942ce00446de28d9": {
+      "firstEvidenceMs": 789.072800000009,
+      "totalMs": 4621.670400000003,
       "entries": 4
     },
-    "c37bfd2c479d498f80f4a21198b71dfa": {
-      "firstEvidenceMs": 1961.392899999999,
-      "totalMs": 2619.8155000000006,
+    "85dcd45c16ac439a9140b8be0838877f": {
+      "firstEvidenceMs": 1546.9421999999977,
+      "totalMs": 2591.4939000000013,
       "entries": 1
     },
-    "fb3c97de89104596bdced5f07bf9113e": {
-      "firstEvidenceMs": 1726.509900000001,
-      "totalMs": 7253.718799999999,
+    "952e50deec7a467fab3a170ae34025bc": {
+      "firstEvidenceMs": 1338.2053000000014,
+      "totalMs": 8884.9571,
       "entries": 5
     },
-    "8183dae5505d46cd922e91b0ff1bf657": {
-      "firstEvidenceMs": 2026.8826000000045,
-      "totalMs": 2976.7332000000024,
+    "53c173fcb3504d5b85dfbb9cfe0b8a66": {
+      "firstEvidenceMs": 1852.9874000000054,
+      "totalMs": 3464.853600000002,
       "entries": 1
     },
-    "203dc60e193e48e5bdfe276c307430e6": {
-      "firstEvidenceMs": 1309.5930999999982,
-      "totalMs": 5204.337899999999,
+    "026d22c6b3374812956ddd47907e2b5f": {
+      "firstEvidenceMs": 621.1284999999989,
+      "totalMs": 6322.457699999999,
       "entries": 5
     },
-    "0c08c4b9caa341d093f56e2990bd84f9": {
-      "firstEvidenceMs": 2083.9135000000024,
-      "totalMs": 3067.266500000005,
+    "623162342e4945358a68085f8286f5b5": {
+      "firstEvidenceMs": 2225.0886000000028,
+      "totalMs": 3775.1612000000023,
       "entries": 1
     },
-    "a30cff4bbc854914be7fcfba8c045947": {
-      "firstEvidenceMs": 2034.4565999999977,
-      "totalMs": 3159.433100000002,
+    "719763a6db5a4d7597949c1ea003d344": {
+      "firstEvidenceMs": 1975.5451999999932,
+      "totalMs": 3421.1407999999938,
       "entries": 1
     },
-    "uiNavigationMeanMs": 1.4760000002384186
+    "uiNavigationMeanMs": 1.445999999642372
   },
   "review": {
     "complete": true,
@@ -113,7 +113,7 @@
                 "Bxd7+",
                 "Qxd7"
               ],
-              "seconds": 0.039,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -157,7 +157,7 @@
                 "Bb5+",
                 "Bd7"
               ],
-              "seconds": 0.039,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -203,7 +203,7 @@
             "Bxd7+",
             "Qxd7"
           ],
-          "seconds": 0.039,
+          "seconds": 0.04,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -280,7 +280,7 @@
                 "Qxd8+",
                 "Kxd8"
               ],
-              "seconds": 0.023,
+              "seconds": 0.024,
               "tbhits": 0,
               "wdl": [
                 98,
@@ -318,7 +318,7 @@
                 "Nf3",
                 "dxc4"
               ],
-              "seconds": 0.023,
+              "seconds": 0.024,
               "tbhits": 0,
               "wdl": [
                 86,
@@ -366,7 +366,7 @@
             "Qxd8+",
             "Kxd8"
           ],
-          "seconds": 0.023,
+          "seconds": 0.024,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -431,7 +431,7 @@
               "Qxd8+",
               "Kxd8"
             ],
-            "seconds": 0.023,
+            "seconds": 0.024,
             "tbhits": 0,
             "wdl": [
               98,
@@ -524,7 +524,7 @@
               "Bxd7+",
               "Qxd7"
             ],
-            "seconds": 0.039,
+            "seconds": 0.04,
             "tbhits": 0,
             "wdl": [
               2,
@@ -1154,7 +1154,7 @@
                 "Bxd7+",
                 "Qxd7"
               ],
-              "seconds": 0.039,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
                 2,
@@ -1198,7 +1198,7 @@
                 "Bb5+",
                 "Bd7"
               ],
-              "seconds": 0.039,
+              "seconds": 0.04,
               "tbhits": 0,
               "wdl": [
                 3,
@@ -1244,7 +1244,7 @@
             "Bxd7+",
             "Qxd7"
           ],
-          "seconds": 0.039,
+          "seconds": 0.04,
           "tablebase": null,
           "tbhits": 0,
           "terminal": false,
@@ -1307,7 +1307,7 @@
               "Bxd7+",
               "Qxd7"
             ],
-            "seconds": 0.039,
+            "seconds": 0.04,
             "tbhits": 0,
             "wdl": [
               2,
@@ -3526,11 +3526,11 @@
         "uci": "d8h4"
       }
     ],
-    "game": "1459f5c585504a069971adc46308b8cc",
-    "id": "f5f6deb2f7994fc0a07dbc7a916c22dd",
+    "game": "6907fa282df54424942ce00446de28d9",
+    "id": "43826f464faf42b1aee2bea266710277",
     "profile": "eco",
     "rules": "mind-evidence-7",
-    "seconds": 10.077997207641602,
+    "seconds": 18.156333208084106,
     "settings": {
       "depth": 10,
       "hash": 32,
@@ -3539,7 +3539,7 @@
       "threads": 1
     },
     "stage": "complete",
-    "started": 1797810444.0654702,
+    "started": 1797826974.2255886,
     "summary": {
       "accuracy": {
         "black": 92.1,
@@ -4010,7 +4010,7 @@
     },
     "version": "5.1.1"
   },
-  "timestamp": "2026-12-20T23:49:04.161Z",
+  "timestamp": "2026-12-21T04:24:43.685Z",
   "uiErrors": [],
   "externalRequests": []
 }

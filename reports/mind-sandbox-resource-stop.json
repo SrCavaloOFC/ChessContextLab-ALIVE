@@ -1,0 +1,24 @@
+{
+  "status": "aborted",
+  "timestamp": "2026-12-21T03:52:33.025Z",
+  "reason": "Host C: free space reached 0.46 GiB; stopped owned disposable Sandbox and moved compiler cache before retry",
+  "installerSha256": "c40a8c4676bcb3eedbf2753880e54780bcec68ce6570cf0f514da939cbf14917",
+  "lastGuestResult": {
+    "status": "running",
+    "checks": [
+      "Fresh Windows Sandbox, no application data or registration"
+    ],
+    "standardUser": false,
+    "windows": {
+      "caption": "Microsoft Windows 10 Enterprise",
+      "build": "19041",
+      "version": "10.0.19041"
+    },
+    "installerSha256": "c40a8c4676bcb3eedbf2753880e54780bcec68ce6570cf0f514da939cbf14917",
+    "webviewBeforeInstall": null,
+    "environment": "Windows Sandbox (fresh OS instance)",
+    "phase": "Installing ChessContextLab-qualification-setup.exe"
+  },
+  "installerFailureCauseProven": false,
+  "personalDataTouched": false
+}

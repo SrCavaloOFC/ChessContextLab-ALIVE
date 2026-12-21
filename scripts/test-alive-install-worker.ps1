@@ -78,6 +78,7 @@ function Run-Setup {
     $exe = Join-Path $folder 'chess-context-lab-alive.exe'
     Require (Test-Path -LiteralPath $exe -PathType Leaf) 'Installed executable missing'
     Require (Test-Path -LiteralPath (Join-Path $folder 'resources\static\index.html')) 'Installed frontend missing'
+    $report['executableSha256'] = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
     return $exe
 }
 function Get-Api($Route) { Invoke-RestMethod -Uri ($base + $Route) -TimeoutSec 3 -ErrorAction Stop }

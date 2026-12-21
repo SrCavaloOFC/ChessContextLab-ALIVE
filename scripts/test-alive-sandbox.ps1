@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Stop'
 if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
 if (-not (Test-Path -LiteralPath $sandbox -PathType Leaf)) { throw 'Windows Sandbox is not enabled on this host' }
+$systemDisk = Get-PSDrive -Name $env:SystemDrive.TrimEnd(':')
+if ($systemDisk.Free -lt 8GB) { throw 'Windows Sandbox qualification requires at least 8 GiB free on the system disk for its disposable OS and offline runtime' }
 $qualificationRoot = Join-Path $PSScriptRoot '..\dist\.test-profiles\sandbox-qualification'
 $work = Join-Path $qualificationRoot ('run-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $work -Force
@@ -44,6 +46,8 @@ try {
     Write-Output "Sandbox test directory: $work"
     $deadline = (Get-Date).AddMinutes(15)
     while ((Get-Date) -lt $deadline) {
+        $process.Refresh()
+        if ($process.HasExited) { throw ('Windows Sandbox exited before qualification completed: '+$process.ExitCode) }
         if (Test-Path -LiteralPath $result) {
             $report = $null
             try { $report = Get-Content -LiteralPath $result -Raw | ConvertFrom-Json } catch {}

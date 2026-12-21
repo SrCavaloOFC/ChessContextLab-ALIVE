@@ -1,54 +1,76 @@
-{
-  "status": "passed",
-  "checks": [
-    "Fresh standard Windows user, no application data or registration",
-    "Silent current-user NSIS installation and installed resource resolution",
-    "MIND review, real evidence, trainer artwork and learning worked in installed WebView2",
-    "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
-    "Installed app used external WDL and DTZ tables in a Unicode folder",
-    "Uninstalled binaries and registration, preserved player database",
-    "Previously analyzed MIND session and evidence survived uninstall and reinstall",
-    "Reinstalled executable recovered player profile and data",
-    "Second uninstall succeeded"
-  ],
-  "standardUser": true,
-  "windows": {
-    "caption": "Microsoft Windows 10 Enterprise",
-    "build": "19045",
-    "version": "10.0.19045"
-  },
-  "installerSha256": "9ffc4f23ab89f0b0da215137de2bce4669a2d54aeb0a45cf4b32c793be848bee",
-  "webviewBeforeInstall": "152.0.4191.62",
-  "phase": "Starting installed application and waiting for native UI validation",
-  "native": {
-    "bank": 102347,
-    "board": 64,
-    "mind": {
-      "learning": true,
-      "localVoices": [
-        {
-          "lang": "pt-BR",
-          "name": "Microsoft Daniel - Portuguese (Brazil)"
-        },
-        {
-          "lang": "pt-BR",
-          "name": "Microsoft Maria - Portuguese (Brazil)"
-        }
-      ],
-      "perspective": "white",
-      "reviewed": 2
-    },
-    "moves": [
-      "e4",
-      "c5"
-    ],
-    "status": "passed",
-    "title": "Chess Context Lab — MIND Desktop Edition",
-    "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
-  },
-  "engine": "Stockfish 17.1",
-  "syzygy": {
-    "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
-    "hits": 52
-  }
+﻿{
+    "status":  "passed",
+    "checks":  [
+                   "Fresh standard Windows user, no application data or registration",
+                   "Silent current-user NSIS installation and installed resource resolution",
+                   "MIND review, real evidence, trainer artwork and learning worked in installed WebView2",
+                   "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
+                   "Installed app used external WDL and DTZ tables in a Unicode folder",
+                   "Uninstalled binaries and registration, preserved player database",
+                   "Previously analyzed MIND session and evidence survived uninstall and reinstall",
+                   "Reinstalled executable recovered player profile and data",
+                   "Second uninstall succeeded"
+               ],
+    "standardUser":  true,
+    "windows":  {
+                    "caption":  "Microsoft Windows 10 Enterprise",
+                    "build":  "19045",
+                    "version":  "10.0.19045"
+                },
+    "installerSha256":  "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7",
+    "webviewBeforeInstall":  "152.0.4191.62",
+    "phase":  "Starting installed application and waiting for native UI validation",
+    "native":  {
+                   "bank":  102347,
+                   "board":  64,
+                   "mind":  {
+                                "learning":  true,
+                                "localVoices":  [
+                                                    {
+                                                        "lang":  "pt-BR",
+                                                        "name":  "Microsoft Daniel - Portuguese (Brazil)"
+                                                    },
+                                                    {
+                                                        "lang":  "pt-BR",
+                                                        "name":  "Microsoft Maria - Portuguese (Brazil)"
+                                                    }
+                                                ],
+                                "perspective":  "white",
+                                "reviewed":  2
+                            },
+                   "moves":  [
+                                 "e4",
+                                 "d6"
+                             ],
+                   "nativeExtensions":  {
+                                            "duration":  2.0458125,
+                                            "hints":  {
+                                                          "level":  1,
+                                                          "requests":  1,
+                                                          "solution_revealed":  false,
+                                                          "stamp":  1797826354.06771
+                                                      },
+                                            "layoutSaved":  true,
+                                            "peak":  0.568530797958374,
+                                            "physicalPlaybackAudited":  false,
+                                            "unavailableVoices":  [
+
+                                                                  ],
+                                            "voice":  "Microsoft Maria Desktop - Portuguese(Brazil)",
+                                            "wordMarkers":  6
+                                        },
+                   "rules":  "mind-evidence-7",
+                   "status":  "passed",
+                   "title":  "Chess Context Lab — MIND Desktop Edition",
+                   "uiErrors":  [
+
+                                ],
+                   "version":  "5.1.1",
+                   "webview":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0"
+               },
+    "engine":  "Stockfish 17.1",
+    "syzygy":  {
+                   "table":  "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
+                   "hits":  52
+               }
 }

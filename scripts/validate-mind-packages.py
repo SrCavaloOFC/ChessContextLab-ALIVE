@@ -15,6 +15,10 @@ def digest(stream):
 
 def validate(folder, extract):
     receipt = json.loads((folder / 'MIND-SHA256SUMS.json').read_text(encoding='utf-8'))
+    qualification = json.loads((folder / 'MIND-QUALIFICATION.json').read_text(encoding='utf-8'))
+    assert qualification['version'] == receipt['version']
+    installer = next(item for item in receipt['artifacts'] if item['file'].endswith('.exe'))
+    assert qualification['installerSha256'] == installer['sha256']
     results = []
     for artifact in receipt['artifacts']:
         file = folder / artifact['file']
@@ -52,8 +56,21 @@ def validate(folder, extract):
                     assert root + '/' + required in expected, required
                 forbidden = {'.git', '.ecc', '.tools', 'target', 'node_modules', 'dist'}
                 assert not any(PurePosixPath(name).parts[1] in forbidden for name in expected)
+                proof = json.loads(archive.read(root + '/reports/mind-release-evidence.json'))
+                assert proof == qualification
+                assert proof['version'] == receipt['version']
+                assert proof['rules'] == 'mind-evidence-7'
+                installer = next(item for item in receipt['artifacts'] if item['file'].endswith('.exe'))
+                assert proof['installerSha256'] == installer['sha256']
+                for report in proof['reports']:
+                    with archive.open(root + '/reports/' + report['file']) as stream:
+                        assert digest(stream) == report['sha256'], report['file']
+                for source, expected_hash in proof['sourceHashes'].items():
+                    with archive.open(root + '/' + source) as stream:
+                        assert digest(stream) == expected_hash, source
             else:
                 assert root + '/chess-context-lab-alive.exe' in expected
+                assert expected[root + '/chess-context-lab-alive.exe']['sha256'] == qualification['executableSha256']
                 assert root + '/resources/static/mind-coaches-atlas.png' in expected
                 if extract:
                     destination = extract.resolve()

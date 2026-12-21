@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "timestamp": "2026-12-21T03:29:32.903Z",
+  "timestamp": "2026-12-21T04:09:17.959Z",
   "checks": [
     "Voz Windows real gera PCM não silencioso, palavras com índices UTF-16 e cache reutilizável",
     "Velocidade altera a duração real; voz inexistente, parâmetros inválidos e caminhos externos são recusados",
@@ -25,6 +25,7 @@
         "name": "Microsoft Zira Desktop - English (United States)"
       }
     ],
+    "unavailable": [],
     "clip": {
       "audio_url": "/api/speech?clip=8905d3c5fa601d56ed936d51612707707d3e106b052d5436df187e5b09d54aea",
       "cached": false,

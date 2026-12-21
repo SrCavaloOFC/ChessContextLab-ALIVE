@@ -1,6 +1,6 @@
 # Chess Context Lab — MIND Desktop Edition 5.1.1
 
-MIND acrescenta a revisão com Context Coach 3.0 à edição ALIVE em Rust/Tauri v2: análise progressiva dos dois jogadores, fatos do tabuleiro, doze treinadores, novas tentativas, comparação de alternativas e memória local. Leia o [guia da revisão](REVIEW_USER_GUIDE.md), a [matriz de funcionalidades](FEATURE_MATRIX.md) e os [limites conhecidos](KNOWN_ISSUES.md). A especificação completa continua em evolução.
+MIND acrescenta a revisão com Context Coach 3.0 à edição ALIVE em Rust/Tauri v2: análise progressiva dos dois jogadores, fatos do tabuleiro, doze treinadores, novas tentativas, comparação de alternativas e memória local. Leia o [guia da revisão](REVIEW_USER_GUIDE.md), a [matriz de funcionalidades](FEATURE_MATRIX.md) e os [limites conhecidos](KNOWN_ISSUES.md). Os critérios e os limites de validação estão documentados na matriz.
 
 A interface e as coleções originais foram preservadas como base. As coleções, peças, fontes e recursos de referência mantêm os hashes da base. A integração adiciona módulos MIND e pequenos pontos de ligação em index.html/alive.js/studio.js; app.js e experience.js tratam nomes ausentes em PGNs importados. O manifesto histórico não é reescrito para ocultar essas alterações. A janela usa WebView2/Tauri v2 e um serviço Rust exclusivo em 127.0.0.1. Nenhum runtime Python é necessário para executar o aplicativo.
 
@@ -61,3 +61,5 @@ Todos os menus da interface original foram mantidos. Os recursos de regras, 32 a
 A sexta posição de finais no ZIP original tinha sete fileiras FEN. A correção da oitava fileira foi preservada na lógica Rust. A consulta Syzygy usa arquivos locais opcionais; não são exigidos downloads grandes.
 
 A documentação histórica e as capturas originais permanecem em resources/original-docs. Para instalação e compilação desta edição Rust, use este guia.
+
+O empacotamento fonte/portátil utiliza também o CLI do 7-Zip (CCL_7ZIP permite indicar seu caminho). A extração é somente de leitura e usa o executável real do instalador para o portátil. O Tauri altera temporariamente o marcador de tipo de pacote durante a montagem NSIS e restaura o arquivo do compilador; a comparação verifica que nenhuma outra diferença existe.

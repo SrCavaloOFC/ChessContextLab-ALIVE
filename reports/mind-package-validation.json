@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "version": "5.1.1",
+  "artifacts": [
+    {
+      "file": "ChessContextLab-MIND-5.1.1-Windows-x64-setup.exe",
+      "sha256": "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7",
+      "verified": true
+    },
+    {
+      "file": "ChessContextLab-MIND-5.1.1-Windows-x64.zip",
+      "sha256": "a65db6eaa23c7491c88f655826e0b1c41b6495b314d601b33c3cd9720471ae81",
+      "verified": true,
+      "manifestFiles": 225,
+      "crc": "passed"
+    },
+    {
+      "file": "ChessContextLab-MIND-5.1.1-source.zip",
+      "sha256": "55c923b974723df5c445146044e74464768aa245e6856ea6d0cb32efbcd76cd4",
+      "verified": true,
+      "manifestFiles": 411,
+      "crc": "passed"
+    }
+  ],
+  "portableExtraction": null
+}

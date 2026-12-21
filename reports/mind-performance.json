@@ -1,42 +1,47 @@
 {
   "status": "passed",
+  "version": "5.1.1",
+  "executableSha256": "f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da",
+  "rules": "mind-evidence-7",
   "source": "Authored synthetic legal positions, deterministic python-chess generator",
   "seed": 100,
   "samples": [
     {
       "plies": 4,
-      "firstEvidenceMs": 1474.1004000000003,
-      "totalMs": 2653.4196999999995,
-      "maxPollingResponseMs": 390.9971999999998,
-      "cpuSeconds": 0.125,
-      "workingSetBytes": 13443072,
-      "peakWorkingSetBytes": 90951680,
+      "firstEvidenceMs": 493.2390999999998,
+      "totalMs": 1483.2738,
+      "maxPollingResponseMs": 136.95969999999988,
+      "cpuSeconds": 0.09375,
+      "workingSetBytes": 15507456,
+      "peakWorkingSetBytes": 90738688,
       "profile": "eco",
       "forcedReanalysis": true
     },
     {
       "plies": 40,
-      "firstEvidenceMs": 455.8191999999999,
-      "totalMs": 11161.650300000001,
-      "maxPollingResponseMs": 406.5206999999991,
-      "cpuSeconds": 1,
-      "workingSetBytes": 25219072,
-      "peakWorkingSetBytes": 92688384,
+      "firstEvidenceMs": 323.64190000000053,
+      "totalMs": 8915.6882,
+      "maxPollingResponseMs": 854.794100000001,
+      "cpuSeconds": 1.203125,
+      "workingSetBytes": 24686592,
+      "peakWorkingSetBytes": 94670848,
       "profile": "eco",
       "forcedReanalysis": true
     },
     {
       "plies": 220,
-      "firstEvidenceMs": 373.83729999999923,
-      "totalMs": 90895.9601,
-      "maxPollingResponseMs": 869.1319000000003,
-      "cpuSeconds": 20.765625,
-      "workingSetBytes": 63918080,
-      "peakWorkingSetBytes": 152498176,
+      "firstEvidenceMs": 330.04539999999906,
+      "totalMs": 41311.2924,
+      "maxPollingResponseMs": 1009.3832000000039,
+      "cpuSeconds": 23.78125,
+      "workingSetBytes": 63172608,
+      "peakWorkingSetBytes": 177987584,
       "profile": "eco",
       "forcedReanalysis": true
     }
   ],
-  "notes": "One run per size, synthetic game, local CPU only. CPU time is backend process time; Stockfish child CPU and GPU/FPS/TTS are not measured.",
-  "timestamp": "2026-12-20T04:32:58.802Z"
+  "profileVolume": "C:\\",
+  "concurrentWork": "NSIS installer compression; no Sandbox or other app integration test",
+  "notes": "One run per size, synthetic game, local CPU only. CPU time is backend process time; Stockfish child CPU and GPU/FPS/TTS are not measured. Other concurrent work must be recorded separately.",
+  "timestamp": "2026-12-21T04:10:41.789Z"
 }
