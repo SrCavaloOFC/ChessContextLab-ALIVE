@@ -1,6 +1,6 @@
 # FLOW 5.2 — limites de homologação
 
-- A rodada Windows/WebView2 e o novo instalador ainda estão pendentes neste checkpoint.
+- A homologação Windows/WebView2 e do instalador aplica-se somente ao artefato de SHA-256 identificado nos recibos daquela distribuição.
 - Com relógio, movimentos são apresentados instantaneamente; o ritmo estético é restrito a partidas sem relógio, conforme política visível.
 - A prévia é uma sequência guiada legal, separada da partida; não oferece análise competitiva.
 - O reconhecimento dos bots pode ser reiniciado sem apagar os resultados históricos. Níveis permanecem estimativas internas.

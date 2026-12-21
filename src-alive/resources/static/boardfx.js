@@ -112,7 +112,7 @@ function endSound() {
   if (key) mainMotion.wait().then(() => {
     if (game?.id === id && game.finished && endSound.played !== id) {
       endSound.played = id;
-      tone(key);
+      if (endSound.mateGame !== id) tone(key);
     }
   });
   refreshDashboard(true);

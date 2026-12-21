@@ -61,7 +61,8 @@ function renderBoard(animate=null){
   const history=game?.aux==='puzzle'?(attempt?.frames||[]):game?.aux==='study'?(study?.records||[]):moves();
   const frameAt=game?.aux==='puzzle'?(attempt?.done.length||0):game?.aux==='study'?(study?.index||0):at;
   const requested=mainMotion.requested,same=requested?.context===context;
-  const make=(m,n,uci,play=true)=>({fen:m?.fen||fen,move:m||last,uci,context,at:n,key:context+':'+(++flowFrameSerial),animate:play,sound:!!uci&&(!game?.finished||pref.flowReviewSound===true)});
+  const liveArrival=same&&requested.live===true&&frameAt>requested.at;
+  const make=(m,n,uci,play=true)=>({fen:m?.fen||fen,move:m||last,uci,context,at:n,key:context+':'+(++flowFrameSerial),animate:play,live:!!game&&!game.finished&&!game.aux,sound:!!uci&&(liveArrival||!game?.finished||pref.flowReviewSound===true)});
   if(rotated||!same){mainMotion.present([make({fen,...last},frameAt,null,false)],{replace:true});}
   else if(requested.fen!==fen||requested.at!==frameAt){
     if(animate&&frameAt>requested.at&&history.length>=frameAt&&(requested.at===0||history[requested.at-1]?.fen===requested.fen)){
@@ -69,7 +70,7 @@ function renderBoard(animate=null){
     }else{
       const f=make({fen,...last},frameAt,animate,!!animate);f.reverse=frameAt<requested.at;if(f.reverse&&animate){f.move=history[requested.at-1];f.sound=pref.flowReviewSound===true;}mainMotion.present([f],{replace:true});
     }
-  }else decorateBoard5(mainMotion.current||requested,mainMotion.set,mainMotion.tokens);
+  }else {decorateBoard5(mainMotion.current||requested,mainMotion.set,mainMotion.tokens);if(game?.finished)requested.live=false;}
   if(focus&&rotated)surface.get(focus)?.focus({preventScroll:true});
   const key=[game?.id,game?.revision,game?.pending,game?.finished,game?.aux,game?.side,at,side,flipped,fen,pref.avatar,pref.name,pref.adv,pref.taken,pref.expressions,game?.flow_phase].join('|');
   if(key!==cachedLabels||game?.aux){renderPlayers();cachedLabels=key;}

@@ -67,6 +67,23 @@ window.addEventListener('load', async () => {
         const nativeExtensions={hints:assistance,layoutSaved:true,unavailableVoices:voiceCatalogue.unavailable,voice:clip.voice.name,duration:pcm.duration,peak,wordMarkers:clip.words.length,physicalPlaybackAudited:false};
         await MindReview.learning();
         await wait(()=>!!document.querySelector('#mindPlan'));
+        // Exercise the actual terminal API transition, rather than a diagram
+        // whose finished flag is artificially kept false.
+        await api('prefs',{autoReview:false});
+        const nativeSettings=(await api('health')).settings;
+        await api('settings',{...nativeSettings,threads:1,hash:32,depth:8,skill:20,search_ms:80});
+        const setupMate=await api('study',{moves:['f2f3','e7e5','g2g4']});
+        let terminal=await api('start',{mode:'custom',side:'white',fen:setupMate.fen,defer:true});
+        show(terminal);clearTimeout(poll);await mainMotion.wait();
+        for(let i=0;i<150&&terminal.pending;i++){terminal=await api('state?id='+terminal.id);if(terminal.pending)await new Promise(resolve=>setTimeout(resolve,20));}
+        if(!terminal.finished||!terminal.history.at(-1)?.san.includes('#'))throw Error('A posição de mate nativa não terminou em mate legal');
+        const nativeTone=tone,terminalEffects=[];
+        try{
+            tone=function(name,...args){terminalEffects.push(name);return nativeTone(name,...args);};
+            game=terminal;ply=game.history.length;render(game.history.at(-1).uci);await mainMotion.wait();endSound();await Promise.resolve();
+        }finally{tone=nativeTone;}
+        if(terminalEffects.filter(n=>n==='mate').length!==1||terminalEffects.some(n=>['win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou seu evento sonoro');
+        flowNative.terminalMate={san:terminal.history.at(-1).san,landingSound:true,resultSoundNotDuplicated:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'5.2.0',flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

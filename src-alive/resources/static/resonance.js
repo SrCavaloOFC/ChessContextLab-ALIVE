@@ -100,6 +100,7 @@ addEventListener("flow:land", e => {
   flowSoundEvents.add(f.key);
   if (flowSoundEvents.size > 256) flowSoundEvents.delete(flowSoundEvents.values().next().value);
   moveSound(f.move);
+  if (f.board === "chessboard" && f.move.san?.includes("#") && !pref.disabled.includes("mate")) endSound.mateGame = f.context;
 });
 function ambience5(mode) {
   if (!ac) return;

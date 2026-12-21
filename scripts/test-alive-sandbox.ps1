@@ -1,5 +1,5 @@
 # Runs the installation qualification inside a new Windows Sandbox instance.
-param([string]$Installer, [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json', [string]$PreviousInstaller, [string]$OfflineWebView2)
+param([string]$Installer, [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json', [string]$PreviousInstaller, [string]$OfflineWebView2, [switch]$Offline)
 $ErrorActionPreference = 'Stop'
 if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
@@ -32,8 +32,10 @@ if ($ExpectedSignerThumbprint) {
 }
 if ($ReportName -notmatch '^alive-[a-z0-9-]+\.json$') { throw 'Invalid qualification report filename' }
 $mapped = [Security.SecurityElement]::Escape($work)
+$networking = if ($Offline) { '<Networking>Disable</Networking>' } else { '' }
 $config = @"
 <Configuration>
+  $networking
   <MappedFolders><MappedFolder><HostFolder>$mapped</HostFolder><SandboxFolder>C:\CCLQualification</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder></MappedFolders>
   <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\CCLQualification\test-alive-install-worker.ps1 -WorkDir C:\CCLQualification -AllowAdministrator -Sandbox$signatureArguments</Command></LogonCommand>
 </Configuration>
@@ -53,6 +55,7 @@ try {
             try { $report = Get-Content -LiteralPath $result -Raw | ConvertFrom-Json } catch {}
             if ($report -and $report.status -in 'passed','failed') {
                 $report | Add-Member -NotePropertyName environment -NotePropertyValue 'Windows Sandbox (fresh OS instance)' -Force
+                $report | Add-Member -NotePropertyName offlineNetworkingDisabled -NotePropertyValue ([bool]$Offline) -Force
                 if ($report.status -eq 'passed') {
                     $expectedHash = (Get-FileHash -LiteralPath (Join-Path $work 'setup.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
                     if ($report.installerSha256 -ne $expectedHash) { throw 'Sandbox installer hash differs from the host installer' }

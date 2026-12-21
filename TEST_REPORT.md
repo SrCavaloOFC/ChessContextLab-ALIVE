@@ -1,6 +1,6 @@
-# FLOW 5.2 — homologação em andamento
+# FLOW 5.2 — testes e escopo
 
-Novos testes: test-flow-motion (14 grupos), test-flow-settings-audio (8), test-flow-bots (7), test-flow-races (11) e benchmark-flow-presentation (400 meios-lances por frontend). Evidências em reports/flow-*.json. Regressão ALIVE completa passou após corrigir bloqueio de navegação na Academia. MIND central, modo assistido e layout também passaram. A rodada nativa de debug Tauri/WebView2 passou; os instaladores e os arquivos finais FLOW ainda precisam ser homologados. A síntese PCM não equivale à audição física.
+Novos testes: test-flow-motion (14 grupos), test-flow-settings-audio (8), test-flow-bots (7), test-flow-races (11) e benchmark-flow-presentation (400 meios-lances por frontend). Evidências em reports/flow-*.json. Regressão ALIVE completa passou após corrigir bloqueio de navegação na Academia. MIND central, modo assistido e layout também passaram. A rodada nativa de debug Tauri/WebView2 passou. Os testes de distribuição e instalação são identificados por SHA-256 no recibo FLOW-QUALIFICATION; recibos históricos não homologam outro binário. A síntese PCM não equivale à audição física.
 
 # Testes MIND 5.1.1
 

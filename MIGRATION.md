@@ -13,8 +13,9 @@ disponíveis, assim como a exportação/restauração do perfil.
 
 O instalador mantém a opção de instalação por usuário. Desinstalar os binários
 preserva o perfil; reinstalar recupera seus dados. A homologação deve conferir a
-atualização real a partir de 5.1.1, além da instalação limpa. Até essa execução,
-compatibilidade de instalação é uma condição pendente, não um resultado presumido.
+atualização real a partir de 5.1.1, além da instalação limpa. O resultado
+desses testes é vinculado ao SHA-256 do instalador no recibo de qualificação; a
+existência desta documentação não substitui o teste real.
 
 Os artefatos 5.1.0 e 5.1.1 anteriores são preservados. Não restaurar uma cópia sobre
 um perfil aberto nem tentar abrir dados de esquema desconhecido: o programa

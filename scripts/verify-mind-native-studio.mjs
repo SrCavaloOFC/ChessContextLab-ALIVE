@@ -4,10 +4,10 @@ import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 const root=path.resolve(import.meta.dirname,'..');
-const session=JSON.parse(await fs.readFile(path.join(root,'reports/mind-native-ui-session.json'),'utf8'));
+const session=JSON.parse(await fs.readFile(path.join(root,'reports',process.env.CCL_NATIVE_UI_REPORT||'mind-native-ui-session.json'),'utf8'));
 const downloads=path.join(process.env.USERPROFILE,'Downloads');
 for(const [name,to] of [['ChessContextLab-ALIVE.webm','mind-studio-native.webm'],['mind-studio-export.json','mind-studio-native-export.json']]){
-  const source=path.join(downloads,name),stat=await fs.stat(source);
+  const stem=path.parse(name),candidates=[];for(const file of await fs.readdir(downloads)){if(file===name||file.startsWith(stem.name+' (')&&file.endsWith(stem.ext)){const stat=await fs.stat(path.join(downloads,file));if(stat.mtimeMs>=Date.parse(session.timestamp))candidates.push({file,mtime:stat.mtimeMs});}}candidates.sort((a,b)=>b.mtime-a.mtime);assert.ok(candidates.length,'No download from the owned native test session: '+name);const source=path.join(downloads,candidates[0].file),stat=await fs.stat(source);
   assert.ok(stat.mtimeMs>=Date.parse(session.timestamp),'Download predates the owned test session');
   await fs.copyFile(source,path.join(root,'reports',to));
 }
@@ -34,6 +34,6 @@ try{
   assert.equal(decoded.video.width,report.width);assert.equal(decoded.video.height,report.height);
   await fs.writeFile(path.join(root,'reports/mind-studio-native-frame.png'),Buffer.from(decoded.frame.split(',')[1],'base64'));
   const result={status:'passed',timestamp:new Date().toISOString(),version:session.version,rules:session.rules,nativeWebView2Tested:true,actualNativeDownload:true,independentDecoder:'Separate Chrome page; application CSP unchanged',sha256:crypto.createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,report,decodedAudio:decoded.audio,decodedVideo:decoded.video,historyPreserved:true,physicalPlaybackAudited:false};
-  await fs.writeFile(path.join(root,'reports/mind-studio-native-integration.json'),JSON.stringify(result,null,2)+'\n');
+  await fs.writeFile(path.join(root,'reports',process.env.CCL_NATIVE_STUDIO_REPORT||'mind-studio-native-integration.json'),JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify({status:result.status,bytes:result.bytes,decodedAudio:result.decodedAudio,decodedVideo:result.decodedVideo}));
 }finally{await browser.close();}

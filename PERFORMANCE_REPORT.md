@@ -10,7 +10,7 @@ Comparação do frontend MIND em 5c153c6 e FLOW sobre o mesmo backend atual, Chr
 | Layouts (delta CDP) | 1.321 | 800 |
 | Intervalo RAF médio | 5,566 ms | 5,564 ms |
 
-As 64 casas e 32 peças finais foram preservadas, sem animações restantes. RAF mede cadência de callbacks deste ambiente; não é garantia de FPS de exibição. Heap/CDP não usa GC forçado nem mede RSS nativo completo. Uso de GPU não foi medido. Resultado em reports/flow-presentation-benchmark.json; nova rodada nativa pendente.
+As 64 casas e 32 peças finais foram preservadas, sem animações restantes. RAF mede cadência de callbacks deste ambiente; não é garantia de FPS de exibição. Heap/CDP não usa GC forçado nem mede RSS nativo completo. Uso de GPU não foi medido. Resultado em reports/flow-presentation-benchmark.json; métricas nativas devem ser conferidas no recibo correspondente ao executável da distribuição.
 
 # Desempenho observado — MIND 5.1.1
 

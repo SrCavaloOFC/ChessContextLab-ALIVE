@@ -1,4 +1,4 @@
-# Matriz FLOW 5.2 — homologação em andamento
+# Matriz FLOW 5.2
 
 | Recurso | Situação atual |
 |---|---|
@@ -8,7 +8,7 @@
 | Bots, ritmo e cancelamento | 7 grupos passaram; 32 bots com lances legais; sem nova alegação de Elo humano |
 | Apresentação / estresse | 400 lances legais antes/depois; métricas em PERFORMANCE_REPORT |
 | Regressões | ALIVE 8, MIND central 19, assistência 9 e layout 4 passaram em perfis isolados |
-| Windows / instalador FLOW | Debug nativo passou: fila, configurações, PCM e MIND; distribuição/instalação ainda pendentes |
+| Windows / instalador FLOW | Debug nativo passou; a validade dos testes da distribuição/instalação depende do recibo FLOW-QUALIFICATION e SHA coincidentes |
 
 # Matriz de funcionalidades — MIND 5.1.1
 

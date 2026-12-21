@@ -1,4 +1,4 @@
-# FLOW 5.2 — implementação em homologação
+# FLOW 5.2
 
 - Context Motion Engine compartilhado, fila por meio-lance e conclusão real de animação.
 - Drag mantém a peça solta durante HTTP; identidade das casas, peças, jogadores e lista de lances preservada.

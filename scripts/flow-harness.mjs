@@ -10,9 +10,12 @@ import {testProfile} from './test-profile.mjs';
 export const root=path.resolve(import.meta.dirname,'..');
 export async function runtimeSnapshot(){const names=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8',windowsHide:true}).split('\0').filter(f=>/\.rs$|(^|\/)Cargo\.(toml|lock)$|src-alive\/src\/desktop-test\.js$|src-alive\/tauri\.conf\.json$|src-alive\/resources\/static\/.*\.(js|css|html)$/.test(f)).sort();const files={};for(const f of names)files[f]=createHash('sha256').update(await fs.readFile(path.join(root,f))).digest('hex');return files;}
 const sourceHashes=await runtimeSnapshot(),startedAt=new Date().toISOString();
+const executedBackends=[];
 export async function flowHarness(label='flow-test-') {
   const profile=await testProfile(root,label);
-  const child=spawn(process.env.CCL_ALIVE_APP||path.join(root,'target/debug/ccl-alive-server-test.exe'),
+  const executable=process.env.CCL_ALIVE_APP||path.join(root,'target/debug/ccl-alive-server-test.exe');
+  executedBackends.push({file:path.basename(executable),sha256:createHash('sha256').update(await fs.readFile(executable)).digest('hex')});
+  const child=spawn(executable,
     ['--server-test','--data-dir',profile,'--resources',process.env.CCL_ALIVE_RESOURCES||path.join(root,'src-alive/resources')],
     {windowsHide:true,env:{...process.env,CHESS_CONTEXT_PORT:'0'},stdio:['pipe','pipe','pipe']});
   child.stderr.on('data',d=>process.stderr.write(d));
@@ -22,4 +25,4 @@ export async function flowHarness(label='flow-test-') {
   async function api(route,data){const r=await fetch(base+'/api/'+route,data===undefined?{}:{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(data)});const v=await r.json();if(!r.ok)throw Error(route+': '+v.error);return v;}
   return {profile,base,api,pid:child.pid,async page({setup}={}){browser??=await chromium.launch({executablePath:process.env.CCL_TEST_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-background-networking']});const page=await browser.newPage({viewport:{width:1440,height:960}});if(setup)await setup(page);await page.goto(base);await page.waitForFunction(()=>!!dash);return page;},async close(){await browser?.close();child.stdin.end('quit\n');await new Promise(resolve=>{child.once('exit',resolve);setTimeout(()=>{child.kill();resolve();},4000).unref();});}};
 }
-export async function receipt(file,value){const latest=await runtimeSnapshot();if(JSON.stringify(sourceHashes)!==JSON.stringify(latest))throw Error('Runtime source changed during qualification; repeat the test after edits stop');await fs.mkdir(path.join(root,'reports'),{recursive:true});await fs.writeFile(path.join(root,'reports',file),JSON.stringify({...value,startedAt,completedAt:new Date().toISOString(),sourceHashes},null,2)+'\n');}
+export async function receipt(file,value){const latest=await runtimeSnapshot();if(JSON.stringify(sourceHashes)!==JSON.stringify(latest))throw Error('Runtime source changed during qualification; repeat the test after edits stop');await fs.mkdir(path.join(root,'reports'),{recursive:true});await fs.writeFile(path.join(root,'reports',file),JSON.stringify({...value,startedAt,completedAt:new Date().toISOString(),sourceHashes,executedBackends},null,2)+'\n');}
