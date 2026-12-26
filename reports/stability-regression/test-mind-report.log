@@ -1,0 +1,5 @@
+OK Relatório real preserva cobertura, denominadores por fase/cor e média cp sem converter mate em centipawns
+OK Oportunidades, recomendações e conversão apontam para posições existentes, sem dupla contagem de motivos
+OK Relatório distingue final exato com Syzygy externa de avaliação sem tabelas, usando a mesma posição
+OK Chrome: relatório por fase acessível, links navegam ao lance e JSON mantém fontes/regras/indicadores
+OK 390px sem transbordar; modo socrático oculta relatório até revelar; histórico intacto e sem rede externa

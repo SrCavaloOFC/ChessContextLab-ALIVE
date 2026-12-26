@@ -3,8 +3,8 @@ import path from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {runtimeSnapshot,root} from './flow-harness.mjs';
-const stage=JSON.parse(await fs.readFile(path.join(root,'reports/flow-stage.json'),'utf8'));
 const stability=process.env.CCL_REGRESSION_MODE==='stability';
+const stage=stability?{executable:process.env.CCL_ALIVE_APP||path.join(root,'target/release/chess-context-lab-alive.exe'),portable:path.join(root,'src-alive')}:JSON.parse(await fs.readFile(path.join(root,'reports/flow-stage.json'),'utf8'));
 const python=process.env.CCL_PYTHON;if(!python)throw Error('Set CCL_PYTHON for independent chess oracles');
 const env={...process.env,CCL_ALIVE_APP:stage.executable,CCL_ALIVE_RESOURCES:path.join(stage.portable,'resources'),CCL_PYTHON:python,CCL_SYZYGY_PYTHON:python};
 if(stability)env.CCL_ALIVE_RESOURCES=path.join(root,'src-alive/resources');
@@ -13,9 +13,9 @@ if(stability)tests.push(['test-stability-failures','stability-failures']);
 const selected=process.argv.slice(2),plan=selected.length?tests.filter(([name])=>selected.includes(name)):tests;if(!plan.length)throw Error('No selected regression tests');
 const hash=async f=>createHash('sha256').update(await fs.readFile(f)).digest('hex'),sourceHashes=await runtimeSnapshot();
 let report={status:'running',version:'5.2.0',startedAt:new Date().toISOString(),sourceHashes,releaseExecutableSha256:await hash(stage.executable),debugRunnerSha256:await hash(path.join(root,'target/debug/ccl-alive-server-test.exe')),backendScope:'Environment-aware tests use extracted NSIS payload; older tests use source-matched debug integration runner. Native release tested separately.',tests:[]};
-if(stability)report.backendScope='Qualified Rust release backend with current working-tree web resources; legacy integrations use the unchanged Rust debug runner. This qualifies source fixes, not a new installer.';
 const dest=path.join(root,'reports',stability?'stability-regression':'flow-regression');await fs.mkdir(dest,{recursive:true});const manifest=path.join(dest,'qualification.json');
 try{const previous=JSON.parse(await fs.readFile(manifest,'utf8'));if(JSON.stringify(previous.sourceHashes)===JSON.stringify(sourceHashes)&&previous.releaseExecutableSha256===report.releaseExecutableSha256&&previous.debugRunnerSha256===report.debugRunnerSha256){const kept=[];for(const test of previous.tests){if(test.status==='passed'&&await hash(path.join(dest,test.test+'.log'))===test.logSha256&&await hash(path.join(dest,test.report))===test.reportSha256)kept.push(test);else if(test.status==='failed'){const file=test.test+'.failure-'+Date.now()+'.log';await fs.copyFile(path.join(dest,test.test+'.log'),path.join(dest,file));(previous.previousFailures??=[]).push({...test,log:file,error:previous.error});}}report={...previous,status:'running',tests:kept};delete report.error;delete report.completedAt;}}catch(e){if(e.code!=='ENOENT')throw e;}
+if(stability)report.backendScope='Qualified Rust release backend with current working-tree web resources; legacy integrations use the unchanged Rust debug runner. This qualifies source fixes, not a new installer.';
 const originals=new Map();for(const file of execFileSync('git',['ls-files','reports','-z'],{cwd:root,encoding:'utf8',windowsHide:true}).split('\0').filter(Boolean))originals.set(file,await fs.readFile(path.join(root,file)));
 try{
  for(const [name,resultName]of plan){if(!selected.length&&report.tests.some(t=>t.test===name&&t.status==='passed'))continue;report.tests=report.tests.filter(t=>t.test!==name);console.log('REGRESSION',name);const started=Date.now();const logFile=path.join(dest,name+'.log'),log=await fs.open(logFile,'w');let code;try{code=await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(root,'scripts',name+'.mjs')],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});for(const stream of [child.stdout,child.stderr])stream.on('data',d=>{process.stdout.write(d);log.write(d);});child.once('error',reject);child.once('exit',resolve);});}finally{await log.close();}

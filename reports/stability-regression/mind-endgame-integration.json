@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+      "san": "Kd5",
+      "zugzwang": true,
+      "fortress": false,
+      "evidence": [
+        {
+          "concept": "zugzwang",
+          "kind": "tablebase",
+          "proof": {
+            "actual_wdl": 0,
+            "alternate_fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+            "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+            "halfmove_clock": 0,
+            "pass_is_legal_move": false,
+            "pass_wdl_same_side": 2,
+            "type": "syzygy_turn_counterfactual"
+          },
+          "squares": [
+            "e5"
+          ],
+          "text": "Zugzwang verificado para as brancas nesta comparação Syzygy: com a vez atual o WDL é 0; se fosse possível passar a vez, seria 2 para a mesma cor. Passar não é uma jogada legal. A verificação usa contador zerado, sem xeque nem en passant."
+        }
+      ]
+    },
+    {
+      "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+      "san": "Kf7",
+      "zugzwang": true,
+      "fortress": false,
+      "evidence": [
+        {
+          "concept": "zugzwang",
+          "kind": "tablebase",
+          "proof": {
+            "actual_wdl": -2,
+            "alternate_fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+            "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+            "halfmove_clock": 0,
+            "pass_is_legal_move": false,
+            "pass_wdl_same_side": 0,
+            "type": "syzygy_turn_counterfactual"
+          },
+          "squares": [
+            "e7"
+          ],
+          "text": "Zugzwang verificado para as negras nesta comparação Syzygy: com a vez atual o WDL é -2; se fosse possível passar a vez, seria 0 para a mesma cor. Passar não é uma jogada legal. A verificação usa contador zerado, sem xeque nem en passant."
+        }
+      ]
+    },
+    {
+      "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 1 1",
+      "san": "Kd5",
+      "zugzwang": false,
+      "fortress": false,
+      "evidence": []
+    },
+    {
+      "fen": "7k/8/6KP/8/8/7B/8/8 b - - 0 1",
+      "san": "Kg8",
+      "zugzwang": false,
+      "fortress": true,
+      "evidence": [
+        {
+          "concept": "fortress",
+          "kind": "tablebase",
+          "proof": {
+            "fen": "7k/8/6KP/8/8/7B/8/8 b - - 0 1",
+            "type": "syzygy_and_geometry",
+            "wdl_after_zeroing": 0
+          },
+          "squares": [
+            "h3",
+            "h6",
+            "h8"
+          ],
+          "text": "Configuração clássica de fortaleza do bispo errado: o rei defensor ocupa o canto de promoção do peão de torre, de cor oposta à do bispo. Syzygy confirma empate nesta posição; não é um detector geral de todas as fortalezas."
+        }
+      ]
+    },
+    {
+      "fen": "7k/8/6KP/8/5B2/8/8/8 b - - 0 1",
+      "san": "Kg8",
+      "zugzwang": false,
+      "fortress": false,
+      "evidence": []
+    },
+    {
+      "fen": "8/8/7b/8/8/6kp/8/7K w - - 0 1",
+      "san": "Kg1",
+      "zugzwang": false,
+      "fortress": true,
+      "evidence": [
+        {
+          "concept": "fortress",
+          "kind": "tablebase",
+          "proof": {
+            "fen": "8/8/7b/8/8/6kp/8/7K w - - 0 1",
+            "type": "syzygy_and_geometry",
+            "wdl_after_zeroing": 0
+          },
+          "squares": [
+            "h6",
+            "h3",
+            "h1"
+          ],
+          "text": "Configuração clássica de fortaleza do bispo errado: o rei defensor ocupa o canto de promoção do peão de torre, de cor oposta à do bispo. Syzygy confirma empate nesta posição; não é um detector geral de todas as fortalezas."
+        }
+      ]
+    }
+  ],
+  "missingTables": "passed",
+  "timestamp": "2026-12-26T03:14:16.992Z"
+}
