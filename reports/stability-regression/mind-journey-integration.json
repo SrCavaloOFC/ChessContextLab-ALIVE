@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "checks": [
+    "Desafio diário sem revisões usa aula real e preserva a conclusão sem gerar outra atribuição",
+    "Plano curto sem posições oferece atividades reais da Academia",
+    "Pergunta diária usa posição real, não atribui importação ao jogador e recusa token substituído",
+    "Jornada preserva os dez nós existentes e separa atividade verificada, reflexão, perguntas e diário",
+    "UI abre anotação e currículo da Jornada nas posições e progresso corretos",
+    "UI do desafio diário abre o tabuleiro e a pergunta real sem erros JavaScript"
+  ],
+  "journey": {
+    "attempts": {
+      "accepted": 0,
+      "total": 0,
+      "without_recorded_hints": 0
+    },
+    "daily": {
+      "attempts": 1,
+      "correct": true,
+      "created": 1798254820.56378,
+      "date": "2026-12-26",
+      "last_answer": 1798254821.3167868,
+      "mastery": false,
+      "review_context": true,
+      "source": {
+        "attributed": false,
+        "concept": "observation",
+        "error": true,
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2",
+        "game": "e670d6fd527a47d697d3f03110776ec7",
+        "kind": "game",
+        "phase": "Abertura",
+        "ply": 3,
+        "san": "g4"
+      },
+      "token": "ac6f577af9ae4d2ab21f193fe8d2cb3e"
+    },
+    "due": 1,
+    "educational": {
+      "assistance_requests": 0,
+      "finished": 0,
+      "sessions": 0
+    },
+    "mastery_claimed": false,
+    "note": "Atividades e respostas registradas, separadas de desempenho competitivo. Ausência de dica registrada não comprova que a solução nunca foi vista.",
+    "notes": [
+      {
+        "game": "e670d6fd527a47d697d3f03110776ec7",
+        "intent": "Observei apenas o meu avanço de peão.",
+        "note": "",
+        "ply": 1,
+        "star": false
+      }
+    ],
+    "pending": 19,
+    "plan_limit": 50,
+    "plans": [
+      {
+        "completed": 2,
+        "days": 7,
+        "id": "013f331688c24d18b823b673c60249e2",
+        "stamp": 1798254821.8905745
+      }
+    ],
+    "questions": {
+      "correct": 2,
+      "total": 2
+    },
+    "reflections": 1,
+    "review_assistance": {
+      "independence_proven": false,
+      "positions": 0,
+      "requests": 0,
+      "solution_positions": 0
+    },
+    "verified_activities": 1
+  },
+  "nativeWebView2Tested": false
+}

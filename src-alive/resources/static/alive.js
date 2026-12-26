@@ -44,8 +44,14 @@ const pair5 = (t) => esc(t.White || "?") + " × " + esc(t.Black || "?");
 async function spot5() {
   const el = $("#spot5");
   if (!el) return;
-  const r = await request4("spot");
-  if (!r || !el.isConnected) return;
+  const nav = navigation;
+  let r;
+  try { r = await request4("spot"); }
+  catch (e) {
+    if (tied5(nav) && el.isConnected) message(e.message);
+    return;
+  }
+  if (!r || !el.isConnected || !tied5(nav)) return;
   let index = 0,
     paused = !speed() || pref.motionStyle !== "full";
   el.innerHTML = `<button class="miniBoard5" aria-label="Pausar ou reproduzir o destaque" title="Pausar ou reproduzir">${miniature5(r.frames[0])}</button><div><div class="kicker">CLÁSSICO · ${esc(r.tags.Date?.slice(0, 4))}</div><b>${pair5(r.tags)}</b>${linkTo("universe", "Explorar", "next", "text")}</div>`;

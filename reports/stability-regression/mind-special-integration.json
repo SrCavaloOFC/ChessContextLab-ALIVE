@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "version": "5.2.0",
+  "rules": "mind-evidence-7",
+  "groups": 6,
+  "observations": [
+    {
+      "id": "sacrifice-mate",
+      "classification": {
+        "confidence": "preliminary",
+        "cp_loss": null,
+        "depth": 10,
+        "expected_loss": 0,
+        "key": "best",
+        "label": "Melhor ★",
+        "same_best": true,
+        "tags": []
+      },
+      "badges": [
+        {
+          "criterion": "ccl-context-1",
+          "key": "brilliant",
+          "label": "Brilhante · sacrifício com mate verificado",
+          "proof": {
+            "branches": [
+              {
+                "mate": "h6f7",
+                "reply": "f8g8"
+              }
+            ],
+            "forced": true,
+            "human_difficulty_measured": false,
+            "kind": "complete_legal_tree",
+            "legal_alternatives": 34,
+            "mate_plies": 3
+          },
+          "text": "Critério próprio e restrito: oferta de peça, sem mate em um anterior, com captura forçada da oferta e mate em um contra cada resposta legal. Não mede dificuldade humana nem exige que seja o único lance vencedor."
+        }
+      ]
+    },
+    {
+      "id": "sacrifice-mate-black",
+      "classification": {
+        "confidence": "preliminary",
+        "cp_loss": null,
+        "depth": 10,
+        "expected_loss": 0,
+        "key": "best",
+        "label": "Melhor ★",
+        "same_best": true,
+        "tags": []
+      },
+      "badges": [
+        {
+          "criterion": "ccl-context-1",
+          "key": "brilliant",
+          "label": "Brilhante · sacrifício com mate verificado",
+          "proof": {
+            "branches": [
+              {
+                "mate": "h3f2",
+                "reply": "f1g1"
+              }
+            ],
+            "forced": true,
+            "human_difficulty_measured": false,
+            "kind": "complete_legal_tree",
+            "legal_alternatives": 34,
+            "mate_plies": 3
+          },
+          "text": "Critério próprio e restrito: oferta de peça, sem mate em um anterior, com captura forçada da oferta e mate em um contra cada resposta legal. Não mede dificuldade humana nem exige que seja o único lance vencedor."
+        }
+      ]
+    },
+    {
+      "id": "no-mating-knight",
+      "classification": {
+        "confidence": "preliminary",
+        "cp_loss": 627,
+        "depth": 10,
+        "expected_loss": 0.5205,
+        "key": "blunder",
+        "label": "Erro grave ??",
+        "same_best": false,
+        "tags": []
+      },
+      "badges": []
+    },
+    {
+      "id": "only-defense",
+      "classification": {
+        "confidence": "preliminary",
+        "cp_loss": 28,
+        "depth": 10,
+        "expected_loss": 0.0010000000000000009,
+        "key": "best",
+        "label": "Melhor ★",
+        "same_best": true,
+        "tags": []
+      },
+      "badges": [
+        {
+          "criterion": "ccl-context-1",
+          "key": "extraordinary_defense",
+          "label": "Defesa extraordinária · evita mate em um",
+          "proof": {
+            "alternatives": [
+              {
+                "mate": "e6e7",
+                "move": "d7d8"
+              }
+            ],
+            "forced_draw": false,
+            "horizon_plies": 2,
+            "kind": "complete_legal_tree"
+          },
+          "text": "Entre as respostas legais ao xeque, somente esta evita mate imediato. A distinção foi enumerada; ela não prova empate nem exclui um mate mais longo."
+        }
+      ]
+    }
+  ],
+  "nativeWebView2Tested": false
+}

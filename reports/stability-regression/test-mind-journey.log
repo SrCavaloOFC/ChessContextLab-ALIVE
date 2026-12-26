@@ -1,0 +1,6 @@
+OK Desafio diário sem revisões usa aula real e preserva a conclusão sem gerar outra atribuição
+OK Plano curto sem posições oferece atividades reais da Academia
+OK Pergunta diária usa posição real, não atribui importação ao jogador e recusa token substituído
+OK Jornada preserva os dez nós existentes e separa atividade verificada, reflexão, perguntas e diário
+OK UI abre anotação e currículo da Jornada nas posições e progresso corretos
+OK UI do desafio diário abre o tabuleiro e a pergunta real sem erros JavaScript

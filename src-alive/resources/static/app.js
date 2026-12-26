@@ -65,9 +65,12 @@ async function api(path, body) {
           },
           body: body instanceof File ? body : JSON.stringify(body),
         };
-  const res = await fetch("/api/" + path, request);
-  const data = await res.json();
-  if (!res.ok) throw Error(data.error || "O servidor não respondeu.");
+  let res, data;
+  try { res = await fetch("/api/" + path, request); }
+  catch { throw Error("Falha de comunicação com o servidor. Tente novamente."); }
+  try { data = await res.json(); }
+  catch { throw Error("O servidor retornou uma resposta inválida. Tente novamente."); }
+  if (!res.ok) throw Error(data?.error || "O servidor não respondeu.");
   return data;
 }
 function confirmAction(title, text, yes, run) {
@@ -501,9 +504,22 @@ function show(data, orient = true, animate = null) {
   render(animate);
   track();
 }
+async function recoverGameAction(context, nav, action) {
+  try {
+    let id = context;
+    if (action === "start") id = (await api("dashboard")).active?.id;
+    if (!id || navigation !== nav || game?.id !== context) return false;
+    const state = await api("state?id=" + encodeURIComponent(id));
+    if (navigation !== nav || game?.id !== context || (id === context && state.revision < game.revision)) return false;
+    show(state, action === "start");
+    if (state.finished) endSound();
+    return true;
+  } catch { return false; }
+}
 async function act(action, data = {}) {
   if (busy) return;
   busy = true;
+  const context = game?.id, nav = navigation;
   const previousCount = moves().length;
   try {
     render();
@@ -516,6 +532,7 @@ async function act(action, data = {}) {
     }
     if (game.finished && action !== "reanalyse") endSound();
   } catch (e) {
+    await recoverGameAction(context, nav, action);
     message(e.message);
   } finally {
     busy = false;
@@ -547,8 +564,10 @@ async function sendMove(uci, dragged = false, confirmed = false) {
     if (game.finished) endSound();
   } catch (e) {
     if (game?.id !== context || navigation !== nav) return;
-    busy = false;
     mainMotion.cancel("move-error");
+    await recoverGameAction(context, nav, "move");
+    if (game?.id !== context || navigation !== nav) return;
+    busy = false;
     message(e.message);
     render();
   }
