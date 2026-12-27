@@ -1,0 +1,16 @@
+OK Prévia diária usa a FEN real, não inicia tentativa e não expõe linha nem tema
+OK Preferências inválidas são recusadas antes de qualquer gravação
+OK Acertos 3/4, assistência 2, cobertura 2 IDs e meta 1 ID têm denominadores distintos
+OK Períodos, calendário local e atividades derivam das datas reais, sem gráfico sintético
+OK Dashboard mostra métricas verificadas, miniatura com 64 casas e dez entradas principais
+OK Menus principais e hubs mantêm Jogar, Chess Context, Problemas, Aprender, Estatísticas e Perfil acessíveis
+OK Dez categorias de configurações funcionam; fechar a prévia cancela a troca de tema
+OK Quatro temas persistem após recarregamento sem criar páginas ou dados separados
+OK Cinco tabuleiros novos/originais passam pela prévia FLOW e persistem
+OK Busca de bots, dificuldade, favoritos e histórico pessoal usam os 32 adversários reais
+OK Partida local realiza quatro jogadas reais uma única vez; foco conserva ID, posição e revisão
+OK Metas opcionais persistem e o calendário abre registros reais do dia selecionado
+OK Pesquisa global abre a modalidade Chess960 e a categoria real de áudio
+OK Avatar local é reduzido, persiste offline e pode ser trocado pelo conjunto original
+OK Revisão rápida, guiada e avançada compartilham as mesmas evidências e preservam os lances
+OK Dashboard sem transbordamento de 390px a 4K; movimento reduzido continua respeitado

@@ -1,3 +1,41 @@
+# AUREA 6.0 — testes e escopo
+
+Homologação local de 27/12/2026, depois das correções visuais:
+
+| Verificação | Resultado |
+|---|---|
+| Regressão ALIVE/MIND/FLOW/AUREA | 26 suítes passaram |
+| Rust | 70 testes passaram; teste de voz nativa executado também explicitamente |
+| Tauri/WebView2 do executável de produção | Passou, sem erros JavaScript |
+| Instalação em usuário padrão novo | 9 verificações passaram |
+| Windows Sandbox limpo, rede desativada e WebView2 inicialmente ausente | 9 verificações passaram |
+| Atualização real 5.2.1 → 6.0 em Sandbox sem rede | 11 verificações passaram |
+| Capturas/medidas de navegador | 11 áreas, 6 medidas de tabuleiro, 12 contrastes e 3 escalas DPI simuladas |
+
+Instalador verificado: SHA-256
+`86586d2d76bc28db73cdfef2b60761b266970bbfedcac9244dee376349550f67`.
+Executável instalado e portátil: SHA-256
+`c6256c3cad29cd0ee80cf7ee96a3b881babb13cb8ceea71077513acf4c48262f`.
+O gate e os recibos completos acompanham a entrega. `AUREA-PACKAGES.json` só é
+emitido depois da extração dos ZIPs, conferência de todos os arquivos e teste
+nativo da cópia portátil extraída. Os campos `public*Sha256` identificam cópias
+de logs que substituem o caminho absoluto da estação de homologação.
+
+Os recibos AUREA ficam em `reports/aurea-*` e no diretório de distribuição.
+`test-aurea.mjs` verifica denominadores independentes, prévia diária sem gravação,
+preferências inválidas, quatro temas persistentes, tabuleiros, bots/favoritos,
+jogadas locais sem duplicação, foco, metas, calendário, pesquisa por teclado,
+avatar e níveis MIND. Os testes usam perfis temporários e não o perfil real.
+
+O teste nativo exige o dashboard com dez entradas, miniatura diária de 64 casas,
+métricas reais, persistência de temas, as quatro recuperações de ações e os testes
+FLOW/MIND já existentes. A instalação registra hashes de todos os arquivos
+estáticos instalados. Instalação, atualização e portátil possuem recibos próprios.
+
+As distribuições só são qualificadas pelos seus SHA-256. Os resultados históricos
+abaixo não certificam a AUREA. Capturas e medidas de navegador são identificadas
+separadamente dos testes Windows/WebView2 e dos testes do instalador.
+
 # FLOW 5.2 — testes e escopo
 
 Testes finais: test-flow-motion (15 grupos), test-flow-settings-audio (8), test-flow-bots (7), test-flow-races (15) e benchmark-flow-presentation (400 meios-lances por frontend). Evidências em reports/flow-*.json. As 18 suítes da regressão ALIVE/MIND passaram novamente, incluindo Syzygy externas e Ollama real. Os 70 testes Rust e o teste explícito de voz passaram. Release Tauri/WebView2, usuário padrão, Sandbox limpo e upgrade real 5.1.1→5.2 passaram; ambos os Sandbox sem rede. O mate terminal produz um único efeito na chegada, sem sobreposição de resultado. Studio nativo exportou WebM com áudio/vídeo decodificados independentemente. Os testes de distribuição e instalação são identificados por SHA-256 no recibo FLOW-QUALIFICATION; recibos históricos não homologam outro binário. A síntese PCM não equivale à audição física.

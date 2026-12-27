@@ -1,0 +1,6 @@
+OK Ollama real, modelo Apache2.0 fixado por digest e execução comprovada em CPU
+OK Pergunta natural sobre ameaça usa resposta real do modelo e somente fatos da posição correta
+OK Outro FEN e outra personalidade mantêm referências corretas de desenvolvimento e centro
+OK Instrução adversa não cria fatos e modelo inexistente retorna explicação por regras
+OK Uma chamada por vez, CPU compartilhada e bloqueio de resposta se começar uma partida durante a consulta
+OK Provedor desligado preserva explicação por regras e libera reservas de cálculo

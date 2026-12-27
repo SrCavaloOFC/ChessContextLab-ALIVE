@@ -1,0 +1,24 @@
+OK Prévia diária usa a FEN real, não inicia tentativa e não expõe linha nem tema
+OK Preferências inválidas são recusadas antes de qualquer gravação
+OK Acertos 3/4, assistência 2, cobertura 2 IDs e meta 1 ID têm denominadores distintos
+OK Períodos, calendário local e atividades derivam das datas reais, sem gráfico sintético
+OK Dashboard mostra métricas verificadas, miniatura com 64 casas e dez entradas principais
+OK Menus principais e hubs mantêm Jogar, Chess Context, Problemas, Aprender, Estatísticas e Perfil acessíveis
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'classic' !== 'aurea'
+
+    at file:///[qualification-workspace]/scripts/test-aurea.mjs:43:169 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'classic',
+  expected: 'aurea',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

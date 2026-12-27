@@ -1,0 +1,228 @@
+{
+  "status": "passed",
+  "checks": [
+    "Fresh Windows Sandbox, no application data or registration",
+    "Installed the previous release and created a real legacy profile before upgrade",
+    "Silent current-user NSIS installation and installed resource resolution",
+    "MIND review, real evidence, trainer artwork and learning worked in installed WebView2",
+    "Upgraded the previous release to 6.0.0, preserved preferences, game, evidence, notes and existing SQLite backups",
+    "Real WebView2, 64 squares, 102347 puzzles, game library and Stockfish reply",
+    "Installed app used external WDL and DTZ tables in a Unicode folder",
+    "Uninstalled binaries and registration, preserved player database",
+    "Previously analyzed MIND session and evidence survived uninstall and reinstall",
+    "Reinstalled executable recovered player profile and data",
+    "Second uninstall succeeded"
+  ],
+  "standardUser": false,
+  "windows": {
+    "caption": "Microsoft Windows 10 Enterprise",
+    "build": "19041",
+    "version": "10.0.19041"
+  },
+  "installerSha256": "86586d2d76bc28db73cdfef2b60761b266970bbfedcac9244dee376349550f67",
+  "webviewBeforeInstall": null,
+  "previousInstallerSha256": "46e4d9d1f1f5540da9f09f1acfa29b10d9b2725b910bc68dc58a083e70444de6",
+  "phase": "Starting installed application and waiting for native UI validation",
+  "executableSha256": "c6256c3cad29cd0ee80cf7ee96a3b881babb13cb8ceea71077513acf4c48262f",
+  "frontendSha256": {
+    "aurea.js": "5e55777da488541361f7f135f3bd5bad19433c9656e28730e1712c5bb19eafb6",
+    "index.html": "85835047f7d6dccdca993a9ffcc56f7b9da68395f60b1515dd1ca08d6e788cee",
+    "flow-audio.js": "7418c3704894b64af6ad783edb195bff18636a35945bf4b60197b18890ba8405",
+    "table.svg": "229f68b6ec030a51e51fd973e56c4aea20c2e12280f349f3d4f3175a80db56a7",
+    "mind-studio.js": "9e968dfc9a07bb0e00742092163752255b8610c63db666d9b8a16c465dbd9570",
+    "experience.js": "f9854a411df213a9b9679af8b4fee16613ea02b4d3a7d2435ec49c17bcfca428",
+    "aurea-knight.svg": "db0beb540eccf5fba1db3b1e5e1f7a5793b86a5bed3b24c56a7cd4483fb1db37",
+    "studio.js": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+    "mind-coaches-investigating.png": "990b4d2dc79fb04908e3699ea3dba625a0eca171131a9caa5d4e4732379d519a",
+    "art.js": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+    "study.js": "aa0c126caaff93d5b1f1c927c6abc6b7cff845fae2968036661e6cbea78cc69f",
+    "mind-narration.css": "c59b0acde30467a4b9bcb63653715b11003262ee5172aff4c7717ffe7722fc63",
+    "mind-hints.js": "1f2e7d2702440f6433b6d06ced3524e8fae67b8e53305cc1538da916c912eb0e",
+    "mind-education.js": "f970c60bef4834404fe73332f4e82b3cbabaf05253413626d06702f11d6cc6f5",
+    "mind-plus.js": "218aa8cf2ece24699e41f241fc4bbe7b0c9eec3f066f63f1a0e32bc86dca148c",
+    "mind-coaches-explaining.png": "8ceb7b21fb6239126cc82703542cdfb41935da020d777a7d439715a704e8d271",
+    "mind-coaches-concerned.png": "dfd6752aba6709e287c0a9273e24d459a9167fa4c2fc53c76c2013ebea9452ae",
+    "aurea.css": "89310a3c6dce88b6f4119e0f0e000339a5713d8afb0e2f5375fe35ebe1e53f98",
+    "mind-report.js": "4d61c7d1327dd2e8ac25ae60a206560bfb93f0b94990e1f82b11c4d9db4f0cf6",
+    "mind-teaching.js": "aefb594596e30a468dbc8b56c837de81ebdcb97a76eaf9a50acf46d537a8115f",
+    "aurea-knight.webp": "cc84c359079175bedfe085f99bc2d34ff9ed3833d99c92de43c6035f524f0b98",
+    "app.js": "4ff781bf96c942fe89a04fe2b2ebede1c9061d4d195fffeb6bddc963aa6d8f92",
+    "mind-expressions.css": "cdb095f5dd48e53ac8fc340a741b3765fad4a590fb1f32bf852562d2a3a84deb",
+    "mind-coaches-demonstrating.png": "52aca1af0e9bc06d2171eeb732ba96e581b5abd9357d91dafa818eaa5352a721",
+    "surface.js": "86256ca411d82c2a042ac0b952ed208838422fdfe9a43b788117009931e4db0f",
+    "resonance.js": "18c24a30db8c550dd111f30bb7466e4fac3bb2f2a5d6ecd990b95059a6575414",
+    "mind-coaches-surprised.png": "1654088a1a7a6abc6331ff5029287baef075cc1f0f907974d1d5ffb30d5b1780",
+    "mind-coaches-pleased.png": "4c655d42f89787455900149cf71d7c308cd0f862e9c275e0d4e9c4fc40f606b5",
+    "alive.js": "6406437932959ae5bf95cd2e84795f0a5be6be829ba1ebbe0edadb5e9b7d0b17",
+    "style.css": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+    "mind-coaches-atlas.png": "af2b32cd71aebd2c9b816d106be7715962321e107fbe6b2d2b7fcb66ae32c17d",
+    "portal.css": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+    "manrope.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "mind-coaches-focused.png": "06699ecd79715c91e7433c04ff110b2de5bd0dd2286473aaf9d61a4fd020bf3f",
+    "OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "mind.js": "80c4c998d343d9359d63dc34befb54e7750acd6152cb98060b88b51e71d1acc4",
+    "mind-learning.css": "6601f7b091474b3344b8d3e3d6245fe6429600cf3e05cf8c537196e9287f8d6d",
+    "boardfx.js": "8da02f765f5ab4f14bc569bfa88135fcb57934ddf64c5292f5ff289d46389c6e",
+    "flow-ui.js": "197d13b6bd79c473634f4b51140d0034d5643fbb9cf8cc02a848a21d2c60c11f",
+    "mind.css": "55cd2233dfb38b38edc8b800b3658c997350a1f2b10d7224e93b33ca1e622220",
+    "mind-learning.js": "fff1157f1706b31c13c2abda404032b7832f6c2df532c1aef053102934e0955b",
+    "alive.css": "58de50c7b72dcb2a4a65541ea9ae942bce40e288510cc0ca27d201f50f3bbed1",
+    "mind-layout.js": "0fa40ed6617b53e6470f7a0aa793488a3e34d330a77e5c690eb378676f1a7cd9",
+    "mind-coaches-reflecting.png": "c1de4aadd63b48d8f789f6c8bcbf4b85c1e4c0a31f35032c386696268f86b1e2",
+    "experience.css": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+    "mind-narration.js": "f974cc709d3f9079193dd20a32e8064e110c81ea5075c11ef3850d216f9cc1b1",
+    "flow.css": "7a80b7c590be9039df8534bcd6148739e4f1e8f791901c553ab5ac4aaee455b5",
+    "flow-motion.js": "6f2d3c9d13f64d5cce236376f3531d1272520be943dfe6e17db0441d23c7230c",
+    "knight.svg": "7541738278ff2a7a177fa8c359c52a835e371d445bf0979c0ce8409fad0de958",
+    "portal.js": "b5fcd8b826ee468924632bf3ac6d0f25fc96f09436e1834bce998b589ede9a90",
+    "cormorant-garamond.ttf": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0"
+  },
+  "previousVersion": "5.2.1",
+  "native": {
+    "aurea": {
+      "dailySquares": 64,
+      "metricsAvailable": true,
+      "primaryNavigation": 10,
+      "themesSaved": [
+        "classic",
+        "aurea"
+      ]
+    },
+    "bank": 102347,
+    "board": 64,
+    "flow": {
+      "originalPcmPeak": 0.6237809062004089,
+      "physicalPlaybackAudited": false,
+      "queue": [
+        {
+          "board": "chessboard",
+          "context": "1a57ed7709684d65b3bd1332d93d6b0b",
+          "duration": 0,
+          "key": "1a57ed7709684d65b3bd1332d93d6b0b:3",
+          "time": 654.6000000000058,
+          "type": "flow:start",
+          "uci": "e2e4"
+        },
+        {
+          "at": 657.4000000000233,
+          "board": "chessboard",
+          "context": "1a57ed7709684d65b3bd1332d93d6b0b",
+          "key": "1a57ed7709684d65b3bd1332d93d6b0b:3",
+          "move": {
+            "check": null,
+            "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+            "passant": false,
+            "san": "e4",
+            "seconds": 0.218,
+            "taken": "",
+            "uci": "e2e4"
+          },
+          "sound": true,
+          "time": 657.5,
+          "type": "flow:land",
+          "uci": "e2e4"
+        },
+        {
+          "board": "chessboard",
+          "context": "1a57ed7709684d65b3bd1332d93d6b0b",
+          "duration": 0,
+          "key": "1a57ed7709684d65b3bd1332d93d6b0b:4",
+          "time": 658.1000000000058,
+          "type": "flow:start",
+          "uci": "e7e5"
+        },
+        {
+          "at": 658.1000000000058,
+          "board": "chessboard",
+          "context": "1a57ed7709684d65b3bd1332d93d6b0b",
+          "key": "1a57ed7709684d65b3bd1332d93d6b0b:4",
+          "move": {
+            "check": null,
+            "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+            "passant": false,
+            "san": "e5",
+            "seconds": 0,
+            "taken": "",
+            "uci": "e7e5"
+          },
+          "sound": true,
+          "time": 658.2000000000116,
+          "type": "flow:land",
+          "uci": "e7e5"
+        }
+      ],
+      "quickSettingsSaved": true,
+      "terminalMate": {
+        "landingSound": true,
+        "resultSoundNotDuplicated": true,
+        "san": "Qh4#"
+      }
+    },
+    "mind": {
+      "learning": true,
+      "localVoices": [
+        {
+          "lang": "en-US",
+          "name": "Microsoft David - English (United States)"
+        },
+        {
+          "lang": "en-US",
+          "name": "Microsoft Mark - English (United States)"
+        },
+        {
+          "lang": "en-US",
+          "name": "Microsoft Zira - English (United States)"
+        }
+      ],
+      "perspective": "white",
+      "reviewed": 2
+    },
+    "moves": [
+      "e4",
+      "e5"
+    ],
+    "nativeExtensions": {
+      "duration": 1.65,
+      "hints": {
+        "level": 1,
+        "requests": 1,
+        "solution_revealed": false,
+        "stamp": 1798403879.53391
+      },
+      "layoutSaved": true,
+      "peak": 0.6009432077407837,
+      "physicalPlaybackAudited": false,
+      "unavailableVoices": [
+        {
+          "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+          "name": "Microsoft David Desktop - English (United States)",
+          "reason": "O motor da voz não iniciou: 0x8004503A"
+        }
+      ],
+      "voice": "Microsoft Zira Desktop - English (United States)",
+      "wordMarkers": 5
+    },
+    "rules": "mind-evidence-7",
+    "stability": {
+      "mutatingRetries": false,
+      "recoveredActions": [
+        "move",
+        "peek",
+        "resign",
+        "start"
+      ]
+    },
+    "status": "passed",
+    "title": "Chess Context Lab — 6.0 AUREA",
+    "uiErrors": [],
+    "version": "6.0.0",
+    "webview": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+  },
+  "engine": "Stockfish 17.1",
+  "syzygy": {
+    "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13.",
+    "hits": 52
+  },
+  "environment": "Windows Sandbox (fresh OS instance)",
+  "offlineNetworkingDisabled": true
+}

@@ -1,0 +1,7 @@
+OK Cálculo e espera separados, sem revelar lance pendente; backend responsivo
+OK Encerrar durante espera descarta resposta obsoleta
+OK Reiniciar durante espera preserva posição inicial
+OK Encerrar durante cálculo real cancela a busca e rejeita resposta antiga
+OK Ritmo estético desativado com relógio, sem reembolso oculto
+OK 32 bots retornam lances verificados pelo backend; estilos existentes preservados
+OK Comentários não repetem eventos, respeitam frequência e podem ser silenciados (fixture de apresentação)

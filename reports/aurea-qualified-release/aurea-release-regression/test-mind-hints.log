@@ -1,0 +1,8 @@
+OK Extensão aditiva recria a tabela ausente com backup e preserva sessão, anotações e esquema legado
+OK Seis níveis têm payloads próprios; região não revela peça, peça não revela destino e demonstração usa a posição correta
+OK Persistência mantém assistência sem tentativa enviada; pedido antigo/inválido não altera contadores e dica inicial não volta a revelar solução
+OK Tentativas não apagam revelação anterior; sem dica registrada não vira independência comprovada; demonstração registra exposição
+OK Novas rotas permanecem bloqueadas durante partida normal
+OK Chrome: 16 casas/peça/miniaturas, preenchimento deliberado e retomada coerentes, sem alterar o tabuleiro; 390 px e sem rede externa
+OK Memória expõe contagens reais e limpeza explícita remove assistência, preservando notas e partidas
+Independent review-hint oracle: six levels and 3 legal demonstration plies passed.

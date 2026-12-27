@@ -11,6 +11,8 @@ As partes de terceiros mantêm suas licenças e atribuições:
 | Stockfish 17.1, código-fonte e executável | GPLv3. Veja `src-alive/resources/engine/stockfish/Copying.txt` e `AUTHORS`. [Stockfish 17.1](https://github.com/official-stockfish/Stockfish/releases/tag/sf_17.1). |
 | Shakmaty e Shakmaty Syzygy | Licenças GPL indicadas pelos respectivos crates, preservadas pelas dependências Cargo. |
 | Fonte Manrope | SIL Open Font License 1.1. Veja `src-alive/resources/static/OFL.txt`. |
+| Fonte Cormorant Garamond variável | SIL Open Font License 1.1. Cormorant Project Authors. Fonte local e licença em `resources/third-party/cormorant/OFL.txt`; origem em [Google Fonts](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond). |
+| Arte e símbolo AUREA | Arte original gerada e variante cromática do símbolo próprio; veja `AUREA_ART_PROVENANCE.md`. A imagem de referência do usuário não é distribuída como recurso do aplicativo. |
 | Coleções de partidas e problemas Lichess | CC0 1.0, conforme [Lichess Open Database](https://database.lichess.org/) e os registros de origem do projeto. |
 | Partidas clássicas | Registros históricos de lances, com as referências de origem nos cabeçalhos PGN. |
 | Tauri e demais dependências | Licenças de seus respectivos projetos, identificáveis nos arquivos Cargo.lock e package-lock.json. |

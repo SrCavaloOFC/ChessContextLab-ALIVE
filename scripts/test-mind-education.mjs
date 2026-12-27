@@ -59,7 +59,7 @@ try{
   browser=await chromium.launch({executablePath:process.env.CCL_TEST_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-background-networking']});
   const page=await browser.newPage({viewport:{width:1366,height:900}}),errors=[],external=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(base+'/')&&!r.url().startsWith('data:'))external.push(r.url());});
-  await page.goto(base);await page.waitForFunction(()=>!!dash);await page.click('#mindEducationNav');await page.waitForSelector('#mindEducationForm');
+  await page.goto(base);await page.waitForFunction(()=>!!dash);if(await page.locator('body[data-aurea]').count()){await page.click('#learn');await page.click('#aureaSubnav [data-go=mindEducationNav]');}else await page.click('#mindEducationNav');await page.waitForSelector('#mindEducationForm');
   await page.check('#mindEducationChecklistStart');await page.click('#mindEducationForm .primary');await page.waitForSelector('#mindEducationCard');await page.waitForFunction(()=>!busy&&game?.legal.length>0);
   assert.equal(await page.locator('#mindEducationChecks label').count(),6);assert.equal(await page.locator('#mindEducationChecks').isVisible(),true);
   await page.selectOption('#mindEducationQuestionType','captures');await page.click('#mindEducationAsk');await page.waitForSelector('#mindEducationAnswer');await page.fill('#mindEducationValue','0');await page.click('#mindEducationAnswer .primary');await page.waitForFunction(()=>document.querySelector('#mindEducationFeedback')?.textContent.includes('Resposta conferida'));

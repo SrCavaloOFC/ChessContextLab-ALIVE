@@ -1,0 +1,15 @@
+OK Ajuda Blind pendente bloqueia ações imediatamente; abandono posterior preserva a ajuda
+OK Premove validado na vez certa, executado uma única vez
+OK Premove ilegal é descartado sem executar lance
+OK Chess960: roque curto com casas cruzadas e reversão preservam identidades
+OK Chess960: roque longo e reversão preservam identidades
+OK Chess960: rei estacionário e reversão preservam identidades
+OK Chess960: troca entre rei e torre e reversão preservam identidades
+OK Respostas fora de ordem no estudo não substituem a posição mais recente
+OK Parar reprodução cancela fila e não avança depois
+OK Sair da análise livre cancela cálculo assíncrono e descarta UI antiga
+OK Resize durante roque cancela apresentação e preserva posição final
+OK Configurações e tabuleiro cabem de 390px a 4K
+OK Nova partida durante animação invalida a apresentação antiga
+OK Nova partida imediata durante cancelamento de cálculo não recebe a resposta antiga
+OK Fechar revisão durante análise preserva histórico e não reabre interface obsoleta

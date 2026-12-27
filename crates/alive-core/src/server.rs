@@ -217,6 +217,7 @@ fn handle(
                     Some("webp") => "image/webp",
                     Some("html") => "text/html; charset=utf-8",
                     Some("woff2") => "font/woff2",
+                    Some("ttf") => "font/ttf",
                     _ => "application/octet-stream",
                 };
                 let sent = request.respond(response(body, 200, mime));
@@ -286,6 +287,7 @@ fn handle(
             let mut a = state.lock().map_err(error)?;
             return match path.as_str() {
                 "/api/dashboard" => a.dashboard(),
+                "/api/aurea" => a.aurea_dashboard(),
                 "/api/state" => a.state(query["id"].as_str()),
                 "/api/health" => Ok(
                     json!({"resource_budget":ccl_core::budget::snapshot(),"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),

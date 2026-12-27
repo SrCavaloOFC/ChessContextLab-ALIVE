@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $report = [ordered]@{ status = 'running'; checks = @(); standardUser = $false }
 $reportPath = Join-Path $WorkDir 'result.json'
 $installer = Join-Path $WorkDir 'setup.exe'
-$dataPath = Join-Path $env:LOCALAPPDATA 'lab.chesscontext.alive'
+$dataPath = $null
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
 $env:CHESS_CONTEXT_PORT = '18765'
 $base = 'http://127.0.0.1:18765/api/'
@@ -81,7 +81,7 @@ function Run-Setup {
     $report['executableSha256'] = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
     $frontend = @{}
     foreach ($file in Get-ChildItem -LiteralPath (Join-Path $folder 'resources\static') -File) {
-        if ($file.Extension -in '.js','.css','.html') { $frontend[$file.Name] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+        $frontend[$file.Name] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     }
     $report['frontendSha256'] = $frontend
     return $exe
@@ -123,6 +123,20 @@ function Uninstall-App {
 }
 
 try {
+    # CreateProcessWithLogon may inherit the calling administrator's environment.
+    # Resolve the logged-on disposable account's real profile before checking data
+    # or starting NSIS/WebView2; never test against the caller's LocalAppData.
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $profileKey = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\' + $identity.User.Value
+    $profileRoot = [Environment]::ExpandEnvironmentVariables((Get-ItemProperty -LiteralPath $profileKey -Name ProfileImagePath).ProfileImagePath)
+    Require ([IO.Path]::IsPathRooted($profileRoot)) 'Disposable account profile is not absolute'
+    Require ($Sandbox -or (Split-Path -Leaf $profileRoot) -match '^CCLTest_[a-f0-9]{10}$') 'Qualification requires a disposable test account'
+    $env:USERPROFILE = $profileRoot
+    $env:LOCALAPPDATA = Join-Path $profileRoot 'AppData\Local'
+    $env:APPDATA = Join-Path $profileRoot 'AppData\Roaming'
+    $env:TEMP = Join-Path $env:LOCALAPPDATA 'Temp'
+    $env:TMP = $env:TEMP
+    $dataPath = Join-Path $env:LOCALAPPDATA 'lab.chesscontext.alive'
     $os = Get-CimInstance Win32_OperatingSystem
     $report.windows = @{ caption = $os.Caption; version = $os.Version; build = $os.BuildNumber }
     $report.installerSha256 = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -187,6 +201,7 @@ try {
     Require ($native.version -eq $ExpectedVersion -and $native.flow.quickSettingsSaved -and $native.flow.originalPcmPeak -gt 0 -and $native.flow.queue.Count -eq 4) 'Installed FLOW queue, settings, version or PCM qualification missing'
     Require ($native.flow.terminalMate.landingSound -and $native.flow.terminalMate.resultSoundNotDuplicated) 'Installed terminal mate sound was lost or duplicated'
     if ([version]$ExpectedVersion -ge [version]'5.2.1') { Require ($native.stability.recoveredActions.Count -eq 4 -and $native.stability.mutatingRetries -eq $false) 'Installed stability recovery qualification missing' }
+    if ([version]$ExpectedVersion -ge [version]'6.0.0') { Require ($native.aurea.primaryNavigation -eq 10 -and $native.aurea.dailySquares -eq 64 -and $native.aurea.metricsAvailable -and $native.aurea.themesSaved.Count -eq 2) 'Installed AUREA dashboard or theme qualification missing' }
     Require ($native.board -eq 64 -and $native.bank -eq 102347 -and $native.moves.Count -eq 2) 'Native WebView2 results incorrect'
     Require (Test-Path -LiteralPath (Join-Path $dataPath 'data\training.sqlite3')) 'Default profile database missing'
     $report.native = $native
@@ -244,6 +259,8 @@ try {
 } catch {
     $report.status = 'failed'
     $report.error = $_.Exception.Message
+    $report['errorLine'] = $_.InvocationInfo.ScriptLineNumber
+    $report['errorStatement'] = $_.InvocationInfo.Line.Trim()
 } finally {
     Stop-Installed
     $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $reportPath -Encoding UTF8

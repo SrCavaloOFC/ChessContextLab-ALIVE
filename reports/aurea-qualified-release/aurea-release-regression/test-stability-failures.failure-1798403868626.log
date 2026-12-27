@@ -1,0 +1,31 @@
+OK Resposta perdida após move não perde o estado confirmado
+OK Resposta perdida após peek não perde o estado confirmado
+OK Resposta perdida após resign não perde o estado confirmado
+OK Resposta perdida após start não perde o estado confirmado
+OK Falha HTML apresenta mensagem compreensível e mantém o histórico
+OK Rejeição JSON preserva o motivo e não executa o lance
+OK Falha também na recuperação libera controles e retorno da conexão não duplica lance
+OK Resposta perdida contra bot retoma acompanhamento sem repetir lance humano
+OK Falha tardia do destaque não interrompe outra página
+FAIL Falha do destaque atual informa o erro e mantém navegação utilizável The expression evaluated to a falsy value:
+
+  assert.ok(await page.locator('#spot5 [data-go=universe]').count())
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 1 stability failures
+
+1 !== 0
+
+    at file:///[qualification-workspace]/scripts/test-stability-failures.mjs:35:183 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -381,7 +381,7 @@ async function notebook5() {
     "Estudos",
     "Últimos 100 estudos deste perfil. Abra uma linha para explorar uma alternativa.",
     hub5() +
-      `<section class="panel card">${notes.map((n, i) => `<button class="entry" data-study-note="${i}"><span><b>${esc(n.name)}</b><small>${short5(n.stamp)} · ${n.line.length} meios-lances · ${n.marks.length} marcações</small><p>${esc(n.note)}</p></span>${icon("next")}</button>`).join("") || "<p>Abra o laboratório, explore uma posição e escolha Guardar estudo. Suas setas e comentários ficam junto da linha.</p>"}</section>`,
+      `<section class="panel card">${notes.map((n, i) => `<button class="entry" data-study-note="${i}" data-study-id="${n.id}"><span><b>${esc(n.name)}</b><small>${short5(n.stamp)} · ${n.line.length} meios-lances · ${n.marks.length} marcações</small><p>${esc(n.note)}</p></span>${icon("next")}</button>`).join("") || "<p>Abra o laboratório, explore uma posição e escolha Guardar estudo. Suas setas e comentários ficam junto da linha.</p>"}</section>`,
     linkTo("analysis", "Novo estudo", "plus", "primary"),
   );
   for (const b of $$("[data-study-note]"))

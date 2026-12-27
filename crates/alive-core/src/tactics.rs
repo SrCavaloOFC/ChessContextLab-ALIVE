@@ -8,6 +8,12 @@ impl Alive {
         self.db.query_row("SELECT id,fen,line,rating,themes,mate,url FROM bank.puzzles WHERE id=?",[key],|r|{let line:String=r.get(2)?;Ok(json!({"id":r.get::<_,String>(0)?,"fen":r.get::<_,String>(1)?,"line":line.split_whitespace().collect::<Vec<_>>(),"rating":r.get::<_,i64>(3)?,"themes":r.get::<_,String>(4)?,"mate":r.get::<_,i64>(5)?,"url":r.get::<_,String>(6)?}))}).map_err(|_|"Problema não encontrado.".into())
     }
     pub fn day_id(&self, day: &str) -> Result<String> {
+        self.day_key(day, true)
+    }
+    pub fn day_preview_id(&self, day: &str) -> Result<String> {
+        self.day_key(day, false)
+    }
+    fn day_key(&self, day: &str, persist: bool) -> Result<String> {
         let parsed = time::Date::parse(
             day,
             time::macros::format_description!("[year]-[month]-[day]"),
@@ -39,9 +45,11 @@ impl Alive {
                 |r| r.get(0),
             )
             .map_err(error)?;
-        self.db
-            .execute("INSERT INTO daily(day,pid) VALUES(?,?)", params![day, pid])
-            .map_err(error)?;
+        if persist {
+            self.db
+                .execute("INSERT INTO daily(day,pid) VALUES(?,?)", params![day, pid])
+                .map_err(error)?;
+        }
         Ok(pid)
     }
     fn choose_puzzle(
