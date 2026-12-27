@@ -84,8 +84,24 @@ window.addEventListener('load', async () => {
         }finally{tone=nativeTone;}
         if(terminalEffects.filter(n=>n==='mate').length!==1||terminalEffects.some(n=>['win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou seu evento sonoro');
         flowNative.terminalMate={san:terminal.history.at(-1).san,landingSound:true,resultSoundNotDuplicated:true};
+        const recoveredActions=[];
+        for(const action of ['move','peek','resign','start']){
+            let saved=await api('start',{mode:action==='peek'?'blindgame':'local',side:'white'});
+            if(action==='start')saved=await api('finish',{id:saved.id,revision:saved.revision});
+            show(saved);await mainMotion.wait();
+            const originalApi=api;let submissions=0;
+            try{
+                api=async function(route,...args){const response=await originalApi(route,...args);if(route===action){submissions++;throw Error('Falha simulada após confirmação');}return response;};
+                if(action==='move')await sendMove('e2e4');else await act(action,action==='start'?{mode:'local',side:'white'}:{});
+            }finally{api=originalApi;}
+            const id=action==='start'?(await api('dashboard')).active?.id:saved.id;
+            const confirmed=await api('state?id='+id);
+            if(submissions!==1||busy||game.id!==confirmed.id||game.revision!==confirmed.revision||game.aids!==confirmed.aids||game.finished!==confirmed.finished||JSON.stringify(game.history)!==JSON.stringify(confirmed.history))throw Error('Recuperação nativa incorreta: '+action);
+            recoveredActions.push(action);
+            if(!confirmed.finished)await api('finish',{id:confirmed.id,revision:confirmed.revision});
+        }
         if(errors.length)throw Error(errors.join('; '));
-        result = {status:'passed',version:'5.2.0',flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
+        result = {status:'passed',version:'__CCL_APP_VERSION__',stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
     await fetch('/api/prefs',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({__native_test:result})});
 });

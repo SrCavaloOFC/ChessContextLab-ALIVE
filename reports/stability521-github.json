@@ -1,0 +1,140 @@
+{
+  "conclusion": "success",
+  "headSha": "6f1c9e833d394d477415739a940b39eb1af84e29",
+  "jobs": [
+    {
+      "completedAt": "2026-12-27T14:36:21Z",
+      "conclusion": "success",
+      "databaseId": 161169106578,
+      "name": "windows",
+      "startedAt": "2026-12-27T14:22:23Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-27T14:22:25Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-27T14:22:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:22:36Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-12-27T14:22:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:22:40Z",
+          "conclusion": "success",
+          "name": "Set up Node.js",
+          "number": 3,
+          "startedAt": "2026-12-27T14:22:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:22:51Z",
+          "conclusion": "success",
+          "name": "Set up Rust",
+          "number": 4,
+          "startedAt": "2026-12-27T14:22:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:22:58Z",
+          "conclusion": "success",
+          "name": "Install locked dependencies",
+          "number": 5,
+          "startedAt": "2026-12-27T14:22:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:35:09Z",
+          "conclusion": "success",
+          "name": "Test and build ALIVE",
+          "number": 6,
+          "startedAt": "2026-12-27T14:22:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:35:58Z",
+          "conclusion": "success",
+          "name": "Test legacy APIs and MIND review",
+          "number": 7,
+          "startedAt": "2026-12-27T14:35:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:02Z",
+          "conclusion": "success",
+          "name": "Verify and prepare the unsigned installer",
+          "number": 8,
+          "startedAt": "2026-12-27T14:35:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:17Z",
+          "conclusion": "success",
+          "name": "Upload unsigned installer",
+          "number": 9,
+          "startedAt": "2026-12-27T14:36:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:17Z",
+          "conclusion": "skipped",
+          "name": "Request SignPath production signing",
+          "number": 10,
+          "startedAt": "2026-12-27T14:36:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:17Z",
+          "conclusion": "skipped",
+          "name": "Validate production signature",
+          "number": 11,
+          "startedAt": "2026-12-27T14:36:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:17Z",
+          "conclusion": "skipped",
+          "name": "Upload signed installer",
+          "number": 12,
+          "startedAt": "2026-12-27T14:36:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:17Z",
+          "conclusion": "success",
+          "name": "Post Set up Node.js",
+          "number": 23,
+          "startedAt": "2026-12-27T14:36:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:19Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 24,
+          "startedAt": "2026-12-27T14:36:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-27T14:36:19Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-12-27T14:36:19Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/actions/runs/52122102577/job/161169106578"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-27T14:36:21Z",
+  "url": "https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/actions/runs/52122102577"
+}

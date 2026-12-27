@@ -45,6 +45,7 @@ jobs:
           $env:CCL_ALIVE_APP = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
           node scripts/test-alive-api.mjs
           node scripts/test-mind.mjs
+          node scripts/test-stability-failures.mjs
       - name: Verify and prepare the unsigned installer
         shell: pwsh
         run: |

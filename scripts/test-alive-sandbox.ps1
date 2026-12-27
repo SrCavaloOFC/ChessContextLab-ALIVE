@@ -1,6 +1,8 @@
 # Runs the installation qualification inside a new Windows Sandbox instance.
-param([string]$Installer, [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json', [string]$PreviousInstaller, [string]$OfflineWebView2, [switch]$Offline)
+param([string]$Installer, [string]$ExpectedSignerThumbprint, [string]$LocalSigningCertificate, [string]$ReportName = 'alive-sandbox-qualification.json', [string]$PreviousInstaller, [string]$OfflineWebView2, [switch]$Offline, [string]$ExpectedVersion)
 $ErrorActionPreference = 'Stop'
+if (-not $ExpectedVersion) { $ExpectedVersion = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version }
+if ($ExpectedVersion -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid expected version' }
 if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $sandbox = Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe'
 if (-not (Test-Path -LiteralPath $sandbox -PathType Leaf)) { throw 'Windows Sandbox is not enabled on this host' }
@@ -37,7 +39,7 @@ $config = @"
 <Configuration>
   $networking
   <MappedFolders><MappedFolder><HostFolder>$mapped</HostFolder><SandboxFolder>C:\CCLQualification</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder></MappedFolders>
-  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\CCLQualification\test-alive-install-worker.ps1 -WorkDir C:\CCLQualification -AllowAdministrator -Sandbox$signatureArguments</Command></LogonCommand>
+  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\CCLQualification\test-alive-install-worker.ps1 -WorkDir C:\CCLQualification -AllowAdministrator -Sandbox -ExpectedVersion $ExpectedVersion$signatureArguments</Command></LogonCommand>
 </Configuration>
 "@
 $configFile = Join-Path $work 'qualification.wsb'

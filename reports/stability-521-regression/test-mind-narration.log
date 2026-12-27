@@ -1,0 +1,8 @@
+OK installed voice Microsoft Zira Desktop - English (United States)
+OK Voz Windows real gera PCM não silencioso, palavras com índices UTF-16 e cache reutilizável
+OK Velocidade altera a duração real; voz inexistente, parâmetros inválidos e caminhos externos são recusados
+OK Comentário, pergunta e lance da variante derivam da revisão sem alterar a partida
+OK Partida normal bloqueia geração e cache de auxílio; sessão assistida aceita somente sua própria fonte
+OK Chrome: destaque de palavra usa o relógio de áudio; pausa congela o tempo, retomar funciona e navegar cancela
+OK Chrome: reprodução guiada espera o término real e não avança durante pausa; demonstração preserva histórico
+OK Creator usa a voz local escolhida na amostra; sair encerra reprodução e não há rede externa ou erros JS

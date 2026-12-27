@@ -79,6 +79,11 @@ function Run-Setup {
     Require (Test-Path -LiteralPath $exe -PathType Leaf) 'Installed executable missing'
     Require (Test-Path -LiteralPath (Join-Path $folder 'resources\static\index.html')) 'Installed frontend missing'
     $report['executableSha256'] = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+    $frontend = @{}
+    foreach ($file in Get-ChildItem -LiteralPath (Join-Path $folder 'resources\static') -File) {
+        if ($file.Extension -in '.js','.css','.html') { $frontend[$file.Name] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+    }
+    $report['frontendSha256'] = $frontend
     return $exe
 }
 function Get-Api($Route) { Invoke-RestMethod -Uri ($base + $Route) -TimeoutSec 3 -ErrorAction Stop }
@@ -181,6 +186,7 @@ try {
     Require ($native.status -eq 'passed') "Native test failed: $($native.error)"
     Require ($native.version -eq $ExpectedVersion -and $native.flow.quickSettingsSaved -and $native.flow.originalPcmPeak -gt 0 -and $native.flow.queue.Count -eq 4) 'Installed FLOW queue, settings, version or PCM qualification missing'
     Require ($native.flow.terminalMate.landingSound -and $native.flow.terminalMate.resultSoundNotDuplicated) 'Installed terminal mate sound was lost or duplicated'
+    if ([version]$ExpectedVersion -ge [version]'5.2.1') { Require ($native.stability.recoveredActions.Count -eq 4 -and $native.stability.mutatingRetries -eq $false) 'Installed stability recovery qualification missing' }
     Require ($native.board -eq 64 -and $native.bank -eq 102347 -and $native.moves.Count -eq 2) 'Native WebView2 results incorrect'
     Require (Test-Path -LiteralPath (Join-Path $dataPath 'data\training.sqlite3')) 'Default profile database missing'
     $report.native = $native

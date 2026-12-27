@@ -1,0 +1,10 @@
+OK Sessão explicitamente assistida, sem competição/humanos/relógio competitivo e com marca persistida desde o início
+OK Perguntas verificadas escondem o gabarito; resposta errada/certa não altera rating
+OK Perguntas e assistência rejeitam estado antigo mesmo quando o tabuleiro visual continua igual
+OK Seis níveis de ajuda com revelação deliberada e demonstração legal sem executar lances na partida
+OK Movimento, resposta do bot, refazer e reiniciar preservam assistência após reabrir
+OK Treino encerrado não alimenta performance competitiva nem amostra de desempenho próprio MIND
+OK Guardas continuam fechadas durante partidas normais contra bot e partidas humanas locais
+OK UI inicia treino assistido, apresenta checklist opcional e confere pergunta real
+OK UI destaca peça e demonstra variante separada, sem alterar a partida; 390px sem erros nem rede externa
+{"status": "passed", "legal_demonstration_plies": 16, "oracle": "python-chess"}
