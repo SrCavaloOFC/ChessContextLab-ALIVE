@@ -1,6 +1,8 @@
 # Run from an elevated PowerShell. Creates and removes one disposable standard user.
-param([string]$Installer, [string]$ReportName = 'alive-install-qualification.json')
+param([string]$Installer, [string]$ReportName = 'alive-install-qualification.json', [string]$ExpectedVersion)
 $ErrorActionPreference = 'Stop'
+if (-not $ExpectedVersion) { $ExpectedVersion = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version }
+if ($ExpectedVersion -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid expected version' }
 if (-not $Installer) { $version = (Get-Content (Join-Path $PSScriptRoot '..\src-alive\tauri.conf.json') -Raw | ConvertFrom-Json).version; $Installer = Join-Path $PSScriptRoot "..\target\release\bundle\nsis\Chess Context Lab ALIVE_${version}_x64-setup.exe" }
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Run from an elevated PowerShell' }
@@ -28,7 +30,7 @@ try {
     $service = Get-Service -Name seclogon
     if ($service.Status -ne 'Running') { Start-Service -Name seclogon }
     $worker = Join-Path $work 'test-alive-install-worker.ps1'
-    $process = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',"`"$worker`"",'-WorkDir',"`"$work`"") -WorkingDirectory $work -Credential $credential -LoadUserProfile -WindowStyle Hidden -PassThru
+    $process = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',"`"$worker`"",'-WorkDir',"`"$work`"",'-ExpectedVersion',$ExpectedVersion) -WorkingDirectory $work -Credential $credential -LoadUserProfile -WindowStyle Hidden -PassThru
     if (-not $process.WaitForExit(240000)) { throw 'Installer qualification timed out' }
     $resultPath = Join-Path $work 'result.json'
     if (-not (Test-Path -LiteralPath $resultPath)) { throw "Qualification process exited without report ($($process.ExitCode))" }

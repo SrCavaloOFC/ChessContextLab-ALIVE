@@ -76,7 +76,7 @@ fn main() {
             if desktop_test {
                 window = window
                     .visible(false)
-                    .initialization_script(include_str!("desktop-test.js"));
+                    .initialization_script(include_str!("desktop-test.js").replace("__CCL_APP_VERSION__", env!("CARGO_PKG_VERSION")));
             }
             window.build()?;
             Ok(())
