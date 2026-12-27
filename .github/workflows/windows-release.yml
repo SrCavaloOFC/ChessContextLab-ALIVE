@@ -46,6 +46,7 @@ jobs:
           node scripts/test-alive-api.mjs
           node scripts/test-mind.mjs
           node scripts/test-stability-failures.mjs
+          node scripts/test-aurea.mjs
       - name: Verify and prepare the unsigned installer
         shell: pwsh
         run: |

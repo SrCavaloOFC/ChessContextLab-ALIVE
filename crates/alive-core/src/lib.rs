@@ -1,4 +1,5 @@
 mod arena;
+mod aurea;
 mod chess;
 mod db;
 mod endtables;

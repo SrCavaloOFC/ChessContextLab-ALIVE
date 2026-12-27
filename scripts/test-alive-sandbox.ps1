@@ -35,11 +35,12 @@ if ($ExpectedSignerThumbprint) {
 if ($ReportName -notmatch '^alive-[a-z0-9-]+\.json$') { throw 'Invalid qualification report filename' }
 $mapped = [Security.SecurityElement]::Escape($work)
 $networking = if ($Offline) { '<Networking>Disable</Networking>' } else { '' }
+$workerCommand = [Security.SecurityElement]::Escape("powershell.exe -NoProfile -ExecutionPolicy Bypass -Command `"& { & 'C:\CCLQualification\test-alive-install-worker.ps1' -WorkDir 'C:\CCLQualification' -AllowAdministrator -Sandbox -ExpectedVersion $ExpectedVersion$signatureArguments } *> 'C:\CCLQualification\worker.log'`"")
 $config = @"
 <Configuration>
   $networking
   <MappedFolders><MappedFolder><HostFolder>$mapped</HostFolder><SandboxFolder>C:\CCLQualification</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder></MappedFolders>
-  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\CCLQualification\test-alive-install-worker.ps1 -WorkDir C:\CCLQualification -AllowAdministrator -Sandbox -ExpectedVersion $ExpectedVersion$signatureArguments</Command></LogonCommand>
+  <LogonCommand><Command>$workerCommand</Command></LogonCommand>
 </Configuration>
 "@
 $configFile = Join-Path $work 'qualification.wsb'
@@ -74,4 +75,9 @@ try {
 } finally {
     $process.Refresh()
     if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+    $null = $process.WaitForExit(15000)
+    # The client can exit before Windows releases the disposable VM disk.
+    # Keep the next qualification's existing 8 GiB preflight meaningful.
+    $cleanupDeadline = (Get-Date).AddSeconds(30)
+    while ((Get-PSDrive -Name $env:SystemDrive.TrimEnd(':')).Free -lt 8GB -and (Get-Date) -lt $cleanupDeadline) { Start-Sleep -Milliseconds 500 }
 }

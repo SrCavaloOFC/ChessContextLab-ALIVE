@@ -1,0 +1,15 @@
+OK Arraste válido permanece na posição solta durante resposta HTTP
+OK Peça arrastada mantém identidade SVG após chegada
+OK Arraste ilegal retorna sem alterar histórico
+OK Último lance real mantém som de mate na chegada, sem sobrepor som de resultado
+OK Resposta de dois lances: ordem, barreira real de chegada e um som por lance
+OK Captura legal, sem peças duplicadas, reversão íntegra
+OK Roque curto legal, sem peças duplicadas, reversão íntegra
+OK Roque longo legal, sem peças duplicadas, reversão íntegra
+OK En passant legal, sem peças duplicadas, reversão íntegra
+OK Promoção legal, sem peças duplicadas, reversão íntegra
+OK Xeque legal, sem peças duplicadas, reversão íntegra
+OK Xeque-mate legal, sem peças duplicadas, reversão íntegra
+OK Navegação rápida e rotação cancelam animações obsoletas
+OK 64 casas preservam identidade após todas as posições
+OK Preferência de movimento reduzido respeitada

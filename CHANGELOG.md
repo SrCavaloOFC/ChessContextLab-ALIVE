@@ -1,3 +1,17 @@
+# AUREA 6.0
+
+- Aurea Design System, identidade escura/dourada e fonte editorial local.
+- Dez entradas principais com hubs, faixa contextual e pesquisa ampliada.
+- Dashboard com rating por período, indicadores com denominadores separados,
+  desafio diário real sem registrar tentativa, atividades e treinador selecionado.
+- Quatro temas, quatro temas adicionais de tabuleiro, prévias e preferências.
+- Bots com busca, filtros, apresentação compacta/detalhada e favoritos.
+- Metas opcionais, calendário de atividades com registros e avatar local.
+- Revisão rápida, guiada e avançada compartilhando as mesmas evidências MIND.
+- Símbolo do cavalo preservado e ícone Windows em sete tamanhos.
+- Banco e identificador anteriores preservados; nenhuma tabela pessoal substituída.
+- Recuperação de partidas, fila de movimentos, relógios e áudio FLOW mantidos.
+
 # FLOW 5.2
 
 - Context Motion Engine compartilhado, fila por meio-lance e conclusão real de animação.

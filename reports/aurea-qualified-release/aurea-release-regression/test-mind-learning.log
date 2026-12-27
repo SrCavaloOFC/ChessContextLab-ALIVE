@@ -1,0 +1,14 @@
+OK Currículo sem histórico usa a Academia real, verifica a resposta e não duplica progresso
+OK Aula já praticada exige e aceita uma resposta nova para a nova atividade
+OK Reflexão é registro pessoal, com persistência após reabrir e sem alegar domínio
+OK Amostra segue a data ISO da partida, não a reanálise; importações não viram desempenho pessoal
+OK Seleção automática e controles completos do Creator mudam a didática sem alterar fatos
+OK Plano de 30 dias usa posições reais; desafios ocultam o gabarito e exigem resultado correto
+OK Integração de Estudos salva a posição e preserva limites do currículo
+OK Context Blind entrega resultado real ao progresso do currículo
+OK Second Chance só conclui a atividade após tentativa nova aceita pelo motor
+OK UI: seleção automática, modo socrático, revelação explícita e resposta conferida
+OK UI: filtros personalizados controlam lista, teclado e navegação
+OK UI: Creator salva e edita ajustes sem duplicar treinadores
+OK UI: currículo abre posição, recebe o resultado e recupera progresso no retorno
+OK UI: responsividade 390px, sem erros JavaScript nem requisições externas

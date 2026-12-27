@@ -1,4 +1,17 @@
-# Chess Context Lab — 5.2 FLOW
+# Chess Context Lab — 6.0 AUREA
+
+**The Art of Thinking.** A primeira reformulação visual integra uma interface de
+obsidiana e dourado ao aplicativo Rust/Tauri v2 existente. Dashboard com métricas
+reais, dez entradas principais, temas persistentes, navegação por categorias,
+seleção de bots, avatar local e revisão progressiva mantêm os motores MIND/FLOW,
+as coleções e o perfil anterior. Leia o [design system](DESIGN_SYSTEM.md), o
+[mapa de navegação](NAVIGATION_MAP.md), o [relatório do redesign](REDESIGN_REPORT.md)
+e a [origem dos recursos visuais](AUREA_ART_PROVENANCE.md).
+
+Os artefatos desta versão são `ChessContextLab-6.0-AUREA-Setup-x64.exe`,
+`ChessContextLab-6.0-AUREA-Windows-x64.zip` e `ChessContextLab-6.0-AUREA-Source.zip`.
+Somente os recibos AUREA vinculados ao SHA-256 qualificam esses arquivos. Os
+relatórios FLOW/MIND abaixo registram as etapas anteriores.
 
 FLOW acrescenta apresentação sequencial de lances, áudio na chegada, ritmo configurável sem relógio e configurações rápidas, preservando os recursos MIND. Consulte o [guia FLOW](FLOW_USER_GUIDE.md), a [arquitetura](ARCHITECTURE.md), a [compilação](BUILD.md) e a [migração](MIGRATION.md). Os resultados de cada distribuição FLOW são vinculados aos seus hashes no manifesto de qualificação; os recibos MIND 5.1.1 são históricos.
 
@@ -14,7 +27,7 @@ Os instaladores e respectivos hashes serão publicados na página oficial de [Re
 
 Windows x64 com Microsoft Edge WebView2. O instalador completo inclui o runtime Evergreen oficial da Microsoft e pode instalá-lo sem baixar essa dependência durante a instalação. Extraia todo o ZIP portátil e execute chess-context-lab-alive.exe; nessa modalidade, WebView2 deve estar instalado no Windows. Mantenha a pasta resources junto ao executável. O motor Stockfish 17.1, peças, fontes, sons sintetizados, coleções e documentação original acompanham o produto. O runtime Python foi substituído pelo núcleo Rust.
 
-O nome técnico do produto, o executável e o identificador de dados ALIVE foram mantidos para que o instalador atualize a instalação 5.0 e preserve o perfil. A janela apresenta o nome 5.2 FLOW. Consulte o [relatório da entrega](MIND_DELIVERY_REPORT.md) para os testes e limites dos arquivos 5.1.
+O nome técnico do produto, o executável e o identificador de dados ALIVE foram mantidos para preservar a atualização e o perfil. A janela apresenta 6.0 AUREA. O ZIP portátil dispensa a instalação do aplicativo, usa o mesmo perfil local e requer WebView2 já disponível. Não contém dados dos perfis usados nos testes. Consulte o relatório AUREA para a qualificação desta entrega; os relatórios 5.1/5.2 são históricos.
 
 O perfil desta edição fica em `%LOCALAPPDATA%\lab.chesscontext.alive`. Os três bancos SQLite e o formato ZIP de backup seguem o esquema da edição ALIVE. Para importar um perfil fechado de uma edição anterior, antes da primeira execução deste perfil use a ferramenta indicada abaixo. A origem é aberta somente para leitura.
 

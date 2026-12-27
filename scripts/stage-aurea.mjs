@@ -1,0 +1,20 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {installerExecutable} from './mind-installer-payload.mjs';
+import {runtimeSnapshot} from './flow-harness.mjs';
+import {digest} from './flow-release-evidence.mjs';
+const root=path.resolve(import.meta.dirname,'..');
+const cfg=JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.conf.json'),'utf8'));assert.equal(cfg.version,'6.0.0');
+const out='E:/ChessContextLab-AUREA-6.0-Release';await fs.mkdir(out,{recursive:true});
+const stage=await fs.mkdtemp(path.join(out,'.stage-')),portableName='ChessContextLab-6.0-AUREA-Windows-x64',portable=path.join(stage,portableName);await fs.mkdir(portable);
+const installer=path.join(out,'ChessContextLab-6.0-AUREA-Setup-x64.exe'),built=path.join(root,'target/release/bundle/nsis',`${cfg.productName}_${cfg.version}_x64-setup.exe`);
+await fs.copyFile(built,installer);const executable=path.join(portable,'chess-context-lab-alive.exe'),payloadIdentity=await installerExecutable(root,installer,executable),resources=path.join(portable,'resources');
+await fs.cp(path.join(root,'src-alive/resources'),resources,{recursive:true});
+const docs=['README.md','LICENSE','LICENSE-NOTICES.md','PRIVACY.md','CODE_SIGNING.md','REVIEW_USER_GUIDE.md','FEATURE_MATRIX.md','KNOWN_ISSUES.md','TEST_REPORT.md','PERFORMANCE_REPORT.md','MIND_DELIVERY_REPORT.md','FLOW_USER_GUIDE.md','ARCHITECTURE.md','BUILD.md','MIGRATION.md','CHANGELOG.md','DESIGN_SYSTEM.md','NAVIGATION_MAP.md','AUREA_ART_PROVENANCE.md','REDESIGN_REPORT.md'];
+for(const name of docs){await fs.copyFile(path.join(root,name),path.join(portable,name));if(['README.md','DESIGN_SYSTEM.md','NAVIGATION_MAP.md','REDESIGN_REPORT.md','AUREA_ART_PROVENANCE.md'].includes(name))await fs.copyFile(path.join(root,name),path.join(out,name));}
+await fs.writeFile(path.join(portable,'iniciar.bat'),'@echo off\r\nstart "" "%~dp0chess-context-lab-alive.exe"\r\n');
+const sourceHashes=await runtimeSnapshot(),staticHashes={};for(const name of await fs.readdir(path.join(resources,'static')))if((await fs.stat(path.join(resources,'static',name))).isFile())staticHashes[name]=await digest(path.join(resources,'static',name));
+for(const [name,sha]of Object.entries(staticHashes))assert.equal(await digest(path.join(root,'src-alive/resources/static',name)),sha,'Staging differs from source: '+name);
+const info={version:cfg.version,out,stage,portableName,portable,installer,executable,resources,payloadIdentity,docs,sourceHashes,staticHashes,installerSha256:await digest(installer),executableSha256:await digest(executable),createdAt:new Date().toISOString()};
+await fs.writeFile(path.join(root,'reports/aurea-stage.json'),JSON.stringify(info,null,2)+'\n');console.log(JSON.stringify({status:'staged',installer,executable,resources,installerSha256:info.installerSha256,executableSha256:info.executableSha256}));

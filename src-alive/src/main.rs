@@ -46,10 +46,11 @@ fn main() {
             app.manage(server);
             let mut window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
                 .title(if desktop_ui_test {
-                    "Chess Context Lab — FLOW · Homologação"
+                    "Chess Context Lab — AUREA · Homologação"
                 } else {
-                    "Chess Context Lab — 5.2 FLOW"
+                    "Chess Context Lab — 6.0 AUREA"
                 })
+                .theme(Some(tauri::Theme::Dark))
                 .inner_size(1400.0, 920.0)
                 .min_inner_size(800.0, 600.0)
                 .on_navigation(move |url| {

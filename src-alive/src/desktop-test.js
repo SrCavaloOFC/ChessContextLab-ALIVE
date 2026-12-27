@@ -13,6 +13,15 @@ window.addEventListener('load', async () => {
     try {
         await wait(() => !!dash && !!document.querySelector('.miniBoard5'));
         if (dash.bank !== 102347 || dash.bots.length !== 32) throw Error('Catálogo não carregou');
+        await wait(()=>typeof Aurea!=='undefined'&&Aurea.metrics!==null);
+        const aurea={primaryNavigation:document.querySelectorAll('#rail nav>button').length,dailySquares:document.querySelectorAll('#aureaDaily .miniBoard5>i').length,metricsAvailable:true,themesSaved:[]};
+        if(aurea.primaryNavigation!==10||aurea.dailySquares!==64)throw Error('Dashboard AUREA incompleto no WebView2');
+        for(const theme of ['classic','aurea']){
+            document.querySelector('#settings').click();document.querySelector('[data-aurea-category=appearance]').click();
+            const field=document.querySelector('#aureaTheme');field.value=theme;field.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#savePrefs').click();
+            await wait(()=>!document.querySelector('#settingsModal').open&&pref.aureaTheme===theme&&document.body.dataset.aurea===theme);
+            aurea.themesSaved.push(theme);
+        }
         await go('training');
         await wait(() => document.querySelectorAll('#chessboard .square').length === 64);
         document.querySelector('[data-color=white]').click();
@@ -101,7 +110,7 @@ window.addEventListener('load', async () => {
             if(!confirmed.finished)await api('finish',{id:confirmed.id,revision:confirmed.revision});
         }
         if(errors.length)throw Error(errors.join('; '));
-        result = {status:'passed',version:'__CCL_APP_VERSION__',stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
+        result = {status:'passed',version:'__CCL_APP_VERSION__',aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
     await fetch('/api/prefs',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({__native_test:result})});
 });

@@ -1,3 +1,14 @@
+# AUREA 6.0 — limites
+
+- O rating é interno de problemas; importações e precisão não certificam Elo humano.
+- O calendário oferece 84 dias e até 400 detalhes recentes; suas contagens não se limitam aos detalhes mostrados.
+- A fonte serifada e a arte são locais. Os conjuntos de peças originais foram preservados por legibilidade.
+- O ZIP portátil requer WebView2 instalado e utiliza o mesmo perfil local da edição instalável.
+- A cor da barra de título pode seguir o destaque configurado no Windows; os temas atuam no conteúdo do aplicativo.
+- A assinatura pública de produção não é presumida. Consulte o estado Authenticode do artefato entregue.
+- Evidências de navegador, DPI simulado, PCM e DOM não equivalem a teste em todo hardware, audição física ou certificação completa de acessibilidade.
+- Os testes e hashes das distribuições FLOW/MIND abaixo são históricos.
+
 # FLOW 5.2 — limites de homologação
 
 - A homologação Windows/WebView2 e do instalador aplica-se somente ao artefato de SHA-256 identificado nos recibos daquela distribuição.

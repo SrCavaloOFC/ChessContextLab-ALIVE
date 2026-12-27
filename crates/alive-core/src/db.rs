@@ -157,6 +157,7 @@ impl Alive {
         if !d.is_object() || d.to_string().len() > 20000 {
             return Err("Dados de perfil inválidos.".into());
         }
+        crate::aurea::validate_preferences(d)?;
         let mut prefs = self.prefs()?;
         let mut update = d.clone();
         if !d["flow"].is_null() { update["flow"] = crate::flow::preferences(&d["flow"])?; }

@@ -1,0 +1,20 @@
+OK Migração aditiva com backup e 12 treinadores
+OK Ambos os jogadores, mate real, WDL e refinamento sem alterar a partida
+OK Doze abordagens com evidências factuais idênticas
+OK Coach Creator persistente e recusa de avatar executável
+OK Second Chance, comparação equivalente, dicas, Debate e repetição espaçada
+OK PGN anotado legal, metadados, Estudos e plano com origem real
+OK Context Blind usa posição pessoal e valida casas sem alterar rating
+OK Why Not aceita um mate alternativo equivalente
+OK Ollama compatível: ativação explícita, evidências aceitas e texto inventado rejeitado (provedor simulado)
+OK Legalidade, limites e variantes incompatíveis
+OK Cache separa histórico e reutiliza buscas compatíveis
+OK Assistência bloqueada durante partida ativa
+OK Revisão Chess960 com posição inicial preservada
+OK Cancelamento preserva evidências e permite reiniciar
+OK Persistência após fechar e reabrir o processo
+OK MIND diferencia resultado exato de tablebase e avaliação do motor com Syzygy externa
+OK UI completa, 64 casas, Threat Vision, tentativa, Debate, teclado, Creator e plano sem rede externa
+OK Limpar memória preserva partidas, análises e anotações
+OK Backup e restauração continuam funcionando após trabalhos MIND concluídos
+Independent oracle: 4 positions and 14 legal PVs passed.
