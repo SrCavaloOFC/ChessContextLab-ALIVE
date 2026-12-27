@@ -1,0 +1,10 @@
+OK Resposta perdida após move não perde o estado confirmado
+OK Resposta perdida após peek não perde o estado confirmado
+OK Resposta perdida após resign não perde o estado confirmado
+OK Resposta perdida após start não perde o estado confirmado
+OK Falha HTML apresenta mensagem compreensível e mantém o histórico
+OK Rejeição JSON preserva o motivo e não executa o lance
+OK Falha também na recuperação libera controles e retorno da conexão não duplica lance
+OK Resposta perdida contra bot retoma acompanhamento sem repetir lance humano
+OK Falha tardia do destaque não interrompe outra página
+OK Falha do destaque atual informa o erro e mantém navegação utilizável

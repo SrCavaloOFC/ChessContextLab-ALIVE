@@ -1,5 +1,9 @@
 # Auditoria de estabilidade antes da reformulação visual
 
+Este relatório registra a auditoria inicial dos fontes. A homologação posterior
+do novo instalador 5.2.1 está em [INSTALLER_5_2_1_REPORT.md](INSTALLER_5_2_1_REPORT.md),
+com comprovantes próprios e a atualização preservando os dados da versão 5.2.0.
+
 Base: FLOW 5.2, commit `48d8b68`. Correções funcionais em `6bd8244`.
 Os testes usam perfis isolados. Esta etapa não muda o visual, os recursos,
 as coleções ou o esquema dos bancos pessoais.
