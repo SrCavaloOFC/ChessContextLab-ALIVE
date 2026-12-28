@@ -40,6 +40,9 @@ mod tests {
         let (code,g)=request(port,"start",Some(json!({"mode":"local","side":"white"})),true);assert_eq!(code,200);
         let blocked=request(port,"updates",Some(json!({"cmd":"install"})),true);assert_eq!(blocked.0,400);assert!(blocked.1["error"].as_str().unwrap().contains("partida"));assert!(fake.calls.lock().unwrap().is_empty());
         assert_eq!(request(port,"finish",Some(json!({"id":g["id"],"revision":g["revision"]})),true).0,200);
+        let (code,puzzle)=request(port,"tactic/start",Some(json!({"mode":"race","limit":600})),true);assert_eq!(code,200);
+        let blocked=request(port,"updates",Some(json!({"cmd":"install"})),true);assert_eq!(blocked.0,400);assert!(blocked.1["error"].as_str().unwrap().contains("cronometrado"));
+        assert_eq!(request(port,"tactic/abandon",Some(json!({"token":puzzle["token"]})),true).0,200);
         assert_eq!(request(port,"updates",Some(json!({"cmd":"install"})),true).0,200);
         let backups=std::fs::read_dir(root.join("backups")).unwrap().filter_map(|e|e.ok()).filter(|e|e.path().extension().is_some_and(|x|x=="zip")).collect::<Vec<_>>();assert_eq!(backups.len(),1);
         let mut zip=zip::ZipArchive::new(std::fs::File::open(backups[0].path()).unwrap()).unwrap();for name in ["training","library","tactics"]{assert!(zip.by_name(&format!("data/{name}.sqlite3")).is_ok());}
@@ -62,6 +65,9 @@ impl Alive {
     pub(crate) fn prepare_update(&self) -> Result<String> {
         if self.active_game()?.is_some() {
             return Err("Conclua ou encerre a partida antes de reiniciar para atualizar. O download pode ser feito enquanto você joga.".into());
+        }
+        if self.kv("attempt")?.is_some_and(|a|a["deadline"].as_f64().is_some_and(|deadline|deadline>stamp())&&(a["result"].is_null()||a["series"].is_object()&&!flag(&a["series"],"ended"))) {
+            return Err("Conclua ou encerre o treino cronometrado antes de atualizar.".into());
         }
         if self.pending_jobs()>0 {
             return Err("Aguarde a análise em andamento antes de atualizar.".into());

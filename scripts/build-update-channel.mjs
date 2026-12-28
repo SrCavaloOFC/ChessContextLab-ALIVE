@@ -14,7 +14,7 @@ const sourceHashes=await runtimeSnapshot(),sourceCommit=execFileSync('git',['rev
 const dirty=execFileSync('git',['status','--porcelain','--untracked-files=normal'],{cwd:root,encoding:'utf8',windowsHide:true}).trim()!=='';
 const env=buildEnv(root);env.TAURI_SIGNING_PRIVATE_KEY=signingKey(channel);env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD='';
 const flavor=channel==='testing'?JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.testing.conf.json'),'utf8')):{};
-const config={...flavor,version,bundle:{createUpdaterArtifacts:true,windows:{webviewInstallMode:{type:'skip'},nsis:{displayLanguageSelector:false}}}};
+const config={...flavor,version,bundle:{createUpdaterArtifacts:true,windows:{webviewInstallMode:{type:'downloadBootstrapper',silent:true},nsis:{displayLanguageSelector:false}}}};
 async function run(file,args,cwd=root){await new Promise((resolve,reject)=>{const child=spawn(file,args,{cwd,env,windowsHide:true,stdio:['ignore','pipe','pipe']});child.stdout.on('data',d=>process.stdout.write(d));child.stderr.on('data',d=>process.stderr.write(d));child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('Build command failed: '+code)));});}
 await run(process.execPath,['scripts/prepare-mind-resources.mjs']);
 await run('cargo',['build','--release','--locked','-p','ccl-alive','--bin','ccl-alive-tools']);
