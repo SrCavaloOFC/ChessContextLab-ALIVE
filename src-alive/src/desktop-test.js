@@ -5,7 +5,7 @@ window.addEventListener('load', async () => {
             try { if (check()) return; } catch (_) {}
             await new Promise(resolve => setTimeout(resolve, 40));
         }
-        throw Error('Tempo de espera da janela WebView2');
+        throw Error('Tempo de espera da janela WebView2: '+String(check).slice(0,220));
     }
     let result;
     const errors=[];window.addEventListener("error",event=>errors.push(event.message));
@@ -46,8 +46,9 @@ window.addEventListener('load', async () => {
         selectNative('#tablePreset','library');
         if(!TableStyles.previewing||pref.activeTable!==savedTable)throw Error('Prévia nativa alterou a configuração salva');
         document.querySelector('#tableCancel').click();
+        await wait(()=>!TableStyles.previewing&&!document.querySelector('#tablePreset').disabled);
         selectNative('#tablePreset','aurea');document.querySelector('#tableApply').click();
-        await wait(()=>!TableStyles.previewing&&pref.activeTable==='aurea');
+        await wait(()=>!TableStyles.previewing&&pref.activeTable==='aurea'&&!document.querySelector('#tableSave').disabled);
         if(pref.pieces!=='entalhe'||document.querySelectorAll('#chessboard .piece[data-piece-family=entalhe]').length!==32)throw Error('Família Entalhe incompleta no WebView2');
         document.querySelector('#tableName').value='Mesa nativa';document.querySelector('#tableSave').click();
         await wait(()=>pref.tableCombinations.some(c=>c.name==='Mesa nativa'));
@@ -57,7 +58,7 @@ window.addEventListener('load', async () => {
         }
         document.querySelector('[data-preview=promotion]').click();document.querySelector('[data-preview=cancel-promotion]').click();
         if(JSON.stringify(await api('state?id='+game.id))!==tableBefore)throw Error('Prévia nativa modificou a partida');
-        const tableSaved=await api('prefs');if(!tableSaved.tableCombinations.some(c=>c.name==='Mesa nativa'))throw Error('Combinação nativa não persistiu');
+        const tableSaved=(await api('dashboard')).profile;if(!tableSaved.tableCombinations.some(c=>c.name==='Mesa nativa'))throw Error('Combinação nativa não persistiu');
         document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
         const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
         const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};

@@ -40,6 +40,10 @@ try{
  pass('Promoção legal nas quatro peças e cancelamento usam uma superfície isolada, sem modificar partida ou progressão');
  const audio=await page.evaluate(()=>{
   wake();const results=[];
+  const originalTone=tone;let rejectedScope;
+  try{tone=(name,o)=>{if(name==='illegal')rejectedScope=o?.audioScope;return originalTone(name,o);};for(const sq of ['a2','a3'])document.querySelector('#flowPreview [data-square='+sq+']').click();}
+  finally{tone=originalTone;}
+  if(rejectedScope!=='preview')throw Error('Rejected preview move escaped its audio scope');
   for(const pack of ['wood','original']){
    ContextResonance.cancel();const voices=[],key=pack==='original'?'createOscillator':'createBufferSource',original=ac[key].bind(ac);
    ac[key]=()=>{const voice=original(),stop=voice.stop.bind(voice);voice.stopCalls=0;voice.stop=(...args)=>{voice.stopCalls++;return stop(...args);};voices.push(voice);return voice;};

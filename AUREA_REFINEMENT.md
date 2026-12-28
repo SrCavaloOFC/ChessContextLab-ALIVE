@@ -75,7 +75,7 @@ de quatro temas com carregamento atrasado e os 16 grupos do atualizador UI.
 Os testes usaram navegador e backend Windows recompilado, com perfis temporários;
 o aplicativo nativo e o instalador final ainda precisam da rodada final.
 
-## Etapas ainda em implementação
+## Checkpoint anterior à integração contextual
 
 - Contexto anterior nos exercícios pessoais e seleção validada de Mistério,
   reutilizando MIND, partidas originais, memória e ramificações.
@@ -95,3 +95,15 @@ O estado ativo não inclui tema, categoria, ponto crítico, linha ou resultado e
 run-release-qualification continua produzindo as oito provas instaladas/assinatura/aprovação existentes. A prova FLOW inclui agora os resultados completos de cinco suítes adicionais (piloto Entalhe, personalização, movimento/prévia, exercício contextual e Mistério), vinculados pelo hash da própria prova. Uma falha impede a publicação. A rodada nativa também verifica Entalhe, aplicação/cancelamento, combinação persistida, quatro promoções/cancelamento e contexto anterior, além da recuperação de peças rejeitadas.
 
 A versão declarada avança para 6.1.1. Nada autoriza promoção para Oficial. A identificação final do candidato e seus resultados serão acrescentados após a homologação real.
+
+## Rodada local consolidada no código 2300880
+
+As cinco suítes adicionais passaram (25 grupos): piloto 4, personalização 7, movimento/prévia 5, contexto pessoal 5 e Mistério 4. A inspeção das capturas de personalização e contexto confirmou o painel integrado, a indicação de assistência e a identidade Áurea preservada. Passaram também arraste com Entalhe/Expressivo (21), inicialização atrasada (4), atualizador UI (16), recuperação de falhas (10) e MIND (18). Perfis temporários foram usados em todas as execuções.
+
+Uma revisão adicional corrigiu o escopo do som de rejeição da própria prévia. O teste passou novamente, incluindo o aviso de jogada inválida e o cancelamento isolado de vozes. A rodada nativa e a qualificação do pacote estão pendentes nesta revisão do relatório.
+
+## Executável nativo 6.1.1
+
+A rodada ampliada passou em Windows/WebView2 (Edge 152), com zero erros de interface: doze peças em uso, aplicação/cancelamento de mesa, combinação persistida, quatro promoções e cancelamento na prévia, recuperação de quatro arrastes rejeitados com a mesma FEN/SVG, roque correto, fila, som terminal único, MIND/voz PCM e contexto começando antes do lance 3 com origem preservada. O teste usa perfil temporário e chamadas reais ao backend. O ponteiro físico é coberto pela integração de navegador; não se alega escuta humana.
+
+Na primeira execução, o roteiro nativo precisava aguardar o fim do cancelamento antes de pressionar Aplicar e consultar as preferências pelo endpoint dashboard existente. Essas falhas do roteiro foram corrigidas sem reduzir as verificações; a repetição completa passou. A primeira tentativa de empacotamento também encontrou arquivo em uso; compilação, teste e empacotamento passam a ser sequenciais. O recibo local é reports/aurea-refinement-native.json; somente os recibos da qualificação instalada comprovam o pacote distribuído.

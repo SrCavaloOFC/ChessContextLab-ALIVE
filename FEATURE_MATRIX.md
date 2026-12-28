@@ -52,3 +52,16 @@ Conclusão funcional MIND 5.1.1 antes do FLOW. O instalador desta revisão passo
 | FLOW 5.2 | Implementado após a conclusão MIND | Matriz atual acima; 37 cenários em FLOW_QUALIFICATION_MATRIX.md |
 
 Os JSON em reports/ registram testes específicos; não comprovam todas as configurações nem auditoria física de áudio/FPS. DEVELOPMENT_STATUS.md acompanha o checkpoint; TEST_REPORT.md registra os resultados atuais.
+
+## Refinamento incremental 6.1.1
+
+| Recurso | Implementação e evidência |
+|---|---|
+| Entalhe e mesa piloto | Doze SVGs originais; duas partidas completas; quatro grupos passaram |
+| Quatro mesas e combinações | Configurações rápidas e KV atuais; aplicação atômica; sete grupos passaram |
+| Caráter e prévia FLOW | Perfis existentes, quatro promoções, cancelamento e áudio isolado; cinco grupos passaram |
+| Contexto pessoal | Ramificação assistida da partida real, comparação MIND e repetição espaçada existentes; cinco grupos passaram |
+| Mistério variado | Sete referências validadas; alternativa não histórica aceita no MIND; quatro grupos passaram |
+| Publicação | Versão candidata 6.1.1; qualificação instalada conserva oito provas e incorpora cinco suítes adicionais; Oficial exige aprovação do proprietário |
+
+A homologação do pacote é identificada pelos recibos e hashes do candidato; a execução local de um teste não homologa automaticamente outro instalador. Veja AUREA_REFINEMENT.md.
