@@ -78,9 +78,11 @@ jobs:
         with:
           name: ccl-windows-qualification
           path: |
+            reports/release-automation.json
             ${{ runner.temp }}/release-round/qualification-reports/
             ${{ runner.temp }}/release-round/debug-reports/
             ${{ runner.temp }}/release-round/installed-check/*.json
+            ${{ runner.temp }}/release-round/installed-check/*.log
             ${{ runner.temp }}/release-round/round*.json
           if-no-files-found: warn
           retention-days: 30

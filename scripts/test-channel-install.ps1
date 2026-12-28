@@ -17,7 +17,24 @@ function Api([string]$Base,[string]$Route,$Body=$null){if($null -eq $Body){retur
 function Base-For($Owned){$limit=(Get-Date).AddSeconds(60);while((Get-Date)-lt $limit){$Owned.Refresh();if($Owned.HasExited){throw 'Test application exited during startup.'};$c=Get-NetTCPConnection -OwningProcess $Owned.Id -State Listen -ErrorAction SilentlyContinue|Where-Object LocalAddress -eq '127.0.0.1'|Select-Object -First 1;if($c){return "http://127.0.0.1:$($c.LocalPort)"};Start-Sleep -Milliseconds 200};throw 'No loopback server.'}
 function Close-Owned($Owned){$Owned.Refresh();if(!$Owned.HasExited){Require ($Owned.CloseMainWindow()) 'Could not close owned test window.';Require ($Owned.WaitForExit(30000)) 'Owned application did not release its files.'}}
 function Await-Phase([string]$Base,[string[]]$Phases,[int]$Seconds=90){$limit=(Get-Date).AddSeconds($Seconds);while((Get-Date)-lt $limit){$s=Api $Base 'updates';if($s.phase -in $Phases){return $s};if($s.phase -eq 'error'){throw $s.lastError};Start-Sleep -Milliseconds 250};throw 'Updater phase timed out.'}
-function Run-Node { param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments) & $NodeExe @Arguments;if($LASTEXITCODE -ne 0){throw 'Profile/executable verification failed.'} }
+function Run-Node {
+  param([string[]]$Arguments)
+  foreach($argument in $Arguments){Require ($argument -notmatch '["\r\n]' -and !$argument.EndsWith('\')) 'Unsupported verification argument.'}
+  $start=New-Object System.Diagnostics.ProcessStartInfo
+  $start.FileName=(Get-Command $NodeExe -CommandType Application -ErrorAction Stop|Select-Object -First 1).Source
+  $start.Arguments=($Arguments|ForEach-Object {'"'+$_+'"'}) -join ' '
+  $start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.RedirectStandardOutput=$true;$start.RedirectStandardError=$true
+  $start.EnvironmentVariables.Remove('GH_TOKEN');$start.EnvironmentVariables.Remove('GITHUB_TOKEN')
+  $child=New-Object System.Diagnostics.Process;$child.StartInfo=$start
+  try{
+    $null=$child.Start();$stdout=$child.StandardOutput.ReadToEndAsync();$stderr=$child.StandardError.ReadToEndAsync()
+    if(!$child.WaitForExit(180000)){$child.Kill();throw 'Node verification timed out.'}
+    $log=Join-Path $OutputDirectory ('node-'+[guid]::NewGuid().ToString('N')+'.log')
+    ($stdout.Result+$stderr.Result)|Set-Content -LiteralPath $log -Encoding UTF8
+    if($child.ExitCode -ne 0){throw ('Node verification failed: '+$stderr.Result)}
+    Write-Output $stdout.Result.Trim()
+  }finally{$child.Dispose()}
+}
 $owned=$null
 try{
   Save-Report
@@ -47,7 +64,7 @@ try{
     Api $base 'tactic/abandon' @{token=$timed.token}|Out-Null;Pass 'Timed training blocks installation'
   }
   $backup=Api $base 'backup' @{};Close-Owned $owned
-  $snapshot=Join-Path $OutputDirectory 'before-profile.json';Run-Node @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'snapshot',$profile,$snapshot)
+  $snapshot=Join-Path $OutputDirectory 'before-profile.json';Run-Node -Arguments @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'snapshot',$profile,$snapshot)
   if($Mode -eq 'preserve'){
     $p=Start-Process -FilePath $installer -ArgumentList '/S' -WindowStyle Hidden -PassThru -Wait;Require ($p.ExitCode -eq 0) 'Candidate installation failed.'
     $owned=Start-Process -FilePath $exe -WindowStyle Hidden -PassThru;$base=Base-For $owned
@@ -65,15 +82,15 @@ try{
   Pass 'Installed version, channel, updater, preferences and game history are correct'
   if($Mode -eq 'update'){$audit=Get-Content -LiteralPath (Join-Path $profile 'updates/last-install.json') -Raw|ConvertFrom-Json;Require ($audit.to -eq $candidate.version) 'Install audit missing.';$backupName=$audit.backup}else{$backupName=$backup.file}
   Close-Owned $owned
-  Run-Node @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'compare',$snapshot,$profile,(Join-Path $OutputDirectory 'data-preserved.json'))
+  Run-Node -Arguments @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'compare',$snapshot,$profile,(Join-Path $OutputDirectory 'data-preserved.json'))
   Pass 'All existing database rows and saved PGNs survived the installation'
   $zipPath=Join-Path (Join-Path $profile 'backups') $backupName;Require (Test-Path -LiteralPath $zipPath) 'Backup ZIP missing.'
   Add-Type -AssemblyName System.IO.Compression.FileSystem;$restore=Join-Path $OutputDirectory 'restored-backup'
   [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath,$restore)
-  Run-Node @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'compare',$snapshot,$restore,(Join-Path $OutputDirectory 'backup-preserved.json'))
+  Run-Node -Arguments @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'compare',$snapshot,$restore,(Join-Path $OutputDirectory 'backup-preserved.json'))
   Pass 'Extracted backup contains valid databases and preserves the same saved data'
   $payloadExe=Join-Path $CandidateDirectory 'payload/chess-context-lab-alive.exe'
-  if(Test-Path -LiteralPath $payloadExe){Run-Node @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'executable',$payloadExe,$exe,(Join-Path $OutputDirectory 'installed-executable.json'))}
+  if(Test-Path -LiteralPath $payloadExe){Run-Node -Arguments @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'executable',$payloadExe,$exe,(Join-Path $OutputDirectory 'installed-executable.json'))}
   $report.status='passed';$report.installedPath=$exe;$report.resources=Join-Path $installRoot 'resources';$report.profile=$profile;$report.databasePreservation=Get-Content -LiteralPath (Join-Path $OutputDirectory 'data-preserved.json') -Raw|ConvertFrom-Json;$report.backupRestored=$true;$report.manualInstallerInteraction=$false;Save-Report
 }catch{$report.status='failed';$report.error=$_.Exception.Message;Save-Report;throw}
 finally{if($owned){$owned.Refresh();if(!$owned.HasExited){Close-Owned $owned}}}

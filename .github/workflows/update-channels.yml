@@ -130,6 +130,7 @@ jobs:
             ${{ runner.temp }}/channel-candidate/qualification-reports/
             ${{ runner.temp }}/channel-candidate/debug-reports/
             ${{ runner.temp }}/channel-candidate/installed-check/*.json
+            ${{ runner.temp }}/channel-candidate/installed-check/*.log
           if-no-files-found: warn
           retention-days: 30
   testing-update:
@@ -170,7 +171,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ccl-testing-update-diagnostics
-          path: ${{ runner.temp }}/update-result/*.json
+          path: |
+            ${{ runner.temp }}/update-result/*.json
+            ${{ runner.temp }}/update-result/*.log
           if-no-files-found: warn
           retention-days: 30
   promote:
@@ -280,6 +283,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ccl-official-update-diagnostics
-          path: ${{ runner.temp }}/update-result/*.json
+          path: |
+            ${{ runner.temp }}/update-result/*.json
+            ${{ runner.temp }}/update-result/*.log
           if-no-files-found: warn
           retention-days: 30

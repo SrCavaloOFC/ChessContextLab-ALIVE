@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
+import {spawnSync} from 'node:child_process';
 import {profileSnapshot,assertPreserved} from './profile-preservation.mjs';
 import {requiredProofs,assertQualification} from './release-qualification-schema.mjs';
 import {pinPromotion,assertPinnedPromotion,assertOwnerReview} from './update-approval-policy.mjs';
@@ -36,4 +37,12 @@ const changed=await profileSnapshot(root,before);assert.throws(()=>assertPreserv
 db=new DatabaseSync(path.join(root,'data/training.sqlite3'));db.exec("UPDATE notes SET body='preserve me' WHERE id='one';DELETE FROM notes WHERE id='two'");db.close();
 await fs.writeFile(path.join(root,'games','a.pgn'),'changed');const changedPgn=await profileSnapshot(root,before);assert.throws(()=>assertPreserved(before,changedPgn));
 pass('Changed player rows or saved PGNs fail the preservation gate');
+if(process.platform==='win32'){
+  const text=await fs.readFile('scripts/test-channel-install.ps1','utf8'),fn=text.match(/^function Run-Node \{[\s\S]*?^\}/m)?.[0];assert.ok(fn);
+  const q=s=>"'"+s.replaceAll("'","''")+"'",probe=path.join(root,'argv-probe.mjs'),answer=path.join(root,'argv.json'),ps=path.join(root,'legacy-probe.ps1');
+  await fs.writeFile(probe,"import fs from 'node:fs';fs.writeFileSync(process.argv[2],JSON.stringify(process.argv.slice(3)));console.log('Probe passed');\n");
+  const argumentsToKeep=['one argument','C:/profile with spaces/data','last'];
+  await fs.writeFile(ps,'\ufeff$ErrorActionPreference=\'Stop\';$NodeExe=\'node\';$OutputDirectory='+q(root)+'\nfunction Require([bool]$Condition,[string]$Message){if(!$Condition){throw $Message}}\n'+fn+'\nRun-Node -Arguments @('+[probe,answer,...argumentsToKeep].map(q).join(',')+')\n');
+  const result=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',ps],{windowsHide:true,encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.deepEqual(JSON.parse(await fs.readFile(answer,'utf8')),argumentsToKeep);pass('Windows PowerShell preserves the Node argument array, including paths with spaces');
+}
 const result={status:'passed',checks};await fs.mkdir('reports',{recursive:true});await fs.writeFile('reports/release-automation.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
