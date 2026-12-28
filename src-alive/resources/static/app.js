@@ -194,8 +194,7 @@ board.onpointermove = (e) => {
     selected = drag.from;
     highlight();
     drag.moved = true;
-    drag.token.getAnimations().forEach((a) => a.cancel());
-    drag.token.classList.add("drag");
+    mainMotion.holdDrag(drag.token);
   }
   drag.token.style.transform = `translate(${x}px,${y}px) scale(1.12)`;
   $(".square.hover")?.classList.remove("hover");
@@ -207,20 +206,9 @@ function drop(e) {
   drag = null;
   const to = e.type === "pointerup" ? document.elementFromPoint(e.clientX, e.clientY)?.closest(".square")?.dataset.square : null;
   const valid = item.moved && !game.pending && to && cells(item.from).some((m) => m.slice(2, 4) === to);
-  if (item.token && !valid) {
-    item.token.classList.remove("drag");
-    item.token.style.transform = "";
-  }
+  if (item.token && !valid) mainMotion.returnDrag(item.token);
   $(".square.hover")?.classList.remove("hover");
   if (item.moved && !game.pending && (!to || !cells(item.from).some((m) => m.slice(2, 4) === to))) {
-    if (speed())
-      mainMotion.animate(item.token,
-        [
-          { transform: "translate(" + (e.clientX - item.x) + "px," + (e.clientY - item.y) + "px)" },
-          { transform: "none" },
-        ],
-        { duration: speed() },
-      );
     tone("illegal");
     selected = null;
     highlight();
@@ -233,7 +221,7 @@ function drop(e) {
     highlight();
   }
 }
-board.onpointerup = board.onpointercancel = drop;
+board.onpointerup = board.onpointercancel = board.onlostpointercapture = drop;
 board.onclick = (e) => {
   if (e.detail === 0 && e.target.dataset.square) select(e.target.dataset.square);
 };
@@ -545,9 +533,20 @@ async function sendMove(uci, dragged = false, confirmed = false) {
     return confirmAction("Confirmar lance?", uci, "Jogar", () => sendMove(uci, dragged, true));
   selected = null;
   clearMarks();
-  if (game.aux === "task") return submitTask(uci);
-  if (game.aux === "puzzle") return puzzleMove(uci);
-  if (game.aux === "study") return studyMove(uci);
+  if (game.aux) {
+    const token = mainMotion.tokens[uci.slice(0, 2)], ticket = token && mainMotion.drags.get(token);
+    const nav = navigation;
+    try {
+      if (game.aux === "task") return await submitTask(uci);
+      if (game.aux === "puzzle") return await puzzleMove(uci);
+      if (game.aux === "study") return await studyMove(uci);
+    } catch (e) {
+      if (navigation === nav) message(e.message);
+    } finally {
+      if (ticket) await mainMotion.returnDrag(token, ticket);
+    }
+    return;
+  }
   busy = true;
   const context = game.id, revision = game.revision, nav = navigation;
   try {

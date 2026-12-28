@@ -72,7 +72,7 @@ const FlowUI=(()=>{
   $('#settingsModal').addEventListener('close',()=>preview?.dispose());
   for(const id of ['promotionModal','confirmModal'])$('#'+id).addEventListener('close',()=>{
     if(busy||drag||mainMotion.busy||(id==='confirmModal'&&$('#confirmModal').returnValue==='yes'))return;
-    for(const el of Object.values(mainMotion.tokens))if(el.classList.contains('drag')){const from=el.style.transform;el.style.transform='';el.classList.remove('drag');mainMotion.animate(el,[{transform:from},{transform:'none'}],{duration:speed(),easing:'ease-out'});}
+    for(const el of Object.values(mainMotion.tokens))mainMotion.returnDrag(el);
   });
   function quickSettings(){
     if(quick?.open)return;quick??=document.createElement('dialog');quick.id='flowQuick';quick.className='flowQuick';
