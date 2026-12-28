@@ -1,0 +1,53 @@
+# AUREA 6.0
+
+- Aurea Design System, identidade escura/dourada e fonte editorial local.
+- Dez entradas principais com hubs, faixa contextual e pesquisa ampliada.
+- Dashboard com rating por período, indicadores com denominadores separados,
+  desafio diário real sem registrar tentativa, atividades e treinador selecionado.
+- Quatro temas, quatro temas adicionais de tabuleiro, prévias e preferências.
+- Bots com busca, filtros, apresentação compacta/detalhada e favoritos.
+- Metas opcionais, calendário de atividades com registros e avatar local.
+- Revisão rápida, guiada e avançada compartilhando as mesmas evidências MIND.
+- Símbolo do cavalo preservado e ícone Windows em sete tamanhos.
+- Banco e identificador anteriores preservados; nenhuma tabela pessoal substituída.
+- Recuperação de partidas, fila de movimentos, relógios e áudio FLOW mantidos.
+
+# FLOW 5.2
+
+- Context Motion Engine compartilhado, fila por meio-lance e conclusão real de animação.
+- Drag mantém a peça solta durante HTTP; identidade das casas, peças, jogadores e lista de lances preservada.
+- Capturas, roques/Chess960, promoção, revisão, estudos e problemas usam o mesmo ciclo de apresentação.
+- Context Resonance 2.0 com PCM original, cache, canais e eventos de chegada; pacote anterior preservado.
+- Ritmo sem relógio, estados honestos de cálculo/preparação e cancelamento de buscas obsoletas.
+- Preferências rápidas, prévia interativa, frequência de diálogo e reconhecimento local opcional.
+- Política explícita de apresentação instantânea em partidas cronometradas, sem ajustes ocultos nos relógios.
+
+# Alterações
+
+## 5.1.1 — conclusão funcional MIND
+
+- Dicas visuais em seis níveis com assistência/revelação persistidas; layout opcional e restauração exata da ordem padrão.
+- Semântica estratégica com testemunhas legais, relatórios por fase/cor, referências de abertura e categorias especiais com provas delimitadas.
+- Didática adaptativa, Creator ampliado, currículo 7/30 dias, Journey/diário e sessões explicitamente assistidas.
+- Nove expressões por personagem, preservando a arte original.
+- Voz Rust/SAPI com PCM e marcadores UTF-16; pausa/retomar, demonstração narrada e Studio WebM com legendas.
+- Orçamento global de cálculo, integração Ollama testada com modelo real e correção do pool HTTP sob carga.
+- Coletor MultiPV mantém o último conjunto completo de raízes distintas, sem fabricar comparações a partir de evidência incompleta.
+- Correção de nomes ausentes no PGN, transcrição antiga após navegação e espaçamento dos controles de ajuda.
+- Identificador ALIVE, formato dos dados e migrações com backup preservados.
+
+## 5.1.0 — MIND Desktop Edition
+
+- Revisão dedicada com Context Coach 3.0, progressiva e persistente, para ambos os jogadores.
+- Evidências de posição, semântica, WDL, classificação contextual e documentação da precisão própria.
+- Doze treinadores originais, atlas ilustrado, favoritos, seleção e perfis personalizados.
+- Threat Vision, Move Consequences, Second Chance, Why Not, Debate selecionável, Thinking Mirror e investigação por casa.
+- Coach Memory, exercícios pessoais, tentativas/dicas, repetição espaçada, planos e vínculos com Estudos/Blind/Multiverse.
+- Vozes locais opcionais e reprodução guiada; recuperação de fatos por pergunta e seleção validada por Ollama opcional.
+- Backup aditivo de SQLite, preservação do esquema ALIVE e compatibilidade de instalação/perfil.
+- Correção de roundtrip de números flutuantes no JSON, preservando exatamente o prazo de sessões de problemas.
+- Testes adversariais de semântica, modelo local, persistência, importação/exportação, UI, WebView2 e desempenho.
+- Instalador completo com WebView2 oficial incluído, evitando download dessa dependência durante a instalação em Windows limpo.
+- Correção da contagem de trabalhos concluídos, permitindo backup/restauração e reinício de revisão cancelada; preservação de metadados PGN e correção factual de en passant.
+
+Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versão pública 5.0 e seus artefatos históricos permanecem separados desta atualização.

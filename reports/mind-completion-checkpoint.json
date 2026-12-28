@@ -1,0 +1,98 @@
+{
+  "stage": "development_checkpoint_not_final_installer",
+  "version": "5.1.1",
+  "timestamp": "2026-12-20T22:42:58.613Z",
+  "rust": {
+    "command": "cargo test --workspace --locked --offline",
+    "passed": 63,
+    "ignoredNativeVoiceTests": 1,
+    "explicitNativeVoiceTest": "passed"
+  },
+  "baselineMind": {
+    "status": "passed",
+    "groups": 19,
+    "timestamp": "2026-12-20T22:41:35.501Z"
+  },
+  "nativeVoice": {
+    "status": "passed",
+    "voices": 2,
+    "peak": 18494,
+    "wordTiming": "native_engine_stream_offsets"
+  },
+  "narration": {
+    "status": "passed",
+    "groups": 7
+  },
+  "studio": {
+    "status": "passed",
+    "groups": 4,
+    "decodedAudio": {
+      "duration": 20.22,
+      "channels": 2,
+      "sampleRate": 96000,
+      "peak": 0.45836496353149414
+    },
+    "decodedVideo": {
+      "width": 960,
+      "height": 960
+    }
+  },
+  "localModel": {
+    "status": "passed",
+    "model": "qwen2.5:0.5b-instruct",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "groups": 6,
+    "cpuOnly": true
+  },
+  "resources": {
+    "after": {
+      "active_compute_threads": 0,
+      "allocated_hash_mb": 0,
+      "engine_processes": 0,
+      "limits": {
+        "cpu_threads": 7,
+        "engine_processes": 4,
+        "hash_per_engine_mb": 512,
+        "initial_available_memory_mb": 10986,
+        "physical_memory_mb": 31905,
+        "total_hash_mb": 2048
+      },
+      "model_concurrency": 1,
+      "rss_limited": false,
+      "scope": "application_process",
+      "waiting_compute_requests": 0
+    },
+    "configured": {
+      "active_compute_threads": 0,
+      "allocated_hash_mb": 2048,
+      "engine_processes": 4,
+      "limits": {
+        "cpu_threads": 7,
+        "engine_processes": 4,
+        "hash_per_engine_mb": 512,
+        "initial_available_memory_mb": 10986,
+        "physical_memory_mb": 31905,
+        "total_hash_mb": 2048
+      },
+      "model_concurrency": 1,
+      "rss_limited": false,
+      "scope": "application_process",
+      "waiting_compute_requests": 0
+    },
+    "status": "passed"
+  },
+  "nativeWebView2Qualified": false,
+  "physicalPlaybackAudited": false,
+  "installerQualified": false,
+  "flowStarted": false,
+  "sourceHashes": {
+    "crates/alive-core/src/native_speech.rs": "4ec5d33aad9b40d785827390c7702f7df0411c89ce5f2a08aae63f188a87b054",
+    "crates/alive-core/src/mind_voice.rs": "b54582be433e2891a03b0a00a7a073ee2d02f530df051d5cddfa139040c69d3c",
+    "crates/alive-core/src/mind_local_ai.rs": "d677db664de8c23aae910f7a25f7f27b4534d1b994e8d4fc9b6e900cecd4123e",
+    "src-alive/resources/static/mind-narration.js": "174e33d3abe91f708efaf8be9648d34b2d6c45936ca8965bf023ede847315fb1",
+    "src-alive/resources/static/mind-studio.js": "9e968dfc9a07bb0e00742092163752255b8610c63db666d9b8a16c465dbd9570",
+    "src-alive/resources/static/mind.js": "c1f0a312a0ae37cb1f0df5fd3c85fa971ce1c5f5f2c0cc29afd4653cd684de45",
+    "src-alive/resources/static/mind-teaching.js": "aefb594596e30a468dbc8b56c837de81ebdcb97a76eaf9a50acf46d537a8115f",
+    "src-alive/resources/static/studio.js": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024"
+  }
+}

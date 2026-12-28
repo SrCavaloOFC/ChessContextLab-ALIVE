@@ -1,0 +1,9 @@
+.updatePanel{border-top:1px solid var(--border,#26363d);padding-top:20px;margin:18px 0;min-width:0}
+.updatePanel p,.updatePanel small{overflow-wrap:anywhere}
+.updatePanel progress{width:100%;accent-color:var(--gold,#dab159)}
+.updateActions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.updateNotes{white-space:pre-wrap;max-height:180px;overflow:auto}
+.updatePanel [data-update-backup]{display:block}
+body[data-update-channel=testing] #rail{border-right:2px solid #dab159}
+body[data-update-channel=testing] .navfoot{color:#dab159;font-weight:700}
+@media(max-width:520px){.updateActions button{width:100%}}

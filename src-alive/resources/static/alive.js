@@ -44,8 +44,14 @@ const pair5 = (t) => esc(t.White || "?") + " × " + esc(t.Black || "?");
 async function spot5() {
   const el = $("#spot5");
   if (!el) return;
-  const r = await request4("spot");
-  if (!r || !el.isConnected) return;
+  const nav = navigation;
+  let r;
+  try { r = await request4("spot"); }
+  catch (e) {
+    if (tied5(nav) && el.isConnected) message(e.message);
+    return;
+  }
+  if (!r || !el.isConnected || !tied5(nav)) return;
   let index = 0,
     paused = !speed() || pref.motionStyle !== "full";
   el.innerHTML = `<button class="miniBoard5" aria-label="Pausar ou reproduzir o destaque" title="Pausar ou reproduzir">${miniature5(r.frames[0])}</button><div><div class="kicker">CLÁSSICO · ${esc(r.tags.Date?.slice(0, 4))}</div><b>${pair5(r.tags)}</b>${linkTo("universe", "Explorar", "next", "text")}</div>`;
@@ -91,7 +97,7 @@ async function journey5() {
     "Context Journey",
     "Seu mapa de treino. Selecione uma habilidade para conferir as evidências.",
     hub5() +
-      `<section class="panel map5"><div><div class="kicker">HABILIDADES · ACESSO LIVRE</div><div class="tree5">${[[0], [1, 2, 6], [3, 4, 7], [5, 9, 8]].map((level) => "<div>" + level.map(row).join("") + "</div>").join("")}</div><small>As ligações sugerem caminhos de estudo. Todas as áreas ficam abertas.</small></div><div id="node5"></div></section>`,
+      `<section class="panel map5"><div><div class="kicker">HABILIDADES · ACESSO LIVRE</div><div class="tree5">${[[0], [1, 2, 6], [3, 4, 7], [5, 9, 8]].map((level) => "<div>" + level.map(row).join("") + "</div>").join("")}</div><small>As ligações sugerem caminhos de estudo. Todas as áreas ficam abertas.</small></div><div id="node5"></div></section>` + MindCurriculum.journeySection(d.mind),
     linkTo("coach", d.due ? "Rever exercícios" : "Context Coach", "award"),
   );
   function chooseNode(i) {
@@ -108,6 +114,7 @@ async function journey5() {
   }
   for (const b of $$("[data-node]")) b.onclick = () => chooseNode(+b.dataset.node);
   chooseNode(d.focus);
+  window.dispatchEvent(new Event("mind:journey"));
 }
 const botOptions5 = () => Object.fromEntries(dash.bots.map((b) => [b.id, b.name + " · " + b.level]));
 async function rivals5() {
@@ -374,7 +381,7 @@ async function notebook5() {
     "Estudos",
     "Últimos 100 estudos deste perfil. Abra uma linha para explorar uma alternativa.",
     hub5() +
-      `<section class="panel card">${notes.map((n, i) => `<button class="entry" data-study-note="${i}"><span><b>${esc(n.name)}</b><small>${short5(n.stamp)} · ${n.line.length} meios-lances · ${n.marks.length} marcações</small><p>${esc(n.note)}</p></span>${icon("next")}</button>`).join("") || "<p>Abra o laboratório, explore uma posição e escolha Guardar estudo. Suas setas e comentários ficam junto da linha.</p>"}</section>`,
+      `<section class="panel card">${notes.map((n, i) => `<button class="entry" data-study-note="${i}" data-study-id="${n.id}"><span><b>${esc(n.name)}</b><small>${short5(n.stamp)} · ${n.line.length} meios-lances · ${n.marks.length} marcações</small><p>${esc(n.note)}</p></span>${icon("next")}</button>`).join("") || "<p>Abra o laboratório, explore uma posição e escolha Guardar estudo. Suas setas e comentários ficam junto da linha.</p>"}</section>`,
     linkTo("analysis", "Novo estudo", "plus", "primary"),
   );
   for (const b of $$("[data-study-note]"))
@@ -752,7 +759,6 @@ $("#fog5").onsubmit = async (e) => {
   await act("move", { notation });
   if (moves().length > count) {
     input.value = "";
-    moveSound(moves()[count]);
   } else input.select();
 };
 $("#peek5").onclick = async () => {
@@ -768,4 +774,7 @@ $("#peek5").onclick = async () => {
   }, 3000);
 };
 enableScene5();
-boot();
+// Later deferred modules extend dashboard, preferences and navigation. Start
+// only after all of them have executed, including on a warm-cache reload.
+if (document.readyState === "complete") boot();
+else document.addEventListener("DOMContentLoaded", boot, { once: true });

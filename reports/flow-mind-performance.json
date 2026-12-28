@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "version": "5.2.0",
+  "executableSha256": "c2480462a91e7b1bcb2fe242201e325a2dd596ea1f21ccc9b4907d7f240c756e",
+  "rules": "mind-evidence-7",
+  "source": "Authored synthetic legal positions, deterministic python-chess generator",
+  "seed": 100,
+  "samples": [
+    {
+      "plies": 4,
+      "firstEvidenceMs": 597.8654000000001,
+      "totalMs": 1591.5054999999998,
+      "maxPollingResponseMs": 50.066499999999905,
+      "cpuSeconds": 0.0625,
+      "workingSetBytes": 15966208,
+      "peakWorkingSetBytes": 91365376,
+      "profile": "eco",
+      "forcedReanalysis": true
+    },
+    {
+      "plies": 40,
+      "firstEvidenceMs": 335.6940999999997,
+      "totalMs": 6709.0064999999995,
+      "maxPollingResponseMs": 110.86369999999988,
+      "cpuSeconds": 0.8125,
+      "workingSetBytes": 24936448,
+      "peakWorkingSetBytes": 95518720,
+      "profile": "eco",
+      "forcedReanalysis": true
+    },
+    {
+      "plies": 220,
+      "firstEvidenceMs": 282.5028000000002,
+      "totalMs": 50524.336500000005,
+      "maxPollingResponseMs": 455.8698000000004,
+      "cpuSeconds": 23.34375,
+      "workingSetBytes": 66781184,
+      "peakWorkingSetBytes": 183758848,
+      "profile": "eco",
+      "forcedReanalysis": true
+    }
+  ],
+  "profileVolume": "C:\\",
+  "concurrentWork": "No owned Sandbox, NSIS compression, Ollama server or other test application active; C: SSD test profile",
+  "notes": "One run per size, synthetic game, local CPU only. CPU time is backend process time; Stockfish child CPU and GPU/FPS/TTS are not measured. Other concurrent work must be recorded separately.",
+  "timestamp": "2026-12-21T18:20:04.853Z"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "steps": [
+    "Todas as modalidades iniciais, 32 adversários e 16 finais",
+    "Chess960, roque, relógio, incremento, desfazer e empate por repetição",
+    "Context, desvio, Espelho e alternativa Multiverse",
+    "Arena, rodada humana, confronto automático e pausa",
+    "Problemas competitivos, favoritos, diário, sobrevivência, corrida e sessão",
+    "Análise MultiPV, repertório, importação PGN e CSV",
+    "Backup no formato ALIVE, restauração em nova abertura e persistência"
+  ],
+  "profile": "Isolated temporary qualification profile",
+  "app": "Windows x64 qualification executable"
+}

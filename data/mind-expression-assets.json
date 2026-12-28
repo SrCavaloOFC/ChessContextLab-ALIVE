@@ -1,0 +1,85 @@
+{
+  "grid": {
+    "columns": 4,
+    "rows": 3
+  },
+  "characters": 12,
+  "states": 9,
+  "face_states": 108,
+  "original_preserved": true,
+  "generator": "built-in image_gen; original atlas used as edit target",
+  "assets": [
+    {
+      "state": "neutral",
+      "file": "src-alive/resources/static/mind-coaches-atlas.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2355970,
+      "sha256": "af2b32cd71aebd2c9b816d106be7715962321e107fbe6b2d2b7fcb66ae32c17d"
+    },
+    {
+      "state": "focused",
+      "file": "src-alive/resources/static/mind-coaches-focused.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2295250,
+      "sha256": "06699ecd79715c91e7433c04ff110b2de5bd0dd2286473aaf9d61a4fd020bf3f"
+    },
+    {
+      "state": "explaining",
+      "file": "src-alive/resources/static/mind-coaches-explaining.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2331003,
+      "sha256": "8ceb7b21fb6239126cc82703542cdfb41935da020d777a7d439715a704e8d271"
+    },
+    {
+      "state": "surprised",
+      "file": "src-alive/resources/static/mind-coaches-surprised.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2331982,
+      "sha256": "1654088a1a7a6abc6331ff5029287baef075cc1f0f907974d1d5ffb30d5b1780"
+    },
+    {
+      "state": "pleased",
+      "file": "src-alive/resources/static/mind-coaches-pleased.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2329689,
+      "sha256": "4c655d42f89787455900149cf71d7c308cd0f862e9c275e0d4e9c4fc40f606b5"
+    },
+    {
+      "state": "concerned",
+      "file": "src-alive/resources/static/mind-coaches-concerned.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2325676,
+      "sha256": "dfd6752aba6709e287c0a9273e24d459a9167fa4c2fc53c76c2013ebea9452ae"
+    },
+    {
+      "state": "investigating",
+      "file": "src-alive/resources/static/mind-coaches-investigating.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2311955,
+      "sha256": "990b4d2dc79fb04908e3699ea3dba625a0eca171131a9caa5d4e4732379d519a"
+    },
+    {
+      "state": "reflecting",
+      "file": "src-alive/resources/static/mind-coaches-reflecting.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2337210,
+      "sha256": "c1de4aadd63b48d8f789f6c8bcbf4b85c1e4c0a31f35032c386696268f86b1e2"
+    },
+    {
+      "state": "demonstrating",
+      "file": "src-alive/resources/static/mind-coaches-demonstrating.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2412350,
+      "sha256": "52aca1af0e9bc06d2171eeb732ba96e581b5abd9357d91dafa818eaa5352a721"
+    }
+  ]
+}

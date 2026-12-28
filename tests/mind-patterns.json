@@ -1,0 +1,20 @@
+[
+  {"concept":"skewer","fen":"4r3/8/8/4k3/8/8/8/2R3K1 w - - 0 1","moves":["c1e1"]},
+  {"concept":"relative_pin","fen":"4q2k/8/8/4b3/8/8/8/3R2K1 w - - 0 1","moves":["d1e1"]},
+  {"concept":"battery","fen":"4r2k/8/8/8/8/8/3Q4/4R1K1 w - - 0 1","moves":["d2e2"]},
+  {"concept":"interference","fen":"3r2k1/8/8/8/8/2Bp4/8/6K1 w - - 0 1","moves":["c3d4"]},
+  {"concept":"opposition","fen":"8/8/8/4k3/8/8/P2K4/8 w - - 0 1","moves":["d2e3"]},
+  {"concept":"double_check","fen":"2k5/8/8/8/8/8/2B5/2R3K1 w - - 0 1","moves":["c2f5"]},
+  {"concept":"outpost","fen":"6k1/p6p/8/8/4P3/2N5/8/6K1 w - - 0 1","moves":["c3d5"]},
+  {"concept":"overload","fen":"7k/4q3/3n1n2/8/8/8/8/1K1R1R2 w - - 0 1","moves":["b1a1"]},
+  {"concept":"interposition","fen":"6rk/8/8/8/8/8/3B4/6K1 w - - 0 1","moves":["d2g5"]},
+  {"concept":"deflection","sequence":true,"fen":"7k/4qn2/3n4/8/8/8/8/1K1R1R2 w - - 0 1","moves":["d1d6","e7d6","f1f7"]},
+  {"concept":"attraction","sequence":true,"fen":"6k1/4q3/8/8/8/3B4/8/6KR w - - 0 1","moves":["h1h7","e7h7","d3h7"]},
+  {"concept":"discovered_check","strategy":true,"fen":"2k5/8/8/8/8/8/2B5/2R3K1 w - - 0 1","moves":["c2f5"]},
+  {"concept":"back_rank_mate","strategy":true,"fen":"7k/6pp/8/8/8/8/8/K3R3 w - - 0 1","moves":["e1e8"]},
+  {"concept":"remove_defender","strategy":true,"fen":"7k/7q/5n2/6B1/8/8/8/6K1 w - - 0 1","moves":["g5f6"]},
+  {"concept":"long_range","strategy":true,"fen":"7k/6pp/8/8/8/8/8/R5K1 w - - 0 1","moves":["a1a8"]},
+  {"concept":"coordination","strategy":true,"fen":"7k/8/3R1R2/8/8/2N5/8/6K1 w - - 0 1","moves":["c3e4"]},
+  {"concept":"underdefended","strategy":true,"fen":"6k1/8/8/3p4/8/8/4P3/6K1 w - - 0 1","moves":["e2e4"]},
+  {"concept":"backward_pawn","strategy":true,"fen":"6k1/8/8/2p5/2P5/3P4/7P/6K1 w - - 0 1","moves":["h2h3"]}
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sacrifice-mate",
+    "fen": "5r1k/6pp/7N/3Q4/8/8/8/6K1 w - - 0 1",
+    "uci": "d5g8",
+    "san": "Qg8+",
+    "badge": "brilliant"
+  },
+  {
+    "id": "sacrifice-mate-black",
+    "fen": "6k1/8/8/8/3q4/7n/6PP/5R1K b - - 0 1",
+    "uci": "d4g1",
+    "san": "Qg1+",
+    "badge": "brilliant"
+  },
+  {
+    "id": "no-mating-knight",
+    "fen": "5r1k/6pp/8/3Q4/8/8/8/6K1 w - - 0 1",
+    "uci": "d5g8",
+    "san": "Qg8+",
+    "badge": null
+  },
+  {
+    "id": "only-defense",
+    "fen": "2Q5/3K1r2/4q3/8/8/8/8/7k w - - 0 1",
+    "uci": "d7e6",
+    "san": "Kxe6",
+    "badge": "extraordinary_defense"
+  }
+]

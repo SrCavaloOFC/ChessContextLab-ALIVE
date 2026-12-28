@@ -1,0 +1,656 @@
+{
+  "status": "passed",
+  "files": 32,
+  "groups": [
+    "80 posições independentes com 3 a 7 peças, WDL, DTZ e ambos os lados",
+    "Stockfish confirma acessos Syzygy reais (tbhits) com espaços, acentos e caracteres Unicode",
+    "Regra dos 50 lances, roque, limite de peças e material sem tabela",
+    "Pasta somente WDL, pasta somente DTZ e extensões maiúsculas",
+    "Pasta vazia, ausente, relativa, arquivo truncado, cabeçalho inválido e recuperação sem travar o motor",
+    "Persistência após reinício, desaparecimento da pasta, retorno e desativação"
+  ],
+  "positions": [
+    {
+      "material": "KQvK",
+      "fen": "8/5k2/8/8/8/8/3K4/4Q3 w - - 0 1",
+      "wdl": 2,
+      "dtz": 13,
+      "actualDtz": 13,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13."
+    },
+    {
+      "material": "KQvK",
+      "fen": "8/K7/8/8/8/7k/5Q2/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 13,
+      "actualDtz": 13,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +13."
+    },
+    {
+      "material": "KQvK",
+      "fen": "8/7K/2Q5/6k1/8/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 9,
+      "actualDtz": 9,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +9."
+    },
+    {
+      "material": "KQvK",
+      "fen": "8/8/8/5k2/2K5/8/5Q2/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -14,
+      "actualDtz": -14,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -14."
+    },
+    {
+      "material": "KQvK",
+      "fen": "8/8/8/6K1/3Q4/8/8/2k5 b - - 0 1",
+      "wdl": -2,
+      "dtz": -12,
+      "actualDtz": -12,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -12."
+    },
+    {
+      "material": "KQvK",
+      "fen": "2Q5/8/3k4/8/8/5K2/8/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -14,
+      "actualDtz": -14,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -14."
+    },
+    {
+      "material": "KRvK",
+      "fen": "8/3R4/8/8/8/4k3/8/4K3 w - - 0 1",
+      "wdl": 2,
+      "dtz": 27,
+      "actualDtz": 27,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +27."
+    },
+    {
+      "material": "KRvK",
+      "fen": "1R6/8/8/2K5/8/3k4/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 17,
+      "actualDtz": 17,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +17."
+    },
+    {
+      "material": "KRvK",
+      "fen": "R7/8/8/8/8/8/7K/1k6 w - - 0 1",
+      "wdl": 2,
+      "dtz": 21,
+      "actualDtz": 21,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +21."
+    },
+    {
+      "material": "KRvK",
+      "fen": "8/2k5/8/4R3/8/8/8/3K4 b - - 0 1",
+      "wdl": -2,
+      "dtz": -28,
+      "actualDtz": -28,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -28."
+    },
+    {
+      "material": "KRvK",
+      "fen": "8/8/8/8/3R4/4K1k1/8/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -10,
+      "actualDtz": -10,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -10."
+    },
+    {
+      "material": "KRvK",
+      "fen": "8/8/5R2/4K3/8/8/8/1k6 b - - 0 1",
+      "wdl": -2,
+      "dtz": -18,
+      "actualDtz": -18,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -18."
+    },
+    {
+      "material": "KPvK",
+      "fen": "8/7k/1P1K4/8/8/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KPvK",
+      "fen": "8/8/8/5k2/8/1P6/2K5/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KPvK",
+      "fen": "7K/8/8/k7/6P1/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KPvK",
+      "fen": "1K6/8/8/8/8/8/5P2/2k5 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KPvK",
+      "fen": "8/6P1/8/8/8/K5k1/8/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KPvK",
+      "fen": "8/8/8/8/7K/k1P5/8/8 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KQvKR",
+      "fen": "2k5/8/K7/8/3Q4/8/8/7r w - - 0 1",
+      "wdl": 2,
+      "dtz": 7,
+      "actualDtz": 7,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +7."
+    },
+    {
+      "material": "KQvKR",
+      "fen": "4r3/8/8/5k2/3Q3K/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 47,
+      "actualDtz": 47,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +47."
+    },
+    {
+      "material": "KQvKR",
+      "fen": "5r1Q/8/2K5/8/8/8/8/2k5 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQvKR",
+      "fen": "4K2k/8/4Q3/8/8/8/8/6r1 b - - 0 1",
+      "wdl": -2,
+      "dtz": -22,
+      "actualDtz": -22,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -22."
+    },
+    {
+      "material": "KQvKR",
+      "fen": "4r3/8/8/3Q4/6k1/8/8/K7 b - - 0 1",
+      "wdl": -2,
+      "dtz": -54,
+      "actualDtz": -54,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -54."
+    },
+    {
+      "material": "KQvKR",
+      "fen": "3K4/8/8/8/5Q2/8/3k4/5r2 b - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQvKQ",
+      "fen": "8/2K3Q1/8/1q6/8/3k4/8/8 w - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KQvKQ",
+      "fen": "8/1k6/4Q3/8/3K4/8/8/1q6 w - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KQvKQ",
+      "fen": "8/8/8/8/1Kq2Q2/8/8/1k6 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQvKQ",
+      "fen": "2K5/8/8/8/q7/8/8/3k1Q2 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KQvKQ",
+      "fen": "1Q6/8/8/8/8/7k/q7/5K2 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KQvKQ",
+      "fen": "4k1q1/K7/8/8/1Q6/8/8/8 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KRvKR",
+      "fen": "8/8/8/1r4k1/K2R4/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KRvKR",
+      "fen": "1k6/8/8/8/8/2R5/8/3K1r2 w - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KRvKR",
+      "fen": "8/8/8/8/4K3/8/3Rr3/7k w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KRvKR",
+      "fen": "8/2K5/4r3/4k3/8/8/8/2R5 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KRvKR",
+      "fen": "5k2/4r3/R7/8/8/8/8/7K b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KRvKR",
+      "fen": "6k1/r7/8/8/8/1R6/1K6/8 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KBNvK",
+      "fen": "8/8/6k1/1B6/1K6/5N2/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 52,
+      "actualDtz": 52,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +52."
+    },
+    {
+      "material": "KBNvK",
+      "fen": "8/8/4K3/6k1/8/8/8/B6N w - - 0 1",
+      "wdl": 2,
+      "dtz": 44,
+      "actualDtz": 44,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +44."
+    },
+    {
+      "material": "KBNvK",
+      "fen": "8/8/K7/1N6/6B1/8/6k1/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 54,
+      "actualDtz": 54,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +54."
+    },
+    {
+      "material": "KBNvK",
+      "fen": "1K6/6N1/7B/8/8/7k/8/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -57,
+      "actualDtz": -57,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -57."
+    },
+    {
+      "material": "KBNvK",
+      "fen": "8/8/1k6/8/1N6/8/B7/2K5 b - - 0 1",
+      "wdl": -2,
+      "dtz": -53,
+      "actualDtz": -53,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -53."
+    },
+    {
+      "material": "KBNvK",
+      "fen": "8/8/6BN/8/8/5K2/3k4/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -51,
+      "actualDtz": -51,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -51."
+    },
+    {
+      "material": "KBBvK",
+      "fen": "8/8/3B4/8/6B1/8/1k5K/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 28,
+      "actualDtz": 28,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +28."
+    },
+    {
+      "material": "KBBvK",
+      "fen": "K7/7B/k7/8/8/8/3B4/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 22,
+      "actualDtz": 22,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +22."
+    },
+    {
+      "material": "KBBvK",
+      "fen": "6k1/8/4K3/8/1B6/1B6/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 8,
+      "actualDtz": 8,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +8."
+    },
+    {
+      "material": "KBBvK",
+      "fen": "8/8/1B6/8/3KB3/8/8/6k1 b - - 0 1",
+      "wdl": -2,
+      "dtz": -19,
+      "actualDtz": -19,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -19."
+    },
+    {
+      "material": "KBBvK",
+      "fen": "8/k6B/8/B7/8/8/5K2/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -31,
+      "actualDtz": -31,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -31."
+    },
+    {
+      "material": "KBBvK",
+      "fen": "8/2K5/6B1/8/8/4B3/8/k7 b - - 0 1",
+      "wdl": -2,
+      "dtz": -23,
+      "actualDtz": -23,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -23."
+    },
+    {
+      "material": "KQQvK",
+      "fen": "7Q/8/8/5k2/8/8/4Q3/4K3 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQvK",
+      "fen": "1Q6/8/8/2K5/4Q3/8/k7/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQvK",
+      "fen": "8/2K5/6Q1/8/7k/3Q4/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQvK",
+      "fen": "8/k7/8/8/3K1QQ1/8/8/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -4,
+      "actualDtz": -4,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -4."
+    },
+    {
+      "material": "KQQvK",
+      "fen": "8/1k6/8/8/2K5/8/8/5QQ1 b - - 0 1",
+      "wdl": -2,
+      "dtz": -4,
+      "actualDtz": -4,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -4."
+    },
+    {
+      "material": "KQQvK",
+      "fen": "1k5K/8/8/8/5Q2/8/4Q3/8 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQvK",
+      "fen": "8/1k6/7Q/8/3K2Q1/8/8/2Q5 w - - 0 1",
+      "wdl": 2,
+      "dtz": 3,
+      "actualDtz": 3,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +3."
+    },
+    {
+      "material": "KQQQvK",
+      "fen": "3Q4/5k2/8/1Q6/8/8/2K5/4Q3 w - - 0 1",
+      "wdl": 2,
+      "dtz": 3,
+      "actualDtz": 3,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +3."
+    },
+    {
+      "material": "KQQQvK",
+      "fen": "4k3/8/5K2/Q7/6Q1/6Q1/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQQvK",
+      "fen": "8/2Q5/6K1/8/7Q/k7/8/4Q3 b - - 0 1",
+      "wdl": -2,
+      "dtz": -4,
+      "actualDtz": -4,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -4."
+    },
+    {
+      "material": "KQQQvK",
+      "fen": "Q4K2/8/k5Q1/8/8/8/8/2Q5 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQvK",
+      "fen": "8/6Q1/3Q4/8/4Q3/1k6/8/7K b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQQvK",
+      "fen": "8/6QQ/7K/8/8/1Q3Q2/8/2k5 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQQQvK",
+      "fen": "7Q/7Q/8/2k5/8/5Q2/Q2K4/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 3,
+      "actualDtz": 3,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +3."
+    },
+    {
+      "material": "KQQQQvK",
+      "fen": "8/2K3Q1/3Q4/2Q3Q1/8/8/k7/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQQQvK",
+      "fen": "7Q/7Q/1Q6/8/2Q5/8/3K4/5k2 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQQvK",
+      "fen": "8/8/4Q1Q1/8/8/8/k2Q3Q/7K b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQQvK",
+      "fen": "2Q3k1/8/8/8/8/Q7/Q7/4K2Q b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQQQvK",
+      "fen": "Q2Q4/3K1Q2/7Q/8/3k4/Q7/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQQQQvK",
+      "fen": "1Q6/KQ6/4k3/8/8/Q7/6Q1/5Q2 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQQQQvK",
+      "fen": "Q7/QQ6/6k1/8/6K1/8/4Q3/Q7 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KQQQQQvK",
+      "fen": "1K6/1Q5Q/3k4/8/7Q/8/4Q3/4Q3 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQQQvK",
+      "fen": "1Q1Q4/1Q6/1Q6/8/5k2/8/8/K2Q4 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KQQQQQvK",
+      "fen": "8/1k6/8/Q7/7Q/6K1/7Q/Q2Q4 b - - 0 1",
+      "wdl": -2,
+      "dtz": -2,
+      "actualDtz": -2,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -2."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "8/2B5/1K5k/n7/2B5/8/8/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 1,
+      "actualDtz": 1,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +1."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "8/k4B2/3B4/8/8/8/K4n2/8 w - - 0 1",
+      "wdl": 2,
+      "dtz": 3,
+      "actualDtz": 3,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória. DTZ +3."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "3k3B/8/8/5n2/2K5/8/8/6B1 w - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "8/8/5K2/4n3/8/k6B/1B6/8 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "8/1B5k/8/8/5n2/8/2K5/2B5 b - - 0 1",
+      "wdl": -2,
+      "dtz": -98,
+      "actualDtz": -98,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota. DTZ -98."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "n6K/8/B3B3/8/8/8/3k4/8 b - - 0 1",
+      "wdl": 0,
+      "dtz": 0,
+      "actualDtz": 0,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · empate. DTZ +0."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "8/4k3/8/5n2/8/1K3B2/3B4/8 w - - 0 1",
+      "wdl": 1,
+      "dtz": 103,
+      "actualDtz": 103,
+      "table": "Syzygy · brancas jogam · WDL exato com contador zerado · vitória anulada pela regra dos 50 lances. DTZ +103."
+    },
+    {
+      "material": "KBBvKN",
+      "fen": "5k2/8/5nB1/8/K7/8/8/2B5 b - - 0 1",
+      "wdl": -1,
+      "dtz": -108,
+      "actualDtz": -108,
+      "table": "Syzygy · negras jogam · WDL exato com contador zerado · derrota evitável pela regra dos 50 lances. DTZ -108."
+    }
+  ],
+  "referencePreserved": true,
+  "independentFaultInjection": true
+}

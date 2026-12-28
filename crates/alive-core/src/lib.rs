@@ -1,10 +1,33 @@
 mod arena;
+mod aurea;
 mod chess;
 mod db;
+mod desktop_updates;
 mod endtables;
 mod experience;
 mod game;
 mod library;
+mod mind;
+mod mind_classification;
+mod mind_coaches;
+mod mind_local_ai;
+mod mind_semantic;
+mod mind_patterns;
+mod mind_strategy;
+mod mind_pedagogy;
+mod mind_learning;
+mod mind_endgames;
+mod mind_curriculum;
+mod mind_openings;
+mod mind_special;
+mod mind_education;
+mod native_speech;
+mod mind_voice;
+mod mind_report;
+mod mind_hints;
+mod flow;
+#[cfg(test)]
+mod mind_tests;
 mod review;
 mod server;
 mod stats;
@@ -14,7 +37,8 @@ mod tools;
 use ccl_core::engine::Engine;
 use rusqlite::Connection;
 use serde_json::{json, Value};
-pub use server::{serve, server_test};
+pub use server::{serve, server_test, AliveServer};
+pub use desktop_updates::DesktopUpdates;
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{
     path::PathBuf,
@@ -116,11 +140,15 @@ struct Alive {
     engine_error: Option<String>,
     jobs: std::collections::HashMap<String, Value>,
     review_cancel: std::collections::HashMap<String, Arc<std::sync::atomic::AtomicBool>>,
+    bot_cancel: std::collections::HashMap<String, Arc<std::sync::atomic::AtomicBool>>,
     _lock: std::fs::File,
 }
 type State = Arc<Mutex<Alive>>;
 
 impl Alive {
+    fn pending_jobs(&self) -> usize {
+        self.jobs.values().filter(|j| j["status"] != "done").count()
+    }
     fn engine(&mut self, review: bool) -> Result<&mut Engine> {
         if self.engine_name.is_none() {
             self.probe()?;
@@ -178,7 +206,7 @@ impl Alive {
         json!({"threads":[1,std::thread::available_parallelism().map(|n|n.get()).unwrap_or(1).min(32)],"hash":[16,4096],"depth":[6,32],"skill":[0,20],"multipv":[1,5],"search_ms":[80,30000],"bot_offset":[-2,2]})
     }
     fn defaults() -> Value {
-        json!({"threads":std::thread::available_parallelism().map(|n|n.get()).unwrap_or(1).min(2),"hash":128,"depth":14,"skill":10,"multipv":2,"search_ms":1200,"bot_offset":0})
+        json!({"threads":ccl_core::budget::limits().cpu_threads.min(2),"hash":ccl_core::budget::limits().hash_per_engine_mb.min(128),"depth":14,"skill":10,"multipv":2,"search_ms":1200,"bot_offset":0})
     }
     fn validate_settings(input: &Value) -> Result<Value> {
         let limits = Self::limits();

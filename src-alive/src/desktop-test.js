@@ -8,18 +8,127 @@ window.addEventListener('load', async () => {
         throw Error('Tempo de espera da janela WebView2');
     }
     let result;
+    const errors=[];window.addEventListener("error",event=>errors.push(event.message));
+    window.addEventListener("unhandledrejection",event=>errors.push(String(event.reason)));
     try {
         await wait(() => !!dash && !!document.querySelector('.miniBoard5'));
         if (dash.bank !== 102347 || dash.bots.length !== 32) throw Error('Catálogo não carregou');
+        const updateChannel=await api('updates');
+        if(!updateChannel.enabled||!['official','testing'].includes(updateChannel.channel)||updateChannel.currentVersion!=='__CCL_APP_VERSION__'||updateChannel.canInstall)throw Error('Canal nativo de atualizações inválido ou instalação permitida durante homologação');
+        await wait(()=>typeof Aurea!=='undefined'&&Aurea.metrics!==null);
+        const aurea={primaryNavigation:document.querySelectorAll('#rail nav>button').length,dailySquares:document.querySelectorAll('#aureaDaily .miniBoard5>i').length,metricsAvailable:true,themesSaved:[]};
+        if(aurea.primaryNavigation!==10||aurea.dailySquares!==64)throw Error('Dashboard AUREA incompleto no WebView2');
+        for(const theme of ['classic','aurea']){
+            document.querySelector('#settings').click();document.querySelector('[data-aurea-category=appearance]').click();
+            const field=document.querySelector('#aureaTheme');field.value=theme;field.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#savePrefs').click();
+            await wait(()=>!document.querySelector('#settingsModal').open&&pref.aureaTheme===theme&&document.body.dataset.aurea===theme);
+            aurea.themesSaved.push(theme);
+        }
         await go('training');
-        await wait(() => document.querySelectorAll('.square').length === 64);
+        await wait(() => document.querySelectorAll('#chessboard .square').length === 64);
         document.querySelector('[data-color=white]').click();
         document.querySelector('#start').click();
         await wait(() => !!game && !busy && !game.pending && game.legal.includes('e2e4'));
+        const beforeFlowMove=structuredClone(game);
         const updated = await api('move', {id:game.id, revision:game.revision, uci:'e2e4'});
-        show(updated);
+        const flowEvents=[];const flowObserver=e=>{if(e.detail.board==='chessboard')flowEvents.push({type:e.type,...e.detail,time:performance.now()});};
+        for(const type of ['flow:start','flow:land'])addEventListener(type,flowObserver);
+        show(beforeFlowMove);await mainMotion.wait();flowEvents.length=0;
+        game=updated;ply=game.history.length;render(game.history[0].uci);await mainMotion.wait();
+        for(const type of ['flow:start','flow:land'])removeEventListener(type,flowObserver);
+        const landed=flowEvents.filter(e=>e.type==='flow:land');
+        if(landed.length!==2||landed.map(e=>e.uci).join(',')!==game.history.map(m=>m.uci).join(','))throw Error('FLOW perdeu ordem dos dois meios-lances nativos');
+        const starts=flowEvents.filter(e=>e.type==='flow:start');if(starts[1].time<landed[0].time)throw Error('FLOW sobrepôs apresentações nativas');
+        FlowUI.quickSettings();const flowProfile=document.querySelector('[data-quick=flowMotion]');flowProfile.value='smooth';flowProfile.dispatchEvent(new Event('input',{bubbles:true}));await FlowUI.pendingSave;
+        if(pref.flowMotion!=='smooth')throw Error('FLOW não salvou preferência nativa');document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
+        const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
+        const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
-        result = {status:'passed',title:document.title,bank:dash.bank,board:document.querySelectorAll('.square').length,moves:game.history.map(m=>m.san),webview:navigator.userAgent};
+        const nativeBoard=document.querySelectorAll('#chessboard .square').length;
+        const finished=await api('finish',{id:game.id,revision:game.revision});
+        show(finished);
+        const reviewButton=[...document.querySelectorAll('button')].find(b=>b.textContent==='Revisão com treinador');
+        if(!reviewButton)throw Error('Botão de revisão com treinador ausente no encerramento');
+        reviewButton.click();
+        await wait(()=>MindReview.state.r?.complete&&document.querySelectorAll('.mindSquare').length===64);
+        const evidence=MindReview.state.r.entries;
+        if(evidence.length!==2||!evidence.every(e=>e.explanation?.text&&e.facts.length))throw Error('Evidências MIND ausentes na janela nativa');
+        if(!document.querySelector('#mindExtra')||!document.querySelector('.mindAtlas'))throw Error('Ferramentas MIND não carregaram');
+        if(MindReview.state.r.rules!=='mind-evidence-7')throw Error('Regras MIND antigas');
+        for(const id of ['mindLayoutControls','mindNarrationStatus','mindPhaseReport'])if(!document.getElementById(id))throw Error('Componente ausente: '+id);
+        const sourceGame=MindReview.state.g,sourceHistory=JSON.stringify(sourceGame.history);
+        document.querySelector('#mindRetry').click();
+        await wait(()=>!!document.querySelector('#mindHint')&&!document.querySelector('#mindHint').disabled);
+        document.querySelector('#mindHint').click();
+        await wait(()=>document.querySelector('#mindTryResult')?.textContent.includes('Dica 1 de 6'));
+        const assistance=await api('mind',{cmd:'hintState',id:sourceGame.id,ply:MindReview.state.index});
+        if(assistance.level!==1||assistance.requests!==1||assistance.solution_revealed)throw Error('Assistência nativa não persistiu');
+        document.querySelector('#mindReturn').click();
+        const density=document.querySelector('#mindDensity');density.value='compact';density.dispatchEvent(new Event('change'));
+        await MindLayout.flush();
+        if(document.querySelector('#mindWorkspace').dataset.density!=='compact')throw Error('Layout nativo não aplicou');
+        document.querySelector('#mindLayoutReset').click();await MindLayout.flush();
+        const voiceCatalogue=await api('mind',{cmd:'speechVoices'});const voices=await MindNarration.getVoices();if(!voices.length)throw Error('Voz nativa não encontrada');
+        const clip=await api('mind',{cmd:'speechPreview',text:'O cavalo salta para f3.',rate:1.5});
+        const wave=await (await fetch(clip.audio_url)).arrayBuffer(),ctx=new AudioContext();
+        const pcm=await ctx.decodeAudioData(wave);let peak=0;for(const value of pcm.getChannelData(0))peak=Math.max(peak,Math.abs(value));
+        await ctx.close();
+        if(!(pcm.duration>0&&peak>0&&clip.words.length>0))throw Error('PCM nativo silencioso ou sem palavras');
+        if(JSON.stringify((await api('state?id='+sourceGame.id)).history)!==sourceHistory)throw Error('Homologação alterou a partida');
+        const nativeExtensions={hints:assistance,layoutSaved:true,unavailableVoices:voiceCatalogue.unavailable,voice:clip.voice.name,duration:pcm.duration,peak,wordMarkers:clip.words.length,physicalPlaybackAudited:false};
+        await MindReview.learning();
+        await wait(()=>!!document.querySelector('#mindPlan'));
+        // Exercise the actual terminal API transition, rather than a diagram
+        // whose finished flag is artificially kept false.
+        await api('prefs',{autoReview:false});
+        const nativeSettings=(await api('health')).settings;
+        await api('settings',{...nativeSettings,threads:1,hash:32,depth:8,skill:20,search_ms:80});
+        const setupMate=await api('study',{moves:['f2f3','e7e5','g2g4']});
+        let terminal=await api('start',{mode:'custom',side:'white',fen:setupMate.fen,defer:true});
+        show(terminal);clearTimeout(poll);await mainMotion.wait();
+        for(let i=0;i<150&&terminal.pending;i++){terminal=await api('state?id='+terminal.id);if(terminal.pending)await new Promise(resolve=>setTimeout(resolve,20));}
+        if(!terminal.finished||!terminal.history.at(-1)?.san.includes('#'))throw Error('A posição de mate nativa não terminou em mate legal');
+        const nativeTone=tone,terminalEffects=[];
+        try{
+            tone=function(name,...args){terminalEffects.push(name);return nativeTone(name,...args);};
+            game=terminal;ply=game.history.length;render(game.history.at(-1).uci);await mainMotion.wait();endSound();await Promise.resolve();
+        }finally{tone=nativeTone;}
+        if(terminalEffects.filter(n=>n==='mate').length!==1||terminalEffects.some(n=>['win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou seu evento sonoro');
+        flowNative.terminalMate={san:terminal.history.at(-1).san,landingSound:true,resultSoundNotDuplicated:true};
+        const recoveredActions=[];
+        for(const action of ['move','peek','resign','start']){
+            let saved=await api('start',{mode:action==='peek'?'blindgame':'local',side:'white'});
+            if(action==='start')saved=await api('finish',{id:saved.id,revision:saved.revision});
+            show(saved);await mainMotion.wait();
+            const originalApi=api;let submissions=0;
+            try{
+                api=async function(route,...args){const response=await originalApi(route,...args);if(route===action){submissions++;throw Error('Falha simulada após confirmação');}return response;};
+                if(action==='move')await sendMove('e2e4');else await act(action,action==='start'?{mode:'local',side:'white'}:{});
+            }finally{api=originalApi;}
+            const id=action==='start'?(await api('dashboard')).active?.id:saved.id;
+            const confirmed=await api('state?id='+id);
+            if(submissions!==1||busy||game.id!==confirmed.id||game.revision!==confirmed.revision||game.aids!==confirmed.aids||game.finished!==confirmed.finished||JSON.stringify(game.history)!==JSON.stringify(confirmed.history))throw Error('Recuperação nativa incorreta: '+action);
+            recoveredActions.push(action);
+            if(!confirmed.finished)await api('finish',{id:confirmed.id,revision:confirmed.revision});
+        }
+        // A legal chess move can still be rejected by a lesson. Its unchanged
+        // FEN must release the held SVG even though no board frame is queued.
+        await lessonPage(0);await mainMotion.wait();
+        const lessonFen=game.initial,nativeRook=mainMotion.tokens.a1;
+        for(let i=0;i<4;i++){
+            selected='a1';mainMotion.holdDrag(nativeRook);
+            const a=surface.get('a1').getBoundingClientRect(),b=surface.get('b1').getBoundingClientRect();
+            nativeRook.style.transform=`translate(${b.x-a.x}px,${b.y-a.y}px) scale(1.12)`;
+            await sendMove('a1b1',true);
+            const r=nativeRook.getBoundingClientRect();
+            if(game.initial!==lessonFen||mainMotion.tokens.a1!==nativeRook||nativeRook.classList.contains('drag')||nativeRook.style.transform||Math.abs(r.x+r.width/2-a.x-a.width/2)>1||Math.abs(r.y+r.height/2-a.y-a.height/2)>1)throw Error('Arraste rejeitado não voltou à origem no WebView2');
+        }
+        if(!document.querySelector('#taskNote').textContent.includes('Tente novamente'))throw Error('A aula não rejeitou o lance de teste');
+        await sendMove('e1g1');await mainMotion.wait();
+        if(!document.querySelector('#taskNote').textContent.includes('Objetivo cumprido')||mainMotion.tokens.g1?.dataset.flowSymbol!=='K'||mainMotion.tokens.f1?.dataset.flowSymbol!=='R')throw Error('Correção do arraste impediu o roque correto');
+        flowNative.dragRecovery={rejectedLegalMoves:4,unchangedFen:true,svgIdentityPreserved:true,visualOriginVerified:true,correctCastleAccepted:true,input:'held SVG and real HTTP; physical mouse covered by browser integration'};
+        if(errors.length)throw Error(errors.join('; '));
+        result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
     await fetch('/api/prefs',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({__native_test:result})});
 });

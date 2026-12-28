@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {installerExecutable} from './mind-installer-payload.mjs';
+import {runtimeSnapshot} from './flow-harness.mjs';
+import {digest} from './flow-release-evidence.mjs';
+const root=path.resolve(import.meta.dirname,'..');
+const cfg=JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.conf.json'),'utf8'));
+assert.equal(cfg.version,'5.2.1');
+const out='E:/ChessContextLab-FLOW-5.2.1-Stability-Release';await fs.mkdir(out,{recursive:true});
+const stage=await fs.mkdtemp(path.join(out,'.qualification-')),executable=path.join(stage,'chess-context-lab-alive.exe'),resources=path.join(stage,'resources');
+const built=path.join(root,'target/release/bundle/nsis',`${cfg.productName}_${cfg.version}_x64-setup.exe`),installer=path.join(out,'ChessContextLab-5.2.1-FLOW-Setup-x64.exe');
+await fs.copyFile(built,installer);const payloadIdentity=await installerExecutable(root,installer,executable);
+await fs.cp(path.join(root,'src-alive/resources'),resources,{recursive:true});
+const sourceHashes=await runtimeSnapshot();for(const [file,sha] of Object.entries(sourceHashes))if(file.startsWith('src-alive/resources/static/'))assert.equal(await digest(path.join(resources,'static',file.slice('src-alive/resources/static/'.length))),sha);
+const data={version:cfg.version,out,stage,installer,executable,resources,payloadIdentity,installerSha256:await digest(installer),executableSha256:await digest(executable),sourceHashes,createdAt:new Date().toISOString()};
+await fs.writeFile(path.join(root,'reports/stability-installer-stage.json'),JSON.stringify(data,null,2)+'\n');
+await fs.copyFile(path.join(root,'STABILITY_RELEASE_NOTES.md'),path.join(out,'STABILITY_RELEASE_NOTES.md'));console.log(JSON.stringify(data,null,2));

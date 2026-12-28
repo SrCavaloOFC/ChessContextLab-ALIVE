@@ -1,20 +1,27 @@
 import assert from 'node:assert/strict';
+import {testProfile} from './test-profile.mjs';
 import {spawn, spawnSync} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..');
 const resources = process.env.CCL_ALIVE_RESOURCES || path.join(root, 'src-alive/resources');
 const exe = process.env.CCL_ALIVE_APP || path.join(root, 'target/release/chess-context-lab-alive.exe');
 const fixture = path.resolve(process.env.CCL_SYZYGY_TABLES || path.join(root, 'reports/syzygy-test-tables'));
 const python = process.env.CCL_SYZYGY_PYTHON || 'python';
+const manifest=JSON.parse(await fs.readFile(path.join(root,'reports/syzygy-test-manifest.json'),'utf8'));
+const digest=async file=>crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex');
+for(const [file,expected] of Object.entries(manifest))assert.equal(await digest(path.join(fixture,file)),expected.sha256,`Fixture integrity: ${file}`);
 const oracle = spawnSync(python, [path.join(root, 'scripts/syzygy-oracle.py'), fixture], {encoding:'utf8', windowsHide:true});
 assert.equal(oracle.status, 0, oracle.stderr || String(oracle.error));
 const cases = JSON.parse(oracle.stdout);
-const profile = await fs.mkdtemp(path.join(root, 'reports', 'syzygy-profile-'));
+const profile = await testProfile(root, 'syzygy-profile-');
 const tables = path.join(profile, 'Tabelas de finais ação');
-await fs.cp(fixture, tables, {recursive:true});
+await fs.cp(fixture, tables, {recursive:true,dereference:true});
+assert.equal((await fs.lstat(tables)).isSymbolicLink(),false,'Fault injection must use independent files, never a junction to the reference tables');
+assert.notEqual(await fs.realpath(tables),await fs.realpath(fixture));
 const filenames = (await fs.readdir(tables)).filter(file => /\.rtb[wz]$/i.test(file));
 const groups = [];
 let child, base;
@@ -137,5 +144,6 @@ try {
     assert.equal((await api('health')).table_count,0);
     assert.equal((await study(sample.fen)).table,null);
     done('Persistência após reinício, desaparecimento da pasta, retorno e desativação');
-    await fs.writeFile(path.join(root,'reports','alive-syzygy.json'),JSON.stringify({status:'passed',files:filenames.length,groups,positions:checked},null,2));
+    for(const [file,expected] of Object.entries(manifest))assert.equal(await digest(path.join(fixture,file)),expected.sha256,`Reference changed during fault injection: ${file}`);
+    await fs.writeFile(path.join(root,'reports','alive-syzygy.json'),JSON.stringify({status:'passed',files:filenames.length,groups,positions:checked,referencePreserved:true,independentFaultInjection:true},null,2));
 } finally {await close();}

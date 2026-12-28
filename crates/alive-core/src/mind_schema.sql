@@ -1,0 +1,15 @@
+BEGIN IMMEDIATE;
+CREATE TABLE mind_schema(version INTEGER NOT NULL);
+INSERT INTO mind_schema VALUES(1);
+CREATE TABLE mind_reviews(id TEXT PRIMARY KEY,game TEXT,stamp REAL,body TEXT);
+CREATE INDEX mind_game ON mind_reviews(game,stamp);
+CREATE TABLE mind_cache(key TEXT PRIMARY KEY,body TEXT);
+CREATE TABLE mind_visits(game TEXT,coach TEXT,stamp REAL,PRIMARY KEY(game,coach));
+CREATE TABLE mind_notes(game TEXT,ply INTEGER,note TEXT,intent TEXT,star INTEGER,PRIMARY KEY(game,ply));
+CREATE TABLE mind_attempts(id INTEGER PRIMARY KEY,game TEXT,ply INTEGER,stamp REAL,uci TEXT,hints INTEGER,body TEXT);
+CREATE INDEX mind_attempt_position ON mind_attempts(game,ply);
+CREATE TABLE mind_exercises(game TEXT,ply INTEGER,due REAL,step INTEGER,PRIMARY KEY(game,ply));
+CREATE TABLE mind_custom_coaches(id TEXT PRIMARY KEY,body TEXT);
+CREATE TABLE mind_plans(id TEXT PRIMARY KEY,stamp REAL,body TEXT);
+CREATE TABLE mind_hints(game TEXT,ply INTEGER,level INTEGER,requests INTEGER,solution_revealed INTEGER,stamp REAL,PRIMARY KEY(game,ply));
+COMMIT;

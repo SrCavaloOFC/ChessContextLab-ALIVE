@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {hash} from './update-release-lib.mjs';
+const [channel,directory,verifier]=process.argv.slice(2);assert.ok(['official','testing'].includes(channel));assert.ok(path.isAbsolute(directory)&&path.isAbsolute(verifier));
+await fs.mkdir(directory,{recursive:true});
+const response=await fetch('https://raw.githubusercontent.com/SrCavaloOFC/ChessContextLab-ALIVE/update-feeds/channels/'+channel+'.json');assert.equal(response.status,200);
+const manifest=await response.json();assert.equal(manifest.channel,channel);const asset=manifest.platforms['windows-x86_64'],url=new URL(asset.url);
+assert.equal(url.protocol,'https:');assert.equal(url.hostname,'github.com');assert.ok(url.pathname.startsWith('/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/'));assert.match(asset.sha256,/^[a-f0-9]{64}$/);
+const installer=path.join(directory,'baseline-setup.exe'),file=path.join(directory,'latest.json');
+const download=await fetch(url);assert.equal(download.status,200);await fs.writeFile(installer,Buffer.from(await download.arrayBuffer()));assert.equal(await hash(installer),asset.sha256);
+await fs.writeFile(file,JSON.stringify(manifest,null,2)+'\n');const result=spawnSync(verifier,['--verify-update',file,'--update-package',installer,'--verification-report',path.join(directory,'verified.json')],{windowsHide:true,stdio:'ignore',timeout:60000});assert.equal(result.status,0,'Previous installer signature did not verify');
+console.log(JSON.stringify({status:'passed',channel,version:manifest.version,installer}));

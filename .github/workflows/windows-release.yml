@@ -1,7 +1,9 @@
-# Draft for .github/workflows/windows-release.yml in the independent public ALIVE repository.
 name: Windows release
 
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       sign_release:
@@ -12,6 +14,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: windows-release-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   windows:
@@ -30,7 +35,9 @@ jobs:
         shell: pwsh
         run: |
           rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default 1.100.1-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustc --version
       - name: Install locked dependencies
         shell: pwsh
@@ -38,6 +45,51 @@ jobs:
       - name: Test and build ALIVE
         shell: pwsh
         run: npm run build:alive
+      - name: Test legacy APIs and MIND review
+        shell: pwsh
+        run: |
+          $env:CCL_ALIVE_APP = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
+          foreach ($test in @('test-alive-api', 'test-mind', 'test-stability-failures', 'test-startup-order', 'test-aurea', 'test-release-automation')) {
+            node "scripts/$test.mjs"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Install over the previous release and verify player data and backup
+        shell: pwsh
+        run: |
+          $round = Join-Path $env:RUNNER_TEMP 'release-round'
+          "CCL_ROUND=$round" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $candidate = Join-Path $env:RUNNER_TEMP 'unsigned-candidate'
+          node scripts/stage-ci-installer.mjs $candidate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $baseline = Join-Path $env:RUNNER_TEMP 'previous-official'
+          $verifier = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
+          node scripts/download-install-baseline.mjs official $baseline $verifier
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & scripts/test-channel-install.ps1 -Mode preserve -BaselineInstaller (Join-Path $baseline 'baseline-setup.exe') -CandidateDirectory $candidate -OutputDirectory (Join-Path $round 'installed-check')
+      - name: Run the full pieces, motion, updater, signature and native WebView2 round
+        shell: pwsh
+        run: |
+          $env:CCL_ALIVE_APP = Join-Path $env:LOCALAPPDATA 'Chess Context Lab ALIVE/chess-context-lab-alive.exe'
+          $env:CCL_ALIVE_RESOURCES = Join-Path $env:LOCALAPPDATA 'Chess Context Lab ALIVE/resources'
+          $env:CCL_EXPECTED_CHANNEL = 'official'
+          node scripts/run-release-qualification.mjs $env:CCL_ROUND
+      - name: Upload qualification reports, logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-windows-qualification
+          path: |
+            reports/startup-order.json
+            reports/aurea-integration.json
+            reports/aurea-screenshots/
+            reports/release-automation.json
+            ${{ runner.temp }}/release-round/qualification-reports/
+            ${{ runner.temp }}/release-round/debug-reports/
+            ${{ runner.temp }}/release-round/installed-check/*.json
+            ${{ runner.temp }}/release-round/installed-check/*.log
+            ${{ runner.temp }}/release-round/round*.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Verify and prepare the unsigned installer
         shell: pwsh
         run: |

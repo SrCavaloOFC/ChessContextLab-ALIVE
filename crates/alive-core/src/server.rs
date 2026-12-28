@@ -12,6 +12,7 @@ pub struct AliveServer {
     port: u16,
     stop: Arc<AtomicBool>,
     state: State,
+    updates: Arc<desktop_updates::UpdateProvider>,
 }
 struct UploadProgress {
     library: Mutex<Value>,
@@ -23,18 +24,24 @@ impl AliveServer {
     pub fn port(&self) -> u16 {
         self.port
     }
+    pub fn set_desktop_updates(&self, service: Arc<dyn DesktopUpdates>) -> Result<()> {
+        *self.updates.service.lock().map_err(error)? = Some(service);
+        Ok(())
+    }
+    pub fn shutdown(&self) {
+        self.stop.store(true, Ordering::Relaxed);
+        if let Ok(mut a)=self.state.lock() {
+            for job in a.jobs.values_mut(){job["cancel"]=json!(true);}
+            for signal in a.review_cancel.values().chain(a.bot_cancel.values()){signal.store(true,Ordering::Relaxed);}
+            // Release executable handles and external-table aliases before an
+            // updater replaces files. process::exit does not run Rust Drop.
+            a.engine=None;a.review_engine=None;
+        }
+    }
 }
 impl Drop for AliveServer {
     fn drop(&mut self) {
-        self.stop.store(true, Ordering::Relaxed);
-        if let Ok(mut a) = self.state.lock() {
-            for job in a.jobs.values_mut() {
-                job["cancel"] = json!(true);
-            }
-            for signal in a.review_cancel.values() {
-                signal.store(true, Ordering::Relaxed);
-            }
-        }
+        self.shutdown();
     }
 }
 
@@ -76,6 +83,8 @@ pub fn serve(root: &Path, resources: &Path) -> Result<AliveServer> {
         study: Mutex::new(None),
     });
     let resources = resources.to_owned();
+    let updates = Arc::new(desktop_updates::UpdateProvider::default());
+    let updates_worker = updates.clone();
     thread::spawn(move || {
         while !stop_worker.load(Ordering::Relaxed) {
             match server.recv_timeout(Duration::from_millis(200)) {
@@ -84,8 +93,9 @@ pub fn serve(root: &Path, resources: &Path) -> Result<AliveServer> {
                     let resources = resources.clone();
                     let stop = stop_worker.clone();
                     let upload = upload.clone();
+                    let updates = updates_worker.clone();
                     thread::spawn(move || {
-                        handle(request, &state, &resources, port, &stop, &upload)
+                        handle(request, &state, &resources, port, &stop, &upload, &updates)
                     });
                 }
                 Ok(None) => {}
@@ -93,7 +103,7 @@ pub fn serve(root: &Path, resources: &Path) -> Result<AliveServer> {
             }
         }
     });
-    Ok(AliveServer { port, stop, state })
+    Ok(AliveServer { port, stop, state, updates })
 }
 
 fn header(name: &str, value: &str) -> Header {
@@ -124,6 +134,21 @@ fn allowed(request: &Request, port: u16) -> bool {
         .map(|h| h.value.as_str());
     valid && origin.is_none_or(|v| v == format!("http://{host}"))
 }
+// Opt-in diagnostics contain only the route, timing, and response outcome.
+// Neither query strings, posted data, nor authorization headers are logged.
+struct HttpTrace { id: u64, at: std::time::Instant }
+impl HttpTrace {
+    fn start(request: &Request) -> Option<Self> {
+        if std::env::var_os("CCL_HTTP_TRACE").is_none() { return None; }
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let id = NEXT.fetch_add(1,Ordering::Relaxed);
+        eprintln!("HTTP {id} begin {} {}",request.method(),request.url().split('?').next().unwrap_or(""));
+        Some(Self { id, at:std::time::Instant::now() })
+    }
+}
+impl Drop for HttpTrace {
+    fn drop(&mut self) { eprintln!("HTTP {} end {}us",self.id,self.at.elapsed().as_micros()); }
+}
 fn handle(
     mut request: Request,
     state: &State,
@@ -131,7 +156,9 @@ fn handle(
     port: u16,
     stop: &Arc<AtomicBool>,
     upload: &UploadProgress,
+    updates: &desktop_updates::UpdateProvider,
 ) {
+    let trace = HttpTrace::start(&request);
     if !allowed(&request, port) {
         let _ = request.respond(json_response(
             &json!({"error":"Origem não permitida."}),
@@ -152,6 +179,15 @@ fn handle(
         query[k.as_ref()] = json!(v.as_ref());
     }
     let get = request.method() == &Method::Get;
+    if get && path=="/api/speech" {
+        let clip=(||{let a=state.lock().map_err(error)?;let file=super::mind_voice::file(&a,string(&query,"clip"))?;std::fs::read(file).map_err(error)})();
+        match clip {Ok(bytes)=>{let _=request.respond(response(bytes,200,"audio/wav"));},Err(error)=>{let _=request.respond(json_response(&json!({"error":error}),400));}}
+        return;
+    }
+    if get && path=="/api/resources" {
+        let _=request.respond(json_response(&ccl_core::budget::snapshot(),200));
+        return;
+    }
     if get && matches!(path.as_str(), "/api/import" | "/api/csv") {
         let progress = if path == "/api/import" {
             &upload.library
@@ -185,11 +221,15 @@ fn handle(
                     Some("js") => "text/javascript; charset=utf-8",
                     Some("css") => "text/css; charset=utf-8",
                     Some("svg") => "image/svg+xml",
+                    Some("png") => "image/png",
+                    Some("webp") => "image/webp",
                     Some("html") => "text/html; charset=utf-8",
                     Some("woff2") => "font/woff2",
+                    Some("ttf") => "font/ttf",
                     _ => "application/octet-stream",
                 };
-                let _ = request.respond(response(body, 200, mime));
+                let sent = request.respond(response(body, 200, mime));
+                if let Some(ref trace) = trace { eprintln!("HTTP {} static_response {:?}",trace.id,sent); }
             }
             Err(_) => {
                 let _ = request.respond(json_response(
@@ -249,15 +289,44 @@ fn handle(
         ));
         return;
     }
+    let update_service = updates.service.lock().ok().and_then(|v| v.clone());
+    if path == "/api/updates" {
+        let result = (|| -> Result<Value> {
+            let Some(service) = &update_service else { return if get { Ok(desktop_updates::unavailable()) } else { Err("Atualizações estão disponíveis no aplicativo Windows.".into()) }; };
+            if get { return Ok(service.status()); }
+            let mut bytes=Vec::new();request.as_reader().take(4097).read_to_end(&mut bytes).map_err(error)?;
+            if bytes.len()>4096 { return Err("Pedido de atualização muito grande.".into()); }
+            let data:Value=serde_json::from_slice(&bytes).map_err(error)?;
+            let command=string(&data,"cmd");
+            if !["check","download","install"].contains(&command) { return Err("Ação de atualização inválida.".into()); }
+            if command=="install" {
+                let _exclusive=updates.mutations.try_write().map_err(|_|"Aguarde a operação em andamento antes de atualizar.".to_owned())?;
+                if service.status()["phase"]!="ready" { return Err("Baixe e verifique a atualização antes de instalar.".into()); }
+                if service.status()["canInstall"]!=true { return Err("Esta execução não permite aplicar atualizações. Use a edição instalada do Windows.".into()); }
+                if upload.busy.load(Ordering::SeqCst) { return Err("Aguarde a importação terminar antes de atualizar.".into()); }
+                cancel_study(upload);
+                let backup=state.lock().map_err(error)?.prepare_update()?;
+                return service.action(command,Some(backup));
+            }
+            service.action(command,None)
+        })();
+        let (body,status)=match result { Ok(v)=>(v,200),Err(e)=>(json!({"error":e}),400) };
+        let _=request.respond(json_response(&body,status));return;
+    }
+    let _mutation_guard=if !get { match updates.mutations.read() { Ok(guard)=>Some(guard),Err(_)=>{let _=request.respond(json_response(&json!({"error":"Servidor indisponível."}),503));return;} } } else { None };
+    if !get && update_service.as_ref().is_some_and(|s| s.status()["phase"]=="installing") {
+        let _=request.respond(json_response(&json!({"error":"A atualização está sendo aplicada. Aguarde o programa reabrir."}),409));return;
+    }
     let mut launch_arena = false;
     let result = (|| {
         if get {
             let mut a = state.lock().map_err(error)?;
             return match path.as_str() {
                 "/api/dashboard" => a.dashboard(),
+                "/api/aurea" => a.aurea_dashboard(),
                 "/api/state" => a.state(query["id"].as_str()),
                 "/api/health" => Ok(
-                    json!({"engine":a.engine_name,"queue":a.jobs.len(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
+                    json!({"resource_budget":ccl_core::budget::snapshot(),"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
                 ),
                 "/api/games" => a.library_search(&query),
                 "/api/attempts" => a.attempts(integer(&query, "page", 0)),
@@ -321,6 +390,10 @@ fn handle(
         if matches!(path.as_str(), "/api/start" | "/api/settings") {
             cancel_study(upload);
         }
+        if path=="/api/mind" && matches!(data["cmd"].as_str(),Some("speech"|"speechPreview"|"speechVoices")) { return super::mind_voice::request(state,&data); }
+        if path == "/api/mind" && data["cmd"] == "chat" {
+            return mind_local_ai::respond(state, &data);
+        }
         launch_arena = path == "/api/experience" && data["cmd"] == "arena" && data["op"] == "run";
         let mut a = state.lock().map_err(error)?;
         match path.as_str() {
@@ -328,6 +401,7 @@ fn handle(
             "/api/move" | "/api/resign" | "/api/peek" | "/api/undo" | "/api/restart"
             | "/api/finish" | "/api/continue" | "/api/reanalyse" => a.action(&path[5..], &data),
             "/api/experience" => a.experience(&data),
+            "/api/mind" => mind::request(&mut a, &data),
             "/api/study" => a.inspect(&data),
             "/api/stop" => {
                 let id = string(&data, "id");
@@ -352,7 +426,7 @@ fn handle(
             "/api/probe" => {
                 let _ = a.probe();
                 Ok(
-                    json!({"engine":a.engine_name,"queue":a.jobs.len(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
+                    json!({"resource_budget":ccl_core::budget::snapshot(),"engine":a.engine_name,"queue":a.pending_jobs(),"table_count":table_count(&a.prefs()?),"error":a.engine_error,"settings":a.settings,"limits":Alive::limits(),"total":a.library_search(&json!({}))?["total"]}),
                 )
             }
             _ if path.starts_with("/api/tactic/") => a.tactic(&path[12..], &data),
@@ -371,7 +445,6 @@ fn handle(
                 let stop = stop.clone();
                 let id = key.clone();
                 thread::spawn(move || {
-                    thread::sleep(Duration::from_millis(120));
                     if stop.load(Ordering::Relaxed) {
                         return;
                     }
@@ -485,6 +558,9 @@ fn study_search(state: &State, d: &Value, tasks: &UploadProgress) -> Result<Valu
     result
 }
 fn schedule_reviews(state: &State) {
+    if mind_local_ai::busy() {
+        return;
+    }
     let key = state.lock().ok().and_then(|mut a| {
         if a.jobs
             .values()
@@ -513,7 +589,11 @@ fn schedule_reviews(state: &State) {
     if let Some(key) = key {
         let state = state.clone();
         thread::spawn(move || {
-            review::work(state.clone(), key);
+            if key.starts_with("mind:") {
+                mind::work(state.clone(), key);
+            } else {
+                review::work(state.clone(), key);
+            }
             schedule_reviews(&state);
         });
     }

@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "timestamp": "2026-12-21T04:05:30.634Z",
+  "windows": "Fresh Windows Sandbox 10.0.19041",
+  "voiceRegistry": {
+    "time": "2026-12-21T03:58:30.6919346Z",
+    "categories": {
+      "HKLM:\\SOFTWARE\\Microsoft\\Speech\\Voices": {
+        "exists": true,
+        "keys": [
+          "TTS_MS_EN-US_DAVID_11.0",
+          "TTS_MS_EN-US_ZIRA_11.0"
+        ]
+      },
+      "HKLM:\\SOFTWARE\\Microsoft\\Speech_OneCore\\Voices": {
+        "exists": true,
+        "keys": [
+          "MSTTS_V110_enUS_DavidM",
+          "MSTTS_V110_enUS_MarkM",
+          "MSTTS_V110_enUS_ZiraM"
+        ]
+      }
+    },
+    "voices": [
+      {
+        "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+        "description": "Microsoft David Desktop - English (United States)"
+      },
+      {
+        "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+        "description": "Microsoft Zira Desktop - English (United States)"
+      }
+    ],
+    "sapiCount": 2
+  },
+  "standardSapiComparison": [
+    {
+      "voice": "Microsoft David Desktop - English (United States)",
+      "error": "Exception from HRESULT: 0x8004503A",
+      "status": "failed"
+    },
+    {
+      "voice": "Microsoft Zira Desktop - English (United States)",
+      "status": "passed",
+      "bytes": 99456
+    }
+  ],
+  "nativeBefore": "Instanciar motor da voz Microsoft David Desktop - English (United States): 0x8004503A",
+  "nativeAfter": {
+    "clip": {
+      "engine": "Windows SAPI TTSEngine",
+      "microphone_used": false,
+      "rate": 1,
+      "sentences": [
+        {
+          "length": 23,
+          "seconds": 0,
+          "start": 0,
+          "text": "O cavalo salta para f3."
+        },
+        {
+          "length": 16,
+          "seconds": 2.945,
+          "start": 24,
+          "text": "A dama dá xeque."
+        }
+      ],
+      "system_volume_changed": false,
+      "text": "O cavalo salta para f3. A dama dá xeque.",
+      "voice": {
+        "gender": "Female",
+        "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+        "language": "en-US",
+        "name": "Microsoft Zira Desktop - English (United States)"
+      },
+      "wave": {
+        "bits": 16,
+        "channels": 1,
+        "codec": "PCM",
+        "data_bytes": 152000,
+        "duration_seconds": 4.75,
+        "peak": 21954,
+        "sample_rate": 16000
+      },
+      "word_timing": "native_engine_stream_offsets",
+      "words": [
+        {
+          "length": 1,
+          "seconds": 0.1,
+          "start": 0,
+          "text": "O"
+        },
+        {
+          "length": 6,
+          "seconds": 0.22,
+          "start": 2,
+          "text": "cavalo"
+        },
+        {
+          "length": 5,
+          "seconds": 0.79,
+          "start": 9,
+          "text": "salta"
+        },
+        {
+          "length": 4,
+          "seconds": 1.21,
+          "start": 15,
+          "text": "para"
+        },
+        {
+          "length": 2,
+          "seconds": 1.63,
+          "start": 20,
+          "text": "f3"
+        },
+        {
+          "length": 1,
+          "seconds": 3.045,
+          "start": 24,
+          "text": "A"
+        },
+        {
+          "length": 4,
+          "seconds": 3.18,
+          "start": 26,
+          "text": "dama"
+        },
+        {
+          "length": 2,
+          "seconds": 3.5,
+          "start": 31,
+          "text": "dá"
+        },
+        {
+          "length": 5,
+          "seconds": 3.615,
+          "start": 34,
+          "text": "xeque"
+        }
+      ]
+    },
+    "physical_playback_tested": false,
+    "status": "passed",
+    "unavailable": [
+      {
+        "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+        "name": "Microsoft David Desktop - English (United States)",
+        "reason": "O motor da voz não iniciou: 0x8004503A"
+      }
+    ],
+    "voices": [
+      {
+        "gender": "Female",
+        "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+        "language": "en-US",
+        "name": "Microsoft Zira Desktop - English (United States)"
+      }
+    ]
+  },
+  "exit": {
+    "exitCode": 0
+  },
+  "registryModified": false,
+  "physicalPlaybackAudited": false
+}

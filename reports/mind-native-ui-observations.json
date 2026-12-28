@@ -1,0 +1,45 @@
+{
+  "status": "scoped_checks_passed",
+  "timestamp": "2026-12-21T03:31:36.013Z",
+  "version": "5.1.1",
+  "rules": "mind-evidence-7",
+  "environment": "Windows native Tauri/WebView2; @oai/sky UIA and screenshots",
+  "isolatedProfile": true,
+  "observed": {
+    "boardCells": 64,
+    "namedSquares": true,
+    "graphButtonsNamed": true,
+    "coachSelectorNamed": true,
+    "voiceStarted": "Microsoft Maria Desktop - Portuguese(Brazil)",
+    "voicePaused": true,
+    "voiceResumed": true,
+    "keyboardRightMovedFrom": 2,
+    "keyboardRightMovedTo": 3,
+    "hintLevel": 1,
+    "assistanceRequests": 1,
+    "independenceClaimed": false,
+    "closedWindow": true,
+    "backendExited": true,
+    "importedHistoryNamesFixed": true,
+    "importedResultFixed": true,
+    "nativeStudioDownloadedAndDecoded": true,
+    "secondWindowClosed": true,
+    "secondBackendAndWebviewExited": true
+  },
+  "issuesFound": [
+    "Missing PGN player names rendered null/undefined",
+    "Old narration transcript remained after position navigation",
+    "Hint buttons needed spacing and larger targets"
+  ],
+  "fixesRetested": {
+    "chromeNarration": true,
+    "chromeHints": true,
+    "chromeLayout": true,
+    "nativeRetestInProgress": false,
+    "nativeHistoryAndResult": true
+  },
+  "physicalPlaybackAudited": false,
+  "audioCaptureLimitation": "Recording tool refused: current model does not support audio input. System volume and mute were not changed.",
+  "installerQualified": false,
+  "nativeStudioReport": "mind-studio-native-integration.json"
+}

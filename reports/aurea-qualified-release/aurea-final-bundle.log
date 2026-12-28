@@ -1,0 +1,6 @@
+        Info Patching [qualification-workspace]\target\release\chess-context-lab-alive.exe with bundle type information: nsis
+        Info Target: x64
+     Running makensis to produce [qualification-workspace]\target\release\bundle\nsis\Chess Context Lab ALIVE_6.0.0_x64-setup.exe
+    Finished 1 bundle at:
+        [qualification-workspace]\target\release\bundle\nsis\Chess Context Lab ALIVE_6.0.0_x64-setup.exe (445.44 MiB)
+

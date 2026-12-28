@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "checks": [
+    "Sessão explicitamente assistida, sem competição/humanos/relógio competitivo e com marca persistida desde o início",
+    "Perguntas verificadas escondem o gabarito; resposta errada/certa não altera rating",
+    "Perguntas e assistência rejeitam estado antigo mesmo quando o tabuleiro visual continua igual",
+    "Seis níveis de ajuda com revelação deliberada e demonstração legal sem executar lances na partida",
+    "Movimento, resposta do bot, refazer e reiniciar preservam assistência após reabrir",
+    "Treino encerrado não alimenta performance competitiva nem amostra de desempenho próprio MIND",
+    "Guardas continuam fechadas durante partidas normais contra bot e partidas humanas locais",
+    "UI inicia treino assistido, apresenta checklist opcional e confere pergunta real",
+    "UI destaca peça e demonstra variante separada, sem alterar a partida; 390px sem erros nem rede externa"
+  ],
+  "demonstration": {
+    "explanation": {
+      "coach": "elias",
+      "demonstrate": false,
+      "evidence_ids": [
+        0,
+        1,
+        2
+      ],
+      "exercise": {
+        "answer": "Abertura",
+        "coach": "elias",
+        "kind": "choice",
+        "options": [
+          "Abertura",
+          "Meio-jogo",
+          "Final"
+        ],
+        "source": "position_evidence",
+        "text": "Qual fase foi identificada pelo critério documentado de material e desenvolvimento?"
+      },
+      "expression": "pleased",
+      "intro": "Relacione princípios aos fatos deste tabuleiro.",
+      "level": "intermediate",
+      "limits": "Ataques geométricos e trocas locais não provam perda forçada. Avaliações e classificações podem mudar com mais profundidade.",
+      "method": "elias",
+      "question": "Qual fase foi identificada pelo critério documentado de material e desenvolvimento?",
+      "question_first": false,
+      "rigor": 2,
+      "sections": [
+        {
+          "text": "A peça em e4 controla geometricamente d5. As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição. A posição coincide com B00 — King's Pawn Game no catálogo local de aberturas. A coincidência, inclusive por transposição, não garante a qualidade do lance nem que toda continuação seja teórica.",
+          "title": "Princípio ligado à posição"
+        },
+        {
+          "text": "Como princípio, observar o centro ajuda a comparar o alcance das peças; não é uma regra de vitória.",
+          "title": "Regra prática, sujeita a cálculo"
+        }
+      ],
+      "text": "Princípio ligado à posição: A peça em e4 controla geometricamente d5. As peças dessa cor atacam geometricamente 5 casas na metade adversária do tabuleiro, contra 0 antes. Esse indicador de espaço não substitui a avaliação da posição. A posição coincide com B00 — King's Pawn Game no catálogo local de aberturas. A coincidência, inclusive por transposição, não garante a qualidade do lance nem que toda continuação seja teórica. Regra prática, sujeita a cálculo: Como princípio, observar o centro ajuda a comparar o alcance das peças; não é uma regra de vitória. Qual fase foi identificada pelo critério documentado de material e desenvolvimento?",
+      "variant": {
+        "cp": 30,
+        "depth": 14,
+        "mate": null,
+        "moves": [
+          "c7c5",
+          "g1f3",
+          "e7e6",
+          "c2c3",
+          "b8c6",
+          "f1b5",
+          "g8f6",
+          "b5c6",
+          "b7c6",
+          "d2d3",
+          "d7d5",
+          "e1g1"
+        ],
+        "nodes": 175725,
+        "resources": {
+          "hash_mb": 32,
+          "queue_wait_ms": 0,
+          "threads": 1
+        },
+        "san": [
+          "c5",
+          "Nf3",
+          "e6",
+          "c3",
+          "Nc6",
+          "Bb5",
+          "Nf6",
+          "Bxc6",
+          "bxc6",
+          "d3",
+          "d5",
+          "O-O"
+        ],
+        "seconds": 0.24,
+        "tbhits": 0,
+        "wdl": [
+          76,
+          914,
+          10
+        ]
+      }
+    },
+    "frames": [
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "r1bqkb1r/pppp1ppp/2N2n2/8/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5",
+      "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+      "r1bqkb1r/p1pp1ppp/2p2n2/8/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq - 1 6",
+      "r1bqk2r/p1pp1ppp/2p2n2/8/1b2P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 2 7",
+      "r1bqk2r/p1pp1ppp/2p2n2/8/1b2P3/2NB4/PPP2PPP/R1BQK2R b KQkq - 3 7",
+      "r1bq1rk1/p1pp1ppp/2p2n2/8/1b2P3/2NB4/PPP2PPP/R1BQK2R w KQ - 4 8",
+      "r1bq1rk1/p1pp1ppp/2p2n2/8/1b2P3/2NB4/PPP2PPP/R1BQ1RK1 b - - 5 8",
+      "r1bqr1k1/p1pp1ppp/2p2n2/8/1b2P3/2NB4/PPP2PPP/R1BQ1RK1 w - - 6 9"
+    ],
+    "level": 6,
+    "line": [
+      "e4",
+      "e5",
+      "Nf3",
+      "Nc6",
+      "d4",
+      "exd4",
+      "Nxd4",
+      "Nf6",
+      "Nxc6",
+      "bxc6",
+      "Nc3",
+      "Bb4",
+      "Bd3",
+      "O-O",
+      "O-O",
+      "Re8"
+    ],
+    "notice": "Assistência registrada nesta sessão educacional.",
+    "squares": [],
+    "text": "Alternativa calculada: e4. A demonstração é hipotética e não executa lances na partida."
+  },
+  "nativeWebView2Tested": false
+}

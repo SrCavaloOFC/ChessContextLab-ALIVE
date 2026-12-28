@@ -1,0 +1,7 @@
+.mindNarration p:empty{display:none}
+#mindNarrationStatus{font-size:.85em;color:var(--muted)}
+#mindNarrationTranscript{line-height:1.65;max-height:11em;overflow:auto;overflow-wrap:anywhere}
+#mindNarrationTranscript mark{background:#f5bf76;color:#101417;border-radius:3px;padding:0 .08em}
+.mindSquare.mindVoiceSquare{outline:4px dashed #fffdf5;outline-offset:-6px;z-index:1}
+.mindSquare.mindVoiceSquare::after{content:'◎';position:absolute;top:2px;right:4px;font-size:16px;color:#101417;background:#f5bf76;border-radius:50%;line-height:1}
+@media(prefers-reduced-motion:reduce){.mindNarration *{scroll-behavior:auto}}

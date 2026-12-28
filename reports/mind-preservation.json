@@ -1,0 +1,287 @@
+{
+  "status": "passed",
+  "version": "5.1.1",
+  "timestamp": "2026-12-21T03:34:30.270Z",
+  "baseline": "ChessContextLab-5.0-ALIVE-Windows-x64.zip",
+  "baselineManifestUnmodified": true,
+  "preserved": 23,
+  "total": 28,
+  "changes": [
+    {
+      "file": "static/alive.js",
+      "bytes": 37827,
+      "sha256": "7333968ea4b63ddcb2f2270ec3ce280f43356c5c99a37db2b97fbdfd29b3150e",
+      "actualSha256": "85b58557a91e474c8709f7d607955a21155a05fc1c9964dee716b60eccc8f2de",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Append curriculum section and Journey event; preserve ten original nodes"
+    },
+    {
+      "file": "static/app.js",
+      "bytes": 32808,
+      "sha256": "41832a68909d4d64a9e8ef21b5a385923379cbbba348151fad9d2a3bd34d107f",
+      "actualSha256": "bdecda3a0864be09fbe2d748a9161e83e86f76ed780f1684a9ae27f9878a3f17",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display color names when PGN player tags are absent"
+    },
+    {
+      "file": "static/experience.js",
+      "bytes": 29930,
+      "sha256": "e9d5cea3d8d3ee72bd93dc27d1a597f69f12bce19ac9099533a8691e98d82888",
+      "actualSha256": "936dc4ee41b7026ea2035de12f1d65fabae4d2b61ddccc2642fd2b3d5681907b",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display a result when PGN player names are absent"
+    },
+    {
+      "file": "static/index.html",
+      "bytes": 16343,
+      "sha256": "fb018b0e4ec920c6b465f8d117f03b56bad9f4c0c863e6e8316bdbf58593e123",
+      "actualSha256": "0264cdadbc6564d21d3b664fdd050d8f62daf9fdf74e32dcab30e33c57e5f7e3",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Load MIND modules"
+    },
+    {
+      "file": "static/studio.js",
+      "bytes": 11851,
+      "sha256": "3e339f037b5f0b9bb6d71386e2b401c67816f914cb3342b2f3a02b65ffeec9e3",
+      "actualSha256": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Publish Studio integration event and handle missing PGN title"
+    }
+  ],
+  "checked": [
+    {
+      "file": "collections/expanded.sqlite3",
+      "bytes": 34131968,
+      "sha256": "26a82ab195b4ad50702559aaa280b89143bea864f35f792d34840b62f5aebf86",
+      "actualSha256": "26a82ab195b4ad50702559aaa280b89143bea864f35f792d34840b62f5aebf86",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "collections/library.sqlite3",
+      "bytes": 7307264,
+      "sha256": "e33908957abb115ac441f52c92eb3070d18991b11a0d6e4cd22544d6a734e9e0",
+      "actualSha256": "e33908957abb115ac441f52c92eb3070d18991b11a0d6e4cd22544d6a734e9e0",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "collections/manifest.json",
+      "bytes": 290,
+      "sha256": "ad1dacbb6fd23741cc23a7099e4253345aa43439f932f4bd977073e72d4db6aa",
+      "actualSha256": "ad1dacbb6fd23741cc23a7099e4253345aa43439f932f4bd977073e72d4db6aa",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "collections/real.pgn",
+      "bytes": 3847323,
+      "sha256": "efa45885587634a9a79cab17697ac6137a7f7135c00a2da03ef34033e6e8e879",
+      "actualSha256": "efa45885587634a9a79cab17697ac6137a7f7135c00a2da03ef34033e6e8e879",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "collections/temas.json",
+      "bytes": 22753,
+      "sha256": "8f3952ee7d12fe491bf71265b684344c57c28c706c8b09d6f7e6b26d8f0cd232",
+      "actualSha256": "8f3952ee7d12fe491bf71265b684344c57c28c706c8b09d6f7e6b26d8f0cd232",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "collections/treino.csv",
+      "bytes": 19268444,
+      "sha256": "2dd5bf0c4470accc31aa0e103830b728bb513e2ad2f6b45d64189fad67b326ba",
+      "actualSha256": "2dd5bf0c4470accc31aa0e103830b728bb513e2ad2f6b45d64189fad67b326ba",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "games/classicos.pgn",
+      "bytes": 2619,
+      "sha256": "b0d705aec23f9b2f5bda76e89a110aac8a0b35b30a1c37805c48008fcf10357c",
+      "actualSha256": "b0d705aec23f9b2f5bda76e89a110aac8a0b35b30a1c37805c48008fcf10357c",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "puzzles/lichess.csv",
+      "bytes": 396243,
+      "sha256": "dc51b885a993391273ddc66a6f35d31d197bb76336e8edc517f635833ed668f1",
+      "actualSha256": "dc51b885a993391273ddc66a6f35d31d197bb76336e8edc517f635833ed668f1",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "puzzles/starter.sqlite3",
+      "bytes": 708608,
+      "sha256": "7d68824fef2f0a962d10fa7086fbad02039bee4ad8503822965ab1c094a28e7d",
+      "actualSha256": "7d68824fef2f0a962d10fa7086fbad02039bee4ad8503822965ab1c094a28e7d",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "actualSha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/alive.css",
+      "bytes": 11835,
+      "sha256": "58de50c7b72dcb2a4a65541ea9ae942bce40e288510cc0ca27d201f50f3bbed1",
+      "actualSha256": "58de50c7b72dcb2a4a65541ea9ae942bce40e288510cc0ca27d201f50f3bbed1",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/alive.js",
+      "bytes": 37827,
+      "sha256": "7333968ea4b63ddcb2f2270ec3ce280f43356c5c99a37db2b97fbdfd29b3150e",
+      "actualSha256": "85b58557a91e474c8709f7d607955a21155a05fc1c9964dee716b60eccc8f2de",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Append curriculum section and Journey event; preserve ten original nodes"
+    },
+    {
+      "file": "static/app.js",
+      "bytes": 32808,
+      "sha256": "41832a68909d4d64a9e8ef21b5a385923379cbbba348151fad9d2a3bd34d107f",
+      "actualSha256": "bdecda3a0864be09fbe2d748a9161e83e86f76ed780f1684a9ae27f9878a3f17",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display color names when PGN player tags are absent"
+    },
+    {
+      "file": "static/art.js",
+      "bytes": 4278,
+      "sha256": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+      "actualSha256": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/boardfx.js",
+      "bytes": 13130,
+      "sha256": "c1900f36f8fc9eb5f772bc3b14fc07d8863e9020502d009ecae06dea3267f84e",
+      "actualSha256": "c1900f36f8fc9eb5f772bc3b14fc07d8863e9020502d009ecae06dea3267f84e",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/experience.css",
+      "bytes": 5611,
+      "sha256": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+      "actualSha256": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/experience.js",
+      "bytes": 29930,
+      "sha256": "e9d5cea3d8d3ee72bd93dc27d1a597f69f12bce19ac9099533a8691e98d82888",
+      "actualSha256": "936dc4ee41b7026ea2035de12f1d65fabae4d2b61ddccc2642fd2b3d5681907b",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Display a result when PGN player names are absent"
+    },
+    {
+      "file": "static/index.html",
+      "bytes": 16343,
+      "sha256": "fb018b0e4ec920c6b465f8d117f03b56bad9f4c0c863e6e8316bdbf58593e123",
+      "actualSha256": "0264cdadbc6564d21d3b664fdd050d8f62daf9fdf74e32dcab30e33c57e5f7e3",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Load MIND modules"
+    },
+    {
+      "file": "static/knight.svg",
+      "bytes": 246,
+      "sha256": "7541738278ff2a7a177fa8c359c52a835e371d445bf0979c0ce8409fad0de958",
+      "actualSha256": "7541738278ff2a7a177fa8c359c52a835e371d445bf0979c0ce8409fad0de958",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/manrope.woff2",
+      "bytes": 24836,
+      "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+      "actualSha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/portal.css",
+      "bytes": 18552,
+      "sha256": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+      "actualSha256": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/portal.js",
+      "bytes": 37641,
+      "sha256": "afad353515d985b41873da0713c796098912cf2e9c3214f50426999b1ed1685f",
+      "actualSha256": "afad353515d985b41873da0713c796098912cf2e9c3214f50426999b1ed1685f",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/resonance.js",
+      "bytes": 5624,
+      "sha256": "7beb3ce1c434ac6d5c2a5b3b530a7056afbf8009bd6169078a66c479fd934894",
+      "actualSha256": "7beb3ce1c434ac6d5c2a5b3b530a7056afbf8009bd6169078a66c479fd934894",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/studio.js",
+      "bytes": 11851,
+      "sha256": "3e339f037b5f0b9bb6d71386e2b401c67816f914cb3342b2f3a02b65ffeec9e3",
+      "actualSha256": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+      "preserved": false,
+      "expectedChange": true,
+      "reason": "Publish Studio integration event and handle missing PGN title"
+    },
+    {
+      "file": "static/study.js",
+      "bytes": 23786,
+      "sha256": "cbca4206b4543b0c417fbee3367883b46a35caa82d02c85de88a8fe899d2e381",
+      "actualSha256": "cbca4206b4543b0c417fbee3367883b46a35caa82d02c85de88a8fe899d2e381",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/style.css",
+      "bytes": 18420,
+      "sha256": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+      "actualSha256": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/surface.js",
+      "bytes": 6227,
+      "sha256": "c8209d36b2d8da006965f540d9528eb0aa24b4788bb253b4eb7045493ac11d7e",
+      "actualSha256": "c8209d36b2d8da006965f540d9528eb0aa24b4788bb253b4eb7045493ac11d7e",
+      "preserved": true,
+      "expectedChange": false
+    },
+    {
+      "file": "static/table.svg",
+      "bytes": 2737,
+      "sha256": "229f68b6ec030a51e51fd973e56c4aea20c2e12280f349f3d4f3175a80db56a7",
+      "actualSha256": "229f68b6ec030a51e51fd973e56c4aea20c2e12280f349f3d4f3175a80db56a7",
+      "preserved": true,
+      "expectedChange": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": [
+    "Currículo sem histórico usa a Academia real, verifica a resposta e não duplica progresso",
+    "Aula já praticada exige e aceita uma resposta nova para a nova atividade",
+    "Reflexão é registro pessoal, com persistência após reabrir e sem alegar domínio",
+    "Amostra segue a data ISO da partida, não a reanálise; importações não viram desempenho pessoal",
+    "Seleção automática e controles completos do Creator mudam a didática sem alterar fatos",
+    "Plano de 30 dias usa posições reais; desafios ocultam o gabarito e exigem resultado correto",
+    "Integração de Estudos salva a posição e preserva limites do currículo",
+    "Context Blind entrega resultado real ao progresso do currículo",
+    "Second Chance só conclui a atividade após tentativa nova aceita pelo motor",
+    "UI: seleção automática, modo socrático, revelação explícita e resposta conferida",
+    "UI: filtros personalizados controlam lista, teclado e navegação",
+    "UI: Creator salva e edita ajustes sem duplicar treinadores",
+    "UI: currículo abre posição, recebe o resultado e recupera progresso no retorno",
+    "UI: responsividade 390px, sem erros JavaScript nem requisições externas"
+  ],
+  "uiTested": true,
+  "backend": "Rust integration runner; native WebView2 validation pending",
+  "timestamp": "2026-12-26T03:13:15.535Z"
+}

@@ -1,3 +1,4 @@
+import {testProfile} from './test-profile.mjs';
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -8,7 +9,7 @@ import assert from 'node:assert/strict';
 const root = path.resolve(import.meta.dirname, '..');
 const resources = process.env.CCL_ALIVE_RESOURCES || path.join(root, 'src-alive/resources');
 const exe = process.env.CCL_ALIVE_APP || path.join(root, 'target/debug/chess-context-lab-alive.exe');
-const profile = await fs.mkdtemp(path.join(root,'reports','alive-test-'));
+const profile = await testProfile(root,'alive-test-');
 const child = spawn(exe, ['--server-test','--data-dir',profile,'--resources',resources], { windowsHide:true, stdio:['pipe','pipe','pipe'] });
 child.stderr.on('data', chunk=>process.stderr.write(chunk));
 const output=createInterface({input:child.stdout});
@@ -40,13 +41,16 @@ try {
     const loc=(s)=>page.locator(s);
     const wait=(expr,arg)=>page.waitForFunction(expr,arg,{timeout:20000});
     const text=async(s,part)=>wait(([s,part])=>document.querySelector(s)?.textContent.includes(part),[s,part]);
-    async function go(name){await page.evaluate(name=>go(name),name);await wait(name=>scene===name,name);}
+    async function go(name){await wait(()=>!busy&&!mainMotion.busy);await page.evaluate(name=>go(name),name);await wait(name=>scene===name,name);}
     async function play(uci){await click(`[data-square="${uci.slice(0,2)}"]`);await click(`[data-square="${uci.slice(2,4)}"]`);if(uci.length>4)await click(`#promotion button:nth-child(${1+'qrbn'.indexOf(uci[4])})`);}
     await page.goto(base);
     await wait(()=>!!dash&&!!document.querySelector('.miniBoard5'));
     await page.screenshot({path:path.join(root,'reports','alive-home.png'),fullPage:true});
     await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.evaluate(()=>speed()),0);await page.emulateMedia({reducedMotion:'no-preference'});
-    await click('#spot5 .miniBoard5');await click('.flow5 [data-go=rivals]');await click('#fav5');await text('#fav5','Desafixar');
+    await click('#spot5 .miniBoard5');
+    if(await loc('#aureaHome').count()){await click('#play');await click('#aureaSubnav [data-go=rivals]');}
+    else await click('.flow5 [data-go=rivals]');
+    await click('#fav5');await text('#fav5','Desafixar');
     await click('.mini4 [data-bot]');await click('[data-color=white]');await click('#start');await wait(()=>game?.bot===0&&!busy);
     for(const sound of ['rain','soft']){await page.selectOption('#soundscape',sound);await wait(v=>ambient5?.mode===v&&ac.state==='running',sound);}
     await play('f2f3');await wait(()=>game?.history.length===2&&!game.pending&&!busy);
@@ -70,7 +74,7 @@ try {
     for(const ext of ['png','jpg','gif','webm']){if(!await loc(`#${ext}5`).count())continue;const downloadPromise=page.waitForEvent('download',{timeout:24000});await click(`#${ext}5`);const file=await downloadPromise;assert.ok((await fs.stat(await file.path())).size>500);}
     await click('.sheet5 .icon');
     done('Investigação, exercícios, revisão espaçada, Journey e Context Studio');
-    await go('home');await click('[data-go=arena]');await page.selectOption('#season5','month');await click('#create5');await click('.seasons5 summary');await click('#nextCup5');await wait(()=>!!game?.cup&&!busy);
+    await go('home');if(await loc('#aureaHome').count())await click('#play');await click('[data-go=arena]');await page.selectOption('#season5','month');await click('#create5');await click('.seasons5 summary');await click('#nextCup5');await wait(()=>!!game?.cup&&!busy);
     assert.ok(await loc('#restart').isDisabled());await click('#resign');await click('#yes');await click("#summary4 button:has-text('Tabela da Arena')");await text('.matches5','0-1');
     await click('.hub5 [data-go=universe]');await page.selectOption('#person5','Paul Morphy');assert.equal(await loc('[data-study5]').count(),1);await text('.author5','Nova Orleans');
     await click('[data-lesson5]');await wait(()=>game?.aux==='task'&&task.id===9);await play('b1c3');await text('#taskNote','Objetivo cumprido');
@@ -88,9 +92,9 @@ try {
     const tableDir=path.resolve(process.env.CCL_SYZYGY_TABLES||path.join(root,'reports','syzygy-test-tables'));
     if(await fs.stat(path.join(tableDir,'KQvK.rtbw')).catch(()=>null)){
         await page.setViewportSize({width:1440,height:920});
-        await click('#settings');await loc('#tableDir').fill(tableDir);await click('#options button:has-text("Salvar configurações")');
+        await click('#settings');if(await loc('[data-aurea-category=engine]').count())await click('[data-aurea-category=engine]');await loc('#tableDir').fill(tableDir);await click('#options button:has-text("Salvar configurações")');
         await wait(()=>!document.querySelector('#settingsModal').open&&health.table_count>0);
-        await click('#settings');await text('#tableCount','arquivos detectados');
+        await click('#settings');if(await loc('[data-aurea-category=engine]').count())await click('[data-aurea-category=engine]');await text('#tableCount','arquivos detectados');
         assert.match(await loc('#tableCount').textContent(),/^[1-9]\d*/);await click('#settingsModal .close');
         await click('#analysis');await wait(()=>game?.aux==='study'&&!!document.querySelector('#fen'));
         await click('.studio summary:has-text("FEN e PGN")');await loc('#fen').fill('7k/8/8/8/8/8/2Q5/K7 w - - 0 1');await click('#loadFen');

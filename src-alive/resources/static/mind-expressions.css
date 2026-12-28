@@ -1,0 +1,9 @@
+/* Original identity atlas remains the neutral state and loading fallback. */
+.mindAtlas[data-expression=focused]{background-image:url("/static/mind-coaches-focused.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=explaining]{background-image:url("/static/mind-coaches-explaining.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=surprised]{background-image:url("/static/mind-coaches-surprised.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=pleased]{background-image:url("/static/mind-coaches-pleased.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=concerned]{background-image:url("/static/mind-coaches-concerned.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=investigating]{background-image:url("/static/mind-coaches-investigating.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=reflecting]{background-image:url("/static/mind-coaches-reflecting.png"),url("/static/mind-coaches-atlas.png")}
+.mindAtlas[data-expression=demonstrating]{background-image:url("/static/mind-coaches-demonstrating.png"),url("/static/mind-coaches-atlas.png")}

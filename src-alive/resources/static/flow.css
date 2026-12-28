@@ -1,0 +1,26 @@
+/* Presentation uses only transforms/opacity; cells remain ordinary focusable buttons. */
+.mindSquare > .piece { position:absolute; transition:none; }
+.mindSquare > .ghost5 { pointer-events:none; z-index:1; }
+.flowPresenting .piece { pointer-events:none; }
+.flowPreferences { line-height:1.5; }
+.flowPreferences h3,.flowPreferences p,.flowPreferences small,.flowPreviewBox { grid-column:1/-1; }
+.flowPreviewBox { min-width:0; border:1px solid var(--border,#304047); border-radius:12px; padding:14px; }
+.flowPreview { width:min(100%,300px); aspect-ratio:1; display:grid; grid-template-columns:repeat(8,1fr); overflow:hidden; border-radius:6px; }
+.flowPreview .square { min-width:0; min-height:0; padding:0; border-radius:0; display:flex; align-items:center; justify-content:center; aspect-ratio:1; }
+.flowPreview .square .piece { width:var(--pieceScale,91%); height:var(--pieceScale,91%); }
+.flowPreview[data-pieces=ink] .piece.white { fill:#fff2d6;stroke:#68472f; }
+.flowPreview[data-pieces=ink] .piece.black { fill:#213d68;stroke:#0c1d36; }
+.flowPreview[data-pieces=flat] .piece { filter:none;stroke-width:1.3; }
+.flowPreviewActions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.flowPreviewAt { display:block; min-height:1.5em; }
+.flowQuick { width:min(780px,calc(100vw - 24px)); max-height:90vh; overflow:auto; }
+.flowQuickGrid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+.flowQuickGrid label { min-width:0; }
+.flowQuickGrid input[type=range],.flowQuickGrid select { width:100%; }
+#flowQuickButton { flex-shrink:0; }
+.flowPreview button:focus-visible { outline:3px solid #fff;outline-offset:-4px;z-index:2; }
+[hidden] { display:none !important; }
+@media(max-width:600px){.flowQuickGrid{grid-template-columns:1fr;}.flowQuick{padding:15px;}}
+@media (prefers-reduced-motion:reduce) {
+  .flowPresenting .piece { will-change:auto; }
+}

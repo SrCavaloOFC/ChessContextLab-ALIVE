@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "version": "5.1.1",
+  "timestamp": "2026-12-21T04:27:42.668Z",
+  "artifacts": [
+    {
+      "file": "ChessContextLab-MIND-5.1.1-Windows-x64-setup.exe",
+      "bytes": 466665733,
+      "sha256": "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7"
+    },
+    {
+      "file": "ChessContextLab-MIND-5.1.1-Windows-x64.zip",
+      "bytes": 187868607,
+      "sha256": "a65db6eaa23c7491c88f655826e0b1c41b6495b314d601b33c3cd9720471ae81"
+    },
+    {
+      "file": "ChessContextLab-MIND-5.1.1-source.zip",
+      "bytes": 181795288,
+      "sha256": "55c923b974723df5c445146044e74464768aa245e6856ea6d0cb32efbcd76cd4"
+    }
+  ],
+  "installer": {
+    "sha256": "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7",
+    "standardUserChecks": 9,
+    "cleanSandboxChecks": 9,
+    "upgradeChecks": 12,
+    "previousVersion": "5.1.0",
+    "preferencesGamesEvidenceNotesPreserved": true,
+    "additionalDatabaseBackup": true
+  },
+  "portable": {
+    "executableSha256": "f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da",
+    "actualInstallerPayload": true,
+    "apiGroups": 7,
+    "mindGroups": 19,
+    "independentPositions": 4,
+    "independentLegalPvs": 14,
+    "nativeWebView2": true,
+    "syzygyPositions": 80,
+    "syzygyGroups": 6
+  },
+  "source": {
+    "lockedOfflineMetadata": true,
+    "rustTestsPassed": 69,
+    "sharedCompilerCache": true,
+    "cleanDependencyRebuild": false,
+    "runtimeSourceHashesUnchangedAfterDocumentFinalization": true
+  },
+  "physicalPlaybackAudited": false,
+  "productionSigned": false,
+  "limitations": [
+    "System audio capture unavailable in this session; native PCM, word offsets and export decoded, no physical listening claim",
+    "Code-signing Foundation application was declined; no public production certificate"
+  ]
+}

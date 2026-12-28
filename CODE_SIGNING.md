@@ -1,6 +1,6 @@
 # Code signing policy
 
-The Chess Context Lab ALIVE application for free code signing was submitted to SignPath Foundation on December 20, 2026. The official form confirmed receipt. The Foundation's assessment and production certificate are pending. Public production signing will be enabled after the Foundation approves the project and reviews the release workflow.
+The Chess Context Lab ALIVE application for free code signing was submitted to SignPath Foundation on December 20, 2026 and was not approved. No Foundation production certificate has been issued. The MIND 5.1 installer is unsigned. Any future production signing requires an approved certificate and a reviewed release workflow; historical development signatures do not apply to new installers.
 
 ## Roles
 

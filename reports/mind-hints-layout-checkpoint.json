@@ -1,0 +1,39 @@
+{
+  "stage": "development_checkpoint_not_final_installer",
+  "version": "5.1.1",
+  "rules": "mind-evidence-7",
+  "timestamp": "2026-12-20T23:42:44.342Z",
+  "rust": {
+    "passed": 69,
+    "ignoredNativeVoiceTests": 1
+  },
+  "hints": {
+    "status": "passed",
+    "groups": 7,
+    "independentOraclePassed": true
+  },
+  "layout": {
+    "status": "passed",
+    "groups": 4,
+    "sidebarWidth": 600
+  },
+  "rootCoverage": {
+    "status": "passed",
+    "mindComparisons": 16,
+    "realShortSearches": 400,
+    "exactOriginalFailureCaptured": false
+  },
+  "sourceHashes": {
+    "crates/chess-core/src/engine.rs": "68fa9cfcd72575dbc3a63023383f822454ffa72c11d38d7a9f58f2dd1d88eaa7",
+    "crates/alive-core/src/mind_hints.rs": "34425e49e0f35b29fb81810f9049d1ad21e574efe29918d1f4c3a9fc44e9c44f",
+    "crates/alive-core/src/mind.rs": "ce31f8b2ad6f6139942d95e4ec054e9d5a1fd10fa031874cba430e7448b488a2",
+    "crates/alive-core/src/mind_schema.sql": "8b2b6195a8326322cb205d0acb9cd50ec54365c0abbd8fa5f9b302cab0c81ab4",
+    "src-alive/resources/static/mind-hints.js": "1f2e7d2702440f6433b6d06ced3524e8fae67b8e53305cc1538da916c912eb0e",
+    "src-alive/resources/static/mind-layout.js": "0fa40ed6617b53e6470f7a0aa793488a3e34d330a77e5c690eb378676f1a7cd9",
+    "src-alive/resources/static/mind.js": "8e35ed60819e6bcc17619eef69be95a819e44f2741599a44b9b861037429a7ce"
+  },
+  "nativeWebView2Qualified": false,
+  "physicalPlaybackAudited": false,
+  "installerQualified": false,
+  "flowStarted": false
+}

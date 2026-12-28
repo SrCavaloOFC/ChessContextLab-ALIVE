@@ -1,0 +1,940 @@
+{
+  "status": "passed",
+  "baseline": "MIND5.1.1@5c153c6",
+  "preserved": 163,
+  "checked": [
+    {
+      "file": "src-alive/resources/COPYING",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "file": "src-alive/resources/LEIA-ME-RUST.txt",
+      "bytes": 511,
+      "sha256": "b4e21beb42f083d74d0ce99f2bd8cd6d8c353cd7a4862aea8895c412fd6cee74"
+    },
+    {
+      "file": "src-alive/resources/LICENSE-ALIVE.txt",
+      "bytes": 759,
+      "sha256": "13f789f16fb8e2eea8004c21c13ce1cbe108ac2f5abb1c1cbe40a19dc9eac9fa"
+    },
+    {
+      "file": "src-alive/resources/LICENSE-original.txt",
+      "bytes": 5797,
+      "sha256": "ed80993815b95f7dc0b272891afe82dd58524264cf9d96513c156474eb361999"
+    },
+    {
+      "file": "src-alive/resources/README-RUST-ALIVE.md",
+      "bytes": 3350,
+      "sha256": "b74b28865ea59ba920f943d27d15082020b8ada44ccfad37c937e1efd3f6e91f"
+    },
+    {
+      "file": "src-alive/resources/collections/expanded.sqlite3",
+      "bytes": 34131968,
+      "sha256": "26a82ab195b4ad50702559aaa280b89143bea864f35f792d34840b62f5aebf86"
+    },
+    {
+      "file": "src-alive/resources/collections/library.sqlite3",
+      "bytes": 7307264,
+      "sha256": "e33908957abb115ac441f52c92eb3070d18991b11a0d6e4cd22544d6a734e9e0"
+    },
+    {
+      "file": "src-alive/resources/collections/manifest.json",
+      "bytes": 290,
+      "sha256": "ad1dacbb6fd23741cc23a7099e4253345aa43439f932f4bd977073e72d4db6aa"
+    },
+    {
+      "file": "src-alive/resources/collections/real.pgn",
+      "bytes": 3847323,
+      "sha256": "efa45885587634a9a79cab17697ac6137a7f7135c00a2da03ef34033e6e8e879"
+    },
+    {
+      "file": "src-alive/resources/collections/temas.json",
+      "bytes": 22753,
+      "sha256": "8f3952ee7d12fe491bf71265b684344c57c28c706c8b09d6f7e6b26d8f0cd232"
+    },
+    {
+      "file": "src-alive/resources/collections/treino.csv",
+      "bytes": 19268444,
+      "sha256": "2dd5bf0c4470accc31aa0e103830b728bb513e2ad2f6b45d64189fad67b326ba"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/AUTHORS",
+      "bytes": 6221,
+      "sha256": "7fdf4f0ed6e99e01a992056ad28dbf5437fba6f6ab0a4d232f884cf5495b5222"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/CITATION.cff",
+      "bytes": 727,
+      "sha256": "b4df29b720724719cd224eac67e34732c41a0663a0276b0ed3f59bf60a3c2b31"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/CONTRIBUTING.md",
+      "bytes": 3862,
+      "sha256": "2636040cf166e485e8205128d4ba171de1c645e31343f68df681b99dbb22bc69"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/Copying.txt",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/README.md",
+      "bytes": 7933,
+      "sha256": "5200ed551c7fd134e6884aa2ac16c1f7d4afe2903e22201e2c6e60ef53948e95"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/Top CPU Contributors.txt",
+      "bytes": 21774,
+      "sha256": "2cd4fa2f1a8947bc06ef138089d16f462a54c0527bcc808a95adc6467668a5f6"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/nn-1c0000000000.nnue",
+      "bytes": 74874478,
+      "sha256": "1c0000000000a67d629999d932d0c373f7450ce43cd12d0562868f4eaf9ae2ad"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/nn-37f18f62d772.nnue",
+      "bytes": 3519630,
+      "sha256": "37f18f62d772f3107e1d6aaca3898c130c3c86f2ab63e6555fbbca20635a899d"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/scripts/get_native_properties.sh",
+      "bytes": 4032,
+      "sha256": "b2f1dcac4ff08411b7b139a062a72bc7a998d80d9ae0d477c9b90c7973ad1b90"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/scripts/net.sh",
+      "bytes": 2086,
+      "sha256": "bf15301eba463856ebb471886dcb497ffd8112d953e2d9403d5fbf334e6f4bd6"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/Makefile",
+      "bytes": 32058,
+      "sha256": "3922c90586852efdce4ce16ec80fffb6ad61e4e4d710350027b143b8f69647de"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/benchmark.cpp",
+      "bytes": 26838,
+      "sha256": "9e5f9a599d0ffef1f635bd358466e5b9ee734140654ac7152b9473f939a4b70f"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/benchmark.h",
+      "bytes": 1387,
+      "sha256": "bc478f9d8977021c1f893ab3619d79db3a04bf90ba7fc2864056cb40e4fd2dde"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/bitboard.cpp",
+      "bytes": 8200,
+      "sha256": "43d45a6dbce06c213266321ee75780837363d081918bec14dd5e7aeb2dc0f74e"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/bitboard.h",
+      "bytes": 11330,
+      "sha256": "e59a6591d62d6293c5828ddc8a74447962c62413448240991f7f458b470a0023"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/engine.cpp",
+      "bytes": 11423,
+      "sha256": "a98866b705b21fb20173069ef4c2d417e4e303ae30046d1d9603ad19e17bb203"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/engine.h",
+      "bytes": 4469,
+      "sha256": "e01afee5641949c4b33198b2ae8809041f34827e1d004da59c28be61d3b35e40"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/evaluate.cpp",
+      "bytes": 5075,
+      "sha256": "1f798c57d9ff91066b2c8a8bb4d7fd2e51e45c4cc9d7fb508aa31392a4e279b8"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/evaluate.h",
+      "bytes": 1979,
+      "sha256": "ed8f4f472e04722a77dc1c542ae3a0ec5f85c658416e8d0d20ca41b76c0989df"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/history.h",
+      "bytes": 6147,
+      "sha256": "2dfa362b2dda9c9a5d7d6f74a6b9eab853aa2933a133685fe72bdf136dcb2a26"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/incbin/UNLICENCE",
+      "bytes": 1318,
+      "sha256": "5418cdd602bd7f61c8f497bd567f57ede117cfcc663dc58fc02e3f06e80b4c4f"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/incbin/incbin.h",
+      "bytes": 16511,
+      "sha256": "d3200893f0edbc0f8df3cdbbbd4e594ee555464bc81711f24cb822001ab80943"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/main.cpp",
+      "bytes": 1212,
+      "sha256": "03b8621d98f2e31092cdd32a23c977ea2baba33a3e27bd4fa6679d4062150454"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/memory.cpp",
+      "bytes": 8047,
+      "sha256": "bcc9b8807f409234debeaa997948d30cf961fc84eed94a554ac2a6c78eabe5b9"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/memory.h",
+      "bytes": 7460,
+      "sha256": "37f32f402dd995fdf860116ad5ec379158fff67263cd89f2d2ec2148a397f1c9"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/misc.cpp",
+      "bytes": 14840,
+      "sha256": "5f87b98d840ab939e9958b0ef6e0c0e310f8df6314b1f213a006e6c2a98959de"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/misc.h",
+      "bytes": 10339,
+      "sha256": "297226f298c828a96d4e60dcea268bf89b3e0459a7a1cef04b2e5b9e6f282ce8"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/movegen.cpp",
+      "bytes": 8549,
+      "sha256": "77ad12258cf9b41e6369656cf470d84ade2feb9abac63e32400a48f8d6794b01"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/movegen.h",
+      "bytes": 2225,
+      "sha256": "1be5694c51f349697833e44a38f2d558fd48b0547cb7adafa9dcf6f09c9db230"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/movepick.cpp",
+      "bytes": 10656,
+      "sha256": "40fc42dcbcceaee2eb8779bd5a649a5b5c49f721b2385093eea9f706da541194"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/movepick.h",
+      "bytes": 2930,
+      "sha256": "6bac5a5e674250b82e949cbaaa9039b484b8b742c26d25fc0fca4d45aad4bacd"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/features/half_ka_v2_hm.cpp",
+      "bytes": 3756,
+      "sha256": "bdd90998188f75fad0b1f560cca4ebfd44b6f4b23ed7b61d0cafbd44aa2cd82c"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/features/half_ka_v2_hm.h",
+      "bytes": 6344,
+      "sha256": "3ef54327e62d2e11964ae566828f736b3285a944b1d9292f315d58c846d05fd1"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/layers/affine_transform.h",
+      "bytes": 12357,
+      "sha256": "b166a9cb74407cf03c29ae8c7ad848e1a07988db669cee582b6c2446ed0e6929"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/layers/affine_transform_sparse_input.h",
+      "bytes": 11919,
+      "sha256": "0b59cc5721d74762035f0a599f9c567d9585133e4ab9f9468314da885d19b228"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/layers/clipped_relu.h",
+      "bytes": 7067,
+      "sha256": "a0fd797b5439d71f1679caa91a562f6d69776de53af843c645cbb3f75488fe71"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/layers/simd.h",
+      "bytes": 4008,
+      "sha256": "c7dfe5220c1d416e39b5ba78684755bac56b853e3197fccbc8bdbc1bf5e259e2"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/layers/sqr_clipped_relu.h",
+      "bytes": 3847,
+      "sha256": "32c3cf529c6744a383ed3b17034904d5a2eb7e1f101bf7dd0b0df5991a79b1cf"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/network.cpp",
+      "bytes": 16862,
+      "sha256": "79a5fa1cbeab21f1c94d774486c0b5b5bb6c8dcc6e555863eed403552e76870d"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/network.h",
+      "bytes": 4539,
+      "sha256": "010782149a548b21cc6507c9850b14006be4c267a744bd822bbf5ed04381f728"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_accumulator.cpp",
+      "bytes": 28306,
+      "sha256": "11b0b74d668cb2b0c2715b022578fb571d757e493420a720efb5a781ec78c6ab"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_accumulator.h",
+      "bytes": 6888,
+      "sha256": "e2e1397219da43bc973d2ac91d576e5d4926cc5f8b6c5283d3aae130c09c217c"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_architecture.h",
+      "bytes": 6050,
+      "sha256": "49218eb3a79db36cd92c458bcb32da973b8bad2a6f16499f0b0ac7ad05b2c434"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_common.h",
+      "bytes": 8933,
+      "sha256": "dc21b17af85f1554cfa50b461b4ee2aae5537f9bba2fc2684cd26621324231d4"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_feature_transformer.h",
+      "bytes": 19816,
+      "sha256": "9482ae86cc742734152f28f4197923a5db1a3e02e5f44d5cb40d2d0137fafa08"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_misc.cpp",
+      "bytes": 6489,
+      "sha256": "c5ed57b04e473e64eac31bab093e322f5a08ebb949a8f0dca6dddf58236dc155"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/nnue/nnue_misc.h",
+      "bytes": 1786,
+      "sha256": "ab34152c31a7ecbc6bddf2fdbcc856ddf481cac688d6d160cec533245cb02006"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/numa.h",
+      "bytes": 50733,
+      "sha256": "9ac507dc71b841bb2624a6b9793ba667f8b6a562d2f494bd93ac185bf8916371"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/perft.h",
+      "bytes": 2033,
+      "sha256": "3fd24324043d111727a5733a2c1d7c3054efc352ccd66ed8d3b0b19729db152d"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/position.cpp",
+      "bytes": 45070,
+      "sha256": "45d99112572deb4c371ea2a2e48585944332adc0588d58fbcc4a87ca4cb7b3d9"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/position.h",
+      "bytes": 12544,
+      "sha256": "8c41c43dcfad564f43456b874f1aa22083ec84b29ce0338f9602fab3778469e5"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/score.cpp",
+      "bytes": 1461,
+      "sha256": "f3a1bc5ba263225f31d8a67877b0eda0d66a90dbfc93706ceafbb4c1ee4a1a81"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/score.h",
+      "bytes": 1675,
+      "sha256": "a8219d916d088889719c9de9a73649cce8f21bd6d6678b22bf1a4c5c9350c96e"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/search.cpp",
+      "bytes": 90895,
+      "sha256": "930a39e2ad48c1c10ae54b0bc524836dbaa563db0b37a5d392cb19460e3cbf1c"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/search.h",
+      "bytes": 12860,
+      "sha256": "6db5d84084f1f7b6cadff980dd002a7e9547fbdf259c9cdc94941b3d093f2709"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/syzygy/tbprobe.cpp",
+      "bytes": 67016,
+      "sha256": "694d6a0037d7660b6d58de5782874a75133d0799fa0414af82dd3f023489c2a9"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/syzygy/tbprobe.h",
+      "bytes": 2443,
+      "sha256": "1febd28bc9c470c20ebe3e4bbe7d687562c712801adbe9ff3b0c753e47e3db39"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/thread.cpp",
+      "bytes": 14776,
+      "sha256": "9453110934a8d1d2791e969898792b3bc7fda6ba13467ca14a8bf5624c161832"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/thread.h",
+      "bytes": 6250,
+      "sha256": "2358a8d3f651d11db8acf004dd696a34fec70b4ee931b7636ed02a8b00c041d9"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/thread_win32_osx.h",
+      "bytes": 2539,
+      "sha256": "39f6a26edbcf2e7115eda8f6274737fe1a880405d33c12e1ce8b15cab3dd0a47"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/timeman.cpp",
+      "bytes": 5543,
+      "sha256": "7ce8676fd930e3a84d4070ab69397dfee0aca7f431e61aaae2f6a781f84141a8"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/timeman.h",
+      "bytes": 2095,
+      "sha256": "3fd29165527486f8c2f57c47648c543456f6025c1be1a71fa9725ee0e10dda56"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/tt.cpp",
+      "bytes": 9175,
+      "sha256": "0101feb62370e786866951f4746a2be53c71d531287eebc1f62d21cfd8681015"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/tt.h",
+      "bytes": 3840,
+      "sha256": "f015364e4e39bbc330322896cee22db86a4fe4184844a26b1322813ac8c6867a"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/tune.cpp",
+      "bytes": 3638,
+      "sha256": "2f244f76cde2ae44889901499dd23ef447c7ca357c56d98323f18ebf3a7ecfed"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/tune.h",
+      "bytes": 6646,
+      "sha256": "a27a2a4ebafae63bf85e800ac0ea20b97241063fdc6b4fd743740f1eab44c300"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/types.h",
+      "bytes": 14234,
+      "sha256": "4aa21d6a3e8ec56cb3f01d9c11faa413e090d38a7f575c85d985e221eab9d0db"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/uci.cpp",
+      "bytes": 22445,
+      "sha256": "d1fecb4a751e1d6b3caa14637bcb2282221db1616388beae8b610d541bc359aa"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/uci.h",
+      "bytes": 2535,
+      "sha256": "84da80783b3bcf66b03e34094aa3bc2008967a87919cc64f68e4761c102f070f"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/ucioption.cpp",
+      "bytes": 6337,
+      "sha256": "2bda6878132edf35c6c70d99cd0d3b8156bf28e917943db9117608add50149e7"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/src/ucioption.h",
+      "bytes": 3313,
+      "sha256": "efee2b89d7d60036a6a011ac9decf6534989a97c9a634d72ba357742526b279d"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/stockfish-windows-x86-64.exe",
+      "bytes": 79826944,
+      "sha256": "55aa40c857de30b79dbe4f8e4c335ee2b23815cf2f100a6630d54761fcad3b85"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Advanced-topics.md",
+      "bytes": 11905,
+      "sha256": "27e8c59f847e226059109fa7423dcfb95f2261f40cb43ecee65780cf3338d9b0"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Compiling-from-source.md",
+      "bytes": 36923,
+      "sha256": "6fd6353f3ddff334325c8d80ba2e3f0ff28ddd2453f9b6d40c4bfcf25da21ca8"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Developers.md",
+      "bytes": 8695,
+      "sha256": "b12618cd9f2d912a852375338a0703747fef234d1d322fb97e6dd45fc1ce2822"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Download-and-usage.md",
+      "bytes": 11740,
+      "sha256": "fbbf8d9d94b3e84a8bfc5248e69f9be6a11b8a098a524a62d386bc8169b0a4e7"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Governance-and-responsibilities.md",
+      "bytes": 3376,
+      "sha256": "c4e5951fcfe999d0349c0b9cb272649e94002fd2da1f1b573a9c3d980dc5a788"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Home.md",
+      "bytes": 2145,
+      "sha256": "6971d27307a3d875697c2c22b0c4242420c644a3c2169804987c555a9d0b134d"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Regression-Tests.md",
+      "bytes": 277566,
+      "sha256": "c0285ec03bf0aa5e80425ac8b73a698f2b0afa3e624cd833a858186c39f932dc"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Stockfish-FAQ.md",
+      "bytes": 15232,
+      "sha256": "61ebbe667a2ad2fb3026bb37f74ee939e10bf84b034649407cb4c47dd3d9060a"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Terminology.md",
+      "bytes": 5228,
+      "sha256": "dfc32ddcb5b356ddb35ea725008b656510731c19551175c49721672290d284c1"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/UCI-&-Commands.md",
+      "bytes": 46874,
+      "sha256": "4c4e3bfa2cd3f658c79912bb3b2624b0ae4e52dc13a848cb2a134dc2f752308e"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/Useful-data.md",
+      "bytes": 29111,
+      "sha256": "c97f593f7b109222141cf5228d874a4c6d815576823b709f760dc58852fbb450"
+    },
+    {
+      "file": "src-alive/resources/engine/stockfish/wiki/_Footer.md",
+      "bytes": 49,
+      "sha256": "9c87462415a0a314e57ce8ca2cb5b3e633e5d6fc081a20550d67f7f32769af4c"
+    },
+    {
+      "file": "src-alive/resources/games/classicos.pgn",
+      "bytes": 2619,
+      "sha256": "b0d705aec23f9b2f5bda76e89a110aac8a0b35b30a1c37805c48008fcf10357c"
+    },
+    {
+      "file": "src-alive/resources/original-docs/ARCHITECTURE.md",
+      "bytes": 5623,
+      "sha256": "fc15f6d39e33086ba3f85e7d3ce124dfd56da9fdd6ceaa8885d6f9ee9f4cc8b2"
+    },
+    {
+      "file": "src-alive/resources/original-docs/AUDITORIA.md",
+      "bytes": 4189,
+      "sha256": "8bff6cbe57a7feb6e0fa13236e4b0cd136aeef58c5ffb5de4206fcf6c886eb49"
+    },
+    {
+      "file": "src-alive/resources/original-docs/AUDITORIA_5_INICIAL.md",
+      "bytes": 4666,
+      "sha256": "192e99728c6322ec8b41a2257384af7708a1be0edc26ba62316079d95adbb291"
+    },
+    {
+      "file": "src-alive/resources/original-docs/AUDITORIA_INICIAL.md",
+      "bytes": 4170,
+      "sha256": "855c0e55a81352e7803b9583059f2762220df83121a0e3b9c110a2a5f17e0539"
+    },
+    {
+      "file": "src-alive/resources/original-docs/CHANGELOG.md",
+      "bytes": 5253,
+      "sha256": "174e7c252f66e57e17c0da910a8da9105586e0d0a736aa6837714f1a20a36848"
+    },
+    {
+      "file": "src-alive/resources/original-docs/DESIGN_SYSTEM.md",
+      "bytes": 1872,
+      "sha256": "e2c055772bc33ed43ba2105810be28ce549fc15b6b7619158b239c9ee90091fd"
+    },
+    {
+      "file": "src-alive/resources/original-docs/DEVELOPMENT_PLAN.md",
+      "bytes": 1780,
+      "sha256": "c6b9a2fc3245da2eb8e93ffc2f13ef7fbb5e555a51ae89db348ba7329eb833c1"
+    },
+    {
+      "file": "src-alive/resources/original-docs/EXPERIENCE_GUIDELINES.md",
+      "bytes": 1989,
+      "sha256": "b6e9a1d6bdd8dbd54a96336adeea625ca9fc3303cab462c3dea1bd37ecf6eed3"
+    },
+    {
+      "file": "src-alive/resources/original-docs/KNOWN_ISSUES.md",
+      "bytes": 4151,
+      "sha256": "899817c40f7f9925d850033f7e8b30956c2cb698a36d1d574536a425a3acc06b"
+    },
+    {
+      "file": "src-alive/resources/original-docs/LEIA-ME.txt",
+      "bytes": 1551,
+      "sha256": "77e8b88726bb6eef9c6c966c3ad1c3ec5c1efe2f6e7c94b2edacf431e8f29c32"
+    },
+    {
+      "file": "src-alive/resources/original-docs/LICENSE.txt",
+      "bytes": 5797,
+      "sha256": "ed80993815b95f7dc0b272891afe82dd58524264cf9d96513c156474eb361999"
+    },
+    {
+      "file": "src-alive/resources/original-docs/NEXT_STEPS.md",
+      "bytes": 1678,
+      "sha256": "324b9d847886bb194b5a83df49432da8aca5a195ca994a06367c7cceaea6b7f3"
+    },
+    {
+      "file": "src-alive/resources/original-docs/PROGRESS.md",
+      "bytes": 1526,
+      "sha256": "befa5360abe78b0b8619e09d52a247e38200686e9d098b3cc95d110973e21aab"
+    },
+    {
+      "file": "src-alive/resources/original-docs/README.md",
+      "bytes": 43936,
+      "sha256": "1fd4fa42f9e5af18938f548cff93139e2926bc8d203798280a412541dc8851c6"
+    },
+    {
+      "file": "src-alive/resources/original-docs/RELATORIO.md",
+      "bytes": 8772,
+      "sha256": "76dc2c03ee90e9d9e07a9bf285e0a21e7bdb8b197c1855fce5cbe53a7962002f"
+    },
+    {
+      "file": "src-alive/resources/original-docs/TEST_REPORT.md",
+      "bytes": 9487,
+      "sha256": "923ad1e8318770df00c79619887cadf45146388c6b38a6c3e51b34aff017c110"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/ARQUIVOS.md",
+      "bytes": 1477,
+      "sha256": "1f9e89a3b3b6376e1ca3504469d310129b96f97589df0369c7ba8fdcd4055d28"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/AUDITORIA_3.md",
+      "bytes": 10217,
+      "sha256": "52731324d94a1f8ea80dddb2e0a273906e3ec969848a18daa16ac86c1c3ea143"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/analise.png",
+      "bytes": 197509,
+      "sha256": "76c9e351ac470becf85ecb3794892d863b76004f99beb945054454d70b58e6db"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/arena5.png",
+      "bytes": 114606,
+      "sha256": "72bfe71c75b0893ead152921ac4d6ca69b0422d6e5e4ba73268f3d7ce77d9623"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/biblioteca.png",
+      "bytes": 151335,
+      "sha256": "670fd1093f2b71ba8682fea019e07d4257d34e685aae48872297818951ef99be"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/bots.png",
+      "bytes": 112500,
+      "sha256": "75719672566cef668970fcc3ad2742b30753f26f5ebed830bb329308ecef0c7e"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/calibracao-5.json",
+      "bytes": 101879,
+      "sha256": "2453969e1bc5ef18ab57d9e40223c3374aa7177ba812fe31edbb933a981ede7c"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/celular.png",
+      "bytes": 155206,
+      "sha256": "e5e54a507f1d3de333321027e1c1624a25a6b6fca01d0758d6f047fe82526503"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/coach4.png",
+      "bytes": 122819,
+      "sha256": "10e31e9c7483c5e71682c848808b0ccd26052169b7ffa76471b69cf8412353c2"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/home4.png",
+      "bytes": 277079,
+      "sha256": "d0fa758a2d165b37d8ed35b30392bb783d5d2f763ee293d98925f384f4fb7eb7"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/home5.png",
+      "bytes": 303464,
+      "sha256": "9e4a5d95372a9c6c1f8130221d866268ff6d1d78e025dd94c2962e2ad2b3f306"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/inicio.png",
+      "bytes": 178791,
+      "sha256": "b1b6a5ab95b51c447347abdbc169cb03ee6cedc54f1dfee6f50e289510172015"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/inventario-3.json",
+      "bytes": 11451,
+      "sha256": "a3319d84e8190f1d3314d299667cb1cbb2c0aef358c14c07c2695796cbec7b7b"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/inventario-4.json",
+      "bytes": 24826,
+      "sha256": "9e595b92b8b6d478ea1adc1c283298092017b9dfc4921323fdef3aa5f08757e4"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/jogo.png",
+      "bytes": 126355,
+      "sha256": "68d0c9ec3f71d84c2fbdccd5f59acfdbb7a74dbd56195ba42cf496171e3e43ea"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/journey5.png",
+      "bytes": 224210,
+      "sha256": "7a9015ddc4d5256fc1718725fc07b93bab5ab650969287a4add54891af75c5aa"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/laboratorio.png",
+      "bytes": 148044,
+      "sha256": "59eb9b1b03d073a5fa16ce079139e55e074404381b1f4ccc5573398b5b3cfae3"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/lesson4.png",
+      "bytes": 127352,
+      "sha256": "e00a21f237442d2e08116681050caebb52aea5514f1c5890b656daa37818b1d7"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/local4.png",
+      "bytes": 140275,
+      "sha256": "723a3ad9dbf134409e0f114027f98f50ed1e87020290b45ad36a3ec85951b706"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/mobile4.png",
+      "bytes": 209155,
+      "sha256": "2c7614101eb222a1894668f38da4f1dfd90d1e6f5e1a42abd61406e71a1eee9a"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/mobile5.png",
+      "bytes": 177210,
+      "sha256": "d00dd0ce1572c0b04f392230d7cd94cf84a0ad7decadd385a398168ac3b76171"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/opening4.png",
+      "bytes": 142888,
+      "sha256": "4f2f909500088c270cc0d95d7e3d57cd583c5ec6abdc05a8c40c696e86528f04"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/painel-celular.png",
+      "bytes": 174464,
+      "sha256": "8251be06c2b8e7380964e12d2176a8eda767f96c1fd24348da28cdfc92c78499"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/painel.png",
+      "bytes": 265079,
+      "sha256": "3c9fffbb52370c19630f28e2cee62cf814c1bfa29b6712b6fc92edfe4036e31f"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/piloto.json",
+      "bytes": 13777,
+      "sha256": "028880a93e45265236425c12d036fb2413ae457ebc0703828257d2dc2e947765"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/problema.png",
+      "bytes": 119858,
+      "sha256": "15efc4114b64c33037168c2efa00e95150ae48e51902e366ac29ea0eaa5063ea"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/relogio.png",
+      "bytes": 132883,
+      "sha256": "baf0162b614dec0136e77238240197685a3d72b20218de60c21231b28435be92"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/review4.png",
+      "bytes": 222133,
+      "sha256": "1220939a2fcde7b839a9103dde6ef8e7eca0c49a31a39963d1b74007ada1f467"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/review5.png",
+      "bytes": 222846,
+      "sha256": "8c212897bcb0ef0e4ca0c7aceb173504071ccb7c3fba97a43052631c33001c47"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/studio5.png",
+      "bytes": 166473,
+      "sha256": "0cb081fad06f6bf59fc63f113b5d484f9051d0f719000e41a54579eb300e54eb"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/tree5.png",
+      "bytes": 230695,
+      "sha256": "e2b518e14cb505a0e61dec9a0a339a94e5a2ddced6a1183e6e38afe85a3053f9"
+    },
+    {
+      "file": "src-alive/resources/original-docs/docs/universe5.png",
+      "bytes": 110401,
+      "sha256": "e00e9881033235f24f1d4c3da347a3ea3901345993dd2d13c8b43cbfa4b9cfcd"
+    },
+    {
+      "file": "src-alive/resources/original-docs/requirements.txt",
+      "bytes": 92,
+      "sha256": "c4401f20fa7f4964a7ffb47a4e5c875d1f8b70b78846c94a2332a0519557b350"
+    },
+    {
+      "file": "src-alive/resources/puzzles/lichess.csv",
+      "bytes": 396243,
+      "sha256": "dc51b885a993391273ddc66a6f35d31d197bb76336e8edc517f635833ed668f1"
+    },
+    {
+      "file": "src-alive/resources/puzzles/starter.sqlite3",
+      "bytes": 708608,
+      "sha256": "7d68824fef2f0a962d10fa7086fbad02039bee4ad8503822965ab1c094a28e7d"
+    },
+    {
+      "file": "src-alive/resources/static/OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "file": "src-alive/resources/static/knight.svg",
+      "bytes": 246,
+      "sha256": "7541738278ff2a7a177fa8c359c52a835e371d445bf0979c0ce8409fad0de958"
+    },
+    {
+      "file": "src-alive/resources/static/manrope.woff2",
+      "bytes": 24836,
+      "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-atlas.png",
+      "bytes": 2355970,
+      "sha256": "af2b32cd71aebd2c9b816d106be7715962321e107fbe6b2d2b7fcb66ae32c17d"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-concerned.png",
+      "bytes": 2325676,
+      "sha256": "dfd6752aba6709e287c0a9273e24d459a9167fa4c2fc53c76c2013ebea9452ae"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-demonstrating.png",
+      "bytes": 2412350,
+      "sha256": "52aca1af0e9bc06d2171eeb732ba96e581b5abd9357d91dafa818eaa5352a721"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-explaining.png",
+      "bytes": 2331003,
+      "sha256": "8ceb7b21fb6239126cc82703542cdfb41935da020d777a7d439715a704e8d271"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-focused.png",
+      "bytes": 2295250,
+      "sha256": "06699ecd79715c91e7433c04ff110b2de5bd0dd2286473aaf9d61a4fd020bf3f"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-investigating.png",
+      "bytes": 2311955,
+      "sha256": "990b4d2dc79fb04908e3699ea3dba625a0eca171131a9caa5d4e4732379d519a"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-pleased.png",
+      "bytes": 2329689,
+      "sha256": "4c655d42f89787455900149cf71d7c308cd0f862e9c275e0d4e9c4fc40f606b5"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-reflecting.png",
+      "bytes": 2337210,
+      "sha256": "c1de4aadd63b48d8f789f6c8bcbf4b85c1e4c0a31f35032c386696268f86b1e2"
+    },
+    {
+      "file": "src-alive/resources/static/mind-coaches-surprised.png",
+      "bytes": 2331982,
+      "sha256": "1654088a1a7a6abc6331ff5029287baef075cc1f0f907974d1d5ffb30d5b1780"
+    },
+    {
+      "file": "src-alive/resources/static/table.svg",
+      "bytes": 2737,
+      "sha256": "229f68b6ec030a51e51fd973e56c4aea20c2e12280f349f3d4f3175a80db56a7"
+    },
+    {
+      "file": "src-alive/resources/third-party/chess-openings/COPYING.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "file": "src-alive/resources/third-party/tiny_http/LICENSE-APACHE",
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "file": "src-alive/resources/third-party/tiny_http/LICENSE-MIT",
+      "bytes": 1075,
+      "sha256": "e69bb98ae371fc43e5ef9cb1fc648762faf92edd93a8afd71411fac419b1b550"
+    }
+  ],
+  "scope": "Binary collections, game data, artwork, vector art, fonts, local references and engines unchanged. Runtime JS/CSS/HTML, documentation and rebuilt Rust tools are intentionally updated.",
+  "startedAt": "2026-12-21T18:11:42.935Z",
+  "completedAt": "2026-12-21T18:11:48.782Z",
+  "sourceHashes": {
+    "Cargo.lock": "4e5074c8cd963347347a3e94fe32872de9e9d8c866e5b8a9b1240b22c093f812",
+    "Cargo.toml": "60a4c229bcd4792da7b9bf4a6e6a69116551a5b99c3c0da67bb77e1a4837e87a",
+    "crates/alive-core/Cargo.toml": "160e6985ddb9005057d3dcf4778ab02e449bd629bf3166421db5af713aa77675",
+    "crates/alive-core/src/arena.rs": "3f11426aad2f33aa141f2cf997ce0d2eb95cea05614518a7de755416970ff2b5",
+    "crates/alive-core/src/bin/ccl-alive-server-test.rs": "1bff650f2023960eb4228908b378d9c2b35a57d90653930d2bdfb251e33b62c1",
+    "crates/alive-core/src/bin/ccl-alive-tools.rs": "38fa351f2dd9798d65979f95a8de2aedb1471875c949475bd03ca202a1bebc75",
+    "crates/alive-core/src/chess.rs": "4129fe3160f4f5e00317d24b8caa96904522cd5fa3d66c8e0ecd10fdbc182468",
+    "crates/alive-core/src/db.rs": "f69bb83944f66de72f6f1f4091499f8efec5bc667840a93cbe1e7d431002be5d",
+    "crates/alive-core/src/endtables.rs": "97b9c67b1ad073ba5f4027b114786f817bc632e8fc5ef5bd29370c79826e4820",
+    "crates/alive-core/src/experience.rs": "c73327969429ddbfa077731267481f612f1119e61b88606118a95b3422ecf1a0",
+    "crates/alive-core/src/flow.rs": "e4fb7104cc61b66019e4cc419acce5d33fb0db66af03c3452a00b164a4e8c0de",
+    "crates/alive-core/src/game.rs": "e61073a4740c2c2a64d582cb47bef004daa0a0d3daca0abd0327a713af09b534",
+    "crates/alive-core/src/lib.rs": "0e8955bcd6277d0ed22f35c6f142ebee2c713a5a762cf752c5caf2efbb87273d",
+    "crates/alive-core/src/library.rs": "61ffb652d034ef31b5cc9af277b76dfc15ac023494a0f0c46b43e7c91281a5dd",
+    "crates/alive-core/src/mind.rs": "ce31f8b2ad6f6139942d95e4ec054e9d5a1fd10fa031874cba430e7448b488a2",
+    "crates/alive-core/src/mind_classification.rs": "66debde9e8f87deb609e12ae498b349b5dab4e9c0abae2c896f1cf033f84c4f6",
+    "crates/alive-core/src/mind_coaches.rs": "355935ff3b824968d51f88d92a2305430d270912cd841b9d38623c2cc17aa895",
+    "crates/alive-core/src/mind_curriculum.rs": "1bf437b91b3b88e046f62ab2a47e60ad5a675586dd825a9b142702e8d2dfd796",
+    "crates/alive-core/src/mind_education.rs": "b960200c271163776a5fd3dc29b1285cb6426934225d1975cce53b2c93dd3ce2",
+    "crates/alive-core/src/mind_endgames.rs": "6342982d54ba3c0f6d7b1e828686ad20063e614102c890f48a0775bedd99c7e7",
+    "crates/alive-core/src/mind_hints.rs": "34425e49e0f35b29fb81810f9049d1ad21e574efe29918d1f4c3a9fc44e9c44f",
+    "crates/alive-core/src/mind_learning.rs": "5cbcaac1f22af168e74b016a28c0dc97a6e9f76d0103ecbf4b35180bef26dc3a",
+    "crates/alive-core/src/mind_local_ai.rs": "d677db664de8c23aae910f7a25f7f27b4534d1b994e8d4fc9b6e900cecd4123e",
+    "crates/alive-core/src/mind_openings.rs": "f585f129f15be912836b221a1b9585057273a30dd715da26bc1a429f35cdb8ef",
+    "crates/alive-core/src/mind_patterns.rs": "02021ce82009ca8e926d931348a60db61224cb7ad412db46e38e82e55cc1c4b3",
+    "crates/alive-core/src/mind_pedagogy.rs": "a9c4cb3b79606559b90fafc756b98b3814c452b684040e60614a808fa4cd3997",
+    "crates/alive-core/src/mind_report.rs": "fdaa253ab1a7bd2ef282be2caa66bb894fe0fe875c20e54287eea4a49d5e3c87",
+    "crates/alive-core/src/mind_semantic.rs": "62bc1f37263e8927c5df9067195fa0634339d626bee84842eff9f59d283562a1",
+    "crates/alive-core/src/mind_special.rs": "b21e91eb9c85bd619321190fa8f5447bc20ff28a7851fdebdf468af5c6a00e41",
+    "crates/alive-core/src/mind_strategy.rs": "7f73b18d366aacd84b3baee63fa8e08c595dc8151685bc4c2b80643424113eb7",
+    "crates/alive-core/src/mind_tests.rs": "e05258240b8250073cd6c40bb81d4958c2146a134ad3b7709b63df2d33ae7929",
+    "crates/alive-core/src/mind_voice.rs": "12a1f2b6465e9e88558edece65991fc2717f98ff89766b2b0e81ae52c989a35d",
+    "crates/alive-core/src/native_speech.rs": "79aa1665c8f437f38f85393c04c7e393a776db63db5190b7ac94b9f41bd4cbb1",
+    "crates/alive-core/src/review.rs": "b1d09a04d8351535e364d0ab0d81d80e13cbc6260e62d7edb8c1a6fef69b1233",
+    "crates/alive-core/src/server.rs": "01e6f968937ec1148ca34990209cdb4cd4dbad087f5fc53a777b7f35501eda28",
+    "crates/alive-core/src/stats.rs": "a69349401b03c3c16498ce8b484a95b64ffc12ef04f16c143d43681cf3e695eb",
+    "crates/alive-core/src/tactics.rs": "952ce0d294611cbb7d6519ae22bad7bd4f1f02456fe5faafcd57d16a5cf424a9",
+    "crates/alive-core/src/tools.rs": "698bb1ae43f24ccde59b571a0b8734dca5999d2c26a96746f71ab6ddf353487c",
+    "crates/alive-core/tests/http_pool.rs": "19e62ece5ab61b7d2ec79d54e8cee3878e0ab10d696ed192f9ae61f5f17e595c",
+    "crates/chess-core/Cargo.toml": "54f2d734eced0a582460f4ddce2c183826dee4206d195cb02d23236965728863",
+    "crates/chess-core/src/budget.rs": "0945e86762e719c319a1846da636debe2942a9b577bab024507ef80ee4867b55",
+    "crates/chess-core/src/collections.rs": "124f3ab7f24b6402bcdf98ae70429351af7d341214ad61b46ba074b9377eaf84",
+    "crates/chess-core/src/endings.rs": "a20e926bd2ffdc0518aee250b3550eaa0f2d8434eb01f0846a93b7053bf6fe0f",
+    "crates/chess-core/src/engine.rs": "68fa9cfcd72575dbc3a63023383f822454ffa72c11d38d7a9f58f2dd1d88eaa7",
+    "crates/chess-core/src/game.rs": "8756d390fd077eb2547afe2d6a4e6ac4d8e1e15012c0085618bde71ca9305cb9",
+    "crates/chess-core/src/job.rs": "1af17ded56149561e51c150d94f209e88526b75020bd5f58324499561fe26c4d",
+    "crates/chess-core/src/lib.rs": "4a4bc87011071e6c52fca05fbaa685d819d9c014754aae6579b0058d86933794",
+    "crates/chess-core/src/pgn.rs": "faaa25bbc3d2232bea43f95a55acb7a9070f785892486fa795208d0d84bbee6f",
+    "crates/chess-core/src/puzzles.rs": "ea79542d3f490410d3702b6190779a065098e724a6b56b124feb2ff5428fa2f4",
+    "crates/chess-core/src/review.rs": "9e53295d9ef352b9e794c7e33f36aafaba775d7321d71c5a0baf6150f79deb4b",
+    "crates/chess-core/src/store.rs": "370e47775acbe39789d39ea6b14eacb19f06d8dd1a2e2dcda02cbf19cc20a46a",
+    "crates/chess-core/tests/native_flow.rs": "76ffda5b43e190fd5b7d5856ebeb6902cf311f430710d652080f7188bfda0552",
+    "crates/chess-core/tests/resource_budget.rs": "e704d21186784b39deed62e25ba09583232fc942e9f5889b0ea935a17ca22975",
+    "crates/chess-core/tests/root_coverage.rs": "20464efcd6eb6842482cf7f200be94e1cb682c9248225cb3b3421884158d8c00",
+    "crates/chess-core/tests/security.rs": "48779027f5c74620b8f6f248bfb5c67536ce4ea9c0f8e0ce967b5f1580a67343",
+    "src-alive/Cargo.toml": "73f0461577d4e9f908df660e7c748558f952ecb99396bdce22a3b5c906b3976d",
+    "src-alive/build.rs": "487059eaf8a947b80f20a9aacac038a5047b2ad69d2401b827376c67d6fe847f",
+    "src-alive/resources/static/alive.css": "58de50c7b72dcb2a4a65541ea9ae942bce40e288510cc0ca27d201f50f3bbed1",
+    "src-alive/resources/static/alive.js": "acea5539a7ce51ef7b051ab4254fb5df945c2eb7104d9f2633ba3ded8f9f842a",
+    "src-alive/resources/static/app.js": "ba3658138e6284267f14dd1daf729f6cdb696fe0739ad5686ccc8e89232bccd9",
+    "src-alive/resources/static/art.js": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+    "src-alive/resources/static/boardfx.js": "8da02f765f5ab4f14bc569bfa88135fcb57934ddf64c5292f5ff289d46389c6e",
+    "src-alive/resources/static/experience.css": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+    "src-alive/resources/static/experience.js": "f9854a411df213a9b9679af8b4fee16613ea02b4d3a7d2435ec49c17bcfca428",
+    "src-alive/resources/static/flow-audio.js": "7418c3704894b64af6ad783edb195bff18636a35945bf4b60197b18890ba8405",
+    "src-alive/resources/static/flow-motion.js": "6f2d3c9d13f64d5cce236376f3531d1272520be943dfe6e17db0441d23c7230c",
+    "src-alive/resources/static/flow-ui.js": "197d13b6bd79c473634f4b51140d0034d5643fbb9cf8cc02a848a21d2c60c11f",
+    "src-alive/resources/static/flow.css": "7a80b7c590be9039df8534bcd6148739e4f1e8f791901c553ab5ac4aaee455b5",
+    "src-alive/resources/static/index.html": "6a4a68e01c186af9a70662e3494d257ca4e5d8e7ce16be704a1fa34815ff38c7",
+    "src-alive/resources/static/mind-education.js": "f970c60bef4834404fe73332f4e82b3cbabaf05253413626d06702f11d6cc6f5",
+    "src-alive/resources/static/mind-expressions.css": "cdb095f5dd48e53ac8fc340a741b3765fad4a590fb1f32bf852562d2a3a84deb",
+    "src-alive/resources/static/mind-hints.js": "1f2e7d2702440f6433b6d06ced3524e8fae67b8e53305cc1538da916c912eb0e",
+    "src-alive/resources/static/mind-layout.js": "0fa40ed6617b53e6470f7a0aa793488a3e34d330a77e5c690eb378676f1a7cd9",
+    "src-alive/resources/static/mind-learning.css": "6601f7b091474b3344b8d3e3d6245fe6429600cf3e05cf8c537196e9287f8d6d",
+    "src-alive/resources/static/mind-learning.js": "fff1157f1706b31c13c2abda404032b7832f6c2df532c1aef053102934e0955b",
+    "src-alive/resources/static/mind-narration.css": "c59b0acde30467a4b9bcb63653715b11003262ee5172aff4c7717ffe7722fc63",
+    "src-alive/resources/static/mind-narration.js": "f974cc709d3f9079193dd20a32e8064e110c81ea5075c11ef3850d216f9cc1b1",
+    "src-alive/resources/static/mind-plus.js": "218aa8cf2ece24699e41f241fc4bbe7b0c9eec3f066f63f1a0e32bc86dca148c",
+    "src-alive/resources/static/mind-report.js": "4d61c7d1327dd2e8ac25ae60a206560bfb93f0b94990e1f82b11c4d9db4f0cf6",
+    "src-alive/resources/static/mind-studio.js": "9e968dfc9a07bb0e00742092163752255b8610c63db666d9b8a16c465dbd9570",
+    "src-alive/resources/static/mind-teaching.js": "aefb594596e30a468dbc8b56c837de81ebdcb97a76eaf9a50acf46d537a8115f",
+    "src-alive/resources/static/mind.css": "55cd2233dfb38b38edc8b800b3658c997350a1f2b10d7224e93b33ca1e622220",
+    "src-alive/resources/static/mind.js": "80c4c998d343d9359d63dc34befb54e7750acd6152cb98060b88b51e71d1acc4",
+    "src-alive/resources/static/portal.css": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+    "src-alive/resources/static/portal.js": "b5fcd8b826ee468924632bf3ac6d0f25fc96f09436e1834bce998b589ede9a90",
+    "src-alive/resources/static/resonance.js": "18c24a30db8c550dd111f30bb7466e4fac3bb2f2a5d6ecd990b95059a6575414",
+    "src-alive/resources/static/studio.js": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+    "src-alive/resources/static/study.js": "aa0c126caaff93d5b1f1c927c6abc6b7cff845fae2968036661e6cbea78cc69f",
+    "src-alive/resources/static/style.css": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+    "src-alive/resources/static/surface.js": "86256ca411d82c2a042ac0b952ed208838422fdfe9a43b788117009931e4db0f",
+    "src-alive/src/desktop-test.js": "791c2f7628e29396bc40e5f2f0e81701a23fab7335a8b4ac5f89947c7ab7532d",
+    "src-alive/src/main.rs": "380a2ab4d4fe740a5e528ae834d565461491eed1db3c4ef7e0531d906c59312d",
+    "src-alive/tauri.conf.json": "ecb4215e99e1f59ec4bdd0b97f2b8adbaddb60ad8cd7b7a4cf19fb9123a52b67",
+    "vendor/tiny_http/Cargo.toml": "03c7dfc1df0bbf4274890d33e256baddd4c77e0f9eaee1035ef07a250d229db8",
+    "vendor/tiny_http/src/client.rs": "8fcc6344c2259e91677c267cd9e022a316463a1b03bb805c0a2ec692ef94c898",
+    "vendor/tiny_http/src/common.rs": "5cae33d9517acdf3f559488acbd4fd727b565ac5e10234b060d37f6398ef2c7b",
+    "vendor/tiny_http/src/connection.rs": "67dbb92f1d7b3edc8b9fb85b6d770bd50250fb08cde0fdc9e75ceacb68125ac0",
+    "vendor/tiny_http/src/lib.rs": "5545e94107ab9b4474ad8253d6367f0a20a696ad3f647c97136e21c2824b4a90",
+    "vendor/tiny_http/src/request.rs": "ef8fcf8d36706a0e1a146f3262917b4631ecf8db925408d4b6959a0d7423695a",
+    "vendor/tiny_http/src/response.rs": "946c4aa551b7a16cc2ea5f86f8ae2ce9b9bda3faecb2f9d1057d5bc17cb2dbdc",
+    "vendor/tiny_http/src/ssl.rs": "dd38964c51c5d9fe6dbafd383e172f89d0f62f8d52042e94247cc1d67e07c29e",
+    "vendor/tiny_http/src/ssl/openssl.rs": "7a7317d2d6d5e75b7e57caa282180a21ec0639e71813e5498a75dcba0dab7e7d",
+    "vendor/tiny_http/src/ssl/rustls.rs": "d39f329d74f611ec992c0a559a8ea32280b66981380f78683142102a0b758268",
+    "vendor/tiny_http/src/test.rs": "b6a2a4848acb46fbacc7593629cf6d2fac745e852ead9bf57e014e32623ca1b4",
+    "vendor/tiny_http/src/util/custom_stream.rs": "a6921b2eb16600070647c41a339c57eb2f616f24116b8b7135cf9a26b2e5ceec",
+    "vendor/tiny_http/src/util/equal_reader.rs": "7d7916b42316d745c12185509fa5719dd9a032fef1c19fe8057b154f48e8db55",
+    "vendor/tiny_http/src/util/fused_reader.rs": "2c92bf51a069ec7d6aa647fb44709bbb013131c43cd1667a4a0d1784a57eab6b",
+    "vendor/tiny_http/src/util/messages_queue.rs": "ac283569e0e24d4f5ff7515a4c74ea08a2cc8439152a17dd1121030429ebcb4f",
+    "vendor/tiny_http/src/util/mod.rs": "107ceae83c9a10672be797a1805e13772f9c25e68b74e02bef6f45af85018293",
+    "vendor/tiny_http/src/util/refined_tcp_stream.rs": "f1ee3a06ded63843209120d2d9bf94ae113bc781be91daedce7f5ce9e537a6a1",
+    "vendor/tiny_http/src/util/sequential.rs": "5ad84c87bd412edec8b289639d6d21486201e84f25a7edc1be4284be59c5570c",
+    "vendor/tiny_http/src/util/task_pool.rs": "705f4d39c2ec62773becaad0e318c14090addf2658b8202ac56d95b5f4d217f4"
+  },
+  "executedBackends": []
+}

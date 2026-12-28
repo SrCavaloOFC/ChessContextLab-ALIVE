@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "method": "Read-only NSIS extraction through 7-Zip; exact byte comparison allowing only Tauri bundle metadata",
+  "bytes": 16255488,
+  "compilerExecutableSha256": "de7c35d291464beb72831aec3ea7c3a062e919266e17e422dabe1016d30f8681",
+  "embeddedExecutableSha256": "f3bbd717daaffcbb6b866326c9c0bfe6bec38f5ac01153afbb59d2ad9b8ce0da",
+  "compilerBundleType": "UNK",
+  "installedBundleType": "NSS",
+  "bundleMarkerOffset": 13159482,
+  "installerSha256": "3803b5316426549dbc4cd98c88a3bc65ff1de3f5fd79c8181f209947f0618fd7",
+  "initialDifferences": [
+    {
+      "offset": 13159506,
+      "installed": 78,
+      "current": 85
+    },
+    {
+      "offset": 13159507,
+      "installed": 83,
+      "current": 78
+    },
+    {
+      "offset": 13159508,
+      "installed": 83,
+      "current": 75
+    }
+  ],
+  "source": "Tauri SDK platform.rs bundle marker; Windows resources resolve beside the executable"
+}

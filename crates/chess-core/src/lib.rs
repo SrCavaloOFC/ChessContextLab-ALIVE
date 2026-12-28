@@ -1,6 +1,7 @@
 pub mod collections;
 pub mod endings;
 pub mod engine;
+pub mod budget;
 pub mod game;
 pub mod pgn;
 pub mod puzzles;

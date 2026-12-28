@@ -1,15 +1,50 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Chess Context Lab ALIVE",
-  "version": "5.0.0",
+  "version": "6.1.0",
   "identifier": "lab.chesscontext.alive",
   "build": {},
-  "app": { "windows": [], "withGlobalTauri": false },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false
+  },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "resources": ["resources/**/*"],
-    "icon": ["ChessContextLab.ico"],
-    "windows": { "nsis": { "installMode": "currentUser", "displayLanguageSelector": true, "languages": ["PortugueseBR", "English"] } }
+    "targets": [
+      "nsis"
+    ],
+    "resources": [
+      "resources/**/*"
+    ],
+    "icon": [
+      "ChessContextLab-Aurea.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": true,
+        "languages": [
+          "PortugueseBR",
+          "English"
+        ]
+      },
+      "webviewInstallMode": {
+        "type": "offlineInstaller",
+        "silent": true
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVCNDc0ODJDODI3NUVEODAKUldTQTdYV0NMRWhINjcxZHViYWdkZnVwMmxpV0liTEVOazdwT1IrS09UcVdqVWxaamVYVGd5eCsK",
+      "endpoints": [
+        "https://raw.githubusercontent.com/SrCavaloOFC/ChessContextLab-ALIVE/update-feeds/channels/official.json"
+      ],
+      "requireSignedVersion": true,
+      "allowDowngrades": false,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

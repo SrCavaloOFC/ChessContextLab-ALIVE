@@ -1,0 +1,120 @@
+[
+  {
+    "id": "weak-square-supported",
+    "fen": "6k1/p6p/8/8/4P3/2N5/8/6K1 w - - 0 1",
+    "move": "c3d5",
+    "concept": "weak_square"
+  },
+  {
+    "id": "weak-square-pawn-challenge",
+    "fen": "6k1/p6p/2p5/8/4P3/2N5/8/6K1 w - - 0 1",
+    "move": "c3d5",
+    "concept": "weak_square",
+    "absent": true
+  },
+  {
+    "id": "weak-square-future-pawn",
+    "fen": "6k1/p1p4p/8/8/4P3/2N5/8/6K1 w - - 0 1",
+    "move": "c3d5",
+    "concept": "weak_square",
+    "absent": true
+  },
+  {
+    "id": "favorable-exchange",
+    "fen": "6k1/8/4p3/3q4/8/8/8/3R2K1 w - - 0 1",
+    "move": "d1d5",
+    "concept": "favorable_trade"
+  },
+  {
+    "id": "equal-exchange-not-material-gain",
+    "fen": "6k1/8/4p3/3q4/8/8/8/3Q2K1 w - - 0 1",
+    "move": "d1d5",
+    "concept": "favorable_trade",
+    "absent": true
+  },
+  {
+    "id": "queen-simplification",
+    "fen": "6k1/8/4p3/3q4/8/8/8/3Q2K1 w - - 0 1",
+    "move": "d1d5",
+    "concept": "simplification"
+  },
+  {
+    "id": "pawn-capture-not-two-piece-exchange",
+    "fen": "6k1/8/4p3/3p4/8/8/8/3Q2K1 w - - 0 1",
+    "move": "d1d5",
+    "concept": "simplification",
+    "absent": true
+  },
+  {
+    "id": "prevention-flight-square",
+    "fen": "4r1k1/8/8/8/8/8/P4PPP/6K1 w - - 0 1",
+    "move": "h2h3",
+    "concept": "prophylaxis"
+  },
+  {
+    "id": "irrelevant-move-still-allows-mate",
+    "fen": "4r1k1/8/8/8/8/8/P4PPP/6K1 w - - 0 1",
+    "move": "a2a3",
+    "concept": "prophylaxis",
+    "absent": true
+  },
+  {
+    "id": "weak-square-supported-black",
+    "fen": "6k1/8/2n5/4p3/8/8/P6P/6K1 b - - 0 1",
+    "move": "c6d4",
+    "concept": "weak_square"
+  },
+  {
+    "id": "weak-square-pawn-challenge-black",
+    "fen": "6k1/8/2n5/4p3/8/2P5/P6P/6K1 b - - 0 1",
+    "move": "c6d4",
+    "concept": "weak_square",
+    "absent": true
+  },
+  {
+    "id": "weak-square-future-pawn-black",
+    "fen": "6k1/8/2n5/4p3/8/8/P1P4P/6K1 b - - 0 1",
+    "move": "c6d4",
+    "concept": "weak_square",
+    "absent": true
+  },
+  {
+    "id": "favorable-exchange-black",
+    "fen": "3r2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+    "move": "d8d4",
+    "concept": "favorable_trade"
+  },
+  {
+    "id": "equal-exchange-not-material-gain-black",
+    "fen": "3q2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+    "move": "d8d4",
+    "concept": "favorable_trade",
+    "absent": true
+  },
+  {
+    "id": "queen-simplification-black",
+    "fen": "3q2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+    "move": "d8d4",
+    "concept": "simplification"
+  },
+  {
+    "id": "pawn-capture-not-two-piece-exchange-black",
+    "fen": "3q2k1/8/8/8/3P4/4P3/8/6K1 b - - 0 1",
+    "move": "d8d4",
+    "concept": "simplification",
+    "absent": true
+  },
+  {
+    "id": "prevention-flight-square-black",
+    "fen": "6k1/p4ppp/8/8/8/8/8/4R1K1 b - - 0 1",
+    "move": "h7h6",
+    "concept": "prophylaxis"
+  },
+  {
+    "id": "irrelevant-move-still-allows-mate-black",
+    "fen": "6k1/p4ppp/8/8/8/8/8/4R1K1 b - - 0 1",
+    "move": "a7a6",
+    "concept": "prophylaxis",
+    "absent": true
+  }
+]

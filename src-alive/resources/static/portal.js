@@ -115,6 +115,8 @@ function setNav(id) {
     $("#" + id)?.title || (routes5[id] ? "Context " + routes5[id][0] : modes[id] || "Treino");
 }
 function panel(title, subtitle, content, action = "") {
+  if (typeof cancelStudySearch === "function") cancelStudySearch();
+  if (typeof ContextMotionEngine !== "undefined") ContextMotionEngine.cancelAll("navigation");
   $("#portal").hidden = false;
   $("main").hidden = true;
   $("#meter").hidden = true;
@@ -557,7 +559,7 @@ function buildPrefs() {
  ${field("motionStyle", "Movimento", { full: "Completo", reduced: "Reduzido", min: "Mínimo", off: "Desativado" })}
  ${range("ambientVolume", "Ambiente da partida")}<small>Ative o ambiente manualmente ao jogar. Não começa sozinho.</small>
  ${range("clockVolume", "Relógios")}${range("resultVolume", "Resultados")}${range("puzzleVolume", "Desafios")}
- ${check("motion", "Animações")}${range("speed", "Duração (ms)", 50, 450)}${check("notify", "Notificações internas")}${check("mute", "Silenciar tudo")}${range("volume", "Volume geral")}${range("movesVolume", "Lances")}${range("alertVolume", "Notificações")}
+ ${check("motion", "Animações")}${range("speed", "Duração (ms)", 0, 500)}${check("notify", "Notificações internas")}${check("mute", "Silenciar tudo")}${range("volume", "Volume geral")}${range("movesVolume", "Lances")}${range("alertVolume", "Notificações")}
  <div class="soundGrid">${Object.entries(sounds)
    .map(
      ([key, [label]]) =>
@@ -601,7 +603,7 @@ function buildPrefs() {
   $("#enginePath").value = pref.engine_path || "";
   area.oninput = (e) => {
     preview5();
-    if (e.target.type === "range") e.target.parentElement.querySelector("output").value = e.target.value;
+    if (e.target.type === "range" && e.target.parentElement.querySelector("output")) e.target.parentElement.querySelector("output").value = e.target.value;
   };
   area.onclick = (e) => {
     if (e.target.dataset.tab) tab(+e.target.dataset.tab);

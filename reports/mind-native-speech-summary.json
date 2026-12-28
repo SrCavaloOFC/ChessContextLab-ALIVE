@@ -1,0 +1,117 @@
+{
+  "clip": {
+    "engine": "Windows SAPI TTSEngine",
+    "microphone_used": false,
+    "rate": 1,
+    "sentences": [
+      {
+        "length": 23,
+        "seconds": 0,
+        "start": 0,
+        "text": "O cavalo salta para f3."
+      },
+      {
+        "length": 16,
+        "seconds": 3.514,
+        "start": 24,
+        "text": "A dama dá xeque."
+      }
+    ],
+    "system_volume_changed": false,
+    "text": "O cavalo salta para f3. A dama dá xeque.",
+    "voice": {
+      "gender": "Female",
+      "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_PT-BR_MARIA_11.0",
+      "language": "pt-BR",
+      "name": "Microsoft Maria Desktop - Portuguese(Brazil)"
+    },
+    "wave": {
+      "bits": 16,
+      "channels": 1,
+      "codec": "PCM",
+      "data_bytes": 184960,
+      "duration_seconds": 5.78,
+      "peak": 18494,
+      "sample_rate": 16000
+    },
+    "word_timing": "native_engine_stream_offsets",
+    "words": [
+      {
+        "length": 1,
+        "seconds": 0.0973125,
+        "start": 0,
+        "text": "O"
+      },
+      {
+        "length": 6,
+        "seconds": 0.18,
+        "start": 2,
+        "text": "cavalo"
+      },
+      {
+        "length": 5,
+        "seconds": 0.7798125,
+        "start": 9,
+        "text": "salta"
+      },
+      {
+        "length": 4,
+        "seconds": 1.3839375,
+        "start": 15,
+        "text": "para"
+      },
+      {
+        "length": 2,
+        "seconds": 1.6960625,
+        "start": 20,
+        "text": "f3"
+      },
+      {
+        "length": 2,
+        "seconds": 2.08,
+        "start": 20,
+        "text": "f3"
+      },
+      {
+        "length": 1,
+        "seconds": 3.614,
+        "start": 24,
+        "text": "A"
+      },
+      {
+        "length": 4,
+        "seconds": 3.734,
+        "start": 26,
+        "text": "dama"
+      },
+      {
+        "length": 2,
+        "seconds": 4.1135,
+        "start": 31,
+        "text": "dá"
+      },
+      {
+        "length": 5,
+        "seconds": 4.2905,
+        "start": 34,
+        "text": "xeque"
+      }
+    ]
+  },
+  "physical_playback_tested": false,
+  "status": "passed",
+  "voices": [
+    {
+      "gender": "Female",
+      "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_PT-BR_MARIA_11.0",
+      "language": "pt-BR",
+      "name": "Microsoft Maria Desktop - Portuguese(Brazil)"
+    },
+    {
+      "gender": "Female",
+      "id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+      "language": "en-US",
+      "name": "Microsoft Zira Desktop - English (United States)"
+    }
+  ]
+}

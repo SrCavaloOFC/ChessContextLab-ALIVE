@@ -1,0 +1,164 @@
+   Compiling ccl-core v0.2.0 (<qualification-source>\crates\chess-core)
+   Compiling tiny_http v0.12.0 (<qualification-source>\vendor\tiny_http)
+warning: unused import: `path::PathBuf`
+ --> vendor\tiny_http\src\connection.rs:7:5
+  |
+7 |     path::PathBuf,
+  |     ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `SequentialWriter`
+ --> vendor\tiny_http\src\util\mod.rs:7:28
+  |
+7 | pub use self::sequential::{SequentialWriter, SequentialWriterBuilder};
+  |                            ^^^^^^^^^^^^^^^^
+
+warning: trait `MustBeShareDummy` is never used
+   --> vendor\tiny_http\src\lib.rs:164:7
+    |
+164 | trait MustBeShareDummy: Sync + Send {}
+    |       ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `tiny_http` (lib) generated 3 warnings (run `cargo fix --lib -p tiny_http` to apply 2 suggestions)
+   Compiling ccl-alive v5.2.0 (<qualification-source>\crates\alive-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 52.14s
+     Running unittests src\lib.rs (<qualification-source>\target\debug\build\ccl-alive/b3a4f5fa08179922\out\ccl_alive-b3a4f5fa08179922.exe)
+
+running 39 tests
+test mind_local_ai::tests::supports_bounded_chunked_local_response ... ok
+test flow::tests::rhythm_validation_and_timed_clock_policy ... ok
+test mind_local_ai::tests::rejects_fabricated_content_and_stale_positions ... ok
+test mind_tests::black_mate_and_checkmate_have_correct_perspective ... ok
+test mind_tests::back_rank_check_with_an_escape_is_not_called_mate ... ok
+test mind_tests::automatic_coach_selection_and_verified_questions_use_actual_position ... ok
+test mind_tests::brilliant_sacrifice_requires_a_complete_legal_mating_tree ... ok
+test mind_local_ai::tests::model_context_bounds_facts_and_preserves_grounding_without_future_history ... ok
+test mind_tests::en_passant_counts_the_removed_pawn ... ok
+test mind_tests::defended_capture_is_not_free ... ok
+test mind_tests::assisted_and_imported_sessions_never_become_personal_performance ... ok
+test mind_tests::contextual_report_preserves_denominators_mate_limits_and_real_results ... ok
+test mind_tests::custom_teaching_controls_change_teaching_without_changing_evidence ... ok
+test mind_tests::extraordinary_defense_is_only_a_verified_immediate_mate_distinction ... ok
+test mind_tests::invalid_variation_cannot_support_a_tactical_story ... ok
+test mind_tests::curriculum_schedule_has_unique_actions_real_sources_and_no_mastery_claim ... ok
+test mind_tests::matching_initial_pv_cannot_hide_a_discovered_mate ... ok
+test mind_tests::geometric_fork_is_qualified ... ok
+test mind_tests::longitudinal_dates_accept_the_existing_iso_session_format ... ok
+test mind_tests::mate_has_precedence_over_wdl ... ok
+test mind_tests::extended_motifs_have_concrete_board_or_legal_sequence_witnesses ... ok
+test mind_tests::ordinary_pawn_exchange_is_not_automatically_attraction ... ok
+test mind_tests::no_automatic_brilliance_for_a_sacrifice ... ok
+test mind_tests::phases_use_material_and_development ... ok
+test mind_tests::pawn_challenge_prevents_outpost_claim ... ok
+test mind_tests::pinned_capture_never_becomes_a_threat ... ok
+test mind_tests::personalities_only_select_real_evidence ... ok
+test mind_tests::changing_opponents_does_not_create_a_claim_of_improvement ... ok
+test mind_tests::saturation_is_contextual ... ok
+test mind_tests::promotion_has_real_piece_and_square ... ok
+test mind_voice::tests::speech_cache_paths_accept_only_full_hex_keys ... ok
+test mind_tests::special_search_labels_disclose_provisional_origin_and_stability_does_not_invent_depth ... ok
+test native_speech::tests::local_voice_produces_pcm_and_native_word_offsets ... ignored, requires an installed local Windows voice; explicit native qualification
+test mind_voice::tests::speech_notation_covers_legal_special_moves_without_dropping_check ... ok
+test mind_tests::strategic_planning_uses_legal_witnesses_and_declared_counterfactuals ... ok
+test mind_tests::learning_compares_real_denominators_within_matching_cohorts ... ok
+test mind_tests::offline_opening_names_recognize_transpositions_without_quality_claims ... ok
+test mind_tests::consequences_distinguish_geometric_defense_loss_from_material_loss ... ok
+test mind_tests::incomplete_legacy_mind_extension_is_backed_up_and_repaired ... ok
+
+test result: ok. 38 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running unittests src\bin\ccl-alive-server-test.rs (<qualification-source>\target\debug\build\ccl-alive/63fa22f5bb492c68\out\ccl_alive_server_test-63fa22f5bb492c68.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\ccl-alive-tools.rs (<qualification-source>\target\debug\build\ccl-alive/ff4cd394258643dc\out\ccl_alive_tools-ff4cd394258643dc.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\http_pool.rs (<qualification-source>\target\debug\build\ccl-alive/2d3aa278633c3c72\out\http_pool-2d3aa278633c3c72.exe)
+
+running 1 test
+test task_pool::regression::queued_connections_reserve_waiters_before_another_connection_is_dispatched ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (<qualification-source>\target\debug\build\ccl-core/1d57a92d0524a97d\out\ccl_core-1d57a92d0524a97d.exe)
+
+running 21 tests
+test budget::tests::policy_leaves_ui_capacity_and_uses_a_conservative_unknown_memory_fallback ... ok
+test budget::tests::memory_process_and_hash_limits_hold_across_live_leases ... ok
+test engine::multipv_tests::missing_and_empty_variants_never_borrow_a_bestmoves_unrelated_score ... ok
+test engine::multipv_tests::rank_updates_cannot_replace_a_complete_set_with_duplicate_roots ... ok
+test game::tests::clock_charges_moves_restores_on_undo_and_flags ... ok
+test endings::tests::all_endings_have_legal_starting_positions ... ok
+test budget::tests::foreground_work_precedes_queued_background_work ... ok
+test game::tests::reject_illegal ... ok
+test game::tests::castle_and_ep ... ok
+test game::tests::promotion ... ok
+test pgn::tests::illegal ... ok
+test review::tests::perspective ... ok
+test pgn::tests::custom_start ... ok
+test game::tests::legal_mate ... ok
+test review::tests::same_is_not_punished_for_noise ... ok
+test review::tests::saturation ... ok
+test pgn::tests::roundtrip ... ok
+test store::tests::invalid_db_does_not_get_replaced ... ok
+test game::tests::all_chess960_positions_are_legal_and_distinct ... ok
+test budget::tests::waiting_cpu_work_is_cancellable_and_never_oversubscribes ... ok
+test store::tests::persistence_and_backup ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests\native_flow.rs (<qualification-source>\target\debug\build\ccl-core/bf028e7526cdac4a\out\native_flow-bf028e7526cdac4a.exe)
+
+running 7 tests
+test chess960_castling_is_legal ... ok
+test terminal_result_cannot_be_fabricated ... ok
+test newer_rust_schema_is_preserved ... ok
+test import_legacy_copies_without_modifying_source ... ok
+test active_games_cannot_be_reviewed ... ok
+test engine_bot_move_and_cancellation ... ok
+test stockfish_review_mate_and_persistence ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running tests\resource_budget.rs (<qualification-source>\target\debug\build\ccl-core/49fa017d3ecc6d35\out\resource_budget-49fa017d3ecc6d35.exe)
+
+running 1 test
+test real_engines_share_resources_and_cancel_before_starting_queued_work ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.05s
+
+     Running tests\root_coverage.rs (<qualification-source>\target\debug\build\ccl-core/3f79334e90c67010\out\root_coverage-3f79334e90c67010.exe)
+
+running 1 test
+test short_root_searches_keep_each_requested_move_at_a_common_depth ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s
+
+     Running tests\security.rs (<qualification-source>\target\debug\build\ccl-core/b06e30ed5d27d5d1\out\security-b06e30ed5d27d5d1.exe)
+
+running 1 test
+test legacy_identifiers_cannot_escape_export_directory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+   Doc-tests ccl_alive
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ccl_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,17 @@
+{
+  "status": "timeout",
+  "checks": [
+    "Fresh Windows Sandbox, no application data or registration"
+  ],
+  "standardUser": false,
+  "windows": {
+    "caption": "Microsoft Windows 10 Enterprise",
+    "build": "19041",
+    "version": "10.0.19041"
+  },
+  "installerSha256": "51a433f31e36b1f29f293b565944ae6c989925308b39e9ba87ac93a2b56f5cbe",
+  "webviewBeforeInstall": null,
+  "environment": "Windows Sandbox (fresh OS instance)",
+  "error": "Qualification did not complete within the 15-minute limit; no successful application validation was recorded.",
+  "runtimePreparation": "Automatic download/bootstrap path; exact blocking operation not identified."
+}

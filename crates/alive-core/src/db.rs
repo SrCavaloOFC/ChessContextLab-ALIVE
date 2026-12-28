@@ -62,6 +62,7 @@ impl Alive {
         db.execute_batch(include_str!("schema.sql"))
             .map_err(error)?;
         db.execute_batch("CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY,settings TEXT); CREATE INDEX IF NOT EXISTS session_status ON sessions(finished,stamp);").map_err(error)?;
+        mind::initialize(&db, root)?;
         db.execute(
             "ATTACH DATABASE ? AS bank",
             [root.join("data/tactics.sqlite3").to_string_lossy().as_ref()],
@@ -102,6 +103,7 @@ impl Alive {
             engine_error: None,
             jobs: Default::default(),
             review_cancel: Default::default(),
+            bot_cancel: Default::default(),
             _lock: lock,
         };
         if existed && version == 5 && flag(&app.prefs()?, "autoBackup") {
@@ -155,8 +157,12 @@ impl Alive {
         if !d.is_object() || d.to_string().len() > 20000 {
             return Err("Dados de perfil inválidos.".into());
         }
+        crate::aurea::validate_preferences(d)?;
         let mut prefs = self.prefs()?;
         let mut update = d.clone();
+        if !d["flow"].is_null() { update["flow"] = crate::flow::preferences(&d["flow"])?; }
+        if d["flowMemoryReset"]==true {update["flowMemorySince"]=json!(iso_stamp());}
+        update.as_object_mut().unwrap().remove("flowMemoryReset");
         if !d["name"].is_null() {
             let name = limit_text(&d["name"], 32);
             update["name"] = json!(if name.trim().is_empty() {
@@ -325,7 +331,8 @@ impl Alive {
             return Err("Cópia ausente.".into());
         }
         self.no_game()?;
-        if !self.jobs.is_empty()
+        if self.pending_jobs() > 0
+            || mind_local_ai::busy()
             || self
                 .db
                 .query_row(

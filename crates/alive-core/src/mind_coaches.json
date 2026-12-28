@@ -1,0 +1,154 @@
+[
+  {
+    "id": "viktor",
+    "name": "Viktor Volkov",
+    "specialty": "O Estrategista",
+    "focus": [
+      "center",
+      "isolated_pawn",
+      "passed_pawn",
+      "development"
+    ],
+    "intro": "Observe a estrutura antes de escolher um plano.",
+    "question": "Qual peça poderia melhorar sua atividade?"
+  },
+  {
+    "id": "elena",
+    "name": "Elena Voss",
+    "specialty": "A Tática",
+    "focus": [
+      "mate_threat",
+      "mate",
+      "check",
+      "double_attack",
+      "legal_capture"
+    ],
+    "intro": "Vamos conferir os recursos concretos.",
+    "question": "Quais xeques e capturas são legais?"
+  },
+  {
+    "id": "arthur",
+    "name": "Arthur Blackwood",
+    "specialty": "O Investigador",
+    "focus": [
+      "legal_capture",
+      "pin",
+      "check"
+    ],
+    "intro": "Investigue antes de revelar a variante.",
+    "question": "O que mudou depois deste lance?"
+  },
+  {
+    "id": "akira",
+    "name": "Akira Mori",
+    "specialty": "A Defensora",
+    "focus": [
+      "mate_threat",
+      "mate",
+      "legal_capture",
+      "pin",
+      "castling"
+    ],
+    "intro": "Comece pela resposta adversária.",
+    "question": "Qual ameaça exige uma resposta?"
+  },
+  {
+    "id": "leonard",
+    "name": "Leonard Fischer",
+    "specialty": "O Finalista",
+    "focus": [
+      "promotion",
+      "passed_pawn",
+      "capture"
+    ],
+    "intro": "Examine os peões e o material restante.",
+    "question": "Qual peão pode avançar sem perder apoio?"
+  },
+  {
+    "id": "nexus",
+    "name": "NEXUS",
+    "specialty": "O Analista",
+    "focus": [
+      "mate_threat",
+      "mate",
+      "check",
+      "legal_capture"
+    ],
+    "intro": "Compare as evidências com a busca.",
+    "question": "As alternativas mantêm a avaliação nesta profundidade?"
+  },
+  {
+    "id": "marcus",
+    "name": "Marcus Vale",
+    "specialty": "O Disciplinador",
+    "focus": [
+      "legal_capture",
+      "pin",
+      "check"
+    ],
+    "intro": "Confira xeques, capturas e defesas.",
+    "question": "Você verificou a resposta mais forte?"
+  },
+  {
+    "id": "sofia",
+    "name": "Sofia Laurent",
+    "specialty": "A Professora",
+    "focus": [
+      "development",
+      "castling",
+      "center",
+      "capture"
+    ],
+    "intro": "Vamos compreender uma mudança de cada vez.",
+    "question": "Que peça mudou de casa?"
+  },
+  {
+    "id": "adrian",
+    "name": "Adrian Cross",
+    "specialty": "O Atacante",
+    "focus": [
+      "check",
+      "double_attack",
+      "center"
+    ],
+    "intro": "Examine a atividade e os recursos contra o rei.",
+    "question": "O ataque resiste à melhor defesa?"
+  },
+  {
+    "id": "helena",
+    "name": "Helena Ward",
+    "specialty": "A Observadora",
+    "focus": [
+      "mate_threat",
+      "legal_capture",
+      "pin",
+      "double_attack"
+    ],
+    "intro": "Observe as linhas e as peças expostas.",
+    "question": "Quais casas passaram a ser atacadas?"
+  },
+  {
+    "id": "darius",
+    "name": "Darius Kane",
+    "specialty": "O Adaptador",
+    "focus": [
+      "castling",
+      "relocation",
+      "legal_capture"
+    ],
+    "intro": "Reavalie a posição após a mudança.",
+    "question": "Sua ideia continua legal e viável nesta posição?"
+  },
+  {
+    "id": "elias",
+    "name": "Elias Moreau",
+    "specialty": "O Historiador",
+    "focus": [
+      "development",
+      "center",
+      "castling"
+    ],
+    "intro": "Relacione princípios aos fatos deste tabuleiro.",
+    "question": "Que princípio ajuda a descrever o lance sem substituir o cálculo?"
+  }
+]

@@ -21,6 +21,7 @@ const live = () => game && !game.finished && !game.aux;
 const canPlay = () =>
   game &&
   !busy &&
+  !(typeof mainMotion !== "undefined" && mainMotion.busy && !game.pending) &&
   !game.finished &&
   game.mode !== "blindgame" &&
   (game.legal.length || (game.pending && pref.premove)) &&
@@ -64,9 +65,12 @@ async function api(path, body) {
           },
           body: body instanceof File ? body : JSON.stringify(body),
         };
-  const res = await fetch("/api/" + path, request);
-  const data = await res.json();
-  if (!res.ok) throw Error(data.error || "O servidor não respondeu.");
+  let res, data;
+  try { res = await fetch("/api/" + path, request); }
+  catch { throw Error("Falha de comunicação com o servidor. Tente novamente."); }
+  try { data = await res.json(); }
+  catch { throw Error("O servidor retornou uma resposta inválida. Tente novamente."); }
+  if (!res.ok) throw Error(data?.error || "O servidor não respondeu.");
   return data;
 }
 function confirmAction(title, text, yes, run) {
@@ -114,47 +118,18 @@ function highlight() {
   }
 }
 function renderPlayers() {
-  if (game?.aux) {
-    if (game.aux === "task") return taskPlayers();
-    auxPlayers();
-    return;
-  }
-  for (const [id, white] of [
-    ["topPlayer", flipped],
-    ["bottomPlayer", !flipped],
-  ]) {
-    const me = (game?.side || side) === "random" ? null : white === ((game?.side || side) === "white");
-    const name =
-      game?.bot != null && !me
-        ? dash.bots[game.bot].name
-        : !me && ["engine", "ending", "branch", "odds", "custom"].includes(game?.mode)
-          ? "Stockfish"
-          : me === null
-            ? white
-              ? "Brancas"
-              : "Negras"
-            : me
-              ? "Você"
-              : "Adversário";
-    const turn = live() && ply === moves().length && white === (position(ply).split(" ")[1] === "w");
-    const tag = turn
-      ? `<div class="turnTag"><span class="dot"></span>${game.local ? "Vez de jogar" : me ? "Sua vez" : game.error ? "Em pausa" : "Pensando…"}</div>`
-      : "";
-    $("#" + id).innerHTML =
-      `<div class="identity"><span class="avatar ${me ? "you" : ""}">${icon(me ? "user" : "eye")}</span><b>${name}</b><span class="side"><i class="chip ${white ? "white" : ""}"></i>${me === null ? "" : white ? "Brancas" : "Negras"}</span></div>` +
-      tag;
-    playerExtras($("#" + id), white, me);
-    if (id === "bottomPlayer") {
-      const flip = button("", () => {
-        flipped = !flipped;
-        selected = null;
-        renderBoard();
-      });
-      flip.id = "flip";
-      flip.innerHTML = icon("flip") + "<span>Girar</span>";
-      flip.setAttribute("aria-label", "Girar tabuleiro");
-      $("#" + id).append(flip);
-    }
+  if(game?.aux){if(game.aux==='task')return taskPlayers();auxPlayers();return;}
+  for(const [id,white] of [['topPlayer',flipped],['bottomPlayer',!flipped]]){
+    const container=$('#'+id),me=(game?.side||side)==='random'?null:white===((game?.side||side)==='white');
+    if(!container.querySelector('.identity .side'))container.innerHTML='<div class="identity"><span class="avatar"></span><b></b><span class="side"><i class="chip"></i><span></span></span></div><div class="turnTag"><span class="dot"></span><span class="turnText"></span></div>';
+    const identity=container.querySelector('.identity');identity.querySelector('.avatar').classList.toggle('you',!!me);
+    const name=game?.bot!=null&&!me?dash.bots[game.bot].name:!me&&['engine','ending','branch','odds','custom'].includes(game?.mode)?'Stockfish':me===null?(white?'Brancas':'Negras'):me?'Você':'Adversário';
+    identity.querySelector('b').textContent=name;identity.querySelector('.chip').classList.toggle('white',white);identity.querySelector('.side>span').textContent=me===null?'':white?'Brancas':'Negras';
+    const turn=live()&&ply===moves().length&&white===(position(ply).split(' ')[1]==='w'),tag=container.querySelector('.turnTag');tag.hidden=!turn;
+    tag.querySelector('.turnText').textContent=game?.local?'Vez de jogar':me?'Sua vez':game?.error?'Em pausa':game?.flow_phase==='waiting'?'Preparando jogada':game?.flow_phase==='computing'?'Calculando…':'Vez do adversário';
+    const avatarNode=identity.querySelector('.avatar');const html=icon(me?'user':'eye');if(avatarNode.dataset.base!==String(me)){avatarNode.innerHTML=html;avatarNode.dataset.base=String(me);delete avatarNode.dataset.art;}
+    playerExtras(container,white,me);
+    if(id==='bottomPlayer'&&!container.querySelector('#flip')){const flip=button('',()=>{flipped=!flipped;selected=null;renderBoard();});flip.id='flip';flip.innerHTML=icon('flip')+'<span>Girar</span>';flip.setAttribute('aria-label','Girar tabuleiro');container.append(flip);}
   }
 }
 function select(sq, dragged = false) {
@@ -219,8 +194,7 @@ board.onpointermove = (e) => {
     selected = drag.from;
     highlight();
     drag.moved = true;
-    drag.token.getAnimations().forEach((a) => a.cancel());
-    drag.token.classList.add("drag");
+    mainMotion.holdDrag(drag.token);
   }
   drag.token.style.transform = `translate(${x}px,${y}px) scale(1.12)`;
   $(".square.hover")?.classList.remove("hover");
@@ -230,21 +204,11 @@ function drop(e) {
   if (!drag || e.pointerId !== drag.id) return;
   const item = drag;
   drag = null;
-  if (item.token) {
-    item.token.classList.remove("drag");
-    item.token.style.transform = "";
-  }
+  const to = e.type === "pointerup" ? document.elementFromPoint(e.clientX, e.clientY)?.closest(".square")?.dataset.square : null;
+  const valid = item.moved && !game.pending && to && cells(item.from).some((m) => m.slice(2, 4) === to);
+  if (item.token && !valid) mainMotion.returnDrag(item.token);
   $(".square.hover")?.classList.remove("hover");
-  const to = document.elementFromPoint(e.clientX, e.clientY)?.closest(".square")?.dataset.square;
   if (item.moved && !game.pending && (!to || !cells(item.from).some((m) => m.slice(2, 4) === to))) {
-    if (speed())
-      item.token.animate(
-        [
-          { transform: "translate(" + (e.clientX - item.x) + "px," + (e.clientY - item.y) + "px)" },
-          { transform: "none" },
-        ],
-        { duration: speed() },
-      );
     tone("illegal");
     selected = null;
     highlight();
@@ -257,51 +221,29 @@ function drop(e) {
     highlight();
   }
 }
-board.onpointerup = board.onpointercancel = drop;
+board.onpointerup = board.onpointercancel = board.onlostpointercapture = drop;
 board.onclick = (e) => {
   if (e.detail === 0 && e.target.dataset.square) select(e.target.dataset.square);
 };
 board.oncontextmenu = (e) => e.preventDefault();
 
-function renderMoves(scroll = true) {
-  const box = $("#moveList");
-  const rows = document.createDocumentFragment();
-  moves().forEach((m, i) => {
-    const offset = game.initial.split(" ")[1] === "b" ? 1 : 0;
-    if (!i || (i + offset) % 2 === 0) {
-      const row = document.createElement("div");
-      row.className = "moveRow";
-      const number = document.createElement("span");
-      number.textContent = Math.floor((i + offset) / 2) + (+game.initial.split(" ")[5] || 1) + ".";
-      row.append(number);
-      if (!i && offset) row.append(document.createElement("span"));
-      rows.append(row);
-    }
-    const b = button(m.san, () => jump(i + 1), i + 1 === ply ? "current" : "");
-    const entry = game.review?.entries.find((r) => r.ply === i + 1);
-    if (entry) {
-      b.title = entry.label + (entry.missed ? " · " + entry.missed : "");
-      const mark = document.createElement("span");
-      mark.className = entry.level;
-      mark.textContent = entry.missed
-        ? "◆"
-        : { best: "★", good: "✓", inaccuracy: "?!", mistake: "?", blunder: "??" }[entry.level];
-      b.append(mark);
-    }
-    rows.lastChild.append(b);
+function renderMoves(scroll=true){
+  const box=$('#moveList'),context=game.id+'|'+game.initial,old=box.scrollTop;
+  if(box.dataset.context!==context){box.replaceChildren();box.dataset.context=context;box._flowRows=new Map();box._flowMoves=new Map();}
+  const entries=new Map((game.review?.entries||[]).map(e=>[e.ply,e]));
+  const offset=game.initial.split(' ')[1]==='b'?1:0,total=moves().length;
+  for(const [i,row] of box._flowRows)if(i>Math.floor((total-1+offset)/2)){row.remove();box._flowRows.delete(i);}
+  moves().forEach((m,i)=>{
+    const rowIndex=Math.floor((i+offset)/2);let row=box._flowRows.get(rowIndex);
+    if(!row){row=document.createElement('div');row.className='moveRow';row.dataset.row=rowIndex;const n=document.createElement('span');n.textContent=rowIndex+(+game.initial.split(' ')[5]||1)+'.';row.append(n);if(!i&&offset)row.append(document.createElement('span'));box.append(row);box._flowRows.set(rowIndex,row);}
+    let b=box._flowMoves.get(i+1);if(!b){b=button('',()=>jump(i+1));b.dataset.ply=i+1;row.append(b);box._flowMoves.set(i+1,b);}
+    const entry=entries.get(i+1),signature=[m.uci,m.san,entry?.label,entry?.level,entry?.missed].join('|');
+    if(b.dataset.signature!==signature){b.textContent=m.san;b.title=entry?entry.label+(entry.missed?' · '+entry.missed:''):'';if(entry){const mark=document.createElement('span');mark.className=entry.level;mark.textContent=entry.missed?'◆':{best:'★',good:'✓',inaccuracy:'?!',mistake:'?',blunder:'??'}[entry.level];b.append(mark);}b.dataset.signature=signature;}
+    b.classList.toggle('current',i+1===ply);
   });
-  const old = box.scrollTop;
-  box.replaceChildren(rows);
-  const current = box.querySelector(".current");
-  if (scroll && current) {
-    const delta = current.getBoundingClientRect().top - box.getBoundingClientRect().top;
-    if (delta < 0 || delta + current.offsetHeight > box.clientHeight)
-      box.scrollTop += delta - box.clientHeight / 2;
-  } else box.scrollTop = scroll ? 0 : old;
-  $("#counter").textContent = `${ply} de ${moves().length}`;
-  for (const b of $$("[data-step]")) {
-    b.disabled = busy || (["first", "prev"].includes(b.dataset.step) ? ply === 0 : ply === moves().length);
-  }
+  for(const [i,b] of box._flowMoves)if(i>total){b.remove();box._flowMoves.delete(i);}
+  const current=box.querySelector('.current');if(scroll&&current){const d=current.getBoundingClientRect().top-box.getBoundingClientRect().top;if(d<0||d+current.offsetHeight>box.clientHeight)box.scrollTop+=d-box.clientHeight/2;}else box.scrollTop=scroll?0:old;
+  $('#counter').textContent=ply+' de '+total;for(const b of $$('[data-step]'))b.disabled=busy||(['first','prev'].includes(b.dataset.step)?ply===0:ply===total);
 }
 function jump(n) {
   if (!game || busy) return;
@@ -324,7 +266,7 @@ document.addEventListener("keydown", (e) => {
   if (
     !game ||
     $("#portal").hidden === false ||
-    /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) ||
+    (e.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) ||
     $("dialog[open]") ||
     e.metaKey ||
     e.ctrlKey ||
@@ -503,8 +445,8 @@ function render(animate = null) {
   }
   updateGameTools();
   $("#resign").hidden = game.finished;
-  if (game.pending) $("#undo").disabled = $("#restart").disabled = $("#finish").disabled = true;
-  $("#resign").disabled = busy || game.pending;
+  if (game.pending) $("#undo").disabled = true;
+  $("#resign").disabled = busy;
   renderMoves();
   syncTime();
 }
@@ -536,7 +478,8 @@ function track() {
     }
   }, 550);
 }
-function show(data, orient = true) {
+function show(data, orient = true, animate = null) {
+  busy = false;
   game = data;
   clearMarks();
   queued = null;
@@ -546,22 +489,38 @@ function show(data, orient = true) {
   selected = null;
   if (orient) flipped = game?.local ? pref.rotate && game.side === "black" : orientation(game?.side || side);
   ply = moves().length;
-  render();
+  render(animate);
   track();
+}
+async function recoverGameAction(context, nav, action) {
+  try {
+    let id = context;
+    if (action === "start") id = (await api("dashboard")).active?.id;
+    if (!id || navigation !== nav || game?.id !== context) return false;
+    const state = await api("state?id=" + encodeURIComponent(id));
+    if (navigation !== nav || game?.id !== context || (id === context && state.revision < game.revision)) return false;
+    show(state, action === "start");
+    if (state.finished) endSound();
+    return true;
+  } catch { return false; }
 }
 async function act(action, data = {}) {
   if (busy) return;
   busy = true;
+  const context = game?.id, nav = navigation;
+  const previousCount = moves().length;
   try {
+    render();
     const result = await api(action, { id: game?.id, revision: game?.revision, defer: true, ...data });
     busy = false;
-    show(result, action === "start");
+    show(result, action === "start", action === "move" ? result.history[previousCount]?.uci : null);
     if (action === "start" || action === "restart") {
       tone("start");
       window.scrollTo(0, 0);
     }
     if (game.finished && action !== "reanalyse") endSound();
   } catch (e) {
+    await recoverGameAction(context, nav, action);
     message(e.message);
   } finally {
     busy = false;
@@ -574,20 +533,39 @@ async function sendMove(uci, dragged = false, confirmed = false) {
     return confirmAction("Confirmar lance?", uci, "Jogar", () => sendMove(uci, dragged, true));
   selected = null;
   clearMarks();
-  if (game.aux === "task") return submitTask(uci);
-  if (game.aux === "puzzle") return puzzleMove(uci);
-  if (game.aux === "study") return studyMove(uci);
+  if (game.aux) {
+    const token = mainMotion.tokens[uci.slice(0, 2)], ticket = token && mainMotion.drags.get(token);
+    const nav = navigation;
+    try {
+      if (game.aux === "task") return await submitTask(uci);
+      if (game.aux === "puzzle") return await puzzleMove(uci);
+      if (game.aux === "study") return await studyMove(uci);
+    } catch (e) {
+      if (navigation === nav) message(e.message);
+    } finally {
+      if (ticket) await mainMotion.returnDrag(token, ticket);
+    }
+    return;
+  }
   busy = true;
+  const context = game.id, revision = game.revision, nav = navigation;
   try {
-    game = await api("move", { id: game.id, revision: game.revision, uci, defer: true });
+    const result = await api("move", { id: context, revision, uci, defer: true });
+    if (game?.id !== context || navigation !== nav || game.revision > result.revision) return;
+    game = result;
     ply = moves().length;
     busy = false;
     if (game.local && pref.rotate && !game.finished) flipped = game.side === "black";
-    render(dragged || (game.local && pref.rotate) ? null : uci);
-    moveSound(moves().at(-1));
+    render(game.local && pref.rotate ? null : uci);
     track();
+    await mainMotion.wait();
+    if (game?.id !== context || navigation !== nav) return;
     if (game.finished) endSound();
   } catch (e) {
+    if (game?.id !== context || navigation !== nav) return;
+    mainMotion.cancel("move-error");
+    await recoverGameAction(context, nav, "move");
+    if (game?.id !== context || navigation !== nav) return;
     busy = false;
     message(e.message);
     render();
@@ -807,7 +785,7 @@ async function past(page = 0) {
       const title = document.createElement("strong"),
         info = document.createElement("span");
       title.textContent =
-        (item.star ? "★ " : "") + (modes[item.mode] || "Context") + " · " + item.white + " × " + item.black;
+        (item.star ? "★ " : "") + (modes[item.mode] || "Context") + " · " + (item.white || "Brancas") + " × " + (item.black || "Negras");
       info.className = "note";
       info.textContent = `${new Date(item.date).toLocaleDateString("pt-BR")} · ${item.side === "white" ? "Brancas" : "Negras"} · ${Math.ceil(item.plies / 2)} lances · ${item.message}`;
       b.append(title, info);

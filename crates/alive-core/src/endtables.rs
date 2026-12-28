@@ -32,7 +32,7 @@ pub fn locate(value: &str) -> Result<(String, usize)> {
     ))
 }
 
-fn load(folder: &Path) -> Result<(Tablebase<Chess>, usize)> {
+pub(super) fn load(folder: &Path) -> Result<(Tablebase<Chess>, usize)> {
     let mut tables = Tablebase::new();
     let mut count = 0;
     for entry in std::fs::read_dir(folder).map_err(error)? {

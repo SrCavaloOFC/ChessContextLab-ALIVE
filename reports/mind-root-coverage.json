@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "observations": [
+    {
+      "run": 0,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 1,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "uncertain"
+    },
+    {
+      "run": 2,
+      "uci": "g2g3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 3,
+      "uci": "a2a3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 4,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 5,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "uncertain"
+    },
+    {
+      "run": 6,
+      "uci": "g2g3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 7,
+      "uci": "a2a3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 8,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 9,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "uncertain"
+    },
+    {
+      "run": 10,
+      "uci": "g2g3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 11,
+      "uci": "a2a3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 12,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "uncertain"
+    },
+    {
+      "run": 13,
+      "uci": "e2e4",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "uncertain"
+    },
+    {
+      "run": 14,
+      "uci": "g2g3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    },
+    {
+      "run": 15,
+      "uci": "a2a3",
+      "depth": 18,
+      "reference": "b1c3",
+      "verdict": "inferior"
+    }
+  ]
+}

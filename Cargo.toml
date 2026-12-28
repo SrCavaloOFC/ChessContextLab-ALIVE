@@ -1,3 +1,7 @@
 [workspace]
 members = ["crates/chess-core", "crates/alive-core", "src-alive"]
+exclude = ["vendor/tiny_http"]
 resolver = "2"
+
+[patch.crates-io]
+tiny_http = { path = "vendor/tiny_http" }

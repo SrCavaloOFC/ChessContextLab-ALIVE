@@ -1,0 +1,350 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "label": "Cálculo e espera separados, sem revelar lance pendente; backend responsivo",
+      "detail": {
+        "timing": {
+          "compute_ms": 237,
+          "wait_ms": 650
+        },
+        "healthLatencyMs": 1.1466999999997824
+      }
+    },
+    {
+      "label": "Encerrar durante espera descarta resposta obsoleta"
+    },
+    {
+      "label": "Reiniciar durante espera preserva posição inicial"
+    },
+    {
+      "label": "Encerrar durante cálculo real cancela a busca e rejeita resposta antiga",
+      "detail": {
+        "observedAfterMs": 311.2579000000005,
+        "budget": {
+          "active_compute_threads": 0,
+          "allocated_hash_mb": 32,
+          "engine_processes": 1,
+          "limits": {
+            "cpu_threads": 7,
+            "engine_processes": 4,
+            "hash_per_engine_mb": 512,
+            "initial_available_memory_mb": 14665,
+            "physical_memory_mb": 31905,
+            "total_hash_mb": 2048
+          },
+          "model_concurrency": 1,
+          "rss_limited": false,
+          "scope": "application_process",
+          "waiting_compute_requests": 0
+        }
+      }
+    },
+    {
+      "label": "Ritmo estético desativado com relógio, sem reembolso oculto",
+      "detail": {
+        "compute_ms": 131,
+        "wait_ms": 0
+      }
+    },
+    {
+      "label": "32 bots retornam lances verificados pelo backend; estilos existentes preservados",
+      "detail": [
+        {
+          "id": 0,
+          "kind": "develop",
+          "uci": "b8c6"
+        },
+        {
+          "id": 1,
+          "kind": "attack",
+          "uci": "g8f6"
+        },
+        {
+          "id": 2,
+          "kind": "wild",
+          "uci": "d7d5"
+        },
+        {
+          "id": 3,
+          "kind": "guard",
+          "uci": "e7e5"
+        },
+        {
+          "id": 4,
+          "kind": "tactic",
+          "uci": "c7c5"
+        },
+        {
+          "id": 5,
+          "kind": "center",
+          "uci": "b8c6"
+        },
+        {
+          "id": 6,
+          "kind": "king",
+          "uci": "c7c5"
+        },
+        {
+          "id": 7,
+          "kind": "offer",
+          "uci": "d7d5"
+        },
+        {
+          "id": 8,
+          "kind": "counter",
+          "uci": "d7d5"
+        },
+        {
+          "id": 9,
+          "kind": "care",
+          "uci": "c7c6"
+        },
+        {
+          "id": 10,
+          "kind": "end",
+          "uci": "e7e6"
+        },
+        {
+          "id": 11,
+          "kind": "attack",
+          "uci": "c7c5"
+        },
+        {
+          "id": 12,
+          "kind": "develop",
+          "uci": "b8c6"
+        },
+        {
+          "id": 13,
+          "kind": "tactic",
+          "uci": "e7e6"
+        },
+        {
+          "id": 14,
+          "kind": "balance",
+          "uci": "d7d6"
+        },
+        {
+          "id": 15,
+          "kind": "guard",
+          "uci": "e7e6"
+        },
+        {
+          "id": 16,
+          "kind": "wild",
+          "uci": "e7e5"
+        },
+        {
+          "id": 17,
+          "kind": "offer",
+          "uci": "c7c5"
+        },
+        {
+          "id": 18,
+          "kind": "center",
+          "uci": "e7e5"
+        },
+        {
+          "id": 19,
+          "kind": "king",
+          "uci": "c7c5"
+        },
+        {
+          "id": 20,
+          "kind": "counter",
+          "uci": "e7e5"
+        },
+        {
+          "id": 21,
+          "kind": "end",
+          "uci": "d7d6"
+        },
+        {
+          "id": 22,
+          "kind": "attack",
+          "uci": "c7c5"
+        },
+        {
+          "id": 23,
+          "kind": "care",
+          "uci": "e7e6"
+        },
+        {
+          "id": 24,
+          "kind": "tactic",
+          "uci": "e7e6"
+        },
+        {
+          "id": 25,
+          "kind": "king",
+          "uci": "e7e5"
+        },
+        {
+          "id": 26,
+          "kind": "end",
+          "uci": "e7e5"
+        },
+        {
+          "id": 27,
+          "kind": "balance",
+          "uci": "e7e6"
+        },
+        {
+          "id": 28,
+          "kind": "center",
+          "uci": "e7e5"
+        },
+        {
+          "id": 29,
+          "kind": "offer",
+          "uci": "e7e6"
+        },
+        {
+          "id": 30,
+          "kind": "balance",
+          "uci": "e7e5"
+        },
+        {
+          "id": 31,
+          "kind": "max",
+          "uci": "c7c5"
+        }
+      ]
+    },
+    {
+      "label": "Comentários não repetem eventos, respeitam frequência e podem ser silenciados (fixture de apresentação)",
+      "detail": {
+        "start": "Nilo · Já concluímos 2 confronto(s). No último, empatamos. Vamos colocar as peças em jogo.",
+        "again": "Nilo · Já concluímos 2 confronto(s). No último, empatamos. Vamos colocar as peças em jogo.",
+        "quiet": "Nilo · Já concluímos 2 confronto(s). No último, empatamos. Vamos colocar as peças em jogo.",
+        "mate": "Nilo · Xeque-mate.",
+        "off": ""
+      }
+    }
+  ],
+  "strengthCalibrationClaimed": false,
+  "nativeWebView2Tested": false,
+  "startedAt": "2026-12-21T18:10:54.126Z",
+  "completedAt": "2026-12-21T18:11:21.565Z",
+  "sourceHashes": {
+    "Cargo.lock": "4e5074c8cd963347347a3e94fe32872de9e9d8c866e5b8a9b1240b22c093f812",
+    "Cargo.toml": "60a4c229bcd4792da7b9bf4a6e6a69116551a5b99c3c0da67bb77e1a4837e87a",
+    "crates/alive-core/Cargo.toml": "160e6985ddb9005057d3dcf4778ab02e449bd629bf3166421db5af713aa77675",
+    "crates/alive-core/src/arena.rs": "3f11426aad2f33aa141f2cf997ce0d2eb95cea05614518a7de755416970ff2b5",
+    "crates/alive-core/src/bin/ccl-alive-server-test.rs": "1bff650f2023960eb4228908b378d9c2b35a57d90653930d2bdfb251e33b62c1",
+    "crates/alive-core/src/bin/ccl-alive-tools.rs": "38fa351f2dd9798d65979f95a8de2aedb1471875c949475bd03ca202a1bebc75",
+    "crates/alive-core/src/chess.rs": "4129fe3160f4f5e00317d24b8caa96904522cd5fa3d66c8e0ecd10fdbc182468",
+    "crates/alive-core/src/db.rs": "f69bb83944f66de72f6f1f4091499f8efec5bc667840a93cbe1e7d431002be5d",
+    "crates/alive-core/src/endtables.rs": "97b9c67b1ad073ba5f4027b114786f817bc632e8fc5ef5bd29370c79826e4820",
+    "crates/alive-core/src/experience.rs": "c73327969429ddbfa077731267481f612f1119e61b88606118a95b3422ecf1a0",
+    "crates/alive-core/src/flow.rs": "e4fb7104cc61b66019e4cc419acce5d33fb0db66af03c3452a00b164a4e8c0de",
+    "crates/alive-core/src/game.rs": "e61073a4740c2c2a64d582cb47bef004daa0a0d3daca0abd0327a713af09b534",
+    "crates/alive-core/src/lib.rs": "0e8955bcd6277d0ed22f35c6f142ebee2c713a5a762cf752c5caf2efbb87273d",
+    "crates/alive-core/src/library.rs": "61ffb652d034ef31b5cc9af277b76dfc15ac023494a0f0c46b43e7c91281a5dd",
+    "crates/alive-core/src/mind.rs": "ce31f8b2ad6f6139942d95e4ec054e9d5a1fd10fa031874cba430e7448b488a2",
+    "crates/alive-core/src/mind_classification.rs": "66debde9e8f87deb609e12ae498b349b5dab4e9c0abae2c896f1cf033f84c4f6",
+    "crates/alive-core/src/mind_coaches.rs": "355935ff3b824968d51f88d92a2305430d270912cd841b9d38623c2cc17aa895",
+    "crates/alive-core/src/mind_curriculum.rs": "1bf437b91b3b88e046f62ab2a47e60ad5a675586dd825a9b142702e8d2dfd796",
+    "crates/alive-core/src/mind_education.rs": "b960200c271163776a5fd3dc29b1285cb6426934225d1975cce53b2c93dd3ce2",
+    "crates/alive-core/src/mind_endgames.rs": "6342982d54ba3c0f6d7b1e828686ad20063e614102c890f48a0775bedd99c7e7",
+    "crates/alive-core/src/mind_hints.rs": "34425e49e0f35b29fb81810f9049d1ad21e574efe29918d1f4c3a9fc44e9c44f",
+    "crates/alive-core/src/mind_learning.rs": "5cbcaac1f22af168e74b016a28c0dc97a6e9f76d0103ecbf4b35180bef26dc3a",
+    "crates/alive-core/src/mind_local_ai.rs": "d677db664de8c23aae910f7a25f7f27b4534d1b994e8d4fc9b6e900cecd4123e",
+    "crates/alive-core/src/mind_openings.rs": "f585f129f15be912836b221a1b9585057273a30dd715da26bc1a429f35cdb8ef",
+    "crates/alive-core/src/mind_patterns.rs": "02021ce82009ca8e926d931348a60db61224cb7ad412db46e38e82e55cc1c4b3",
+    "crates/alive-core/src/mind_pedagogy.rs": "a9c4cb3b79606559b90fafc756b98b3814c452b684040e60614a808fa4cd3997",
+    "crates/alive-core/src/mind_report.rs": "fdaa253ab1a7bd2ef282be2caa66bb894fe0fe875c20e54287eea4a49d5e3c87",
+    "crates/alive-core/src/mind_semantic.rs": "62bc1f37263e8927c5df9067195fa0634339d626bee84842eff9f59d283562a1",
+    "crates/alive-core/src/mind_special.rs": "b21e91eb9c85bd619321190fa8f5447bc20ff28a7851fdebdf468af5c6a00e41",
+    "crates/alive-core/src/mind_strategy.rs": "7f73b18d366aacd84b3baee63fa8e08c595dc8151685bc4c2b80643424113eb7",
+    "crates/alive-core/src/mind_tests.rs": "e05258240b8250073cd6c40bb81d4958c2146a134ad3b7709b63df2d33ae7929",
+    "crates/alive-core/src/mind_voice.rs": "12a1f2b6465e9e88558edece65991fc2717f98ff89766b2b0e81ae52c989a35d",
+    "crates/alive-core/src/native_speech.rs": "79aa1665c8f437f38f85393c04c7e393a776db63db5190b7ac94b9f41bd4cbb1",
+    "crates/alive-core/src/review.rs": "b1d09a04d8351535e364d0ab0d81d80e13cbc6260e62d7edb8c1a6fef69b1233",
+    "crates/alive-core/src/server.rs": "01e6f968937ec1148ca34990209cdb4cd4dbad087f5fc53a777b7f35501eda28",
+    "crates/alive-core/src/stats.rs": "a69349401b03c3c16498ce8b484a95b64ffc12ef04f16c143d43681cf3e695eb",
+    "crates/alive-core/src/tactics.rs": "952ce0d294611cbb7d6519ae22bad7bd4f1f02456fe5faafcd57d16a5cf424a9",
+    "crates/alive-core/src/tools.rs": "698bb1ae43f24ccde59b571a0b8734dca5999d2c26a96746f71ab6ddf353487c",
+    "crates/alive-core/tests/http_pool.rs": "19e62ece5ab61b7d2ec79d54e8cee3878e0ab10d696ed192f9ae61f5f17e595c",
+    "crates/chess-core/Cargo.toml": "54f2d734eced0a582460f4ddce2c183826dee4206d195cb02d23236965728863",
+    "crates/chess-core/src/budget.rs": "0945e86762e719c319a1846da636debe2942a9b577bab024507ef80ee4867b55",
+    "crates/chess-core/src/collections.rs": "124f3ab7f24b6402bcdf98ae70429351af7d341214ad61b46ba074b9377eaf84",
+    "crates/chess-core/src/endings.rs": "a20e926bd2ffdc0518aee250b3550eaa0f2d8434eb01f0846a93b7053bf6fe0f",
+    "crates/chess-core/src/engine.rs": "68fa9cfcd72575dbc3a63023383f822454ffa72c11d38d7a9f58f2dd1d88eaa7",
+    "crates/chess-core/src/game.rs": "8756d390fd077eb2547afe2d6a4e6ac4d8e1e15012c0085618bde71ca9305cb9",
+    "crates/chess-core/src/job.rs": "1af17ded56149561e51c150d94f209e88526b75020bd5f58324499561fe26c4d",
+    "crates/chess-core/src/lib.rs": "4a4bc87011071e6c52fca05fbaa685d819d9c014754aae6579b0058d86933794",
+    "crates/chess-core/src/pgn.rs": "faaa25bbc3d2232bea43f95a55acb7a9070f785892486fa795208d0d84bbee6f",
+    "crates/chess-core/src/puzzles.rs": "ea79542d3f490410d3702b6190779a065098e724a6b56b124feb2ff5428fa2f4",
+    "crates/chess-core/src/review.rs": "9e53295d9ef352b9e794c7e33f36aafaba775d7321d71c5a0baf6150f79deb4b",
+    "crates/chess-core/src/store.rs": "370e47775acbe39789d39ea6b14eacb19f06d8dd1a2e2dcda02cbf19cc20a46a",
+    "crates/chess-core/tests/native_flow.rs": "76ffda5b43e190fd5b7d5856ebeb6902cf311f430710d652080f7188bfda0552",
+    "crates/chess-core/tests/resource_budget.rs": "e704d21186784b39deed62e25ba09583232fc942e9f5889b0ea935a17ca22975",
+    "crates/chess-core/tests/root_coverage.rs": "20464efcd6eb6842482cf7f200be94e1cb682c9248225cb3b3421884158d8c00",
+    "crates/chess-core/tests/security.rs": "48779027f5c74620b8f6f248bfb5c67536ce4ea9c0f8e0ce967b5f1580a67343",
+    "src-alive/Cargo.toml": "73f0461577d4e9f908df660e7c748558f952ecb99396bdce22a3b5c906b3976d",
+    "src-alive/build.rs": "487059eaf8a947b80f20a9aacac038a5047b2ad69d2401b827376c67d6fe847f",
+    "src-alive/resources/static/alive.css": "58de50c7b72dcb2a4a65541ea9ae942bce40e288510cc0ca27d201f50f3bbed1",
+    "src-alive/resources/static/alive.js": "acea5539a7ce51ef7b051ab4254fb5df945c2eb7104d9f2633ba3ded8f9f842a",
+    "src-alive/resources/static/app.js": "ba3658138e6284267f14dd1daf729f6cdb696fe0739ad5686ccc8e89232bccd9",
+    "src-alive/resources/static/art.js": "84cf3e851e9e272b7ba7446aca3627edad304bcfa63a13713a92141992c03180",
+    "src-alive/resources/static/boardfx.js": "8da02f765f5ab4f14bc569bfa88135fcb57934ddf64c5292f5ff289d46389c6e",
+    "src-alive/resources/static/experience.css": "965e70e21c40c187232f2d0717de0f814be264dcad1a4636802ad688e24e52ba",
+    "src-alive/resources/static/experience.js": "f9854a411df213a9b9679af8b4fee16613ea02b4d3a7d2435ec49c17bcfca428",
+    "src-alive/resources/static/flow-audio.js": "7418c3704894b64af6ad783edb195bff18636a35945bf4b60197b18890ba8405",
+    "src-alive/resources/static/flow-motion.js": "6f2d3c9d13f64d5cce236376f3531d1272520be943dfe6e17db0441d23c7230c",
+    "src-alive/resources/static/flow-ui.js": "197d13b6bd79c473634f4b51140d0034d5643fbb9cf8cc02a848a21d2c60c11f",
+    "src-alive/resources/static/flow.css": "7a80b7c590be9039df8534bcd6148739e4f1e8f791901c553ab5ac4aaee455b5",
+    "src-alive/resources/static/index.html": "6a4a68e01c186af9a70662e3494d257ca4e5d8e7ce16be704a1fa34815ff38c7",
+    "src-alive/resources/static/mind-education.js": "f970c60bef4834404fe73332f4e82b3cbabaf05253413626d06702f11d6cc6f5",
+    "src-alive/resources/static/mind-expressions.css": "cdb095f5dd48e53ac8fc340a741b3765fad4a590fb1f32bf852562d2a3a84deb",
+    "src-alive/resources/static/mind-hints.js": "1f2e7d2702440f6433b6d06ced3524e8fae67b8e53305cc1538da916c912eb0e",
+    "src-alive/resources/static/mind-layout.js": "0fa40ed6617b53e6470f7a0aa793488a3e34d330a77e5c690eb378676f1a7cd9",
+    "src-alive/resources/static/mind-learning.css": "6601f7b091474b3344b8d3e3d6245fe6429600cf3e05cf8c537196e9287f8d6d",
+    "src-alive/resources/static/mind-learning.js": "fff1157f1706b31c13c2abda404032b7832f6c2df532c1aef053102934e0955b",
+    "src-alive/resources/static/mind-narration.css": "c59b0acde30467a4b9bcb63653715b11003262ee5172aff4c7717ffe7722fc63",
+    "src-alive/resources/static/mind-narration.js": "f974cc709d3f9079193dd20a32e8064e110c81ea5075c11ef3850d216f9cc1b1",
+    "src-alive/resources/static/mind-plus.js": "218aa8cf2ece24699e41f241fc4bbe7b0c9eec3f066f63f1a0e32bc86dca148c",
+    "src-alive/resources/static/mind-report.js": "4d61c7d1327dd2e8ac25ae60a206560bfb93f0b94990e1f82b11c4d9db4f0cf6",
+    "src-alive/resources/static/mind-studio.js": "9e968dfc9a07bb0e00742092163752255b8610c63db666d9b8a16c465dbd9570",
+    "src-alive/resources/static/mind-teaching.js": "aefb594596e30a468dbc8b56c837de81ebdcb97a76eaf9a50acf46d537a8115f",
+    "src-alive/resources/static/mind.css": "55cd2233dfb38b38edc8b800b3658c997350a1f2b10d7224e93b33ca1e622220",
+    "src-alive/resources/static/mind.js": "80c4c998d343d9359d63dc34befb54e7750acd6152cb98060b88b51e71d1acc4",
+    "src-alive/resources/static/portal.css": "591bb2364a4631421686e05bcfd8da749d181bb4391780ac0b635f1360c39eb5",
+    "src-alive/resources/static/portal.js": "b5fcd8b826ee468924632bf3ac6d0f25fc96f09436e1834bce998b589ede9a90",
+    "src-alive/resources/static/resonance.js": "18c24a30db8c550dd111f30bb7466e4fac3bb2f2a5d6ecd990b95059a6575414",
+    "src-alive/resources/static/studio.js": "6caec3d14e46f79f1b1b41f4268f21941905b708437c8a4146d13d08acb00024",
+    "src-alive/resources/static/study.js": "aa0c126caaff93d5b1f1c927c6abc6b7cff845fae2968036661e6cbea78cc69f",
+    "src-alive/resources/static/style.css": "ae2ed76915dfee96260337bc8f81c5e2cdd0092af166e6c06c2043c388fa0f0e",
+    "src-alive/resources/static/surface.js": "86256ca411d82c2a042ac0b952ed208838422fdfe9a43b788117009931e4db0f",
+    "src-alive/src/desktop-test.js": "791c2f7628e29396bc40e5f2f0e81701a23fab7335a8b4ac5f89947c7ab7532d",
+    "src-alive/src/main.rs": "380a2ab4d4fe740a5e528ae834d565461491eed1db3c4ef7e0531d906c59312d",
+    "src-alive/tauri.conf.json": "ecb4215e99e1f59ec4bdd0b97f2b8adbaddb60ad8cd7b7a4cf19fb9123a52b67",
+    "vendor/tiny_http/Cargo.toml": "03c7dfc1df0bbf4274890d33e256baddd4c77e0f9eaee1035ef07a250d229db8",
+    "vendor/tiny_http/src/client.rs": "8fcc6344c2259e91677c267cd9e022a316463a1b03bb805c0a2ec692ef94c898",
+    "vendor/tiny_http/src/common.rs": "5cae33d9517acdf3f559488acbd4fd727b565ac5e10234b060d37f6398ef2c7b",
+    "vendor/tiny_http/src/connection.rs": "67dbb92f1d7b3edc8b9fb85b6d770bd50250fb08cde0fdc9e75ceacb68125ac0",
+    "vendor/tiny_http/src/lib.rs": "5545e94107ab9b4474ad8253d6367f0a20a696ad3f647c97136e21c2824b4a90",
+    "vendor/tiny_http/src/request.rs": "ef8fcf8d36706a0e1a146f3262917b4631ecf8db925408d4b6959a0d7423695a",
+    "vendor/tiny_http/src/response.rs": "946c4aa551b7a16cc2ea5f86f8ae2ce9b9bda3faecb2f9d1057d5bc17cb2dbdc",
+    "vendor/tiny_http/src/ssl.rs": "dd38964c51c5d9fe6dbafd383e172f89d0f62f8d52042e94247cc1d67e07c29e",
+    "vendor/tiny_http/src/ssl/openssl.rs": "7a7317d2d6d5e75b7e57caa282180a21ec0639e71813e5498a75dcba0dab7e7d",
+    "vendor/tiny_http/src/ssl/rustls.rs": "d39f329d74f611ec992c0a559a8ea32280b66981380f78683142102a0b758268",
+    "vendor/tiny_http/src/test.rs": "b6a2a4848acb46fbacc7593629cf6d2fac745e852ead9bf57e014e32623ca1b4",
+    "vendor/tiny_http/src/util/custom_stream.rs": "a6921b2eb16600070647c41a339c57eb2f616f24116b8b7135cf9a26b2e5ceec",
+    "vendor/tiny_http/src/util/equal_reader.rs": "7d7916b42316d745c12185509fa5719dd9a032fef1c19fe8057b154f48e8db55",
+    "vendor/tiny_http/src/util/fused_reader.rs": "2c92bf51a069ec7d6aa647fb44709bbb013131c43cd1667a4a0d1784a57eab6b",
+    "vendor/tiny_http/src/util/messages_queue.rs": "ac283569e0e24d4f5ff7515a4c74ea08a2cc8439152a17dd1121030429ebcb4f",
+    "vendor/tiny_http/src/util/mod.rs": "107ceae83c9a10672be797a1805e13772f9c25e68b74e02bef6f45af85018293",
+    "vendor/tiny_http/src/util/refined_tcp_stream.rs": "f1ee3a06ded63843209120d2d9bf94ae113bc781be91daedce7f5ce9e537a6a1",
+    "vendor/tiny_http/src/util/sequential.rs": "5ad84c87bd412edec8b289639d6d21486201e84f25a7edc1be4284be59c5570c",
+    "vendor/tiny_http/src/util/task_pool.rs": "705f4d39c2ec62773becaad0e318c14090addf2658b8202ac56d95b5f4d217f4"
+  },
+  "executedBackends": [
+    {
+      "file": "chess-context-lab-alive.exe",
+      "sha256": "c2480462a91e7b1bcb2fe242201e325a2dd596ea1f21ccc9b4907d7f240c756e"
+    }
+  ]
+}

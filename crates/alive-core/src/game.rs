@@ -122,7 +122,7 @@ impl Alive {
         if g["stamp"].is_null() {
             g["stamp"] = json!(iso_stamp());
         }
-        let brief = json!({"id":g["id"],"date":g["stamp"],"side":chess::color(side(g)),"white":g["source"]["tags"]["White"],"black":g["source"]["tags"]["Black"],"result":g["result"],"message":g["message"],"plies":list(&g["history"]).len(),"mode":g["mode"],"assisted":integer(g,"aids",0)>0});
+        let brief = json!({"id":g["id"],"date":g["stamp"],"side":chess::color(side(g)),"white":g["source"]["tags"]["White"],"black":g["source"]["tags"]["Black"],"result":g["result"],"message":g["message"],"plies":list(&g["history"]).len(),"mode":g["mode"],"assisted":flag(g,"assisted")||integer(g,"aids",0)>0});
         self.db
             .execute(
                 "INSERT OR REPLACE INTO sessions VALUES(?,?,?,?,?)",
@@ -224,7 +224,7 @@ impl Alive {
                 initial = f;
                 label = "Context Multiverse".into();
             }
-            "custom" | "blindgame" => {
+            "custom" | "blindgame" | "education" => {
                 if mode == "blindgame"
                     && !matches!(
                         d["mask"].as_str().unwrap_or("all"),
@@ -242,6 +242,7 @@ impl Alive {
                     return Err("Use uma posição legal ainda em jogo.".into());
                 }
                 initial = chess::fen(&p);
+                if mode == "education" { label = "Treino com coach · assistido".into(); }
                 if mode == "custom" {
                     label = "Posição personalizada".into();
                 }
@@ -289,7 +290,7 @@ impl Alive {
         }
         let local = mode == "local" || mode == "chess960" && flag(d, "local");
         let bot = integer(d, "bot", 0);
-        let adversary = if matches!(mode.as_str(), "bot" | "blindgame" | "chess960") && !local {
+        let adversary = if matches!(mode.as_str(), "bot" | "blindgame" | "chess960" | "education") && !local {
             catalog()["bots"][bot as usize]["name"]
                 .as_str()
                 .ok_or("Bot inválido.")?
@@ -324,6 +325,10 @@ impl Alive {
         let mut d = d.clone();
         let mode = d["mode"].as_str().unwrap_or("context").to_owned();
         d["mode"] = json!(mode);
+        if mode == "education" {
+            if flag(&d,"local") || !d["cup"].is_null() { return Err("Treino com coach é individual e não participa de competições.".into()); }
+            d["base"]=json!(0);d["inc"]=json!(0);d["assisted"]=json!(true);
+        }
         let mut user = match d["side"].as_str().unwrap_or("random") {
             "white" => true,
             "black" => false,
@@ -344,7 +349,7 @@ impl Alive {
             adaptation = json!(note);
         }
         let source = self.make_source(&mut d, &mut user)?;
-        let bot = if matches!(mode.as_str(), "bot" | "chess960" | "blindgame") && !local {
+        let bot = if matches!(mode.as_str(), "bot" | "chess960" | "blindgame" | "education") && !local {
             let i = integer(&d, "bot", 0);
             if !(0..32).contains(&i) {
                 return Err("Bot inválido.".into());
@@ -356,13 +361,13 @@ impl Alive {
         let mut setup = json!({"mode":mode,"side":if user{"white"}else{"black"},"game_id":if source["id"].is_null(){json!("random")}else{source["id"].clone()},"index960":source["index960"]});
         for key in [
             "bot", "ending", "base", "inc", "white", "black", "mirror", "local", "imported",
-            "level", "omit", "fen", "parent", "fork", "mask",
+            "level", "omit", "fen", "parent", "fork", "mask", "assisted",
         ] {
             if !d[key].is_null() {
                 setup[key] = d[key].clone();
             }
         }
-        let mut game = json!({"id":id(),"revision":0,"source":source,"side":user,"history":[],"finished":false,"message":"","result":"*","error":"","analysis_error":"","review":null,"mode":mode,"bot":bot,"local":local,"chess960":mode=="chess960","index960":source["index960"],"mask":if mode=="blindgame"{d["mask"].as_str().unwrap_or("all")}else{""},"aids":0,"adaptation":adaptation,"cup":d["cup"],"roundID":d["roundID"],"memory5":if mode=="bot"{self.duel_info(bot.as_i64().unwrap_or(0) as usize)?}else{Value::Null},"setup":setup,"break_at":1+random(5),"clock":new_clock(integer(&d,"base",0),integer(&d,"inc",0))?,"since":stamp()});
+        let mut game = json!({"id":id(),"revision":0,"source":source,"side":user,"history":[],"finished":false,"message":"","result":"*","error":"","analysis_error":"","review":null,"mode":mode,"bot":bot,"local":local,"chess960":mode=="chess960","index960":source["index960"],"mask":if mode=="blindgame"{d["mask"].as_str().unwrap_or("all")}else{""},"aids":0,"assisted":mode=="education","education":if mode=="education"{json!({"hints":0,"questions":0,"checklists":0,"answers":0,"undo":0,"restart":0,"hint_level":0})}else{Value::Null},"adaptation":adaptation,"cup":d["cup"],"roundID":d["roundID"],"memory5":if mode=="bot"{self.duel_memory(bot.as_i64().unwrap_or(0) as usize)?}else{Value::Null},"setup":setup,"break_at":1+random(5),"clock":new_clock(integer(&d,"base",0),integer(&d,"inc",0))?,"since":stamp()});
         let p = chess::replay(&game)?;
         self.respond(&mut game, p, flag(&d, "defer"))
     }
@@ -409,6 +414,7 @@ impl Alive {
         if !flag(g, "local") && p.turn() != side(g) {
             if defer {
                 g["pending"] = json!(true);
+                g["flow_phase"] = json!("computing");
                 self.save_game(g)?;
                 return self.public_game(g);
             }
@@ -493,7 +499,9 @@ impl Alive {
             return Err("A partida já terminou.".into());
         }
         if flag(&g, "pending") {
-            return Err("Aguarde a resposta do adversário.".into());
+            if !matches!(command,"finish"|"resign"|"restart") { return Err("Aguarde a resposta do adversário.".into()); }
+            if let Some(signal)=self.bot_cancel.remove(string(&g,"id")){signal.store(true,std::sync::atomic::Ordering::Relaxed);}
+            g["pending"]=json!(false);g["flow_phase"]=json!("idle");
         }
         let mut p = chess::replay(&g)?;
         if self.flag_clock(&mut g, &p)? {
@@ -529,6 +537,10 @@ impl Alive {
         }
         if !g["cup"].is_null() && matches!(command, "restart" | "undo") {
             return Err("Partidas de competição não permitem reiniciar ou desfazer.".into());
+        }
+        if g["mode"]=="education" && matches!(command,"undo"|"restart") {
+            g["aids"]=json!(integer(&g,"aids",0)+1);
+            g["education"][command]=json!(integer(&g["education"],command,0)+1);
         }
         g["error"] = json!("");
         if command == "restart" {
@@ -615,7 +627,10 @@ impl Alive {
                 item
             })
             .collect::<Vec<_>>();
-        let mut state = json!({"id":g["id"],"revision":g["revision"],"history":history,"side":chess::color(if flag(g,"local")&&!finished{p.turn()}else{side(g)}),"local":g["local"],"names":if flag(g,"local"){g["source"]["tags"].clone()}else{Value::Null},"chess960":g["chess960"],"index960":g["index960"],"adaptation":g["adaptation"],"memory5":g["memory5"],"cup":g["cup"],"mask":g["mask"],"aids":g["aids"],"fork":g["setup"]["fork"],"finished":finished,"error":g["error"],"legal":[],"initial":g["source"]["initial"].as_str().unwrap_or(INITIAL),"mode":g["mode"],"bot":g["bot"],"clock":clock(g,&p),"pending":flag(g,"pending")&&!finished});
+        let mut state = json!({"id":g["id"],"revision":g["revision"],"history":history,"side":chess::color(if flag(g,"local")&&!finished{p.turn()}else{side(g)}),"local":g["local"],"names":if flag(g,"local"){g["source"]["tags"].clone()}else{Value::Null},"chess960":g["chess960"],"index960":g["index960"],"adaptation":g["adaptation"],"memory5":g["memory5"],"cup":g["cup"],"mask":g["mask"],"aids":g["aids"],"assisted":flag(g,"assisted")||integer(g,"aids",0)>0,"education":g["education"],"fork":g["setup"]["fork"],"finished":finished,"error":g["error"],"legal":[],"initial":g["source"]["initial"].as_str().unwrap_or(INITIAL),"mode":g["mode"],"bot":g["bot"],"clock":clock(g,&p),"pending":flag(g,"pending")&&!finished});
+        state["flow_phase"]=if flag(g,"pending"){json!(g["flow_phase"].as_str().unwrap_or("computing"))}else{json!("idle")};
+        state["flow_timing"]=json!({"compute_ms":g["flow_compute_ms"],"wait_ms":g["flow_wait_ms"]});
+        state["flow_clock_policy"]=json!(if g["clock"].is_object(){"continuous-instant-presentation"}else{"untimed-configurable-presentation"});
         if !finished {
             if flag(g, "local") || p.turn() == side(g) {
                 state["legal"] = json!(chess::legal(&p));
@@ -736,7 +751,7 @@ impl Alive {
         if self.jobs.contains_key(key) {
             return true;
         }
-        if self.jobs.len() < 24 {
+        if self.pending_jobs() < 24 {
             self.jobs.insert(
                 key.to_owned(),
                 json!({"done":0,"token":id(),"status":"queued","rev":g["revision"],"cancel":false,"priority":priority,"submitted":stamp(),"settings":self.settings}),
@@ -751,62 +766,60 @@ impl Alive {
     }
 }
 
+struct OpponentJob {
+    state: State,
+    key: String,
+    signal: Arc<std::sync::atomic::AtomicBool>,
+}
+impl Drop for OpponentJob {
+    fn drop(&mut self) {
+        if let Ok(mut app)=self.state.lock() {
+            if app.bot_cancel.get(&self.key).is_some_and(|v|Arc::ptr_eq(v,&self.signal)) {app.bot_cancel.remove(&self.key);}
+        }
+    }
+}
 pub fn complete_opponent(state: &State, key: &str, revision: i64) -> Result<()> {
-    let (mut g, mut p, settings, prefs, mut engine) = {
-        let mut app = state.lock().map_err(error)?;
-        let mut g = app.get_game(key)?;
-        if flag(&g, "finished") || integer(&g, "revision", -1) != revision || !flag(&g, "pending") {
-            return Ok(());
-        }
-        let p = chess::replay(&g)?;
-        if app.flag_clock(&mut g, &p)? {
-            return Ok(());
-        }
-        if following(&g)?.is_some() {
-            app.respond(&mut g, p, false)?;
-            return Ok(());
-        }
-        if let Err(e) = app.engine(false) {
-            g["error"] = json!(e);
-            g["pending"] = json!(false);
-            app.save_game(&mut g)?;
-            return Ok(());
-        }
-        let engine = app.engine.take().ok_or("Motor indisponível")?;
-        (g, p, app.settings.clone(), app.prefs()?, engine)
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::{Duration, Instant};
+    let started=Instant::now();
+    let (mut g,mut p,settings,prefs,mut engine,follow,signal)={
+        let mut app=state.lock().map_err(error)?;
+        let mut g=app.get_game(key)?;
+        if flag(&g,"finished")||integer(&g,"revision",-1)!=revision||!flag(&g,"pending") { return Ok(()); }
+        let p=chess::replay(&g)?;
+        if app.flag_clock(&mut g,&p)? {return Ok(());}
+        let follow=following(&g)?;
+        if follow.is_none(){if let Err(e)=app.engine(false){g["error"]=json!(e);g["pending"]=json!(false);g["flow_phase"]=json!("idle");app.save_game(&mut g)?;return Ok(());}}
+        let engine=if follow.is_none(){app.engine.take()}else{None};
+        let signal=Arc::new(AtomicBool::new(false));app.bot_cancel.insert(key.to_owned(),signal.clone());
+        (g,p,app.settings.clone(),app.prefs()?,engine,follow,signal)
     };
-    let c = clock(&g, &p);
-    let actual = moves(&g);
-    let result = chess::bot_reply(
-        &mut engine,
-        &settings,
-        &prefs,
-        &p,
-        opponent_bot(&g),
-        &actual,
-        g["source"]["initial"].as_str().unwrap_or(INITIAL),
-        c[chess::color(p.turn())].as_f64(),
-    );
-    let mut app = state.lock().map_err(error)?;
-    if app.engine.is_none() && app.prefs()?["engine_path"] == prefs["engine_path"] {
-        app.engine = Some(engine);
+    let _job=OpponentJob{state:state.clone(),key:key.to_owned(),signal:signal.clone()};
+    let origin=if follow.is_some(){"original"}else{"stockfish"};
+    let c=clock(&g,&p);let actual=moves(&g);
+    let result=if let Some(uci)=follow {Ok(uci)}else{chess::bot_reply_cancellable(engine.as_mut().ok_or("Motor indisponível")?,&settings,&prefs,&p,opponent_bot(&g),&actual,g["source"]["initial"].as_str().unwrap_or(INITIAL),c[chess::color(p.turn())].as_f64(),&signal)};
+    let compute_ms=started.elapsed().as_millis() as u64;
+    let wait=if result.is_ok(){crate::flow::wait_ms(&prefs,&g,&p)}else{0};
+    {
+        let mut app=state.lock().map_err(error)?;
+        if app.engine.is_none()&&app.prefs()?["engine_path"]==prefs["engine_path"] {app.engine=engine.take();}
+        let saved=app.get_game(key)?;
+        if signal.load(Ordering::Relaxed)||flag(&saved,"finished")||integer(&saved,"revision",-1)!=integer(&g,"revision",-2){return Ok(());}
+        if wait>0 {g["flow_phase"]=json!("waiting");g["flow_compute_ms"]=json!(compute_ms);g["flow_wait_ms"]=json!(wait);app.save_game(&mut g)?;}
     }
-    let saved = app.get_game(key)?;
-    if flag(&saved, "finished") || integer(&saved, "revision", -1) != revision {
-        return Ok(());
+    let waiting=Instant::now();
+    while waiting.elapsed()<Duration::from_millis(wait){
+        if signal.load(Ordering::Relaxed){return Ok(());}
+        std::thread::sleep(Duration::from_millis(20).min(Duration::from_millis(wait).saturating_sub(waiting.elapsed())));
+        let app=state.lock().map_err(error)?;let saved=app.get_game(key)?;
+        if flag(&saved,"finished")||integer(&saved,"revision",-1)!=integer(&g,"revision",-2){return Ok(());}
     }
-    if app.flag_clock(&mut g, &p)? {
-        return Ok(());
-    }
-    g["pending"] = json!(false);
-    match result {
-        Ok(uci) => record(&mut g, &mut p, &uci, "stockfish")?,
-        Err(e) => g["error"] = json!(e),
-    }
-    if let Some(end) = chess::outcome(&p, Some(&g)) {
-        app.finish_game(&mut g, Some(end), false)?;
-    } else {
-        app.save_game(&mut g)?;
-    }
+    let mut app=state.lock().map_err(error)?;let saved=app.get_game(key)?;
+    if app.bot_cancel.get(key).is_some_and(|v|Arc::ptr_eq(v,&signal)){app.bot_cancel.remove(key);}
+    if signal.load(Ordering::Relaxed)||flag(&saved,"finished")||integer(&saved,"revision",-1)!=integer(&g,"revision",-2){return Ok(());}
+    if app.flag_clock(&mut g,&p)? {return Ok(());}
+    g["pending"]=json!(false);g["flow_phase"]=json!("idle");g["flow_compute_ms"]=json!(compute_ms);g["flow_wait_ms"]=json!(wait);
+    match result {Ok(uci)=>record(&mut g,&mut p,&uci,origin)?,Err(e)=>g["error"]=json!(e)};
+    if let Some(end)=chess::outcome(&p,Some(&g)){app.finish_game(&mut g,Some(end),false)?;}else{app.save_game(&mut g)?;}
     Ok(())
 }

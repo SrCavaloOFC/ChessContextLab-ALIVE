@@ -1,0 +1,336 @@
+{
+  "status": "passed",
+  "nativeWebView2Tested": false,
+  "measurements": [
+    {
+      "cold": 0,
+      "index": 0,
+      "ms": 207,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/flow-ui.js",
+        "duration": 18.299999997019768,
+        "bytes": 15254
+      }
+    },
+    {
+      "cold": 0,
+      "index": 1,
+      "ms": 77,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.299999997019768,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 2,
+      "ms": 79,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 3,
+      "ms": 82,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 19.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 4,
+      "ms": 83,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 5,
+      "ms": 76,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.5,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 6,
+      "ms": 76,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.19999999552965,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 7,
+      "ms": 77,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 16.80000000447035,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 0,
+      "index": 8,
+      "ms": 123,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/flow-ui.js",
+        "duration": 59.100000001490116,
+        "bytes": 15254
+      }
+    },
+    {
+      "cold": 0,
+      "index": 9,
+      "ms": 75,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 16.799999997019768,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 0,
+      "ms": 190,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 1,
+      "ms": 83,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 2,
+      "ms": 80,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.80000000447035,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 3,
+      "ms": 79,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.299999997019768,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 4,
+      "ms": 80,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 5,
+      "ms": 77,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 6,
+      "ms": 76,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.399999998509884,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 7,
+      "ms": 85,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 18.80000000447035,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 8,
+      "ms": 80,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 19.600000001490116,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 1,
+      "index": 9,
+      "ms": 78,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/flow-ui.js",
+        "duration": 20.30000000447035,
+        "bytes": 15254
+      }
+    },
+    {
+      "cold": 2,
+      "index": 0,
+      "ms": 207,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 16.700000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 1,
+      "ms": 76,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 16.5,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 2,
+      "ms": 86,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 19.5,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 3,
+      "ms": 78,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.299999997019768,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 4,
+      "ms": 76,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.30000000447035,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 5,
+      "ms": 79,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.200000002980232,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 6,
+      "ms": 76,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 7,
+      "ms": 77,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.600000001490116,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 8,
+      "ms": 77,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17,
+        "bytes": 24836
+      }
+    },
+    {
+      "cold": 2,
+      "index": 9,
+      "ms": 72,
+      "staticResources": 36,
+      "slowest": {
+        "path": "/static/manrope.woff2",
+        "duration": 17.099999994039536,
+        "bytes": 24836
+      }
+    }
+  ]
+}

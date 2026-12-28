@@ -1,0 +1,464 @@
+{
+  "status": "passed",
+  "timestamp": "2026-12-21T18:04:13.937Z",
+  "checks": [
+    "Relatório real preserva cobertura, denominadores por fase/cor e média cp sem converter mate em centipawns",
+    "Oportunidades, recomendações e conversão apontam para posições existentes, sem dupla contagem de motivos",
+    "Relatório distingue final exato com Syzygy externa de avaliação sem tabelas, usando a mesma posição",
+    "Chrome: relatório por fase acessível, links navegam ao lance e JSON mantém fontes/regras/indicadores",
+    "390px sem transbordar; modo socrático oculta relatório até revelar; histórico intacto e sem rede externa"
+  ],
+  "report": {
+    "complete": true,
+    "conversion": [
+      {
+        "converted": null,
+        "forced_win_proven": false,
+        "observed_advantage": null,
+        "result": "0-1",
+        "side": "white"
+      },
+      {
+        "converted": true,
+        "forced_win_proven": false,
+        "observed_advantage": {
+          "classification": "best",
+          "mover": "black",
+          "ply": 4,
+          "san": "Qh4#"
+        },
+        "result": "0-1",
+        "side": "black"
+      }
+    ],
+    "coverage": 4,
+    "defense": {
+      "in_check_moves": 0,
+      "note": "Amostra restrita a posições em xeque; perda de expectativa abaixo de 4,5 pontos percentuais não comprova defesa perfeita.",
+      "positions": [],
+      "small_search_loss": 0
+    },
+    "endgame": {
+      "exact_positions": [],
+      "moves": 0,
+      "note": "Somente fatos marcados tablebase são resultados exatos; demais descrições e avaliações têm os limites da busca."
+    },
+    "methodology": {
+      "accuracy": "100 * média(exp(-5 * perda_de_expectativa)), arredondada a uma casa decimal",
+      "causal": false,
+      "cp_loss": "Média somente onde ambas as avaliações fornecem centipawns; mates ficam fora dessa média.",
+      "expected_score": "Estimativa derivada de WDL ou centipawns do motor; não é probabilidade pessoal de vitória.",
+      "human_elo_estimated": false
+    },
+    "opening": {
+      "last_reference": {
+        "position": {
+          "classification": "best",
+          "mover": "black",
+          "ply": 4,
+          "san": "Qh4#"
+        },
+        "quality_verdict": false,
+        "reference": {
+          "commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+          "eco": "A00",
+          "license": "CC0-1.0",
+          "name": "Barnes Opening: Fool's Mate",
+          "position": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -",
+          "quality_verdict": false,
+          "source": "lichess-org/chess-openings"
+        }
+      },
+      "note": "Reconhecimento local por posição; não é uma nota de qualidade da abertura.",
+      "recognized_positions": 2
+    },
+    "opportunities": {
+      "candidates": 1,
+      "missed_search_value": 0,
+      "note": "Candidatas: captura legal com saldo local de pelo menos um peão ou mate favorável na busca, com mais de uma jogada legal. Preservação até 1,5 pp de perda; perda relevante a partir de 11 pp. Não é prova de ganho forçado.",
+      "positions": [
+        {
+          "classification": "best",
+          "mover": "black",
+          "ply": 4,
+          "san": "Qh4#"
+        }
+      ],
+      "preserved_search_value": 1
+    },
+    "phases": [
+      {
+        "observed": {
+          "accuracy": 59.8,
+          "classification_counts": {
+            "best": 1,
+            "blunder": 1,
+            "good": 1,
+            "mistake": 1
+          },
+          "cp_loss_samples": 2,
+          "errors": 2,
+          "expected_loss_samples": 4,
+          "mean_cp_loss": 59.5,
+          "mean_expected_loss": 0.15362499999999998,
+          "moves": 4,
+          "preliminary": 4
+        },
+        "phase": "Abertura",
+        "positions": [
+          {
+            "classification": "mistake",
+            "mover": "white",
+            "ply": 1,
+            "san": "f3"
+          },
+          {
+            "classification": "good",
+            "mover": "black",
+            "ply": 2,
+            "san": "e5"
+          },
+          {
+            "classification": "blunder",
+            "mover": "white",
+            "ply": 3,
+            "san": "g4"
+          },
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ],
+        "sides": {
+          "black": {
+            "accuracy": 92.1,
+            "classification_counts": {
+              "best": 1,
+              "good": 1
+            },
+            "cp_loss_samples": 1,
+            "errors": 0,
+            "expected_loss_samples": 2,
+            "mean_cp_loss": 11,
+            "mean_expected_loss": 0.017249999999999988,
+            "moves": 2,
+            "preliminary": 2
+          },
+          "white": {
+            "accuracy": 27.6,
+            "classification_counts": {
+              "blunder": 1,
+              "mistake": 1
+            },
+            "cp_loss_samples": 1,
+            "errors": 2,
+            "expected_loss_samples": 2,
+            "mean_cp_loss": 108,
+            "mean_expected_loss": 0.29,
+            "moves": 2,
+            "preliminary": 2
+          }
+        }
+      }
+    ],
+    "recommendations": [
+      {
+        "causal": false,
+        "concept": "center",
+        "errors": 1,
+        "label": "Centro",
+        "moves": 2,
+        "positions": [
+          {
+            "classification": "mistake",
+            "mover": "white",
+            "ply": 1,
+            "san": "f3"
+          },
+          {
+            "classification": "good",
+            "mover": "black",
+            "ply": 2,
+            "san": "e5"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "mobility",
+        "errors": 1,
+        "label": "Mobilidade",
+        "moves": 2,
+        "positions": [
+          {
+            "classification": "blunder",
+            "mover": "white",
+            "ply": 3,
+            "san": "g4"
+          },
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "mate_threat",
+        "errors": 1,
+        "label": "Resposta de mate",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "blunder",
+            "mover": "white",
+            "ply": 3,
+            "san": "g4"
+          }
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "causal": false,
+        "concept": "center",
+        "errors": 1,
+        "label": "Centro",
+        "moves": 2,
+        "positions": [
+          {
+            "classification": "mistake",
+            "mover": "white",
+            "ply": 1,
+            "san": "f3"
+          },
+          {
+            "classification": "good",
+            "mover": "black",
+            "ply": 2,
+            "san": "e5"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "mobility",
+        "errors": 1,
+        "label": "Mobilidade",
+        "moves": 2,
+        "positions": [
+          {
+            "classification": "blunder",
+            "mover": "white",
+            "ply": 3,
+            "san": "g4"
+          },
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "opening_theory",
+        "errors": 1,
+        "label": "Referência de abertura",
+        "moves": 2,
+        "positions": [
+          {
+            "classification": "mistake",
+            "mover": "white",
+            "ply": 1,
+            "san": "f3"
+          },
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "mate_threat",
+        "errors": 1,
+        "label": "Resposta de mate",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "blunder",
+            "mover": "white",
+            "ply": 3,
+            "san": "g4"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "space",
+        "errors": 0,
+        "label": "Espaço",
+        "moves": 2,
+        "positions": [
+          {
+            "classification": "good",
+            "mover": "black",
+            "ply": 2,
+            "san": "e5"
+          },
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "activity",
+        "errors": 0,
+        "label": "Atividade",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "discovered_attack",
+        "errors": 0,
+        "label": "Ataque descoberto",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "king_safety",
+        "errors": 0,
+        "label": "Segurança do rei",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "mate",
+        "errors": 0,
+        "label": "Xeque-mate",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "relative_pin",
+        "errors": 0,
+        "label": "Cravada relativa",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      },
+      {
+        "causal": false,
+        "concept": "xray",
+        "errors": 0,
+        "label": "Raios X",
+        "moves": 1,
+        "positions": [
+          {
+            "classification": "best",
+            "mover": "black",
+            "ply": 4,
+            "san": "Qh4#"
+          }
+        ]
+      }
+    ],
+    "total": 4,
+    "turning_points": [
+      {
+        "change_white": -0.4065,
+        "depth": 10,
+        "expected_after_white": 0,
+        "expected_before_white": 0.4065,
+        "position": {
+          "classification": "blunder",
+          "mover": "white",
+          "ply": 3,
+          "san": "g4"
+        },
+        "search_based": true
+      },
+      {
+        "change_white": -0.1735,
+        "depth": 10,
+        "expected_after_white": 0.372,
+        "expected_before_white": 0.5455,
+        "position": {
+          "classification": "mistake",
+          "mover": "white",
+          "ply": 1,
+          "san": "f3"
+        },
+        "search_based": true
+      }
+    ]
+  },
+  "exactEndgame": {
+    "exact_positions": [
+      {
+        "classification": "excellent",
+        "mover": "white",
+        "ply": 1,
+        "san": "Qc3+"
+      }
+    ],
+    "moves": 1,
+    "note": "Somente fatos marcados tablebase são resultados exatos; demais descrições e avaliações têm os limites da busca."
+  },
+  "withoutTablebase": {
+    "exact_positions": [],
+    "moves": 1,
+    "note": "Somente fatos marcados tablebase são resultados exatos; demais descrições e avaliações têm os limites da busca."
+  },
+  "nativeWebView2Tested": false
+}

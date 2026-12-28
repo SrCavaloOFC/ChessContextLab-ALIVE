@@ -1,0 +1,353 @@
+{
+  "observations": [
+    {
+      "after_fen": "6k1/p6p/8/3N4/4P3/8/8/6K1 b - - 1 1",
+      "case": {
+        "concept": "weak_square",
+        "fen": "6k1/p6p/8/8/4P3/2N5/8/6K1 w - - 0 1",
+        "id": "weak-square-supported",
+        "move": "c3d5"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "weak_square",
+        "kind": "heuristic",
+        "proof": {
+          "defending_color": "black",
+          "fen": "6k1/p6p/8/3N4/4P3/8/8/6K1 b - - 1 1",
+          "pawn_capture_changes_structure": true,
+          "permanent": false,
+          "square": "d5",
+          "type": "pawn_structure"
+        },
+        "squares": [
+          "d5"
+        ],
+        "text": "A casa d5, ocupada pelo cavalo, não pode ser atacada por um avanço simples dos peões adversários existentes nas colunas vizinhas. É uma indicação estrutural de casa fraca: capturas de peões, trocas e outras peças podem mudar esse quadro."
+      }
+    },
+    {
+      "after_fen": "6k1/p6p/2p5/3N4/4P3/8/8/6K1 b - - 1 1",
+      "case": {
+        "absent": true,
+        "concept": "weak_square",
+        "fen": "6k1/p6p/2p5/8/4P3/2N5/8/6K1 w - - 0 1",
+        "id": "weak-square-pawn-challenge",
+        "move": "c3d5"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/p1p4p/8/3N4/4P3/8/8/6K1 b - - 1 1",
+      "case": {
+        "absent": true,
+        "concept": "weak_square",
+        "fen": "6k1/p1p4p/8/8/4P3/2N5/8/6K1 w - - 0 1",
+        "id": "weak-square-future-pawn",
+        "move": "c3d5"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/8/4p3/3R4/8/8/8/6K1 b - - 0 1",
+      "case": {
+        "concept": "favorable_trade",
+        "fen": "6k1/8/4p3/3q4/8/8/8/3R2K1 w - - 0 1",
+        "id": "favorable-exchange",
+        "move": "d1d5"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "favorable_trade",
+        "kind": "calculated",
+        "proof": {
+          "fen": "6k1/8/4p3/3q4/8/8/8/3R2K1 w - - 0 1",
+          "forced": false,
+          "local_material_gain_cp": 400,
+          "moves": [
+            "d1d5",
+            "e6d5"
+          ],
+          "type": "legal_variation"
+        },
+        "squares": [
+          "d1",
+          "d5",
+          "e6"
+        ],
+        "text": "Se o adversário recapturar em d5, a troca imediata de torre por dama deixa um saldo material de +4.00 peões para quem iniciou a captura. É um saldo dessa troca local; outras respostas e lances intermediários não estão resolvidos por esse número."
+      }
+    },
+    {
+      "after_fen": "6k1/8/4p3/3Q4/8/8/8/6K1 b - - 0 1",
+      "case": {
+        "absent": true,
+        "concept": "favorable_trade",
+        "fen": "6k1/8/4p3/3q4/8/8/8/3Q2K1 w - - 0 1",
+        "id": "equal-exchange-not-material-gain",
+        "move": "d1d5"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/8/4p3/3Q4/8/8/8/6K1 b - - 0 1",
+      "case": {
+        "concept": "simplification",
+        "fen": "6k1/8/4p3/3q4/8/8/8/3Q2K1 w - - 0 1",
+        "id": "queen-simplification",
+        "move": "d1d5"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "simplification",
+        "kind": "calculated",
+        "proof": {
+          "fen": "6k1/8/4p3/3q4/8/8/8/3Q2K1 w - - 0 1",
+          "forced": false,
+          "moves": [
+            "d1d5",
+            "e6d5"
+          ],
+          "non_pawn_pieces_removed": 2,
+          "type": "legal_variation"
+        },
+        "squares": [
+          "d1",
+          "d5",
+          "e6"
+        ],
+        "text": "A captura e a recaptura legal exd5 retiram duas peças que não são peões. Essa variante demonstra uma possibilidade de simplificação; reduzir material não garante melhorar a posição nem vencer o final."
+      }
+    },
+    {
+      "after_fen": "6k1/8/4p3/3Q4/8/8/8/6K1 b - - 0 1",
+      "case": {
+        "absent": true,
+        "concept": "simplification",
+        "fen": "6k1/8/4p3/3p4/8/8/8/3Q2K1 w - - 0 1",
+        "id": "pawn-capture-not-two-piece-exchange",
+        "move": "d1d5"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "4r1k1/8/8/8/8/7P/P4PP1/6K1 b - - 0 1",
+      "case": {
+        "concept": "prophylaxis",
+        "fen": "4r1k1/8/8/8/8/8/P4PPP/6K1 w - - 0 1",
+        "id": "prevention-flight-square",
+        "move": "h2h3"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "prophylaxis",
+        "kind": "calculated",
+        "proof": {
+          "after_fen": "4r1k1/8/8/8/8/7P/P4PP1/6K1 b - - 0 1",
+          "counterfactual_fen": "4r1k1/8/8/8/8/8/P4PPP/6K1 b - - 0 1",
+          "fen": "4r1k1/8/8/8/8/8/P4PPP/6K1 w - - 0 1",
+          "long_term_safety_proven": false,
+          "mate_moves_after": [],
+          "mate_moves_before": [
+            "e8e1"
+          ],
+          "pass_is_legal_move": false,
+          "player_intention_inferred": false,
+          "type": "immediate_mate_prevention"
+        },
+        "squares": [
+          "h2",
+          "h3",
+          "g1"
+        ],
+        "text": "O lance elimina o mate imediato nesta comparação: se fosse possível passar a vez na posição anterior, o adversário teria 1 opção(ões) legal(is) de mate em um; depois deste lance, nenhuma resposta legal dá mate imediato. Passar não é uma jogada legal. Esse efeito preventivo não revela a intenção do jogador nem prova defesa suficiente a longo prazo."
+      }
+    },
+    {
+      "after_fen": "4r1k1/8/8/8/8/P7/5PPP/6K1 b - - 0 1",
+      "case": {
+        "absent": true,
+        "concept": "prophylaxis",
+        "fen": "4r1k1/8/8/8/8/8/P4PPP/6K1 w - - 0 1",
+        "id": "irrelevant-move-still-allows-mate",
+        "move": "a2a3"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/8/8/4p3/3n4/8/P6P/6K1 w - - 1 2",
+      "case": {
+        "concept": "weak_square",
+        "fen": "6k1/8/2n5/4p3/8/8/P6P/6K1 b - - 0 1",
+        "id": "weak-square-supported-black",
+        "move": "c6d4"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "weak_square",
+        "kind": "heuristic",
+        "proof": {
+          "defending_color": "white",
+          "fen": "6k1/8/8/4p3/3n4/8/P6P/6K1 w - - 1 2",
+          "pawn_capture_changes_structure": true,
+          "permanent": false,
+          "square": "d4",
+          "type": "pawn_structure"
+        },
+        "squares": [
+          "d4"
+        ],
+        "text": "A casa d4, ocupada pelo cavalo, não pode ser atacada por um avanço simples dos peões adversários existentes nas colunas vizinhas. É uma indicação estrutural de casa fraca: capturas de peões, trocas e outras peças podem mudar esse quadro."
+      }
+    },
+    {
+      "after_fen": "6k1/8/8/4p3/3n4/2P5/P6P/6K1 w - - 1 2",
+      "case": {
+        "absent": true,
+        "concept": "weak_square",
+        "fen": "6k1/8/2n5/4p3/8/2P5/P6P/6K1 b - - 0 1",
+        "id": "weak-square-pawn-challenge-black",
+        "move": "c6d4"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/8/8/4p3/3n4/8/P1P4P/6K1 w - - 1 2",
+      "case": {
+        "absent": true,
+        "concept": "weak_square",
+        "fen": "6k1/8/2n5/4p3/8/8/P1P4P/6K1 b - - 0 1",
+        "id": "weak-square-future-pawn-black",
+        "move": "c6d4"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/8/8/8/3r4/4P3/8/6K1 w - - 0 2",
+      "case": {
+        "concept": "favorable_trade",
+        "fen": "3r2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+        "id": "favorable-exchange-black",
+        "move": "d8d4"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "favorable_trade",
+        "kind": "calculated",
+        "proof": {
+          "fen": "3r2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+          "forced": false,
+          "local_material_gain_cp": 400,
+          "moves": [
+            "d8d4",
+            "e3d4"
+          ],
+          "type": "legal_variation"
+        },
+        "squares": [
+          "d8",
+          "d4",
+          "e3"
+        ],
+        "text": "Se o adversário recapturar em d4, a troca imediata de torre por dama deixa um saldo material de +4.00 peões para quem iniciou a captura. É um saldo dessa troca local; outras respostas e lances intermediários não estão resolvidos por esse número."
+      }
+    },
+    {
+      "after_fen": "6k1/8/8/8/3q4/4P3/8/6K1 w - - 0 2",
+      "case": {
+        "absent": true,
+        "concept": "favorable_trade",
+        "fen": "3q2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+        "id": "equal-exchange-not-material-gain-black",
+        "move": "d8d4"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/8/8/8/3q4/4P3/8/6K1 w - - 0 2",
+      "case": {
+        "concept": "simplification",
+        "fen": "3q2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+        "id": "queen-simplification-black",
+        "move": "d8d4"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "simplification",
+        "kind": "calculated",
+        "proof": {
+          "fen": "3q2k1/8/8/8/3Q4/4P3/8/6K1 b - - 0 1",
+          "forced": false,
+          "moves": [
+            "d8d4",
+            "e3d4"
+          ],
+          "non_pawn_pieces_removed": 2,
+          "type": "legal_variation"
+        },
+        "squares": [
+          "d8",
+          "d4",
+          "e3"
+        ],
+        "text": "A captura e a recaptura legal exd4 retiram duas peças que não são peões. Essa variante demonstra uma possibilidade de simplificação; reduzir material não garante melhorar a posição nem vencer o final."
+      }
+    },
+    {
+      "after_fen": "6k1/8/8/8/3q4/4P3/8/6K1 w - - 0 2",
+      "case": {
+        "absent": true,
+        "concept": "simplification",
+        "fen": "3q2k1/8/8/8/3P4/4P3/8/6K1 b - - 0 1",
+        "id": "pawn-capture-not-two-piece-exchange-black",
+        "move": "d8d4"
+      },
+      "fact": null
+    },
+    {
+      "after_fen": "6k1/p4pp1/7p/8/8/8/8/4R1K1 w - - 0 2",
+      "case": {
+        "concept": "prophylaxis",
+        "fen": "6k1/p4ppp/8/8/8/8/8/4R1K1 b - - 0 1",
+        "id": "prevention-flight-square-black",
+        "move": "h7h6"
+      },
+      "fact": {
+        "certainty": "conditional",
+        "concept": "prophylaxis",
+        "kind": "calculated",
+        "proof": {
+          "after_fen": "6k1/p4pp1/7p/8/8/8/8/4R1K1 w - - 0 2",
+          "counterfactual_fen": "6k1/p4ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+          "fen": "6k1/p4ppp/8/8/8/8/8/4R1K1 b - - 0 1",
+          "long_term_safety_proven": false,
+          "mate_moves_after": [],
+          "mate_moves_before": [
+            "e1e8"
+          ],
+          "pass_is_legal_move": false,
+          "player_intention_inferred": false,
+          "type": "immediate_mate_prevention"
+        },
+        "squares": [
+          "h7",
+          "h6",
+          "g8"
+        ],
+        "text": "O lance elimina o mate imediato nesta comparação: se fosse possível passar a vez na posição anterior, o adversário teria 1 opção(ões) legal(is) de mate em um; depois deste lance, nenhuma resposta legal dá mate imediato. Passar não é uma jogada legal. Esse efeito preventivo não revela a intenção do jogador nem prova defesa suficiente a longo prazo."
+      }
+    },
+    {
+      "after_fen": "6k1/5ppp/p7/8/8/8/8/4R1K1 w - - 0 2",
+      "case": {
+        "absent": true,
+        "concept": "prophylaxis",
+        "fen": "6k1/p4ppp/8/8/8/8/8/4R1K1 b - - 0 1",
+        "id": "irrelevant-move-still-allows-mate-black",
+        "move": "a7a6"
+      },
+      "fact": null
+    }
+  ],
+  "status": "passed"
+}
