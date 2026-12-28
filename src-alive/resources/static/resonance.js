@@ -38,8 +38,9 @@ function tone(name, options = pref) {
     soundBus.set(ac, state);
   }
   const now = ac.currentTime;
-  if ((!options.flowUnique && now - (state.last.get(name) ?? -1) < 0.065) || state.voices.size > 12) return;
-  state.last.set(name, now);
+  const scope=options.audioScope||'game',fingerprint=scope+':'+name;
+  if ((!options.flowUnique && now - (state.last.get(fingerprint) ?? -1) < 0.065) || state.voices.size > 12) return;
+  state.last.set(fingerprint, now);
   const notes = sounds[name].slice(1);
   const wooden = pack === "wood",
     dry = pack === "tournament" || pack === "minimal";
@@ -49,6 +50,7 @@ function tone(name, options = pref) {
     const t = now + i * (strike ? 0.037 : 0.073);
     const osc = ac.createOscillator(),
       env = ac.createGain();
+    osc.cclAudioScope=scope;
     const freq =
       v * ({ wood: 1.38, classic: 0.82, digital: 1.48, minimal: 1.06, tournament: 0.88 }[pack] || 1);
     const duration = (strike ? 0.106 : 0.252) * (dry ? 0.63 : 1) * (wooden ? 0.85 : 1);
@@ -146,6 +148,7 @@ function readOptions5() {
   return o;
 }
 function theme5(o, target) {
+  target.style.setProperty('--entalhe-edge',o.edges?'2.6':'1.7');
   target.dataset.squares = o.squares;
   target.dataset.shadows = String(o.shadows);
   target.dataset.edges = String(o.edges);
@@ -160,10 +163,12 @@ function preview5() {
   theme5(o, box);
   box.dataset.pieces = o.pieces;
   box.style.setProperty("--choice", o.highlight);
-  if (!box.childElementCount)
+  if (box.dataset.renderedFamily!==o.pieces) {
+    box.dataset.renderedFamily=o.pieces;
     box.innerHTML = [..."kbnrRBKN"]
-      .map((p, i) => `<span class="square ${(i + (i >> 2)) % 2 ? "dark" : ""}">${piece(p)}</span>`)
+      .map((p, i) => `<span class="square ${(i + (i >> 2)) % 2 ? "dark" : ""}">${piece(p,o.pieces)}</span>`)
       .join("");
+  }
 }
 function enableScene5() {
   const m = $("#soundscape");

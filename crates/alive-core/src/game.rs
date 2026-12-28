@@ -100,6 +100,12 @@ fn evidence(g: &Value) -> Value {
     let ply = integer(sample, "ply", 0) as usize;
     let actual = moves(g);
     let original = texts(&g["source"]["moves"]).unwrap_or_default();
+    if sample["mode"]=="mystery" {
+        let before=ply.saturating_sub(1);
+        let reached=actual.len()>=before&&original.len()>=before&&actual[..before]==original[..before];
+        let title=match string(sample,"category") {"tactics"=>"Oportunidade tática","development"=>"Desenvolvimento","defense"=>"Defesa","coordination"=>"Coordenação","advantage"=>"Manutenção de vantagem","patience"=>"Paciência",_=>"Posição sem combinação imediata"};
+        return json!({"mode":"mystery","ply":ply,"reached":reached,"played":actual.len()>=ply,"title":title,"why":format!("{} A linha histórica não é um gabarito único. Compare a sua decisão na revisão MIND; sem análise suficiente, o resultado permanece inconclusivo.",string(sample,"why")),"lines":"Referência contextual, sem aprovação automática por coincidência de lances ou tolerância fixa de centipeões.","depth":sample["validation"]["lines"][0]["depth"]});
+    }
     let reached = actual.len() >= ply && original.len() >= ply && actual[..ply] == original[..ply];
     let (title,why)=match string(sample,"mode"){ "defense"=>("Defesa","O rei estava em xeque. A segunda opção da busca deixava desvantagem.".into()),"turnaround"=>("Reviravolta",format!("Antes da resposta adversária, a avaliação era de {} cp. A partida abriu uma chance de recuperação.",sample["previous"][0][1].as_i64().unwrap_or(0))),_=>("Caos",format!("Nos dez meios-lances anteriores ocorreram {} capturas e {} xeques. Saldo material de {:+}.",sample["takes"],sample["checks"],integer(sample,"material",0)))};
     let lines = list(&sample["top"])
@@ -322,6 +328,11 @@ impl Alive {
     }
     pub fn start(&mut self, d: &Value) -> Result<Value> {
         self.no_game()?;
+        if d["contextExercise"].is_object() {
+            if d["mode"]!="branch" {return Err("Contexto pessoal exige uma ramificação de revisão.".into());}
+            let original=self.get_game(string(&d["contextExercise"],"origin_game"))?;
+            return super::mind_context::start(self,&original,&json!({"ply":d["contextExercise"]["target_ply"],"lookback":d["contextExercise"]["lookback"]}));
+        }
         let mut d = d.clone();
         let mode = d["mode"].as_str().unwrap_or("context").to_owned();
         d["mode"] = json!(mode);
@@ -573,7 +584,7 @@ impl Alive {
             } else {
                 string(d, "uci").to_owned()
             };
-            if g["mode"] == "branch" && list(&g["history"]).is_empty() {
+            if g["mode"] == "branch" && g["setup"]["contextExercise"].is_null() && list(&g["history"]).is_empty() {
                 let parent = self.get_game(string(&g["source"], "id"))?;
                 if parent["history"][(integer(&g["setup"], "fork", 1) - 1) as usize]["uci"] == u {
                     return Err("É o lance original. Experimente outra continuação.".into());
@@ -629,6 +640,7 @@ impl Alive {
             .collect::<Vec<_>>();
         let mut state = json!({"id":g["id"],"revision":g["revision"],"history":history,"side":chess::color(if flag(g,"local")&&!finished{p.turn()}else{side(g)}),"local":g["local"],"names":if flag(g,"local"){g["source"]["tags"].clone()}else{Value::Null},"chess960":g["chess960"],"index960":g["index960"],"adaptation":g["adaptation"],"memory5":g["memory5"],"cup":g["cup"],"mask":g["mask"],"aids":g["aids"],"assisted":flag(g,"assisted")||integer(g,"aids",0)>0,"education":g["education"],"fork":g["setup"]["fork"],"finished":finished,"error":g["error"],"legal":[],"initial":g["source"]["initial"].as_str().unwrap_or(INITIAL),"mode":g["mode"],"bot":g["bot"],"clock":clock(g,&p),"pending":flag(g,"pending")&&!finished});
         state["flow_phase"]=if flag(g,"pending"){json!(g["flow_phase"].as_str().unwrap_or("computing"))}else{json!("idle")};
+        if g["setup"]["contextExercise"].is_object() {state["contextExercise"]=super::mind_context::view(g);}
         state["flow_timing"]=json!({"compute_ms":g["flow_compute_ms"],"wait_ms":g["flow_wait_ms"]});
         state["flow_clock_policy"]=json!(if g["clock"].is_object(){"continuous-instant-presentation"}else{"untimed-configurable-presentation"});
         if !finished {

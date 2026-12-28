@@ -1,0 +1,11 @@
+.tableEditor{border:1px solid var(--edge,#304047);border-radius:12px;padding:14px;margin-bottom:16px;min-width:0}
+.tableEditor[data-preview=true]{border-color:var(--accent,#d9ae5b)}
+.tableEditor p{font-size:.88rem;line-height:1.5;color:var(--muted,#a4afb8)}
+.tableEditor input{width:100%;max-width:100%;box-sizing:border-box}
+.tableEditor output{display:block;min-height:1.5em;overflow-wrap:anywhere}
+.tableEditor .flowPreviewActions button{padding:8px 12px;min-height:36px}
+.pieceSculpt{transform-box:fill-box;transform-origin:center bottom}
+.piece[data-piece-family=entalhe] .pieceSculpt>g{stroke-width:var(--entalhe-edge,1.7)}
+:is([data-flow-character=tactile],[data-flow-character=expressive])>:is(.square,.mindSquare)>.piece.drag>.pieceSculpt{transform:translateY(-.7px) scale(1.025);transition:transform 70ms ease-out}
+:is([data-flow-character=tactile],[data-flow-character=expressive])[data-flow-shadows=true]>:is(.square,.mindSquare)>.piece.drag>.pieceSculpt{filter:drop-shadow(0 1.5px 1.3px #0005)}
+@media(prefers-reduced-motion:reduce){.pieceSculpt{transform:none!important;filter:none!important;transition:none!important}}

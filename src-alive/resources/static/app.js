@@ -196,7 +196,7 @@ board.onpointermove = (e) => {
     drag.moved = true;
     mainMotion.holdDrag(drag.token);
   }
-  drag.token.style.transform = `translate(${x}px,${y}px) scale(1.12)`;
+  drag.token.style.transform = `translate(${x}px,${y}px)`;
   $(".square.hover")?.classList.remove("hover");
   document.elementFromPoint(e.clientX, e.clientY)?.closest(".square")?.classList.add("hover");
 };

@@ -36,3 +36,12 @@
 - SignPath recusou por falta de adoção pública suficiente. Nenhum certificado público foi emitido nem certificado autoassinado instalado como raiz confiável. Não há promessa de instalador com assinatura oficial nesta revisão.
 
 - Tokens de voz registrados podem falhar ao iniciar. O catálogo separa os motores não operacionais; a preferência antiga é preservada para nova escolha. No Sandbox, David falhou também na API padrão, e Zira passou na síntese e nos testes instalados.
+
+## Limites do refinamento 6.1.1
+
+- Entalhe foi inspecionado nas capturas e em escalas diferentes; isso não equivale a uma auditoria universal de acessibilidade ou preferência estética.
+- O protótipo de inclinação do peão foi descartado após comparação visual. Nenhum teste prolongado de fadiga é alegado.
+- Sons anteriores preservados. Isolamento/cancelamento e PCM têm testes automatizados; audição física não foi realizada.
+- Contexto anterior reutiliza ramificações de partidas padrão encerradas. É sempre assistido; revisar uma solução já vista não comprova reconhecimento independente.
+- Mistério começa com sete referências, não uma coleção exaustiva. O orçamento de seleção é declarado e limitado; avaliação posterior depende de evidência MIND e pode ser inconclusiva.
+- A versão Testes depende da qualificação do pacote exato. Aprovar este desenvolvimento não promove o canal Oficial.

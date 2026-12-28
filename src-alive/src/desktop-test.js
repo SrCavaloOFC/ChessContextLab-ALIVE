@@ -5,7 +5,7 @@ window.addEventListener('load', async () => {
             try { if (check()) return; } catch (_) {}
             await new Promise(resolve => setTimeout(resolve, 40));
         }
-        throw Error('Tempo de espera da janela WebView2');
+        throw Error('Tempo de espera da janela WebView2: '+String(check).slice(0,220));
     }
     let result;
     const errors=[];window.addEventListener("error",event=>errors.push(event.message));
@@ -40,9 +40,29 @@ window.addEventListener('load', async () => {
         if(landed.length!==2||landed.map(e=>e.uci).join(',')!==game.history.map(m=>m.uci).join(','))throw Error('FLOW perdeu ordem dos dois meios-lances nativos');
         const starts=flowEvents.filter(e=>e.type==='flow:start');if(starts[1].time<landed[0].time)throw Error('FLOW sobrepôs apresentações nativas');
         FlowUI.quickSettings();const flowProfile=document.querySelector('[data-quick=flowMotion]');flowProfile.value='smooth';flowProfile.dispatchEvent(new Event('input',{bubbles:true}));await FlowUI.pendingSave;
-        if(pref.flowMotion!=='smooth')throw Error('FLOW não salvou preferência nativa');document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
+        if(pref.flowMotion!=='smooth')throw Error('FLOW não salvou preferência nativa');
+        const tableBefore=JSON.stringify(await api('state?id='+game.id)),savedTable=pref.activeTable;
+        const selectNative=(selector,value)=>{const el=document.querySelector(selector);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
+        selectNative('#tablePreset','library');
+        if(!TableStyles.previewing||pref.activeTable!==savedTable)throw Error('Prévia nativa alterou a configuração salva');
+        document.querySelector('#tableCancel').click();
+        await wait(()=>!TableStyles.previewing&&!document.querySelector('#tablePreset').disabled);
+        selectNative('#tablePreset','aurea');document.querySelector('#tableApply').click();
+        await wait(()=>!TableStyles.previewing&&pref.activeTable==='aurea'&&!document.querySelector('#tableSave').disabled);
+        if(pref.pieces!=='entalhe'||document.querySelectorAll('#chessboard .piece[data-piece-family=entalhe]').length!==32)throw Error('Família Entalhe incompleta no WebView2');
+        document.querySelector('#tableName').value='Mesa nativa';document.querySelector('#tableSave').click();
+        await wait(()=>pref.tableCombinations.some(c=>c.name==='Mesa nativa'));
+        for(const type of ['q','r','b','n']){
+            document.querySelector('[data-preview=promotion]').click();document.querySelector('[data-preview-piece='+type+']').click();
+            await wait(()=>ContextMotionEngine.boards.find(s=>s.element.id==='flowPreview').tokens.a8?.dataset.flowSymbol===type.toUpperCase());
+        }
+        document.querySelector('[data-preview=promotion]').click();document.querySelector('[data-preview=cancel-promotion]').click();
+        if(JSON.stringify(await api('state?id='+game.id))!==tableBefore)throw Error('Prévia nativa modificou a partida');
+        const tableSaved=(await api('dashboard')).profile;if(!tableSaved.tableCombinations.some(c=>c.name==='Mesa nativa'))throw Error('Combinação nativa não persistiu');
+        document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
         const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
         const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};
+        flowNative.tableRefinement={previewCancelled:true,applied:'aurea',family:'entalhe',personalCombinationPersisted:true,promotions:['q','r','b','n','cancel'],gameUnchanged:true};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
         const nativeBoard=document.querySelectorAll('#chessboard .square').length;
         const finished=await api('finish',{id:game.id,revision:game.revision});
@@ -127,6 +147,19 @@ window.addEventListener('load', async () => {
         await sendMove('e1g1');await mainMotion.wait();
         if(!document.querySelector('#taskNote').textContent.includes('Objetivo cumprido')||mainMotion.tokens.g1?.dataset.flowSymbol!=='K'||mainMotion.tokens.f1?.dataset.flowSymbol!=='R')throw Error('Correção do arraste impediu o roque correto');
         flowNative.dragRecovery={rejectedLegalMoves:4,unchangedFen:true,svgIdentityPreserved:true,visualOriginVerified:true,correctCastleAccepted:true,input:'held SVG and real HTTP; physical mouse covered by browser integration'};
+        const contextual=await api('mind',{cmd:'import',pgn:'[Event "Native contextual fixture"]\n1. f3 e5 2. g4 Qh4# 0-1'});
+        const originalContext=await api('state?id='+contextual.id),contextHistory=JSON.stringify(originalContext.history);
+        await api('mind',{cmd:'start',id:contextual.id,profile:'eco'});
+        await MindReview.open(originalContext,3);
+        await wait(()=>MindReview.state.r?.complete&&document.querySelector('#mindContextWindow')&&!document.querySelector('#mindContextWindow').disabled);
+        document.querySelector('#mindContextWindow').click();selectNative('#mindContextLookback','2');document.querySelector('#mindContextStart').click();
+        await wait(()=>game?.contextExercise?.origin_game===contextual.id&&canPlay());
+        document.querySelector('#chessboard [data-square=f2]').click();document.querySelector('#chessboard [data-square=f3]').click();
+        await wait(()=>game.contextExercise.phase==='decision'&&game.history.length===2&&canPlay());
+        if(!document.querySelector('#contextPracticeInfo').textContent.includes('reencontrou')||!game.assisted)throw Error('Contexto nativo não reencontrou a decisão assistida');
+        show(await api('finish',{id:game.id,revision:game.revision}));
+        if(JSON.stringify((await api('state?id='+contextual.id)).history)!==contextHistory)throw Error('Contexto nativo modificou a partida original');
+        flowNative.contextualExercise={origin:contextual.id,targetPly:3,startPly:1,historicalReply:true,assisted:true,originalPreserved:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
