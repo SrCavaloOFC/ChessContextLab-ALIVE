@@ -58,7 +58,7 @@ Os JSON em reports/ registram testes específicos; não comprovam todas as confi
 | Recurso | Implementação e evidência |
 |---|---|
 | Entalhe e mesa piloto | Doze SVGs originais; duas partidas completas; quatro grupos passaram |
-| Quatro mesas e combinações | Configurações rápidas e KV atuais; aplicação atômica; sete grupos passaram |
+| Quatro mesas e combinações | Configurações rápidas e KV atuais; aplicação atômica e seleção consistente nas configurações completas; oito grupos passaram |
 | Caráter e prévia FLOW | Perfis existentes, quatro promoções, cancelamento e áudio isolado; cinco grupos passaram |
 | Contexto pessoal | Ramificação assistida da partida real, comparação MIND e repetição espaçada existentes; cinco grupos passaram |
 | Mistério variado | Sete referências validadas; alternativa não histórica aceita no MIND; quatro grupos passaram |

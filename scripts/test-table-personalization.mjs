@@ -54,12 +54,22 @@ try{
  assert.equal((await profile()).pieces,'entalhe');
  await page.fill('#tableName','Persistente');await page.click('#tableSave');await page.waitForFunction(()=>pref.tableCombinations.length===1);
  const persisted=await profile();await page.click('#tableDefaults');assert.deepEqual(await profile(),persisted);await page.click('#tableCancel');
- await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>ContextMotionEngine.boards.length),surfaces);
+ await page.keyboard.press('Escape');await page.waitForFunction(count=>ContextMotionEngine.boards.length===count,surfaces);assert.equal(await page.evaluate(()=>ContextMotionEngine.boards.length),surfaces);
  await page.reload();await page.waitForFunction(id=>game?.id===id&&!busy,game.id);
  assert.equal((await profile()).pieces,'entalhe');assert.equal((await profile()).tableCombinations[0].name,'Persistente');
  assert.deepEqual(await h.api('state?id='+game.id),game);
  const afterMetrics=await h.api('aurea');assert.equal(afterMetrics.validAttempts,metrics.validAttempts);assert.equal(afterMetrics.uniqueSolved,metrics.uniqueSolved);
  assert.deepEqual(errors,[]);pass('Controles fora da prévia continuam imediatos; combinações persistem ao recarregar, sem tentativas ou resultados novos');
+ await page.evaluate(()=>FlowUI.quickSettings());await page.selectOption('#tableSaved',persisted.tableCombinations[0].id);await page.click('#tableApply');
+ await page.waitForFunction(()=>pref.activeTable.startsWith('personal:')&&!TableStyles.previewing);
+ await page.keyboard.press('Escape');await page.waitForFunction(count=>ContextMotionEngine.boards.length===count,surfaces);
+ const named=(await profile()).activeTable;
+ await page.waitForFunction(()=>!!health);await page.click('#settings');await page.click('#savePrefs');
+ await page.waitForFunction(()=>!document.querySelector('#settingsModal').open);assert.equal((await profile()).activeTable,named);
+ await page.click('#settings');await page.click('[data-aurea-category=appearance]');await page.selectOption('#aureaTheme','pure');await page.click('#savePrefs');await page.waitForFunction(()=>!document.querySelector('#settingsModal').open&&pref.aureaTheme==='pure');assert.equal((await profile()).activeTable,named);await page.click('#settings');await page.click('[data-aurea-category=board]');
+ await page.selectOption('[data-pref=pieces]','ink');await page.click('#savePrefs');await page.waitForFunction(()=>!document.querySelector('#settingsModal').open&&pref.pieces==='ink');
+ assert.equal((await profile()).activeTable,'');assert.equal((await profile()).tableCombinations[0].name,'Persistente');assert.deepEqual(await h.api('state?id='+game.id),game);
+ pass('Configurações completas preservam a seleção sem mudanças; tema independente a mantém e editar componentes limpa só a referência, preservando a combinação salva');
  await fs.mkdir(path.join(root,'reports/table-personalization'),{recursive:true});await page.evaluate(()=>FlowUI.quickSettings());await page.screenshot({path:path.join(root,'reports/table-personalization/quick-settings.png'),fullPage:true});
  await receipt('table-personalization.json',{status:'passed',checks,errors,profile:h.profile,backend:'Real isolated profile; failure response deliberately simulated before backend write'});
 }finally{await h.close();}

@@ -96,6 +96,13 @@ const TableStyles=(()=>{
     refresh();
   }
   const priorApply=applyPrefs;
+  const priorSavePreferences=savePrefs;
+  savePrefs=function(delta){
+    // Full settings and audio reset also edit components. An explicit table
+    // application supplies its selection; an individual edit clears it.
+    if(!Object.hasOwn(delta,'activeTable')&&componentKeys.some(k=>Object.hasOwn(delta,k)&&delta[k]!==pref[k]))delta={...delta,activeTable:''};
+    return priorSavePreferences(delta);
+  };
   applyPrefs=function(){
     const family=families.has(pref.pieces)?pref.pieces:'lab',changed=family!==activePieceFamily;
     activePieceFamily=family;priorApply();document.body.dataset.motionCharacter=pref.motionCharacter||'precise';
