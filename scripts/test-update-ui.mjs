@@ -10,6 +10,26 @@ try{
   assert.equal((await h.api('updates')).enabled,false);
   await assert.rejects(()=>h.api('updates',{cmd:'install'}));pass('Servidor de integração não instala software');
   let g=await h.api('start',{mode:'local',side:'white'});g=await h.api('move',{id:g.id,revision:g.revision,uci:'e2e4'});
+  let releaseStatus;
+  const pendingStatus=new Promise(resolve=>{releaseStatus=resolve;});
+  const earlyPage=await h.page({setup:async page=>{
+    page.on('pageerror',e=>errors.push(e.stack));
+    await page.route('**/api/updates',async route=>{
+      await pendingStatus;
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(state)});
+    });
+  }});
+  try{
+    await earlyPage.waitForFunction(()=>!!health);
+    await earlyPage.click('#settings');await earlyPage.locator('#updatePanel').waitFor({state:'attached'});
+    assert.deepEqual(errors,[],'Opening settings before the initial updater response must not throw');
+    await earlyPage.locator('#updatePanel').waitFor({state:'visible'});
+    assert.equal(await earlyPage.locator('[data-update-check]').isDisabled(),true);
+    assert.equal(await earlyPage.locator('[data-update-backup]').textContent(),'');
+    releaseStatus();await earlyPage.waitForFunction(()=>CCLUpdates.status?.enabled);
+    assert.equal(await earlyPage.locator('[data-update-check]').isDisabled(),false);
+    pass('Configurações abertas antes da resposta do atualizador aguardam e recuperam sem erro');
+  }finally{releaseStatus();await earlyPage.close();}
   const page=await h.page({setup:async page=>{await page.route('**/api/updates',async route=>{
     if(offline)return route.abort('failed');
     if(route.request().method()==='POST'){
@@ -40,6 +60,9 @@ try{
   offline=true;await page.evaluate(()=>CCLUpdates.refresh());await page.waitForFunction(()=>document.querySelector('[data-update-status]')?.textContent.includes('Falha de comunicação'));
   offline=false;state={...state,phase:'latest',lastError:null,availableVersion:null};await page.waitForFunction(()=>CCLUpdates.status?.phase==='latest');pass('Interface recupera a conexão sem afetar a partida');
   state={...state,channel:'official',channelLabel:'Oficial'};await page.waitForFunction(()=>CCLUpdates.status?.channel==='official');assert.match(await page.locator('.navfoot').textContent(),/OFICIAL/);assert.match(await page.locator('[data-update-description]').textContent(),/aprovadas/);pass('Canal oficial é identificado e descreve a aprovação prévia');
+  state={...state,lastInstall:{to:state.currentVersion,backup:'backups/update-fixture.zip'}};
+  await page.waitForFunction(()=>document.querySelector('[data-update-backup]')?.textContent.includes('update-fixture.zip'));
+  pass('Backup concluído aparece somente quando há registro da versão instalada');
   for(const width of [390,800,1440,3840]){await page.setViewportSize({width,height:960});assert.equal(await page.locator('#updatePanel').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);}
   pass('Painel e botões cabem de 390px a 4K');
   await fs.mkdir(path.join(root,'reports/update-ui'),{recursive:true});await page.screenshot({path:path.join(root,'reports/update-ui/official.png')});

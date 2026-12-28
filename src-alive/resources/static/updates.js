@@ -27,7 +27,7 @@ const CCLUpdates=(()=>{
     check.disabled=!s.enabled||pending;download.hidden=s.phase!=='available';download.disabled=pending;install.hidden=s.phase!=='ready';install.disabled=pending||s.canInstall===false;
     panel.querySelector('[data-update-portable]').hidden=!s.enabled||s.canInstall!==false;
     panel.querySelector('[data-update-backup]').textContent=s.phase==='ready'?'Ao aplicar, será criado um backup dos seus dados antes da reinicialização.':'';
-    if(s.lastInstall?.to===s.currentVersion)panel.querySelector('[data-update-backup]').textContent=`Atualização concluída. Backup preservado: ${s.lastInstall.backup}`;
+    if(s.lastInstall?.to&&s.lastInstall.to===s.currentVersion)panel.querySelector('[data-update-backup]').textContent=`Atualização concluída. Backup preservado: ${s.lastInstall.backup}`;
   }
   async function refresh(){
     if(requesting||acting)return status;requesting=true;const ticket=generation;
