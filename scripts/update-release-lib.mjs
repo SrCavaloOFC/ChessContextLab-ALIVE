@@ -16,6 +16,17 @@ export function gh(args,{input,optional=false}={}){
   return result.stdout.trim();
 }
 export function api(method,route,data,{optional=false}={}){const args=['api',route,'--method',method];if(data!==undefined)args.push('--input','-');const out=gh(args,{input:data===undefined?undefined:JSON.stringify(data),optional});return out?JSON.parse(out):null;}
+export function releaseForTag(tag,request=api){
+  const published=request('GET',`repos/${repository}/releases/tags/${encodeURIComponent(tag)}`,undefined,{optional:true});
+  if(published)return published;
+  // GitHub does not resolve an unpublished tag through the tag endpoint.
+  // Reuse its existing draft rather than creating a second candidate.
+  for(let page=1;;page++){
+    const releases=request('GET',`repos/${repository}/releases?per_page=100&page=${page}`);
+    const draft=releases.find(r=>r.tag_name===tag);if(draft)return draft;
+    if(releases.length<100)return null;
+  }
+}
 export function assertAdvance(current,next){
   assert.ok(['official','testing'].includes(next.channel));assert.match(next.version,/^\d+\.\d+\.\d+$/);assert.match(next.source_commit,/^[a-f0-9]{40}$/);
   if(!current)return;

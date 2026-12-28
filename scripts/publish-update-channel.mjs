@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {repository,read,hash,gh,api,verifyArtifact,requireCI,readFeed,writeFeed,assertPromotion} from './update-release-lib.mjs';
+import {repository,read,hash,gh,api,releaseForTag,verifyArtifact,requireCI,readFeed,writeFeed,assertPromotion} from './update-release-lib.mjs';
 import {spawnSync} from 'node:child_process';
 
 const [operation,input,approvalFile]=process.argv.slice(2),directory=path.resolve(input||'');
@@ -17,7 +17,7 @@ const testing=operation==='testing'?null:readFeed('testing');
 if(testing){assert.equal(testing.source_commit,build.sourceCommit);assert.equal(testing.version,build.version);}else if(operation!=='testing')throw Error('Publish Testing first');
 const approval=operation==='promote-official'?await read(path.resolve(approvalFile||'')):null;if(approval)assertPromotion(build,testing,approval);else if(operation==='promote-official')throw Error('Approval of this exact candidate is required');
 const tag=`ccl-v${build.version}-${build.channel}`;
-let release=api('GET',`repos/${repository}/releases/tags/${tag}`,undefined,{optional:true});
+let release=releaseForTag(tag);
 if(!release)release=api('POST',`repos/${repository}/releases`,{tag_name:tag,target_commitish:build.sourceCommit,name:`Chess Context Lab ${build.version} · ${build.channel==='testing'?'Testes':'Oficial'}`,body:manifest.notes,draft:true,prerelease:build.channel==='testing',make_latest:'false'});
 assert.equal(release.target_commitish,build.sourceCommit,'Release tag belongs to different source');
 const publicProof={...qualification,checks:qualification.checks.map(p=>({test:p.test,status:p.status,sha256:p.sha256})),githubCI:ci};
