@@ -12,7 +12,9 @@ const reports=path.join(directory,'qualification-reports');await fs.mkdir(report
 const baseline=path.join(directory,'previous-install');
 await run(process.execPath,[path.join(root,'scripts/download-install-baseline.mjs'),build.channel,baseline,path.join(directory,'payload/chess-context-lab-alive.exe')]);
 const installedDir=path.join(directory,'installed-check');
-await run('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(root,'scripts/test-channel-install.ps1'),'-Mode','preserve','-BaselineInstaller',path.join(baseline,'baseline-setup.exe'),'-CandidateDirectory',directory,'-OutputDirectory',installedDir]);
+// Hosted jobs start in PowerShell 7 and inherit its module path. Keep that
+// engine instead of launching Windows PowerShell 5 with incompatible modules.
+await run(process.env.GITHUB_ACTIONS==='true'?'pwsh.exe':'powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(root,'scripts/test-channel-install.ps1'),'-Mode','preserve','-BaselineInstaller',path.join(baseline,'baseline-setup.exe'),'-CandidateDirectory',directory,'-OutputDirectory',installedDir]);
 const installed=await read(path.join(installedDir,'installed-preservation.json'));assert.equal(installed.status,'passed');
 const round=await runRound({app:installed.installedPath,resources:installed.resources,channel:build.channel,directory});
 const checks=[...round.checks],file=path.join(reports,'installed-preservation.json');await fs.copyFile(path.join(installedDir,'installed-preservation.json'),file);
