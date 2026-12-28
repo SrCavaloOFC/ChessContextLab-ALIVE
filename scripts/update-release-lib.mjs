@@ -32,6 +32,8 @@ export function assertPromotion(build,testing,approval){
 }
 export async function verifyArtifact(directory){
   const build=await read(path.join(directory,'build.json')),manifest=await read(path.join(directory,'latest.json'));
+  assert.ok(['official','testing'].includes(build.channel));assert.match(build.version,/^\d+\.\d+\.\d+$/);assert.match(build.sourceCommit,/^[a-f0-9]{40}$/);
+  assert.equal(build.installer,`ChessContextLab-${build.version}-${build.channel}-setup.exe`,'Unexpected installer filename');
   assert.equal(build.uncommitted,false,'Do not publish a build from uncommitted source');assert.equal(manifest.version,build.version);assert.equal(manifest.channel,build.channel);assert.equal(manifest.source_commit,build.sourceCommit);
   const installer=path.join(directory,build.installer),app=process.env.CCL_RELEASE_VERIFIER||path.join(directory,'payload/chess-context-lab-alive.exe');
   assert.equal(await hash(installer),build.installerSha256);
