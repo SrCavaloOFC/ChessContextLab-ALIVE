@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 
 const h=await flowHarness('drag-recovery-'),checks=[];
 const pass=(label,detail)=>{checks.push({label,detail});console.log('OK',label);};
-let page;const errors=[];
+let page,lastDrag;const errors=[];
 try{
   await fs.mkdir('reports',{recursive:true});
   await fs.unlink('reports/drag-recovery-failure.json').catch(e=>{if(e.code!=='ENOENT')throw e;});
@@ -14,8 +14,15 @@ try{
   page.on('pageerror',e=>errors.push(e.stack));
   await page.evaluate(()=>{pref.motion=true;pref.motionStyle='full';pref.flowMotion='classic';pref.confirmMove=false;});
   async function drag(from,to,{release=true}={}){
-    const a=await page.locator(`[data-square=${from}]`).boundingBox(),b=await page.locator(`[data-square=${to}]`).boundingBox();
-    await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();
+    lastDrag={from,to,release};
+    await page.evaluate(()=>document.fonts.ready);
+    await page.waitForFunction(()=>canPlay());
+    // Locator hover waits for a stable, visible cell that receives pointer
+    // events, and scrolls it into view before we read destination coordinates.
+    await page.locator(`[data-square=${from}]`).hover();
+    await page.mouse.down();
+    await page.waitForFunction(from=>drag?.from===from,from,{timeout:2500});
+    const b=await page.locator(`[data-square=${to}]`).boundingBox();lastDrag.destination=b;
     await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:6});if(release)await page.mouse.up();
   }
   async function dragUci(uci){
@@ -176,8 +183,8 @@ try{
   await page.screenshot({path:'reports/drag-recovery-after.png'});
   await receipt('drag-recovery.json',{status:'passed',checks,errors,nativeWebView2Tested:false});
 }catch(error){
-  const state=await page?.evaluate(()=>({busy,scene,game,attempt,drag:drag&&{from:drag.from,moved:drag.moved},dialogs:[...document.querySelectorAll('dialog[open]')].map(e=>e.id),note:document.querySelector('#puzzleNote')?.textContent})).catch(e=>({error:e.message}));
-  await fs.writeFile('reports/drag-recovery-failure.json',JSON.stringify({status:'failed',error:error.stack,state,errors},null,2)+'\n');
+  const state=await page?.evaluate(()=>({busy,canPlay:!!canPlay(),motionBusy:mainMotion.busy,scene,game,attempt,prefs:{drag:pref.drag,click:pref.click,confirmMove:pref.confirmMove},board:board.getBoundingClientRect().toJSON(),viewport:{width:innerWidth,height:innerHeight,scrollY},drag:drag&&{from:drag.from,moved:drag.moved},dialogs:[...document.querySelectorAll('dialog[open]')].map(e=>e.id),note:document.querySelector('#puzzleNote')?.textContent})).catch(e=>({error:e.message}));
+  await fs.writeFile('reports/drag-recovery-failure.json',JSON.stringify({status:'failed',error:error.stack,lastDrag,state,errors},null,2)+'\n');
   await page?.screenshot({path:'reports/drag-recovery-before.png'}).catch(()=>{});
   console.error('Drag failure state:',JSON.stringify(state));throw error;
 }finally{await h.close();}
