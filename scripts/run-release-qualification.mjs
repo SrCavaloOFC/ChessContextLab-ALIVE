@@ -31,7 +31,7 @@ export async function runRound({app,resources,channel,directory}){
     }finally{
       await fs.writeFile(path.join(debug,script+'.log'),log);
       if(original)await fs.writeFile(output,original);else if(script!=='test-update-release-policy')await fs.unlink(output).catch(e=>{if(e.code!=='ENOENT')throw e;});
-      for(const image of ['drag-recovery-before.png','drag-recovery-rook-after.png','drag-recovery-after.png','update-ui/official.png'])await fs.copyFile(path.join(root,'reports',image),path.join(debug,image.replaceAll('/','-'))).catch(e=>{if(e.code!=='ENOENT')throw e;});
+      for(const image of ['drag-recovery-failure.json','drag-recovery-before.png','drag-recovery-rook-after.png','drag-recovery-after.png','update-ui/official.png'])await fs.copyFile(path.join(root,'reports',image),path.join(debug,image.replaceAll('/','-'))).catch(e=>{if(e.code!=='ENOENT')throw e;});
       await fs.writeFile(path.join(directory,'round-progress.json'),JSON.stringify({status:checks.length===7?'passed':'running',checks},null,2)+'\n');
     }
   }

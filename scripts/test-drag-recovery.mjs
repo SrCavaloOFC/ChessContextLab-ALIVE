@@ -2,17 +2,29 @@ import assert from 'node:assert/strict';
 import {flowHarness,receipt} from './flow-harness.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import path from 'node:path';
+import fs from 'node:fs/promises';
 
 const h=await flowHarness('drag-recovery-'),checks=[];
 const pass=(label,detail)=>{checks.push({label,detail});console.log('OK',label);};
+let page;const errors=[];
 try{
-  const page=await h.page(),errors=[];
+  await fs.mkdir('reports',{recursive:true});
+  await fs.unlink('reports/drag-recovery-failure.json').catch(e=>{if(e.code!=='ENOENT')throw e;});
+  page=await h.page();
   page.on('pageerror',e=>errors.push(e.stack));
   await page.evaluate(()=>{pref.motion=true;pref.motionStyle='full';pref.flowMotion='classic';pref.confirmMove=false;});
   async function drag(from,to,{release=true}={}){
     const a=await page.locator(`[data-square=${from}]`).boundingBox(),b=await page.locator(`[data-square=${to}]`).boundingBox();
     await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();
     await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:6});if(release)await page.mouse.up();
+  }
+  async function dragUci(uci){
+    await drag(uci.slice(0,2),uci.slice(2,4));
+    if(uci.length===5){
+      await page.waitForFunction(()=>document.querySelector('#promotionModal').open);
+      const label=await page.evaluate(type=>names[type],uci[4]);
+      await page.getByRole('button',{name:label,exact:true}).click();
+    }
   }
   async function lesson(){
     await page.evaluate(async()=>{await lessonPage(0);await mainMotion.wait();});
@@ -57,19 +69,24 @@ try{
   pass('Erro HTTP na aula devolve a peça e mantém o tabuleiro utilizável');
 
   // Genuine puzzle from the shipped bank, including real server-side judgement.
-  const sampled=await h.api('tactic/start',{mode:'free',theme:'mateIn1',band:'easy'});
-  await h.api('tactic/abandon',{token:sampled.token});
+  // Fixed shipped mate-in-one includes promotion alternatives, so the pointer
+  // test always exercises the promotion chooser rather than sampling at random.
   const db=new DatabaseSync(path.join(h.profile,'data/tactics.sqlite3'),{readOnly:true});
-  let puzzle;try{puzzle=db.prepare('SELECT id,fen,line FROM puzzles WHERE id=?').get(sampled.pid);}finally{db.close();}
-  assert.ok(puzzle);await page.evaluate(async pid=>{await startPuzzle({mode:'free',pid},true);await mainMotion.wait();},puzzle.id);
+  let puzzle;try{puzzle=db.prepare('SELECT id,fen,line FROM puzzles WHERE id=?').get('02GOZ');}finally{db.close();}
+  assert.ok(puzzle);
+  // The retry API requires an existing history entry. Seed only that history
+  // in this disposable profile; the bank and server-side verdict stay real.
+  const training=new DatabaseSync(path.join(h.profile,'data/training.sqlite3'));
+  try{training.prepare('INSERT INTO attempts(pid,mode,stamp,result,seconds,hints,delta,rating,themes,difficulty,competitive) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(puzzle.id,'free',Math.floor(Date.now()/1000),'abandoned',1,0,0,1200,'mateIn1',1200,0);}finally{training.close();}
+  await page.evaluate(async pid=>{await startPuzzle({mode:'free',pid},true);await mainMotion.wait();},puzzle.id);
   const puzzleState=await page.evaluate(()=>({fen:game.initial,legal:game.legal,token:attempt.token}));
   let wrong;
-  for(const candidate of puzzleState.legal.filter(u=>u!==puzzle.line.split(' ')[0])){
+  for(const candidate of puzzleState.legal.filter(u=>u.length===5&&u!==puzzle.line.split(' ')[0])){
     const played=await h.api('study',{fen:puzzleState.fen,moves:[candidate]});
     if(!played.history[0].san.endsWith('#')){wrong=candidate;break;}
   }
   assert.ok(wrong,'Mate-in-one fixture must offer a legal move that does not give mate');
-  await drag(wrong.slice(0,2),wrong.slice(2,4));
+  await dragUci(wrong);
   await page.waitForFunction(()=>!busy&&(attempt.result==='wrong'||attempt.uncertain||attempt.done.length>0),null,{timeout:30000});
   const judged=await page.evaluate(()=>({result:attempt.result,uncertain:attempt.uncertain,fen:game.initial,done:attempt.done}));
   assert.equal(judged.fen,puzzleState.fen,'Fixture must exercise a rejected or inconclusive legal alternative');
@@ -82,7 +99,7 @@ try{
       const a=await h.api('tactic/state',{});
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...a,result:response==='wrong'?'wrong':null,uncertain:response==='uncertain'})});
     });
-    await drag(wrong.slice(0,2),wrong.slice(2,4));await atOrigin(wrong.slice(0,2));
+    await dragUci(wrong);await atOrigin(wrong.slice(0,2));
     assert.equal(await page.evaluate(()=>game.initial),puzzleState.fen);
     await page.unroute('**/api/tactic/move');
     pass('Resposta controlada de problema: '+response+' devolve a peça');
@@ -158,4 +175,9 @@ try{
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'reports/drag-recovery-after.png'});
   await receipt('drag-recovery.json',{status:'passed',checks,errors,nativeWebView2Tested:false});
+}catch(error){
+  const state=await page?.evaluate(()=>({busy,scene,game,attempt,drag:drag&&{from:drag.from,moved:drag.moved},dialogs:[...document.querySelectorAll('dialog[open]')].map(e=>e.id),note:document.querySelector('#puzzleNote')?.textContent})).catch(e=>({error:e.message}));
+  await fs.writeFile('reports/drag-recovery-failure.json',JSON.stringify({status:'failed',error:error.stack,state,errors},null,2)+'\n');
+  await page?.screenshot({path:'reports/drag-recovery-before.png'}).catch(()=>{});
+  console.error('Drag failure state:',JSON.stringify(state));throw error;
 }finally{await h.close();}
