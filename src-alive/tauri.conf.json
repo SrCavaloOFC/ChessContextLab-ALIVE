@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Chess Context Lab ALIVE",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "identifier": "lab.chesscontext.alive",
   "build": {},
   "app": {
@@ -31,6 +31,19 @@
       "webviewInstallMode": {
         "type": "offlineInstaller",
         "silent": true
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVCNDc0ODJDODI3NUVEODAKUldTQTdYV0NMRWhINjcxZHViYWdkZnVwMmxpV0liTEVOazdwT1IrS09UcVdqVWxaamVYVGd5eCsK",
+      "endpoints": [
+        "https://raw.githubusercontent.com/SrCavaloOFC/ChessContextLab-ALIVE/update-feeds/channels/official.json"
+      ],
+      "requireSignedVersion": true,
+      "allowDowngrades": false,
+      "windows": {
+        "installMode": "passive"
       }
     }
   }

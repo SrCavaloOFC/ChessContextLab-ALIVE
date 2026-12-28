@@ -1,0 +1,34 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawn,execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {buildEnv} from './local-env.mjs';
+import {signingKey} from './update-signing.mjs';
+import {runtimeSnapshot} from './flow-harness.mjs';
+
+const root=path.resolve(import.meta.dirname,'..'),[channel,version,directory]=process.argv.slice(2);
+assert.ok(['official','testing'].includes(channel),'Choose official or testing');assert.match(version||'',/^\d+\.\d+\.\d+$/);assert.ok(directory&&path.isAbsolute(directory),'Use an absolute output directory');
+await fs.mkdir(directory,{recursive:false});
+const sourceHashes=await runtimeSnapshot(),sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim();
+const dirty=execFileSync('git',['status','--porcelain','--untracked-files=normal'],{cwd:root,encoding:'utf8',windowsHide:true}).trim()!=='';
+const env=buildEnv(root);env.TAURI_SIGNING_PRIVATE_KEY=signingKey(channel);env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD='';
+const flavor=channel==='testing'?JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.testing.conf.json'),'utf8')):{};
+const config={...flavor,version,bundle:{createUpdaterArtifacts:true,windows:{webviewInstallMode:{type:'skip'},nsis:{displayLanguageSelector:false}}}};
+async function run(file,args,cwd=root){await new Promise((resolve,reject)=>{const child=spawn(file,args,{cwd,env,windowsHide:true,stdio:['ignore','pipe','pipe']});child.stdout.on('data',d=>process.stdout.write(d));child.stderr.on('data',d=>process.stderr.write(d));child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('Build command failed: '+code)));});}
+await run(process.execPath,['scripts/prepare-mind-resources.mjs']);
+await run('cargo',['build','--release','--locked','-p','ccl-alive','--bin','ccl-alive-tools']);
+await fs.mkdir(path.join(root,'src-alive/resources/tools'),{recursive:true});await fs.copyFile(path.join(root,'target/release/ccl-alive-tools.exe'),path.join(root,'src-alive/resources/tools/ccl-alive-tools.exe'));
+await run(process.execPath,[path.join(root,'node_modules/@tauri-apps/cli/tauri.js'),'build','--bundles','nsis','--config',JSON.stringify(config)],path.join(root,'src-alive'));
+delete env.TAURI_SIGNING_PRIVATE_KEY;
+assert.deepEqual(await runtimeSnapshot(),sourceHashes,'Runtime changed during channel build');
+const product=channel==='testing'?'Chess Context Lab TESTES':'Chess Context Lab ALIVE',original=path.join(root,'target/release/bundle/nsis',`${product}_${version}_x64-setup.exe`),installerName=`ChessContextLab-${version}-${channel}-setup.exe`;
+await fs.copyFile(original,path.join(directory,installerName));await fs.copyFile(original+'.sig',path.join(directory,installerName+'.sig'));
+const payload=path.join(directory,'payload');await fs.mkdir(payload);await fs.copyFile(path.join(root,'target/release/chess-context-lab-alive.exe'),path.join(payload,'chess-context-lab-alive.exe'));await fs.cp(path.join(root,'src-alive/resources'),path.join(payload,'resources'),{recursive:true});
+const hash=async file=>createHash('sha256').update(await fs.readFile(file)).digest('hex');
+const assetUrl=`https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/ccl-v${version}-${channel}/${installerName}`;
+const manifest={version,notes:`Chess Context Lab ${version} · ${channel==='testing'?'cópia de testes':'canal oficial'}. Atualizações pelo programa, perfis separados e correção do arraste.`,pub_date:new Date().toISOString(),channel,app_id:channel==='testing'?'lab.chesscontext.alive.testing':'lab.chesscontext.alive',source_commit:sourceCommit,platforms:{'windows-x86_64':{url:assetUrl,signature:(await fs.readFile(original+'.sig','utf8')).trim(),sha256:await hash(path.join(directory,installerName)),size:(await fs.stat(path.join(directory,installerName))).size}}};
+await fs.writeFile(path.join(directory,'latest.json'),JSON.stringify(manifest,null,2)+'\n');
+const report={status:'built',channel,version,sourceCommit,uncommitted:dirty,sourceHashes,config,installer:installerName,installerSha256:await hash(path.join(directory,installerName)),executableSha256:await hash(path.join(payload,'chess-context-lab-alive.exe')),payload,productionWindowsSigned:false};
+await fs.writeFile(path.join(directory,'build.json'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({status:'built',channel,version,directory,uncommitted:dirty,installerSha256:report.installerSha256},null,2));

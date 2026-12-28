@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {assertAdvance,assertPromotion} from './update-release-lib.mjs';
+const checks=[];const pass=label=>{checks.push(label);console.log('OK',label);};
+const source='a'.repeat(40),testing={version:'6.1.0',channel:'testing',source_commit:source,platforms:{'windows-x86_64':{sha256:'c'.repeat(64)}}},official={...testing,channel:'official'},build={channel:'official',version:'6.1.0',sourceCommit:source},approval={scope:'official',version:'6.1.0',sourceCommit:source,testingInstallerSha256:'c'.repeat(64),method:'explicit-user-approval',approvedAt:new Date().toISOString()};
+assertAdvance(null,testing);assertAdvance(testing,testing);assertAdvance(testing,{...testing,version:'6.1.1'});pass('Primeira publicação, repetição idêntica e avanço de versão são permitidos');
+assert.throws(()=>assertAdvance(testing,{...testing,version:'6.0.9'}));assert.throws(()=>assertAdvance(testing,{...testing,source_commit:'b'.repeat(40)}));assert.throws(()=>assertAdvance(testing,official));pass('Recuo, substituição de versão publicada e troca de canal são recusados');
+assertPromotion(build,testing,approval);pass('Promoção exige a mesma versão e o mesmo código validados em Testes');
+for(const fixture of [null,{...approval,version:'6.1.1'},{...approval,sourceCommit:'b'.repeat(40)},{...approval,scope:'testing'},{...approval,approvedAt:'invalid'}])assert.throws(()=>assertPromotion(build,testing,fixture));pass('Ausência de aprovação ou aprovação de outro candidato impede a promoção');
+assert.throws(()=>assertPromotion(build,null,approval));assert.throws(()=>assertPromotion(build,{...testing,source_commit:'b'.repeat(40)},approval));assert.throws(()=>assertPromotion(build,{...testing,version:'6.1.1'},approval));pass('Não se promove código ou versão que ainda não passou pelo canal de testes');
+console.log(JSON.stringify({status:'passed',checks}));

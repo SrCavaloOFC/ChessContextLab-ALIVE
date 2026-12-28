@@ -13,6 +13,8 @@ window.addEventListener('load', async () => {
     try {
         await wait(() => !!dash && !!document.querySelector('.miniBoard5'));
         if (dash.bank !== 102347 || dash.bots.length !== 32) throw Error('Catálogo não carregou');
+        const updateChannel=await api('updates');
+        if(!updateChannel.enabled||!['official','testing'].includes(updateChannel.channel)||updateChannel.currentVersion!=='__CCL_APP_VERSION__'||updateChannel.canInstall)throw Error('Canal nativo de atualizações inválido ou instalação permitida durante homologação');
         await wait(()=>typeof Aurea!=='undefined'&&Aurea.metrics!==null);
         const aurea={primaryNavigation:document.querySelectorAll('#rail nav>button').length,dailySquares:document.querySelectorAll('#aureaDaily .miniBoard5>i').length,metricsAvailable:true,themesSaved:[]};
         if(aurea.primaryNavigation!==10||aurea.dailySquares!==64)throw Error('Dashboard AUREA incompleto no WebView2');
@@ -126,7 +128,7 @@ window.addEventListener('load', async () => {
         if(!document.querySelector('#taskNote').textContent.includes('Objetivo cumprido')||mainMotion.tokens.g1?.dataset.flowSymbol!=='K'||mainMotion.tokens.f1?.dataset.flowSymbol!=='R')throw Error('Correção do arraste impediu o roque correto');
         flowNative.dragRecovery={rejectedLegalMoves:4,unchangedFen:true,svgIdentityPreserved:true,visualOriginVerified:true,correctCastleAccepted:true,input:'held SVG and real HTTP; physical mouse covered by browser integration'};
         if(errors.length)throw Error(errors.join('; '));
-        result = {status:'passed',version:'__CCL_APP_VERSION__',aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
+        result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
     await fetch('/api/prefs',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({__native_test:result})});
 });

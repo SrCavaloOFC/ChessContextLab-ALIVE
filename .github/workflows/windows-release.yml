@@ -48,6 +48,8 @@ jobs:
           node scripts/test-stability-failures.mjs
           node scripts/test-aurea.mjs
           node scripts/test-drag-recovery.mjs
+          node scripts/test-update-ui.mjs
+          node scripts/test-update-release-policy.mjs
       - name: Verify and prepare the unsigned installer
         shell: pwsh
         run: |

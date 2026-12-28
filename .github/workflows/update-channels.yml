@@ -1,0 +1,108 @@
+name: Update channels
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Publish Testing, prepare the Official candidate, or promote an approved candidate
+        required: true
+        type: choice
+        options: [testing, prepare-official, promote-official]
+      source_commit:
+        description: Exact source commit that passed Windows release CI
+        required: true
+        type: string
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.sender.login == github.repository_owner &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(fromJSON('["ccl:publish-testing","ccl:prepare-official","ccl:promote-official"]'), github.event.label.name))
+    runs-on: windows-2025
+    outputs:
+      operation: ${{ steps.plan.outputs.operation }}
+      channel: ${{ steps.plan.outputs.channel }}
+      version: ${{ steps.plan.outputs.version }}
+      commit: ${{ steps.plan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ inputs.source_commit || github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+      - run: npm ci
+      - id: plan
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CCL_UPDATE_SOURCE: ${{ inputs.source_commit || github.event.pull_request.head.sha }}
+          CCL_UPDATE_OPERATION: ${{ inputs.operation || (github.event.label.name == 'ccl:publish-testing' && 'testing' || (github.event.label.name == 'ccl:prepare-official' && 'prepare-official' || 'promote-official')) }}
+        run: node scripts/update-workflow-plan.mjs
+  publish:
+    needs: plan
+    runs-on: windows-2025
+    timeout-minutes: 45
+    environment: ${{ needs.plan.outputs.channel }}
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CCL_VERSION: ${{ needs.plan.outputs.version }}
+      CCL_CHANNEL: ${{ needs.plan.outputs.channel }}
+      CCL_OPERATION: ${{ needs.plan.outputs.operation }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+      - name: Set up Rust and locked Node dependencies
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          rustup default 1.100.1-x86_64-pc-windows-msvc
+          npm ci
+          $candidate = Join-Path $env:RUNNER_TEMP 'channel-candidate'
+          "CCL_CANDIDATE=$candidate" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build and qualify the signed candidate
+        if: env.CCL_OPERATION != 'promote-official'
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          node scripts/build-update-channel.mjs $env:CCL_CHANNEL $env:CCL_VERSION $env:CCL_CANDIDATE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/qualify-update-channel.mjs $env:CCL_CANDIDATE
+      - name: Download the prepared candidate and rebuild its verifier
+        if: env.CCL_OPERATION == 'promote-official'
+        shell: pwsh
+        run: |
+          node scripts/download-update-candidate.mjs $env:CCL_VERSION official $env:CCL_CANDIDATE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --release --locked -p chess-context-lab-alive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "CCL_RELEASE_VERIFIER=$(Join-Path $PWD 'target/release/chess-context-lab-alive.exe')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Publish Testing or prepare the Official draft
+        if: env.CCL_OPERATION != 'promote-official'
+        shell: pwsh
+        run: node scripts/publish-update-channel.mjs $env:CCL_OPERATION $env:CCL_CANDIDATE
+      - name: Promote the exact candidate approved for the Official environment
+        if: env.CCL_OPERATION == 'promote-official'
+        shell: pwsh
+        env:
+          CCL_REQUESTED_BY: ${{ github.actor }}
+          CCL_WORKFLOW_RUN: ${{ github.run_id }}
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';import {readFeed} from './scripts/update-release-lib.mjs';const t=readFeed('testing');fs.writeFileSync(process.env.RUNNER_TEMP+'/approval.json',JSON.stringify({scope:'official',method:'github-environment-review',version:t.version,sourceCommit:t.source_commit,testingInstallerSha256:t.platforms['windows-x86_64'].sha256,approvedAt:new Date().toISOString(),requestedBy:process.env.CCL_REQUESTED_BY,workflowRun:process.env.CCL_WORKFLOW_RUN}));"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/publish-update-channel.mjs promote-official $env:CCL_CANDIDATE (Join-Path $env:RUNNER_TEMP 'approval.json')

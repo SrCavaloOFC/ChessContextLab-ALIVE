@@ -12,6 +12,7 @@ pub struct AliveServer {
     port: u16,
     stop: Arc<AtomicBool>,
     state: State,
+    updates: Arc<desktop_updates::UpdateProvider>,
 }
 struct UploadProgress {
     library: Mutex<Value>,
@@ -22,6 +23,10 @@ struct UploadProgress {
 impl AliveServer {
     pub fn port(&self) -> u16 {
         self.port
+    }
+    pub fn set_desktop_updates(&self, service: Arc<dyn DesktopUpdates>) -> Result<()> {
+        *self.updates.service.lock().map_err(error)? = Some(service);
+        Ok(())
     }
 }
 impl Drop for AliveServer {
@@ -79,6 +84,8 @@ pub fn serve(root: &Path, resources: &Path) -> Result<AliveServer> {
         study: Mutex::new(None),
     });
     let resources = resources.to_owned();
+    let updates = Arc::new(desktop_updates::UpdateProvider::default());
+    let updates_worker = updates.clone();
     thread::spawn(move || {
         while !stop_worker.load(Ordering::Relaxed) {
             match server.recv_timeout(Duration::from_millis(200)) {
@@ -87,8 +94,9 @@ pub fn serve(root: &Path, resources: &Path) -> Result<AliveServer> {
                     let resources = resources.clone();
                     let stop = stop_worker.clone();
                     let upload = upload.clone();
+                    let updates = updates_worker.clone();
                     thread::spawn(move || {
-                        handle(request, &state, &resources, port, &stop, &upload)
+                        handle(request, &state, &resources, port, &stop, &upload, &updates)
                     });
                 }
                 Ok(None) => {}
@@ -96,7 +104,7 @@ pub fn serve(root: &Path, resources: &Path) -> Result<AliveServer> {
             }
         }
     });
-    Ok(AliveServer { port, stop, state })
+    Ok(AliveServer { port, stop, state, updates })
 }
 
 fn header(name: &str, value: &str) -> Header {
@@ -149,6 +157,7 @@ fn handle(
     port: u16,
     stop: &Arc<AtomicBool>,
     upload: &UploadProgress,
+    updates: &desktop_updates::UpdateProvider,
 ) {
     let trace = HttpTrace::start(&request);
     if !allowed(&request, port) {
@@ -280,6 +289,34 @@ fn handle(
             403,
         ));
         return;
+    }
+    let update_service = updates.service.lock().ok().and_then(|v| v.clone());
+    if path == "/api/updates" {
+        let result = (|| -> Result<Value> {
+            let Some(service) = &update_service else { return if get { Ok(desktop_updates::unavailable()) } else { Err("Atualizações estão disponíveis no aplicativo Windows.".into()) }; };
+            if get { return Ok(service.status()); }
+            let mut bytes=Vec::new();request.as_reader().take(4097).read_to_end(&mut bytes).map_err(error)?;
+            if bytes.len()>4096 { return Err("Pedido de atualização muito grande.".into()); }
+            let data:Value=serde_json::from_slice(&bytes).map_err(error)?;
+            let command=string(&data,"cmd");
+            if !["check","download","install"].contains(&command) { return Err("Ação de atualização inválida.".into()); }
+            if command=="install" {
+                let _exclusive=updates.mutations.try_write().map_err(|_|"Aguarde a operação em andamento antes de atualizar.".to_owned())?;
+                if service.status()["phase"]!="ready" { return Err("Baixe e verifique a atualização antes de instalar.".into()); }
+                if service.status()["canInstall"]!=true { return Err("Esta execução não permite aplicar atualizações. Use a edição instalada do Windows.".into()); }
+                if upload.busy.load(Ordering::SeqCst) { return Err("Aguarde a importação terminar antes de atualizar.".into()); }
+                cancel_study(upload);
+                let backup=state.lock().map_err(error)?.prepare_update()?;
+                return service.action(command,Some(backup));
+            }
+            service.action(command,None)
+        })();
+        let (body,status)=match result { Ok(v)=>(v,200),Err(e)=>(json!({"error":e}),400) };
+        let _=request.respond(json_response(&body,status));return;
+    }
+    let _mutation_guard=if !get { match updates.mutations.read() { Ok(guard)=>Some(guard),Err(_)=>{let _=request.respond(json_response(&json!({"error":"Servidor indisponível."}),503));return;} } } else { None };
+    if !get && update_service.as_ref().is_some_and(|s| s.status()["phase"]=="installing") {
+        let _=request.respond(json_response(&json!({"error":"A atualização está sendo aplicada. Aguarde o programa reabrir."}),409));return;
     }
     let mut launch_arena = false;
     let result = (|| {

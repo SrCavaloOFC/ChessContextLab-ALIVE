@@ -1,0 +1,19 @@
+{
+  "productName": "Chess Context Lab TESTES",
+  "identifier": "lab.chesscontext.alive.testing",
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY2NDM0NjZBMDlEQTlBMjkKUldRcG10b0pha1pEOXZUTFpSU3hGSlJoaFBXOFJmd2xzU3hWUCthR0ZWTVFQZGpNWFhIRk10dmwK",
+      "endpoints": [
+        "https://raw.githubusercontent.com/SrCavaloOFC/ChessContextLab-ALIVE/update-feeds/channels/testing.json"
+      ]
+    }
+  },
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

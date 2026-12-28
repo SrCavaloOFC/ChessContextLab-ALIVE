@@ -2,6 +2,7 @@ mod arena;
 mod aurea;
 mod chess;
 mod db;
+mod desktop_updates;
 mod endtables;
 mod experience;
 mod game;
@@ -37,6 +38,7 @@ use ccl_core::engine::Engine;
 use rusqlite::Connection;
 use serde_json::{json, Value};
 pub use server::{serve, server_test};
+pub use desktop_updates::DesktopUpdates;
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{
     path::PathBuf,
