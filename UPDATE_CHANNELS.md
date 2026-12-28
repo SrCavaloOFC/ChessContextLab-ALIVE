@@ -39,6 +39,6 @@ A promoção pelo workflow baixa os bytes já preparados e recompila somente o v
 
 A troca real pelo Tauri roda depois de publicar Testes e depois de promover Oficial: download assinado, bloqueio por partida e treino cronometrado, retomada do pacote, backup e reinício. O baseline `0.0.0` serve apenas para essa máquina de teste; nunca é uma versão pública. O runner Windows do GitHub já é uma VM descartável, portanto não depende de Windows Sandbox ou virtualização aninhada. O script recusa instalações ou perfis de jogador já existentes.
 
-Os artefatos `ccl-windows-qualification`, `ccl-channel-qualification` e os diagnósticos de atualização guardam relatórios, logs e capturas, inclusive quando um teste falha. A retenção é de 30 dias. Se a evidência de Testes expirar antes da aprovação, execute novamente a validação desse candidato. Falhas anteriores à promoção mantêm Oficial inalterado.
+Os artefatos `ccl-windows-qualification`, `ccl-channel-qualification` e os diagnósticos de atualização guardam relatórios, logs e capturas, inclusive quando um teste falha. A retenção é de 30 dias. Se a evidência de Testes expirar antes da aprovação, execute **retest-testing** (ou `ccl:retest-testing`) com o commit dessa versão: o pacote publicado é baixado e reutilizado, sem reconstrução ou republicação. Falhas anteriores à promoção mantêm Oficial inalterado.
 
 Referência do protocolo e do mecanismo padrão: https://v2.tauri.app/plugin/updater/.

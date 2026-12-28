@@ -6,7 +6,7 @@ on:
         description: Verify without publishing, publish Testing, prepare Official, or request Official approval
         required: true
         type: choice
-        options: [verify-only, testing, prepare-official, promote-official]
+        options: [verify-only, testing, retest-testing, prepare-official, promote-official]
       source_commit:
         description: Exact source commit that passed Windows release
         required: true
@@ -17,7 +17,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ccl-update-${{ inputs.operation || github.event.label.name }}
+  group: ccl-update-${{ (inputs.operation == 'testing' || inputs.operation == 'retest-testing' || github.event.label.name == 'ccl:publish-testing' || github.event.label.name == 'ccl:retest-testing') && 'testing-publication' || inputs.operation || github.event.label.name }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -25,7 +25,7 @@ jobs:
       github.actor == github.repository_owner &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event.pull_request.head.repo.full_name == github.repository &&
-        contains(fromJSON('["ccl:verify-updates","ccl:publish-testing","ccl:prepare-official","ccl:promote-official"]'), github.event.label.name)))
+        contains(fromJSON('["ccl:verify-updates","ccl:publish-testing","ccl:retest-testing","ccl:prepare-official","ccl:promote-official"]'), github.event.label.name)))
     runs-on: windows-2025
     outputs:
       operation: ${{ steps.plan.outputs.operation }}
@@ -50,7 +50,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CCL_UPDATE_SOURCE: ${{ inputs.source_commit || github.event.pull_request.head.sha }}
-          CCL_UPDATE_OPERATION: ${{ inputs.operation || (github.event.label.name == 'ccl:verify-updates' && 'verify-only' || (github.event.label.name == 'ccl:publish-testing' && 'testing' || (github.event.label.name == 'ccl:prepare-official' && 'prepare-official' || 'promote-official'))) }}
+          CCL_UPDATE_OPERATION: ${{ inputs.operation || fromJSON('{"ccl:verify-updates":"verify-only","ccl:publish-testing":"testing","ccl:retest-testing":"retest-testing","ccl:prepare-official":"prepare-official","ccl:promote-official":"promote-official"}')[github.event.label.name] }}
         run: node scripts/update-workflow-plan.mjs
   prepare:
     needs: plan
@@ -84,19 +84,29 @@ jobs:
           npm ci
           "CCL_CANDIDATE=$(Join-Path $env:RUNNER_TEMP 'channel-candidate')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Build signed candidate
+        if: env.CCL_OPERATION != 'retest-testing'
         shell: pwsh
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         run: node scripts/build-update-channel.mjs $env:CCL_CHANNEL $env:CCL_VERSION $env:CCL_CANDIDATE
       - name: Run the full installed qualification and data preservation round
+        if: env.CCL_OPERATION != 'retest-testing'
         shell: pwsh
         run: node scripts/qualify-update-channel.mjs $env:CCL_CANDIDATE
       - name: Build disposable updater baseline
-        if: env.CCL_OPERATION == 'testing'
+        if: env.CCL_OPERATION == 'testing' || env.CCL_OPERATION == 'retest-testing'
         shell: pwsh
         run: node scripts/build-update-baseline.mjs testing (Join-Path $env:RUNNER_TEMP 'updater-baseline')
+      - name: Reuse the published Testing bytes when renewing updater evidence
+        if: env.CCL_OPERATION == 'retest-testing'
+        shell: pwsh
+        run: |
+          node scripts/download-update-candidate.mjs $env:CCL_VERSION testing $env:CCL_CANDIDATE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:CCL_RELEASE_VERIFIER = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
+          node --input-type=module -e "import {verifyArtifact,read} from './scripts/update-release-lib.mjs';import {assertQualification} from './scripts/release-qualification-schema.mjs';const {build}=await verifyArtifact(process.env.CCL_CANDIDATE);assertQualification(build,await read(process.env.CCL_CANDIDATE+'/qualification.json'));"
       - name: Publish Testing or prepare the immutable Official draft
-        if: env.CCL_OPERATION != 'verify-only'
+        if: env.CCL_OPERATION != 'verify-only' && env.CCL_OPERATION != 'retest-testing'
         shell: pwsh
         run: node scripts/publish-update-channel.mjs $env:CCL_OPERATION $env:CCL_CANDIDATE
       - id: identity
@@ -104,7 +114,7 @@ jobs:
         run: |
           node --input-type=module -e "import fs from 'node:fs';import {updateEvidenceName} from './scripts/update-workflow-evidence.mjs';const b=JSON.parse(fs.readFileSync(process.env.CCL_CANDIDATE+'/build.json','utf8'));fs.appendFileSync(process.env.GITHUB_OUTPUT,'name='+updateEvidenceName(b.channel,b.version,b.sourceCommit,b.installerSha256)+'\n');"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: env.CCL_OPERATION == 'testing'
+        if: env.CCL_OPERATION == 'testing' || env.CCL_OPERATION == 'retest-testing'
         with:
           name: ccl-updater-baseline-testing
           path: ${{ runner.temp }}/updater-baseline/
@@ -136,7 +146,7 @@ jobs:
   testing-update:
     name: Verify published Testing update
     needs: [plan, prepare]
-    if: needs.plan.outputs.operation == 'testing'
+    if: needs.plan.outputs.operation == 'testing' || needs.plan.outputs.operation == 'retest-testing'
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
