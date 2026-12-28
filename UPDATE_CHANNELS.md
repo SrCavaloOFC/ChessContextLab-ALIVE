@@ -9,10 +9,13 @@ Os perfis não são sincronizados automaticamente entre os canais. Um erro na c�
 ## Publicação
 
 1. Faça as alterações e os testes em uma branch. O workflow **Windows release** precisa passar no commit exato.
-2. Gere e homologue Testes com `build-update-channel.mjs testing <versão> <diretório-absoluto>` e `qualify-update-channel.mjs <diretório>`.
-3. `publish-update-channel.mjs testing <diretório>` publica a versão experimental e avança somente o arquivo de Testes.
-4. Gere e homologue Oficial a partir do mesmo commit e da mesma versão. `publish-update-channel.mjs prepare-official <diretório>` guarda o candidato em uma release **draft**. Isso não altera o canal oficial.
-5. O usuário testa a cópia e aprova explicitamente esse candidato. A aprovação deve identificar versão, commit e hash do instalador de Testes. Somente então `promote-official <diretório> <aprovação.json>` publica o candidato preparado e avança Oficial. Não há recompilação do instalador na promoção.
+2. Execute **Update channels → testing**, informando o commit aprovado no CI, ou aplique o label `ccl:publish-testing` no PR. O workflow gera, instala e homologa o candidato, publica somente Testes e faz uma atualização real em outra máquina descartável.
+3. A atualização de Testes precisa passar com o hash exato desse instalador. A evidência fica em um artefato cujo nome identifica canal, versão, commit e hash. Um workflow falho, artefato expirado ou outro pacote não autoriza a etapa seguinte.
+4. Execute **prepare-official** ou aplique `ccl:prepare-official`. O workflow exige a evidência de Testes, gera e homologa Oficial do mesmo commit e guarda seus bytes em uma release **draft**, sem alterar o canal oficial.
+5. Teste a cópia e execute **promote-official** ou aplique `ccl:promote-official`. O resumo do workflow mostra a versão e os hashes fixados. O job para no environment **official**: use **Review deployments** e aprove somente depois de testar essa versão. O workflow confere o registro real dessa aprovação antes de publicar. Não há recompilação do instalador na promoção.
+6. Depois da promoção, outra máquina descartável repete a atualização pelo canal Oficial e guarda seu resultado. Falhas aparecem no workflow; não há downgrade automático.
+
+A aprovação fica vinculada à versão, ao commit, ao hash de Testes, ao hash Oficial e ao identificador da release preparada. Alterar qualquer um desses dados invalida a promoção pendente. A conta revisora exigida é a do dono do repositório. A automação nunca envia uma aprovação de deployment em nome do usuário.
 
 Nunca aprove uma versão em nome do usuário apenas porque testes automáticos passaram. Uma aprovação vale somente para o candidato identificado. A primeira ativação de Oficial também aguarda a validação do usuário na cópia de Testes.
 
@@ -22,12 +25,18 @@ As versões publicadas são imutáveis e os arquivos dos canais avançam por com
 
 As chaves de atualização são distintas por canal. As chaves privadas locais ficam fora do repositório, protegidas pelo Windows DPAPI e pelas permissões do usuário. Somente chaves públicas entram no código. Essa assinatura é a autenticação dos pacotes do atualizador; ela não substitui o certificado Authenticode do Windows.
 
-`configure-update-environments.mjs` configura os segredos dos environments `testing` e `official`; Oficial exige revisão do dono do repositório. O workflow **Update channels** permite publicar Testes, preparar o candidato Oficial e promover um candidato já preparado. No PR, somente o dono do repositório pode dispará-lo pelos labels `ccl:publish-testing`, `ccl:prepare-official` e `ccl:promote-official`. Depois da integração na branch padrão, também fica disponível por `workflow_dispatch`.
+`configure-update-environments.mjs` configura `testing`, `official-build` e `official`. `official-build` assina e homologa o rascunho; **official** é a barreira de revisão para publicar. Somente o dono pode iniciar o workflow por label ou pela página Actions. A opção **verify-only** e o label `ccl:verify-updates` executam a homologação completa sem publicar uma versão nem avançar os arquivos de canal.
 
 A promoção pelo workflow baixa os bytes já preparados e recompila somente o verificador a partir do código homologado. Não executa um verificador recebido no pacote. Os comprovantes de testes e hashes precisam corresponder ao candidato; a assinatura é novamente validada pelo próprio plugin Tauri.
 
 ## Homologação
 
-Os testes incluem bloqueio por partida ativa, backup antes da instalação, bloqueio de novas gravações durante a troca, interface e confirmação, falhas de conexão, versão assinada, chave do canal, pacote alterado, origem do download, monotonicidade e aprovação do candidato. A troca real de versão é exercitada separadamente no Windows Sandbox, mantendo a instalação e os dados do usuário fora do ambiente de teste.
+**Windows release** roda em cada PR e em cada alteração de `main`. Instala a versão candidata sobre a edição anterior, confere os dados e extrai um backup para validar seu conteúdo. Depois executa a mesma rodada de sete suítes: retorno das peças, movimentos, interface do atualizador, seis verificações de assinatura, regras de publicação e dois testes nativos no WebView2. Há casos para o final de torres relatado, rejeições consecutivas, respostas atrasadas, falhas HTTP, cancelamento de promoção e roque correto. Os dados de jogadas ficam em perfis temporários.
+
+`qualify-update-channel.mjs` exige esses sete comprovantes e o teste do instalador com preservação dos dados. O publicador recusa evidência parcial. Assinaturas de teste usam bytes e assinaturas públicas fixas; os testes de PR não recebem chaves privadas.
+
+A troca real pelo Tauri roda depois de publicar Testes e depois de promover Oficial: download assinado, bloqueio por partida e treino cronometrado, retomada do pacote, backup e reinício. O baseline `0.0.0` serve apenas para essa máquina de teste; nunca é uma versão pública. O runner Windows do GitHub já é uma VM descartável, portanto não depende de Windows Sandbox ou virtualização aninhada. O script recusa instalações ou perfis de jogador já existentes.
+
+Os artefatos `ccl-windows-qualification`, `ccl-channel-qualification` e os diagnósticos de atualização guardam relatórios, logs e capturas, inclusive quando um teste falha. A retenção é de 30 dias. Se a evidência de Testes expirar antes da aprovação, execute novamente a validação desse candidato. Falhas anteriores à promoção mantêm Oficial inalterado.
 
 Referência do protocolo e do mecanismo padrão: https://v2.tauri.app/plugin/updater/.

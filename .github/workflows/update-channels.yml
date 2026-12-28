@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Publish Testing, prepare the Official candidate, or promote an approved candidate
+        description: Verify without publishing, publish Testing, prepare Official, or request Official approval
         required: true
         type: choice
-        options: [testing, prepare-official, promote-official]
+        options: [verify-only, testing, prepare-official, promote-official]
       source_commit:
-        description: Exact source commit that passed Windows release CI
+        description: Exact source commit that passed Windows release
         required: true
         type: string
   pull_request:
@@ -16,19 +16,26 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: ccl-update-${{ inputs.operation || github.event.label.name }}
+  cancel-in-progress: false
 jobs:
   plan:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.sender.login == github.repository_owner &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       contains(fromJSON('["ccl:publish-testing","ccl:prepare-official","ccl:promote-official"]'), github.event.label.name))
+      github.actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(fromJSON('["ccl:verify-updates","ccl:publish-testing","ccl:prepare-official","ccl:promote-official"]'), github.event.label.name)))
     runs-on: windows-2025
     outputs:
       operation: ${{ steps.plan.outputs.operation }}
       channel: ${{ steps.plan.outputs.channel }}
+      environment: ${{ steps.plan.outputs.environment }}
       version: ${{ steps.plan.outputs.version }}
       commit: ${{ steps.plan.outputs.commit }}
+      testing_sha: ${{ steps.plan.outputs.testing_sha }}
+      official_sha: ${{ steps.plan.outputs.official_sha }}
+      release_id: ${{ steps.plan.outputs.release_id }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -43,16 +50,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CCL_UPDATE_SOURCE: ${{ inputs.source_commit || github.event.pull_request.head.sha }}
-          CCL_UPDATE_OPERATION: ${{ inputs.operation || (github.event.label.name == 'ccl:publish-testing' && 'testing' || (github.event.label.name == 'ccl:prepare-official' && 'prepare-official' || 'promote-official')) }}
+          CCL_UPDATE_OPERATION: ${{ inputs.operation || (github.event.label.name == 'ccl:verify-updates' && 'verify-only' || (github.event.label.name == 'ccl:publish-testing' && 'testing' || (github.event.label.name == 'ccl:prepare-official' && 'prepare-official' || 'promote-official'))) }}
         run: node scripts/update-workflow-plan.mjs
-  publish:
+  prepare:
     needs: plan
+    if: needs.plan.outputs.operation != 'promote-official'
     runs-on: windows-2025
-    timeout-minutes: 45
-    environment: ${{ needs.plan.outputs.channel }}
+    timeout-minutes: 60
+    environment: ${{ needs.plan.outputs.environment }}
     permissions:
       contents: write
       actions: read
+    outputs:
+      evidence_name: ${{ steps.identity.outputs.name }}
     env:
       GH_TOKEN: ${{ github.token }}
       CCL_VERSION: ${{ needs.plan.outputs.version }}
@@ -66,43 +76,210 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24.24.0'
-      - name: Set up Rust and locked Node dependencies
+      - name: Set up locked toolchain
         shell: pwsh
         run: |
           rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
           rustup default 1.100.1-x86_64-pc-windows-msvc
           npm ci
-          $candidate = Join-Path $env:RUNNER_TEMP 'channel-candidate'
-          "CCL_CANDIDATE=$candidate" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Build and qualify the signed candidate
-        if: env.CCL_OPERATION != 'promote-official'
+          "CCL_CANDIDATE=$(Join-Path $env:RUNNER_TEMP 'channel-candidate')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build signed candidate
         shell: pwsh
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-        run: |
-          node scripts/build-update-channel.mjs $env:CCL_CHANNEL $env:CCL_VERSION $env:CCL_CANDIDATE
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node scripts/qualify-update-channel.mjs $env:CCL_CANDIDATE
-      - name: Download the prepared candidate and rebuild its verifier
-        if: env.CCL_OPERATION == 'promote-official'
+        run: node scripts/build-update-channel.mjs $env:CCL_CHANNEL $env:CCL_VERSION $env:CCL_CANDIDATE
+      - name: Run the full installed qualification and data preservation round
         shell: pwsh
-        run: |
-          node scripts/download-update-candidate.mjs $env:CCL_VERSION official $env:CCL_CANDIDATE
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cargo build --release --locked -p chess-context-lab-alive
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "CCL_RELEASE_VERIFIER=$(Join-Path $PWD 'target/release/chess-context-lab-alive.exe')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Publish Testing or prepare the Official draft
-        if: env.CCL_OPERATION != 'promote-official'
+        run: node scripts/qualify-update-channel.mjs $env:CCL_CANDIDATE
+      - name: Build disposable updater baseline
+        if: env.CCL_OPERATION == 'testing'
+        shell: pwsh
+        run: node scripts/build-update-baseline.mjs testing (Join-Path $env:RUNNER_TEMP 'updater-baseline')
+      - name: Publish Testing or prepare the immutable Official draft
+        if: env.CCL_OPERATION != 'verify-only'
         shell: pwsh
         run: node scripts/publish-update-channel.mjs $env:CCL_OPERATION $env:CCL_CANDIDATE
-      - name: Promote the exact candidate approved for the Official environment
-        if: env.CCL_OPERATION == 'promote-official'
+      - id: identity
         shell: pwsh
-        env:
-          CCL_REQUESTED_BY: ${{ github.actor }}
-          CCL_WORKFLOW_RUN: ${{ github.run_id }}
         run: |
-          node --input-type=module -e "import fs from 'node:fs';import {readFeed} from './scripts/update-release-lib.mjs';const t=readFeed('testing');fs.writeFileSync(process.env.RUNNER_TEMP+'/approval.json',JSON.stringify({scope:'official',method:'github-environment-review',version:t.version,sourceCommit:t.source_commit,testingInstallerSha256:t.platforms['windows-x86_64'].sha256,approvedAt:new Date().toISOString(),requestedBy:process.env.CCL_REQUESTED_BY,workflowRun:process.env.CCL_WORKFLOW_RUN}));"
+          node --input-type=module -e "import fs from 'node:fs';import {updateEvidenceName} from './scripts/update-workflow-evidence.mjs';const b=JSON.parse(fs.readFileSync(process.env.CCL_CANDIDATE+'/build.json','utf8'));fs.appendFileSync(process.env.GITHUB_OUTPUT,'name='+updateEvidenceName(b.channel,b.version,b.sourceCommit,b.installerSha256)+'\n');"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: env.CCL_OPERATION == 'testing'
+        with:
+          name: ccl-updater-baseline-testing
+          path: ${{ runner.temp }}/updater-baseline/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-channel-candidate
+          path: |
+            ${{ runner.temp }}/channel-candidate/*-setup.exe
+            ${{ runner.temp }}/channel-candidate/*.sig
+            ${{ runner.temp }}/channel-candidate/latest.json
+            ${{ runner.temp }}/channel-candidate/build.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload candidate qualification evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-channel-qualification
+          path: |
+            ${{ runner.temp }}/channel-candidate/qualification*.json
+            ${{ runner.temp }}/channel-candidate/qualification-reports/
+            ${{ runner.temp }}/channel-candidate/debug-reports/
+            ${{ runner.temp }}/channel-candidate/installed-check/*.json
+          if-no-files-found: warn
+          retention-days: 30
+  testing-update:
+    name: Verify published Testing update
+    needs: [plan, prepare]
+    if: needs.plan.outputs.operation == 'testing'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ccl-updater-baseline-testing
+          path: ${{ runner.temp }}/baseline
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ccl-channel-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Exercise real signed download, game/training guards, cache, backup and automatic restart
+        shell: pwsh
+        run: |
+          & scripts/test-channel-install.ps1 -Mode update -BaselineInstaller (Join-Path $env:RUNNER_TEMP 'baseline/baseline-setup.exe') -CandidateDirectory (Join-Path $env:RUNNER_TEMP 'candidate') -OutputDirectory (Join-Path $env:RUNNER_TEMP 'update-result')
+      - name: Store proof bound to the exact Testing installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ needs.prepare.outputs.evidence_name }}
+          path: ${{ runner.temp }}/update-result/installed-preservation.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Store updater diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-testing-update-diagnostics
+          path: ${{ runner.temp }}/update-result/*.json
+          if-no-files-found: warn
+          retention-days: 30
+  promote:
+    needs: plan
+    if: needs.plan.outputs.operation == 'promote-official'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    environment:
+      name: official
+      url: https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/releases/tag/ccl-v${{ needs.plan.outputs.version }}-testing
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      evidence_name: ${{ steps.identity.outputs.name }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CCL_VERSION: ${{ needs.plan.outputs.version }}
+      CCL_SOURCE: ${{ needs.plan.outputs.commit }}
+      CCL_TESTING_SHA: ${{ needs.plan.outputs.testing_sha }}
+      CCL_OFFICIAL_SHA: ${{ needs.plan.outputs.official_sha }}
+      CCL_RELEASE_ID: ${{ needs.plan.outputs.release_id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+      - name: Check actual owner review and record the pinned approval
+        shell: pwsh
+        run: node scripts/create-reviewed-approval.mjs (Join-Path $env:RUNNER_TEMP 'approval.json')
+      - name: Rebuild trusted verifier and prepare disposable baseline
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          rustup default 1.100.1-x86_64-pc-windows-msvc
+          npm ci
+          cargo build --release --locked -p chess-context-lab-alive
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node scripts/publish-update-channel.mjs promote-official $env:CCL_CANDIDATE (Join-Path $env:RUNNER_TEMP 'approval.json')
+          $verifier = Join-Path $env:RUNNER_TEMP 'trusted-verifier.exe'
+          Copy-Item -LiteralPath 'target/release/chess-context-lab-alive.exe' -Destination $verifier
+          "CCL_RELEASE_VERIFIER=$verifier" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          node scripts/build-update-baseline.mjs official (Join-Path $env:RUNNER_TEMP 'updater-baseline')
+      - name: Download and promote the exact prepared bytes after approval
+        shell: pwsh
+        run: |
+          $candidate = Join-Path $env:RUNNER_TEMP 'channel-candidate'
+          node scripts/download-update-candidate.mjs $env:CCL_VERSION official $candidate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/publish-update-channel.mjs promote-official $candidate (Join-Path $env:RUNNER_TEMP 'approval.json')
+      - id: identity
+        shell: pwsh
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';import {updateEvidenceName} from './scripts/update-workflow-evidence.mjs';fs.appendFileSync(process.env.GITHUB_OUTPUT,'name='+updateEvidenceName('official',process.env.CCL_VERSION,process.env.CCL_SOURCE,process.env.CCL_OFFICIAL_SHA)+'\n');"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-updater-baseline-official
+          path: ${{ runner.temp }}/updater-baseline/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-official-candidate
+          path: |
+            ${{ runner.temp }}/channel-candidate/*-setup.exe
+            ${{ runner.temp }}/channel-candidate/*.sig
+            ${{ runner.temp }}/channel-candidate/latest.json
+            ${{ runner.temp }}/channel-candidate/build.json
+          if-no-files-found: error
+          retention-days: 30
+  official-update:
+    name: Verify published Official update
+    needs: [plan, promote]
+    if: needs.plan.outputs.operation == 'promote-official'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ccl-updater-baseline-official
+          path: ${{ runner.temp }}/baseline
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ccl-official-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Verify the promoted Official updater and data preservation
+        shell: pwsh
+        run: |
+          & scripts/test-channel-install.ps1 -Mode update -BaselineInstaller (Join-Path $env:RUNNER_TEMP 'baseline/baseline-setup.exe') -CandidateDirectory (Join-Path $env:RUNNER_TEMP 'candidate') -OutputDirectory (Join-Path $env:RUNNER_TEMP 'update-result')
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ needs.promote.outputs.evidence_name }}
+          path: ${{ runner.temp }}/update-result/installed-preservation.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Store updater diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccl-official-update-diagnostics
+          path: ${{ runner.temp }}/update-result/*.json
+          if-no-files-found: warn
+          retention-days: 30

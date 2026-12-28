@@ -40,6 +40,7 @@ export function assertPromotion(build,testing,approval){
   assert.ok(approval&&approval.scope==='official','Explicit approval of this candidate is required');assert.equal(approval.version,build.version);assert.equal(approval.sourceCommit,build.sourceCommit);
   assert.ok(['explicit-user-approval','github-environment-review'].includes(approval.method));assert.ok(typeof approval.approvedAt==='string'&&Number.isFinite(Date.parse(approval.approvedAt)),'Approval timestamp is required');
   assert.match(approval.testingInstallerSha256||'',/^[a-f0-9]{64}$/,'Approval must name the tested installer');assert.equal(approval.testingInstallerSha256,testing.platforms?.['windows-x86_64']?.sha256,'Approval must name the tested installer');
+  if(build.installerSha256)assert.equal(approval.officialInstallerSha256,build.installerSha256,'Approval must pin the prepared Official installer');
 }
 export async function verifyArtifact(directory){
   const build=await read(path.join(directory,'build.json')),manifest=await read(path.join(directory,'latest.json'));
