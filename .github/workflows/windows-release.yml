@@ -35,7 +35,9 @@ jobs:
         shell: pwsh
         run: |
           rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default 1.100.1-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustc --version
       - name: Install locked dependencies
         shell: pwsh
@@ -47,11 +49,10 @@ jobs:
         shell: pwsh
         run: |
           $env:CCL_ALIVE_APP = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
-          node scripts/test-alive-api.mjs
-          node scripts/test-mind.mjs
-          node scripts/test-stability-failures.mjs
-          node scripts/test-aurea.mjs
-          node scripts/test-release-automation.mjs
+          foreach ($test in @('test-alive-api', 'test-mind', 'test-stability-failures', 'test-aurea', 'test-release-automation')) {
+            node "scripts/$test.mjs"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - name: Install over the previous release and verify player data and backup
         shell: pwsh
         run: |

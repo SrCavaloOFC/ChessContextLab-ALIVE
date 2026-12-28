@@ -80,8 +80,11 @@ jobs:
         shell: pwsh
         run: |
           rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default 1.100.1-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "CCL_CANDIDATE=$(Join-Path $env:RUNNER_TEMP 'channel-candidate')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Build signed candidate
         if: env.CCL_OPERATION != 'retest-testing'
@@ -221,8 +224,11 @@ jobs:
         shell: pwsh
         run: |
           rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default 1.100.1-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --release --locked -p chess-context-lab-alive
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $verifier = Join-Path $env:RUNNER_TEMP 'trusted-verifier.exe'
