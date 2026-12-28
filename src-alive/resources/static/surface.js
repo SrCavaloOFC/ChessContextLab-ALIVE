@@ -7,13 +7,14 @@ let turnBoard,
   cachedLabels = "",
   prevTokens = {},
   prevSet = {};
-function token5(p) {
-  if (!shapes.has(p)) {
+function token5(p, family = activePieceFamily) {
+  const key=family+':'+p;
+  if (!shapes.has(key)) {
     const template = document.createElement("template");
-    template.innerHTML = piece(p);
-    shapes.set(p, template.content.firstElementChild);
+    template.innerHTML = piece(p,family);
+    shapes.set(key, template.content.firstElementChild);
   }
-  return shapes.get(p).cloneNode(true);
+  return shapes.get(key).cloneNode(true);
 }
 function grid5() {
   if (surface.size && turnBoard === flipped) return;

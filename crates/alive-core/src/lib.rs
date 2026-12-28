@@ -26,6 +26,7 @@ mod mind_voice;
 mod mind_report;
 mod mind_hints;
 mod flow;
+mod tables;
 #[cfg(test)]
 mod mind_tests;
 mod review;

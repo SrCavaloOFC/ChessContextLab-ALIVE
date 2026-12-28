@@ -160,10 +160,12 @@ function preview5() {
   theme5(o, box);
   box.dataset.pieces = o.pieces;
   box.style.setProperty("--choice", o.highlight);
-  if (!box.childElementCount)
+  if (box.dataset.renderedFamily!==o.pieces) {
+    box.dataset.renderedFamily=o.pieces;
     box.innerHTML = [..."kbnrRBKN"]
-      .map((p, i) => `<span class="square ${(i + (i >> 2)) % 2 ? "dark" : ""}">${piece(p)}</span>`)
+      .map((p, i) => `<span class="square ${(i + (i >> 2)) % 2 ? "dark" : ""}">${piece(p,o.pieces)}</span>`)
       .join("");
+  }
 }
 function enableScene5() {
   const m = $("#soundscape");

@@ -28,7 +28,8 @@ const ContextMotionEngine = (() => {
       this.requested=this.current;event('cancel',{board:this.element.id,reason});this.settle();
     }
     dispose(){this.resize.disconnect();this.cancel('dispose');boards.delete(this);}
-    glyph(el,symbol){const replacement=this.piece(symbol);el.innerHTML=replacement.innerHTML;el.setAttribute('class',replacement.getAttribute('class'));el.dataset.flowSymbol=symbol;}
+    glyph(el,symbol){refreshPieceSVG(el,this.piece(symbol));el.dataset.flowSymbol=symbol;}
+    refreshAppearance(){for(const [sq,el]of Object.entries(this.tokens))this.glyph(el,this.set[sq]);}
     present(frames,{replace=false}={}){
       if(!frames.length)return this.wait();
       if(replace)this.cancel('replace');
