@@ -246,7 +246,8 @@ function renderSummary() {
   if (ev) {
     const note = document.createElement("details");
     note.innerHTML = `<summary>Partida original · ${esc(ev.title)}</summary><p>${ev.reached ? "Você alcançou esta posição." : "A posição não ocorreu no seu treino. A avaliação vale apenas para a partida original."}</p><p>${esc(ev.why)}</p><small>Stockfish 17.1 · prof. ${ev.depth} · ponto de vista de quem joga</small><p>${esc(ev.lines)}</p>`;
-    if (ev.reached) note.append(button("Ir à posição", () => jump(ev.ply), "text"));
+    if (ev.reached) note.append(button("Ir à posição", () => jump(ev.mode==='mystery'?ev.ply-1:ev.ply), "text"));
+    if (ev.mode==='mystery'&&ev.reached&&ev.played) note.append(button('Analisar minha decisão no MIND',()=>MindReview.open(g,ev.ply),'text'));
     out.append(note);
   }
   if (m)

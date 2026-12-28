@@ -81,3 +81,17 @@ o aplicativo nativo e o instalador final ainda precisam da rodada final.
   reutilizando MIND, partidas originais, memória e ramificações.
 - Suítes completas, aplicativo nativo, documentação final e candidato Testes
   com versão nova. Oficial continua dependendo da aprovação do proprietário.
+
+## Contexto pessoal e Mistério — implementação 6.1.1
+
+O acesso novo fica junto a Multiverse e aos exercícios existentes em Meu aprendizado. Uma janela de até 2/4/6 meios-lances reutiliza a partida encerrada e sua ramificação. A transação preserva a origem e registra a sessão como assistida. Recomeçar revalida a mesma janela. A comparação usa a decisão-alvo se ela foi reencontrada; um desvio anterior usa a posição real desse primeiro desvio. Encerrar cedo é inconclusivo. Nenhum banco ou crédito de reconhecimento independente foi criado.
+
+Mistério usa sete referências por digest ao banco local: tática (Morphy, mate em dois), desenvolvimento, coordenação, manutenção de vantagem, paciência, posição tranquila e defesa em xeque. Cada referência fixa a FEN, a janela e a cor; a continuação completa é validada antes de iniciar. A análise de seleção foi feita com Stockfish 17.1, profundidade até 14, 700 ms, MultiPV 3. Os resultados e profundidades reais estão em collections/mystery.json. Essa busca limitada sustenta a seleção, não prova que uma posição só admite um objetivo nem constitui aprovação de qualquer lance do usuário.
+
+O estado ativo não inclui tema, categoria, ponto crítico, linha ou resultado esperado. A referência é revelada somente após encerrar. Reconhecer a posição considera a linha anterior à decisão, permitindo alternativas nesse ponto. A análise posterior usa o MIND atual; o teste inclui alternativa diferente do lance histórico aceita pelo mesmo avaliador. Desvios anteriores não recebem crédito pela referência.
+
+## Qualificação automatizada adicional
+
+run-release-qualification continua produzindo as oito provas instaladas/assinatura/aprovação existentes. A prova FLOW inclui agora os resultados completos de cinco suítes adicionais (piloto Entalhe, personalização, movimento/prévia, exercício contextual e Mistério), vinculados pelo hash da própria prova. Uma falha impede a publicação. A rodada nativa também verifica Entalhe, aplicação/cancelamento, combinação persistida, quatro promoções/cancelamento e contexto anterior, além da recuperação de peças rejeitadas.
+
+A versão declarada avança para 6.1.1. Nada autoriza promoção para Oficial. A identificação final do candidato e seus resultados serão acrescentados após a homologação real.

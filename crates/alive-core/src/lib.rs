@@ -8,6 +8,7 @@ mod experience;
 mod game;
 mod library;
 mod mind;
+mod mind_context;
 mod mind_classification;
 mod mind_coaches;
 mod mind_local_ai;

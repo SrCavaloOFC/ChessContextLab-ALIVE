@@ -107,7 +107,8 @@ const ContextMotionEngine = (() => {
       for(const el of victims){el.remove();this.ghosts.delete(el);}
       // Promotion changes the glyph on arrival while retaining the SVG identity.
       for(const [a,b] of mapping)if(old[a]!==next[b])this.glyph(tokens[b],next[b]);
-      if(ms&&kind!=='precise')for(const [,b]of mapping){const special=kind==='expressive'&&(frame.move?.san?.includes('=')||frame.move?.san?.includes('#'));this.accent(tokens[b]?.querySelector('.pieceSculpt'),[{transform:'scale(.985)',filter:special?'brightness(1.08)':'none'},{transform:'scale(1)',filter:'none'}],{duration:Math.min(90,ms*.4),easing:'ease-out'});}
+      const arrivalKind=this.syncStyle();
+      if(ms&&arrivalKind!=='precise')for(const [,b]of mapping){const special=arrivalKind==='expressive'&&(frame.move?.san?.includes('=')||frame.move?.san?.includes('#'));this.accent(tokens[b]?.querySelector('.pieceSculpt'),[{transform:'scale(.985)',filter:special?'brightness(1.08)':'none'},{transform:'scale(1)',filter:'none'}],{duration:Math.min(90,ms*.4),easing:'ease-out'});}
       event('land',{board:this.element.id,context:frame.context,key:frame.key,uci:frame.uci,move:frame.move,sound:!!frame.sound,at:performance.now()});
     }
     async pump(){

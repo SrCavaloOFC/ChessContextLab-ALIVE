@@ -1,0 +1,630 @@
+{
+  "schema": 1,
+  "source": "References to existing local records; no new game bank.",
+  "evaluation": "Selection evidence only. Historical play is not a unique solution. Judge the played position with MIND, or report insufficient evidence.",
+  "cases": [
+    {
+      "id": "mystery-tactics",
+      "category": "tactics",
+      "why": "A coordenação das peças permite uma sequência forçada contra o rei.",
+      "digest": "567b7345f83a7de33aa8dbe65fd40ee43eb609b523c42d4c731ee087a1da56c8",
+      "start_ply": 29,
+      "decision_ply": 31,
+      "white": true,
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "Qb8+",
+        "check": null,
+        "lines": [
+          {
+            "cp": null,
+            "depth": 14,
+            "mate": 2,
+            "moves": [
+              "b3b8",
+              "d7b8",
+              "d1d8"
+            ],
+            "san": "16. Qb8+ Nxb8 17. Rd8#",
+            "tbhits": 0,
+            "text": "M+2"
+          },
+          {
+            "cp": 660,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "b3b7",
+              "f7f5",
+              "b7c8",
+              "e8f7",
+              "d1d7",
+              "f7g6",
+              "d7g7",
+              "f8g7",
+              "c8e6",
+              "g6g5",
+              "e6f5",
+              "g5h6",
+              "f5e6",
+              "h6g5"
+            ],
+            "san": "16. Qb7 f5 17. Qc8+ Kf7 18. Rxd7+ Kg6 19. Rxg7+ Bxg7 20. Qxe6+ Kxg5 21. Qxf5+ Kh6 22. Qe6+ Kg5",
+            "tbhits": 0,
+            "text": "+6,60"
+          },
+          {
+            "cp": 27,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "b3b5",
+              "f7f6",
+              "g5e3",
+              "f8d6",
+              "e3a7",
+              "e8e7",
+              "b5c6",
+              "d7b8",
+              "a7b8",
+              "d6b8",
+              "c6c5",
+              "e7f7"
+            ],
+            "san": "16. Qb5 f6 17. Be3 Bd6 18. Bxa7 Ke7 19. Qc6 Nb8 20. Bxb8 Bxb8 21. Qc5+ Kf7",
+            "tbhits": 0,
+            "text": "+0,27"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystery-development",
+      "category": "development",
+      "why": "Completar o desenvolvimento pode valer mais que recolher material imediatamente.",
+      "digest": "567b7345f83a7de33aa8dbe65fd40ee43eb609b523c42d4c731ee087a1da56c8",
+      "start_ply": 9,
+      "decision_ply": 11,
+      "white": true,
+      "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 6",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "Bc4",
+        "check": null,
+        "lines": [
+          {
+            "cp": 154,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "f3b3",
+              "b8d7",
+              "f1c4",
+              "d8f6",
+              "b3b7",
+              "a8b8",
+              "b7a6",
+              "f6a6",
+              "c4a6",
+              "d7c5",
+              "a6d3",
+              "c5d3",
+              "c2d3",
+              "f8c5",
+              "b1d2",
+              "g8e7"
+            ],
+            "san": "6. Qb3 Nd7 7. Bc4 Qf6 8. Qxb7 Rb8 9. Qa6 Qxa6 10. Bxa6 Nc5 11. Bd3 Nxd3+ 12. cxd3 Bc5 13. Nd2 Ne7",
+            "tbhits": 0,
+            "text": "+1,54"
+          },
+          {
+            "cp": 144,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "f1c4",
+              "d8f6",
+              "f3b3",
+              "b8d7",
+              "b3b7",
+              "a8b8",
+              "b7a6",
+              "f6a6",
+              "c4a6",
+              "d7c5",
+              "a6d3",
+              "c5d3",
+              "c2d3",
+              "f8c5",
+              "b1d2",
+              "g8e7"
+            ],
+            "san": "6. Bc4 Qf6 7. Qb3 Nd7 8. Qxb7 Rb8 9. Qa6 Qxa6 10. Bxa6 Nc5 11. Bd3 Nxd3+ 12. cxd3 Bc5 13. Nd2 Ne7",
+            "tbhits": 0,
+            "text": "+1,44"
+          },
+          {
+            "cp": 118,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "b1c3",
+              "b8c6",
+              "f1c4",
+              "g8f6",
+              "e1g1",
+              "d8d7",
+              "c1g5",
+              "c6d4",
+              "f3d3",
+              "c7c6",
+              "a1d1"
+            ],
+            "san": "6. Nc3 Nc6 7. Bc4 Nf6 8. O-O Qd7 9. Bg5 Nd4 10. Qd3 c6 11. Rad1",
+            "tbhits": 0,
+            "text": "+1,18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystery-coordination",
+      "category": "coordination",
+      "why": "A segurança do rei e a ligação das torres preparam a atividade conjunta.",
+      "digest": "567b7345f83a7de33aa8dbe65fd40ee43eb609b523c42d4c731ee087a1da56c8",
+      "start_ply": 21,
+      "decision_ply": 23,
+      "white": true,
+      "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "O-O-O",
+        "check": null,
+        "lines": [
+          {
+            "cp": 478,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e1c1",
+              "e7c5",
+              "g5f6",
+              "g7f6",
+              "b5d7",
+              "e8e7",
+              "c1b1",
+              "f8h6",
+              "d1d5",
+              "a8b8",
+              "d5c5",
+              "b8b3",
+              "a2b3",
+              "h8b8"
+            ],
+            "san": "12. O-O-O Qc5 13. Bxf6 gxf6 14. Bxd7+ Ke7 15. Kb1 Bh6 16. Rd5 Rab8 17. Rxc5 Rxb3 18. axb3 Rb8",
+            "tbhits": 0,
+            "text": "+4,78"
+          },
+          {
+            "cp": 307,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "g5f6",
+              "e7b4",
+              "b3b4",
+              "f8b4",
+              "c2c3",
+              "b4c3",
+              "b2c3",
+              "g7f6",
+              "e1c1",
+              "e8c8",
+              "d1d6",
+              "h8g8",
+              "d6c6",
+              "c8b7",
+              "h1d1",
+              "d7b6"
+            ],
+            "san": "12. Bxf6 Qb4+ 13. Qxb4 Bxb4+ 14. c3 Bxc3+ 15. bxc3 gxf6 16. O-O-O O-O-O 17. Rd6 Rhg8 18. Rc6+ Kb7 19. Rd1 Nb6",
+            "tbhits": 0,
+            "text": "+3,07"
+          },
+          {
+            "cp": 210,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e1g1",
+              "e7e6",
+              "g5f6",
+              "g7f6",
+              "f1d1",
+              "e8c8",
+              "b3c3",
+              "c8b8",
+              "d1d5",
+              "a7a6",
+              "b5c6"
+            ],
+            "san": "12. O-O Qe6 13. Bxf6 gxf6 14. Rfd1 O-O-O 15. Qc3+ Kb8 16. Rd5 a6 17. Bc6",
+            "tbhits": 0,
+            "text": "+2,10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystery-advantage",
+      "category": "advantage",
+      "why": "Há vantagem material; consolidar e mobilizar as peças é uma opção a verificar.",
+      "digest": "b5f9add0a1f14096032d76e57b6a07d5742b5ebb225ed6e27bd23372441ff911",
+      "start_ply": 62,
+      "decision_ply": 64,
+      "white": false,
+      "fen": "1Q3bk1/1p3p1p/2p3p1/3b4/4n3/5N1P/r5PK/8 b - - 4 32",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "b5",
+        "check": null,
+        "lines": [
+          {
+            "cp": -604,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "h7h5",
+              "h2g1",
+              "g8g7",
+              "b8e5",
+              "g7h7",
+              "e5f4",
+              "b7b5",
+              "f3e5",
+              "f8c5",
+              "g1h1"
+            ],
+            "san": "32...h5 33. Kg1 Kg7 34. Qe5+ Kh7 35. Qf4 b5 36. Ne5 Bc5+ 37. Kh1",
+            "tbhits": 0,
+            "text": "-6,04"
+          },
+          {
+            "cp": -592,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e4g5",
+              "h2g1",
+              "g5f3",
+              "g2f3",
+              "d5f3",
+              "b8d8",
+              "f3d5",
+              "g1f1",
+              "a2h2",
+              "f1g1",
+              "h2h1",
+              "g1f2"
+            ],
+            "san": "32...Ng5 33. Kg1 Nxf3+ 34. gxf3 Bxf3 35. Qd8 Bd5 36. Kf1 Rh2 37. Kg1 Rh1+ 38. Kf2",
+            "tbhits": 0,
+            "text": "-5,92"
+          },
+          {
+            "cp": -585,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "b7b5",
+              "h2g1",
+              "h7h5",
+              "h3h4",
+              "g8g7",
+              "b8e5",
+              "g7h7",
+              "e5d4",
+              "f8d6",
+              "f3g5",
+              "e4g5",
+              "h4g5",
+              "a2g2",
+              "g1f1",
+              "g2g5"
+            ],
+            "san": "32...b5 33. Kg1 h5 34. h4 Kg7 35. Qe5+ Kh7 36. Qd4 Bd6 37. Ng5+ Nxg5 38. hxg5 Rxg2+ 39. Kf1 Rxg5",
+            "tbhits": 0,
+            "text": "-5,85"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystery-patience",
+      "category": "patience",
+      "why": "Uma medida de segurança do rei pode preparar a atividade sem forçar uma combinação imediata.",
+      "digest": "0364712e8922e34f64cb027e8ce55ab2d544fda3d0901d73566eb98f87989be1",
+      "start_ply": 21,
+      "decision_ply": 23,
+      "white": true,
+      "fen": "r3k2r/pb1nqp1p/2pp1npQ/1p2p3/3PP3/P1N2P2/1PP1N1PP/2KR1B1R w kq - 2 12",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "Kb1",
+        "check": null,
+        "lines": [
+          {
+            "cp": 40,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "d4d5",
+              "a7a5",
+              "d5c6",
+              "b7c6",
+              "c3a2",
+              "a8b8"
+            ],
+            "san": "12. d5 a5 13. dxc6 Bxc6 14. Na2 Rb8",
+            "tbhits": 0,
+            "text": "+0,40"
+          },
+          {
+            "cp": 38,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "c1b1",
+              "a7a5",
+              "d4e5",
+              "d6e5",
+              "e2c1",
+              "d7b6",
+              "f1e2",
+              "b5b4",
+              "a3b4",
+              "a5b4",
+              "c3a2",
+              "c6c5",
+              "e2b5",
+              "f6d7",
+              "h2h4",
+              "b7a6"
+            ],
+            "san": "12. Kb1 a5 13. dxe5 dxe5 14. Nc1 Nb6 15. Be2 b4 16. axb4 axb4 17. N3a2 c5 18. Bb5+ Nfd7 19. h4 Ba6",
+            "tbhits": 0,
+            "text": "+0,38"
+          },
+          {
+            "cp": 31,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "d4e5",
+              "d6e5",
+              "c1b1",
+              "d7c5",
+              "e2c1",
+              "f6d7",
+              "h2h4",
+              "e8c8",
+              "h6e3",
+              "d7b6",
+              "h4h5"
+            ],
+            "san": "12. dxe5 dxe5 13. Kb1 Nc5 14. Nc1 Nfd7 15. h4 O-O-O 16. Qe3 Nb6 17. h5",
+            "tbhits": 0,
+            "text": "+0,31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystery-quiet",
+      "category": "quiet",
+      "why": "A posição pede desenvolvimento e segurança; não pressupõe um sacrifício.",
+      "digest": "b5f9add0a1f14096032d76e57b6a07d5742b5ebb225ed6e27bd23372441ff911",
+      "start_ply": 6,
+      "decision_ply": 8,
+      "white": false,
+      "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 0 4",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "O-O",
+        "check": null,
+        "lines": [
+          {
+            "cp": 26,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "d7d5",
+              "c4d5",
+              "f6d5",
+              "e2e4",
+              "d5c3",
+              "b2c3",
+              "c7c5",
+              "f1b5",
+              "c8d7",
+              "b5d7",
+              "d8d7",
+              "c1e3",
+              "c5d4",
+              "c3d4"
+            ],
+            "san": "4...d5 5. cxd5 Nxd5 6. e4 Nxc3 7. bxc3 c5 8. Bb5+ Bd7 9. Bxd7+ Qxd7 10. Be3 cxd4 11. cxd4",
+            "tbhits": 0,
+            "text": "+0,26"
+          },
+          {
+            "cp": 46,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "d7d6",
+              "e2e4",
+              "e8g8",
+              "f1e2",
+              "e7e5",
+              "d4d5",
+              "b8d7",
+              "h2h3",
+              "d7c5",
+              "d1c2",
+              "a7a5",
+              "c1e3",
+              "f6h5",
+              "e3c5",
+              "d6c5",
+              "g2g3"
+            ],
+            "san": "4...d6 5. e4 O-O 6. Be2 e5 7. d5 Nbd7 8. h3 Nc5 9. Qc2 a5 10. Be3 Nh5 11. Bxc5 dxc5 12. g3",
+            "tbhits": 0,
+            "text": "+0,46"
+          },
+          {
+            "cp": 47,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e8g8",
+              "e2e4",
+              "d7d6",
+              "f1e2",
+              "e7e5",
+              "d4d5",
+              "a7a5",
+              "c1e3",
+              "b8a6",
+              "f3d2",
+              "f6d7",
+              "g2g4",
+              "d7c5",
+              "a2a3"
+            ],
+            "san": "4...O-O 5. e4 d6 6. Be2 e5 7. d5 a5 8. Be3 Na6 9. Nd2 Nd7 10. g4 Ndc5 11. a3",
+            "tbhits": 0,
+            "text": "+0,47"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mystery-defense",
+      "category": "defense",
+      "why": "A ameaça ao rei exige verificar respostas defensivas legais.",
+      "digest": "c65e46e5a794f2bf47ccdbf2d002d86dafb56a6e7cf5b1b10fe8a30f46adc26f",
+      "start_ply": 45,
+      "decision_ply": 47,
+      "white": true,
+      "fen": "r4r1k/1p2Np2/p2p1np1/2p5/Q1P1P2p/3B1P2/PP2K1q1/R6R w - - 2 24",
+      "validation": {
+        "engine": "Stockfish 17.1",
+        "budget": {
+          "depth": 14,
+          "multipv": 3,
+          "search_ms": 700
+        },
+        "historical": "Ke3",
+        "check": "e2",
+        "lines": [
+          {
+            "cp": 0,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e2e3",
+              "g2g5",
+              "e3f2",
+              "a8e8",
+              "e7d5",
+              "f6d5",
+              "c4d5",
+              "g5g3",
+              "f2e3",
+              "g3g5"
+            ],
+            "san": "24. Ke3 Qg5+ 25. Kf2 Rae8 26. Nd5 Nxd5 27. cxd5 Qg3+ 28. Ke3 Qg5+",
+            "tbhits": 0,
+            "text": "+0,00"
+          },
+          {
+            "cp": -571,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e2d1",
+              "g2h1",
+              "d1c2",
+              "h1h2",
+              "c2b3",
+              "a8e8",
+              "e7d5",
+              "f6d5",
+              "c4d5",
+              "h2g3"
+            ],
+            "san": "24. Kd1 Qxh1+ 25. Kc2 Qh2+ 26. Kb3 Rae8 27. Nd5 Nxd5 28. cxd5 Qg3",
+            "tbhits": 0,
+            "text": "-5,71"
+          },
+          {
+            "cp": -587,
+            "depth": 14,
+            "mate": null,
+            "moves": [
+              "e2e1",
+              "g2h1",
+              "e1d2",
+              "h1h2",
+              "d3e2",
+              "a8e8",
+              "e7d5",
+              "f6d5",
+              "c4d5",
+              "b7b5",
+              "a4c2",
+              "c5c4"
+            ],
+            "san": "24. Ke1 Qxh1+ 25. Kd2 Qh2+ 26. Be2 Rae8 27. Nd5 Nxd5 28. cxd5 b5 29. Qc2 c4",
+            "tbhits": 0,
+            "text": "-5,87"
+          }
+        ]
+      }
+    }
+  ]
+}

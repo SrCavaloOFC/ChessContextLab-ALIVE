@@ -54,7 +54,7 @@ try{
  });
  for(const r of audio){assert.ok(r.game>0&&r.preview>0);assert.equal(r.gamePreserved,true);assert.equal(r.previewStopped,true);}
  pass('Cancelar a prévia descarta suas vozes pendentes sem interromper o som da partida, inclusive no pacote Original');
- await page.click('#flowQuick form button');assert.equal(await page.evaluate(()=>ContextMotionEngine.boards.length),start.surfaces-1);
+ await page.click('#flowQuick form button');await page.waitForFunction(count=>ContextMotionEngine.boards.length===count,start.surfaces-1);assert.equal(await page.evaluate(()=>ContextMotionEngine.boards.length),start.surfaces-1);
  // Same legal en-passant, castling and promotion paths in each drawing family.
  const scenarios=[
   {fen:'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',moves:['e1g1'],pieces:{g1:'K',f1:'R'}},
@@ -76,6 +76,28 @@ try{
   assert.equal(result.status,'passed');assert.equal(result.family,'flat');
  }
  pass('Roque, en passant e promoção preservam destino, captura e identidade ao trocar conjunto durante um arraste');
+ const interrupted=await page.evaluate(async()=>{
+  const host=document.createElement('div');host.id='characterResizeProbe';host.className='flowPreview';host.style.cssText='position:fixed;left:100px;top:100px;width:400px';document.body.append(host);
+  const cells=new Map();for(let y=0;y<8;y++)for(let x=0;x<8;x++){const el=document.createElement('button');el.className='square';host.append(el);cells.set(files[x]+(8-y),el);}
+  const options={...pref,pieces:'entalhe',motionCharacter:'expressive',flowMotion:'cinematic'},s=new ContextMotionEngine.Surface({element:host,cells,piece:p=>token5(p,options.pieces),getOptions:()=>options,getDuration:()=>ContextMotionEngine.duration(options)});
+  try{
+   await s.present([{fen:startFen,animate:false}]);const pawn=s.tokens.e2,fen='rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+   const landed=s.present([{fen,uci:'e2e4',move:{uci:'e2e4'},animate:true}]);
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   options.pieces='ink';options.motionCharacter='tactile';s.refreshAppearance();
+   if(s.tokens.e4!==pawn||pawn.dataset.pieceFamily!=='ink')throw Error('Set switch replaced moving SVG');
+   host.style.width='480px';await landed;await s.wait();
+   if(JSON.stringify(s.set)!==JSON.stringify(parseFen(fen))||host.querySelectorAll('.piece').length!==32||s.tokens.e4?.style.transform||host.querySelector('.ghost5'))throw Error('Resize lost logical position');
+   s.getDuration=()=>0;s.syncStyle();if(host.dataset.flowCharacter!=='precise')throw Error('Instant presentation retained accents');
+   await s.present([{fen:startFen,animate:false}]);s.getDuration=()=>180;options.motionCharacter='expressive';
+   const changed=s.present([{fen,uci:'e2e4',move:{uci:'e2e4'},animate:true}]);await new Promise(r=>requestAnimationFrame(r));
+   options.motionCharacter='precise';s.syncStyle();await changed;
+   if(s.accents.size)throw Error('Old character applied an accent after it was disabled');
+   return {identity:true,logicalFen:true,noGhosts:true,instantIsPrecise:true,changedCharacterHonoured:true};
+  }finally{s.dispose();host.remove();}
+ });
+ assert.deepEqual(interrupted,{identity:true,logicalFen:true,noGhosts:true,instantIsPrecise:true,changedCharacterHonoured:true});
+ pass('Troca de família e caráter durante movimento automático preserva o SVG; redimensionar recupera a FEN lógica e duração zero remove acentos');
  await fs.mkdir(path.join(root,'reports/table-motion-preview'),{recursive:true});
  // Visual prototype only: deliberately not part of the production character.
  await page.evaluate(()=>{const d=document.createElement('dialog');d.id='tiltComparison';d.innerHTML='<h2>Comparação de protótipo</h2><div style="display:flex;gap:24px">'+[0,-1.2].map(angle=>'<div><div style="width:140px;height:140px;background:#59676f">'+piece('P','entalhe').replace('<g class="pieceSculpt">','<g class="pieceSculpt" style="transform:rotate('+angle+'deg)">')+'</div><p>'+angle+'°</p></div>').join('')+'</div>';document.body.append(d);d.showModal();});

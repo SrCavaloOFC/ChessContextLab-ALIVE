@@ -647,7 +647,8 @@ fn investigate(s: &mut Search<'_>, job: &Value) -> Result<Value> {
     let assistance=super::mind_hints::state(&a,string(s.g,"id"),ply as i64)?;
     let hints=integer(job,"hints",0).max(integer(&assistance,"level",0));
     let revealed=flag(&assistance,"solution_revealed");
-    let result = json!({"verdict":verdict,"expected_loss":delta,"actual":actual,"reference":reference,"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"fen":chess::fen(&q),"facts":semantic::facts(&p,m,&q),"hints":hints,"assistance_requests":assistance["requests"],"solution_revealed":revealed,"without_recorded_hints":hints==0&&!revealed,"independent":false,"independence_proven":false,"review_context":true,"why":"Alternativas comparadas na mesma busca e perspectiva. Perda de expectativa até 1,5 ponto percentual é aceita; 1,5–4 pontos ou profundidade abaixo de 10 são inconclusivos. Revisão e ausência de dicas registradas não comprovam solução independente."});
+    let mut result = json!({"verdict":verdict,"expected_loss":delta,"actual":actual,"reference":reference,"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"fen":chess::fen(&q),"facts":semantic::facts(&p,m,&q),"hints":hints,"assistance_requests":assistance["requests"],"solution_revealed":revealed,"without_recorded_hints":hints==0&&!revealed,"independent":false,"independence_proven":false,"review_context":true,"why":"Alternativas comparadas na mesma busca e perspectiva. Perda de expectativa até 1,5 ponto percentual é aceita; 1,5–4 pontos ou profundidade abaixo de 10 são inconclusivos. Revisão e ausência de dicas registradas não comprovam solução independente."});
+    if job["context_session"].is_object() { result["context_session"]=job["context_session"].clone();result["context_assisted"]=json!(true);result["why"]=json!(format!("{} Contexto histórico fornecido: treino assistido, sem comprovação de reconhecimento independente.",string(&result,"why"))); }
     a.db.execute(
         "INSERT INTO mind_attempts(game,ply,stamp,uci,hints,body) VALUES(?,?,?,?,?,?)",
         params![
@@ -949,7 +950,7 @@ fn memory(a: &Alive, d: &Value) -> Result<Value> {
         json!({"concepts":semantic::concepts(),"sample":games.len(),"games":games,"patterns":patterns,"examples":examples,"exercises":exercises,"notes":notes,"visits":visits,"attempts":attempts,"assistance":super::mind_hints::summary(a)?,"plans":rows(a,"SELECT body FROM mind_plans ORDER BY stamp DESC",[])?,"longitudinal":super::mind_learning::longitudinal(&observations)}),
     )
 }
-fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Result<String> {
+pub(super) fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Result<String> {
     a.jobs
         .retain(|_, j| j["status"] != "done" || !string(j, "kind").starts_with("mind"));
     if a.jobs
@@ -1289,6 +1290,8 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             }
             a.question("mind_coach",json!({"game":game,"ply":ply,"fen":e["fen_after"],"origin":"mind","coach":c["id"],"prompt":question["text"],"answer_kind":question["kind"],"options":question["options"],"plan":d["plan"],"step":d["step"],"review_context":true,"previous_analysis":flag(&e,"previous_analysis"),"source_profile":e["source_profile"],"daily":flag(d,"daily")}),question["answer"].clone(),"Resposta conferida com a posição e as evidências. Essa verificação em contexto de revisão não comprova domínio independente e não altera rating.".into())
         }
+        "contextStart" => super::mind_context::start(a,&g,d),
+        "contextResult" => super::mind_context::assess(a,&g),
         "exercise" => {
             let e = entry(a, &g, ply as usize)?;
             a.db.execute(

@@ -51,3 +51,14 @@
 - Correção da contagem de trabalhos concluídos, permitindo backup/restauração e reinício de revisão cancelada; preservação de metadados PGN e correção factual de en passant.
 
 Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versão pública 5.0 e seus artefatos históricos permanecem separados desta atualização.
+
+## 6.1.1 — refinamento incremental (candidato em validação)
+
+- Família original Entalhe com doze SVGs, mantendo os três conjuntos anteriores.
+- Mesas Áurea, Biblioteca, Observatório e Clube, com prévia e aplicação atômica.
+- Combinações pessoais nas preferências atuais; salvar, renomear e remover.
+- Caráter Preciso/Tátil/Expressivo no FLOW atual; preferência de chegada reavaliada após mudanças durante o lance.
+- Prévia independente de promoção e cancelamento de áudio limitado à prévia.
+- Exercícios pessoais podem começar antes da decisão real, em ramificação assistida.
+- Mistério recebe sete referências variadas ao banco atual; alternativas usam MIND.
+- Cinco suítes adicionais integradas à qualificação instalada, sem remover as oito provas anteriores. Oficial continua dependendo da aprovação do proprietário.
