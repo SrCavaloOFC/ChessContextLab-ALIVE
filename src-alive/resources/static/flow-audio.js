@@ -27,20 +27,26 @@ const ContextResonance = (()=>{
     }
     return data;
   }
-  function state(context){let s=contexts.get(context);if(!s){const limiter=context.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=8;limiter.ratio.value=12;limiter.attack.value=.002;limiter.release.value=.08;limiter.connect(context.destination);s={context,limiter,buffers:new Map(),voices:new Set(),next:0};contexts.set(context,s);}return s;}
+  function state(context){let s=contexts.get(context);if(!s){const limiter=context.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=8;limiter.ratio.value=12;limiter.attack.value=.002;limiter.release.value=.08;limiter.connect(context.destination);s={context,limiter,buffers:new Map(),voices:new Set(),nextByScope:new Map()};contexts.set(context,s);}return s;}
   function buffer(context,name,pack){const s=state(context),key=pack+':'+name;let b=s.buffers.get(key);if(!b){const data=samples(name,pack,context.sampleRate);b=context.createBuffer(1,data.length,context.sampleRate);b.copyToChannel(data,0);s.buffers.set(key,b);if(s.buffers.size>128)s.buffers.delete(s.buffers.keys().next().value);}return b;}
   function channel(name){return ['capture','captureCheck','passant'].includes(name)?'capturesVolume':name==='review'?'reviewVolume':name==='interface'?'interfaceVolume':['move','pawn','castle','promo','check','mate','illegal'].includes(name)?'movesVolume':name==='low'?'clockVolume':['win','loss','draw','champion'].includes(name)?'resultVolume':['right','wrong','daily'].includes(name)?'puzzleVolume':'alertVolume';}
   function play(name,o=pref,context=ac){
     if(!context||o.mute||o.pack==='silent'||quiet5()||o.disabled?.includes(name)||!sounds[name])return false;
     const volume=Math.max(0,Math.min(1,(+o.volume||0)*(+(o[channel(name)]??o.movesVolume??80)||0)/10000));if(!volume)return false;
     const s=state(context);current=s;
-    if(s.voices.size>=8){const oldest=s.voices.values().next().value;s.voices.delete(oldest);oldest.stop();}
+    const scope=o.audioScope||'game';
+    if(s.voices.size>=8){const oldest=[...s.voices].find(v=>v.cclAudioScope===scope)||[...s.voices].find(v=>v.cclAudioScope==='preview');if(!oldest)return false;s.voices.delete(oldest);oldest.stop();}
     const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer(context,name,o.pack);source.connect(gain);gain.connect(s.limiter);gain.gain.value=volume*.58;
-    const when=Math.max(context.currentTime,Math.min(s.next,context.currentTime+.2));s.next=when+.025;
+    source.cclAudioScope=scope;
+    const when=Math.max(context.currentTime,Math.min(s.nextByScope.get(scope)||0,context.currentTime+.2));s.nextByScope.set(scope,when+.025);
     source.onended=()=>{s.voices.delete(source);source.disconnect();gain.disconnect();};s.voices.add(source);source.start(when);return true;
   }
-  function cancel(){if(current){for(const voice of current.voices){try{voice.stop();}catch(_){}}current.voices.clear();current.next=0;}const original=ac&&soundBus.get(ac);if(original){for(const voice of original.voices){try{voice.stop();}catch(_){}}original.voices.clear();}}
-  addEventListener('flow:cancel',cancel);addEventListener('pagehide',cancel);
+  function cancel(scope=null){
+    const stop=voices=>{for(const voice of [...voices])if(!scope||(voice.cclAudioScope||'game')===scope){try{voice.stop();}catch(_){}voices.delete(voice);}};
+    if(current){stop(current.voices);if(scope)current.nextByScope.delete(scope);else current.nextByScope.clear();}
+    const original=ac&&soundBus.get(ac);if(original)stop(original.voices);
+  }
+  addEventListener('flow:cancel',e=>cancel(e.detail.board==='flowPreview'?'preview':'game'));addEventListener('pagehide',()=>cancel());
   return {packs,samples,buffer,play,cancel,diagnostics(){return current?{buffers:current.buffers.size,voices:current.voices.size,state:current.context.state}: {buffers:0,voices:0,state:'uninitialized'};}};
 })();
 const legacyContextTone=tone;

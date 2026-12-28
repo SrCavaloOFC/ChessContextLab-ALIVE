@@ -10,6 +10,7 @@ let page,lastDrag;const errors=[];
 try{
   await fs.mkdir('reports',{recursive:true});
   await fs.unlink('reports/drag-recovery-failure.json').catch(e=>{if(e.code!=='ENOENT')throw e;});
+  if(process.env.CCL_TEST_PIECES||process.env.CCL_TEST_CHARACTER)await h.api('prefs',{pieces:process.env.CCL_TEST_PIECES||'lab',motionCharacter:process.env.CCL_TEST_CHARACTER||'precise'});
   page=await h.page();
   page.on('pageerror',e=>errors.push(e.stack));
   await page.evaluate(()=>{pref.motion=true;pref.motionStyle='full';pref.flowMotion='classic';pref.confirmMove=false;});

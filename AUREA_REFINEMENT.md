@@ -50,10 +50,33 @@ Os traçados novos em `art.js` e os SVGs exportados por
 traçar peças de terceiros. Os SVGs independentes de Entalhe são CC0-1.0. O
 código integrado continua sob a licença GPL-3.0-or-later do projeto.
 
+## Movimento, prévia e áudio
+
+Preciso mantém a translação direta; Tátil acrescenta elevação mínima no grupo
+interno e acomodação breve; Expressivo acrescenta acentos curtos de captura,
+promoção e mate. Os perfis de duração permanecem os mesmos. Ponteiro e
+deslocamento externo não são interpolados. Duração zero, relógio no tabuleiro
+principal e movimento reduzido desativam os acentos. Mudanças de conjunto não
+substituem o SVG externo nem apagam um arraste em andamento.
+
+A prévia FLOW ganhou uma posição legal independente de promoção, com quatro
+escolhas e cancelamento. Sons pendentes da prévia têm escopo próprio: cancelar
+a demonstração não interrompe as vozes da partida. Nenhum timbre foi trocado.
+
+Um protótipo isolado comparou o mesmo movimento automático com 0° e 1,2° de
+inclinação, pausado no meio do lance. A comparação não mostrou ganho claro de
+leitura em casas pequenas; a rotação foi descartada. A captura fica em
+`reports/table-motion-preview/tilt-automatic-comparison.png`. Não se afirma ter
+feito avaliação humana prolongada de fadiga.
+
+Passaram `test-table-motion-preview`, os 21 grupos de `test-drag-recovery` com
+Entalhe/Expressivo, os 15 grupos existentes de `test-flow-motion`, a regressão
+de quatro temas com carregamento atrasado e os 16 grupos do atualizador UI.
+Os testes usaram navegador e backend Windows recompilado, com perfis temporários;
+o aplicativo nativo e o instalador final ainda precisam da rodada final.
+
 ## Etapas ainda em implementação
 
-- Caracteres opcionais de movimento, promoção na prévia e descarte de áudio
-  pendente somente da própria prévia.
 - Contexto anterior nos exercícios pessoais e seleção validada de Mistério,
   reutilizando MIND, partidas originais, memória e ramificações.
 - Suítes completas, aplicativo nativo, documentação final e candidato Testes

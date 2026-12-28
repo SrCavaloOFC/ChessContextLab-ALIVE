@@ -10,10 +10,11 @@ const ContextMotionEngine = (() => {
     return Math.max(0,Math.min(500,Number.isFinite(n)?n:180,options.motionStyle==='reduced'?95:options.motionStyle==='min'?50:500));
   }
   function event(kind,detail){window.dispatchEvent(new CustomEvent('flow:'+kind,{detail}));}
+  function character(o){return o.motion===false||['off','min','reduced'].includes(o.motionStyle)||matchMedia('(prefers-reduced-motion: reduce)').matches?'precise':['tactile','expressive'].includes(o.motionCharacter)?o.motionCharacter:'precise';}
   function parse(fen){return parseFen(fen);}
   class Surface {
-    constructor({element,cells,piece,onFrame=()=>{},onIdle=()=>{},getDuration=()=>duration()}){
-      Object.assign(this,{element,cells,piece,onFrame,onIdle,getDuration});
+    constructor({element,cells,piece,onFrame=()=>{},onIdle=()=>{},getDuration=()=>duration(),getOptions=()=>pref}){
+      Object.assign(this,{element,cells,piece,onFrame,onIdle,getDuration,getOptions});this.accents=new Set();
       this.set={};this.tokens={};this.queue=[];this.animations=new Set();this.ghosts=new Set();this.drags=new WeakMap();this.generation=0;this.active=false;this.waiters=[];this.requested=null;this.current=null;boards.add(this);
       this.resize=new ResizeObserver(entries=>{const r=entries[0].contentRect,size=[r.width,r.height];if(this.size?.[0]>0&&size[0]>0&&(Math.abs(this.size[0]-size[0])>.5||Math.abs(this.size[1]-size[1])>.5)&&this.busy){const target=this.requested;this.cancel('resize');if(target)this.present([{...target,animate:false,sound:false}]);}this.size=size;});this.resize.observe(element);
     }
@@ -25,11 +26,13 @@ const ContextMotionEngine = (() => {
       for(const a of this.animations)a.cancel();this.animations.clear();
       for(const el of this.ghosts)el.remove();this.ghosts.clear();
       for(const [sq,el] of Object.entries(this.tokens)){el.style.transform='';el.classList.remove('drag');if(el.dataset.flowSymbol!==this.set[sq])this.glyph(el,this.set[sq]);}
-      this.requested=this.current;event('cancel',{board:this.element.id,reason});this.settle();
+      this.accents.clear();this.requested=this.current;event('cancel',{board:this.element.id,reason});this.settle();
     }
     dispose(){this.resize.disconnect();this.cancel('dispose');boards.delete(this);}
     glyph(el,symbol){refreshPieceSVG(el,this.piece(symbol));el.dataset.flowSymbol=symbol;}
-    refreshAppearance(){for(const [sq,el]of Object.entries(this.tokens))this.glyph(el,this.set[sq]);}
+    refreshAppearance(){this.syncStyle();for(const [sq,el]of Object.entries(this.tokens))this.glyph(el,this.set[sq]);}
+    syncStyle(){const o=this.getOptions(),kind=this.getDuration()>0?character(o):'precise';if(this.element.dataset.flowCharacter!==kind){for(const a of this.accents)a.cancel();this.accents.clear();}this.element.dataset.flowCharacter=kind;this.element.dataset.flowShadows=String(o.shadows!==false);return kind;}
+    accent(el,frames,options){if(!el||!options.duration)return Promise.resolve();const a=el.animate(frames,options);this.animations.add(a);this.accents.add(a);return a.finished.catch(()=>{}).finally(()=>{this.animations.delete(a);this.accents.delete(a);});}
     present(frames,{replace=false}={}){
       if(!frames.length)return this.wait();
       if(replace)this.cancel('replace');
@@ -41,7 +44,7 @@ const ContextMotionEngine = (() => {
       return a.finished.catch(()=>{}).finally(()=>this.animations.delete(a));
     }
     holdDrag(el){
-      el.getAnimations().forEach(a=>a.cancel());
+      this.syncStyle();el.getAnimations({subtree:true}).forEach(a=>a.cancel());
       this.drags.set(el,{});el.classList.add('drag');
     }
     returnDrag(el,ticket=this.drags.get(el)){
@@ -53,6 +56,7 @@ const ContextMotionEngine = (() => {
       return this.animate(el,[{transform:from||'none'},{transform:'none'}],{duration:this.getDuration(),easing:'ease-out'});
     }
     async transition(frame,ticket){
+      const kind=this.syncStyle();
       const old=this.set,next=parse(frame.fen),prior=this.tokens,tokens={},used=new Set(),mapping=[];
       const u=frame.uci||'';let from=u.slice(0,2),to=u.slice(2,4);
       if(frame.reverse&&frame.move?.san?.startsWith('O-'))from=(frame.move.san.startsWith('O-O-O')?'c':'g')+to[1];
@@ -97,11 +101,13 @@ const ContextMotionEngine = (() => {
       event('start',{board:this.element.id,context:frame.context,key:frame.key,uci:frame.uci,duration:ms});
       const victims=[...this.ghosts];
       for(const el of victims)travel.push(this.animate(el,[{opacity:1},{opacity:0}],{delay:ms*.8,duration:ms*.2,fill:'forwards'}));
+      if(kind==='expressive'&&ms)for(const el of victims)travel.push(this.accent(el.querySelector('.pieceSculpt'),[{transform:'scale(1)'},{transform:'scale(.97)'}],{delay:ms*.8,duration:ms*.2}));
       await Promise.allSettled(travel);
       if(ticket!==this.generation)return;
       for(const el of victims){el.remove();this.ghosts.delete(el);}
       // Promotion changes the glyph on arrival while retaining the SVG identity.
       for(const [a,b] of mapping)if(old[a]!==next[b])this.glyph(tokens[b],next[b]);
+      if(ms&&kind!=='precise')for(const [,b]of mapping){const special=kind==='expressive'&&(frame.move?.san?.includes('=')||frame.move?.san?.includes('#'));this.accent(tokens[b]?.querySelector('.pieceSculpt'),[{transform:'scale(.985)',filter:special?'brightness(1.08)':'none'},{transform:'scale(1)',filter:'none'}],{duration:Math.min(90,ms*.4),easing:'ease-out'});}
       event('land',{board:this.element.id,context:frame.context,key:frame.key,uci:frame.uci,move:frame.move,sound:!!frame.sound,at:performance.now()});
     }
     async pump(){
@@ -113,5 +119,5 @@ const ContextMotionEngine = (() => {
   function cancelAll(reason){for(const b of boards)b.cancel(reason);}
   addEventListener('pagehide',()=>cancelAll('pagehide'));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');reduce.addEventListener('change',()=>{if(reduce.matches)for(const b of boards)for(const a of b.animations)a.finish();});
-  return {Surface,profiles,duration,cancelAll,get boards(){return [...boards];}};
+  return {Surface,profiles,duration,character,cancelAll,get boards(){return [...boards];}};
 })();

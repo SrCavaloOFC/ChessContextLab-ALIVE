@@ -99,6 +99,7 @@ const TableStyles=(()=>{
   applyPrefs=function(){
     const family=families.has(pref.pieces)?pref.pieces:'lab',changed=family!==activePieceFamily;
     activePieceFamily=family;priorApply();document.body.dataset.motionCharacter=pref.motionCharacter||'precise';
+    for(const surface of ContextMotionEngine.boards)surface.syncStyle();
     if(changed){
       for(const surface of ContextMotionEngine.boards)surface.refreshAppearance();
       for(const svg of document.querySelectorAll('svg.piece[data-piece-symbol]')){

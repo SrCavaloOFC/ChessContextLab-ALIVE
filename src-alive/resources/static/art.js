@@ -90,8 +90,8 @@ function piece(p, family = activePieceFamily) {
     '<svg aria-hidden="true" class="piece ' +
     (type === p ? "black" : "white") +
     '" data-piece-symbol="'+p+'" data-piece-family="'+family+'" viewBox="0 0 64 64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">' +
-    drawings[type] +
-    base +
+    '<g class="pieceSculpt">' + drawings[type] +
+    base + '</g>' +
     "</svg>"
   );
 }
