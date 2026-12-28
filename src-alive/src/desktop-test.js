@@ -109,6 +109,22 @@ window.addEventListener('load', async () => {
             recoveredActions.push(action);
             if(!confirmed.finished)await api('finish',{id:confirmed.id,revision:confirmed.revision});
         }
+        // A legal chess move can still be rejected by a lesson. Its unchanged
+        // FEN must release the held SVG even though no board frame is queued.
+        await lessonPage(0);await mainMotion.wait();
+        const lessonFen=game.initial,nativeRook=mainMotion.tokens.a1;
+        for(let i=0;i<4;i++){
+            selected='a1';mainMotion.holdDrag(nativeRook);
+            const a=surface.get('a1').getBoundingClientRect(),b=surface.get('b1').getBoundingClientRect();
+            nativeRook.style.transform=`translate(${b.x-a.x}px,${b.y-a.y}px) scale(1.12)`;
+            await sendMove('a1b1',true);
+            const r=nativeRook.getBoundingClientRect();
+            if(game.initial!==lessonFen||mainMotion.tokens.a1!==nativeRook||nativeRook.classList.contains('drag')||nativeRook.style.transform||Math.abs(r.x+r.width/2-a.x-a.width/2)>1||Math.abs(r.y+r.height/2-a.y-a.height/2)>1)throw Error('Arraste rejeitado não voltou à origem no WebView2');
+        }
+        if(!document.querySelector('#taskNote').textContent.includes('Tente novamente'))throw Error('A aula não rejeitou o lance de teste');
+        await sendMove('e1g1');await mainMotion.wait();
+        if(!document.querySelector('#taskNote').textContent.includes('Objetivo cumprido')||mainMotion.tokens.g1?.dataset.flowSymbol!=='K'||mainMotion.tokens.f1?.dataset.flowSymbol!=='R')throw Error('Correção do arraste impediu o roque correto');
+        flowNative.dragRecovery={rejectedLegalMoves:4,unchangedFen:true,svgIdentityPreserved:true,visualOriginVerified:true,correctCastleAccepted:true,input:'held SVG and real HTTP; physical mouse covered by browser integration'};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

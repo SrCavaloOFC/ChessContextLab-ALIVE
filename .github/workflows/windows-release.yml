@@ -47,6 +47,7 @@ jobs:
           node scripts/test-mind.mjs
           node scripts/test-stability-failures.mjs
           node scripts/test-aurea.mjs
+          node scripts/test-drag-recovery.mjs
       - name: Verify and prepare the unsigned installer
         shell: pwsh
         run: |

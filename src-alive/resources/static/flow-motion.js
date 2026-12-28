@@ -14,14 +14,14 @@ const ContextMotionEngine = (() => {
   class Surface {
     constructor({element,cells,piece,onFrame=()=>{},onIdle=()=>{},getDuration=()=>duration()}){
       Object.assign(this,{element,cells,piece,onFrame,onIdle,getDuration});
-      this.set={};this.tokens={};this.queue=[];this.animations=new Set();this.ghosts=new Set();this.generation=0;this.active=false;this.waiters=[];this.requested=null;this.current=null;boards.add(this);
+      this.set={};this.tokens={};this.queue=[];this.animations=new Set();this.ghosts=new Set();this.drags=new WeakMap();this.generation=0;this.active=false;this.waiters=[];this.requested=null;this.current=null;boards.add(this);
       this.resize=new ResizeObserver(entries=>{const r=entries[0].contentRect,size=[r.width,r.height];if(this.size?.[0]>0&&size[0]>0&&(Math.abs(this.size[0]-size[0])>.5||Math.abs(this.size[1]-size[1])>.5)&&this.busy){const target=this.requested;this.cancel('resize');if(target)this.present([{...target,animate:false,sound:false}]);}this.size=size;});this.resize.observe(element);
     }
     get busy(){return this.active||this.queue.length>0;}
     wait(){return this.busy?new Promise(resolve=>this.waiters.push(resolve)):Promise.resolve();}
     settle(){if(this.busy)return;this.element.classList.remove('flowPresenting');for(const resolve of this.waiters.splice(0))resolve();this.onIdle();}
     cancel(reason='cancelled'){
-      this.generation++;this.queue.length=0;this.active=false;
+      this.generation++;this.queue.length=0;this.active=false;this.drags=new WeakMap();
       for(const a of this.animations)a.cancel();this.animations.clear();
       for(const el of this.ghosts)el.remove();this.ghosts.clear();
       for(const [sq,el] of Object.entries(this.tokens)){el.style.transform='';el.classList.remove('drag');if(el.dataset.flowSymbol!==this.set[sq])this.glyph(el,this.set[sq]);}
@@ -38,6 +38,18 @@ const ContextMotionEngine = (() => {
       if(!options.duration)return Promise.resolve();
       const a=el.animate(frames,options);this.animations.add(a);
       return a.finished.catch(()=>{}).finally(()=>this.animations.delete(a));
+    }
+    holdDrag(el){
+      el.getAnimations().forEach(a=>a.cancel());
+      this.drags.set(el,{});el.classList.add('drag');
+    }
+    returnDrag(el,ticket=this.drags.get(el)){
+      // A rejected request may finish after navigation or a newer drag. Only
+      // release its own held piece; accepted frames already removed the hold.
+      if(!ticket||this.drags.get(el)!==ticket||!el.classList.contains('drag')||!Object.values(this.tokens).includes(el))return Promise.resolve();
+      const from=el.style.transform;
+      this.drags.delete(el);el.classList.remove('drag');el.style.transform='';
+      return this.animate(el,[{transform:from||'none'},{transform:'none'}],{duration:this.getDuration(),easing:'ease-out'});
     }
     async transition(frame,ticket){
       const old=this.set,next=parse(frame.fen),prior=this.tokens,tokens={},used=new Set(),mapping=[];
