@@ -95,6 +95,11 @@ fn main() {
             window.build()?;
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("Falha ao iniciar Chess Context Lab");
+        .build(tauri::generate_context!())
+        .expect("Falha ao iniciar Chess Context Lab")
+        .run(|app,event|{
+            if matches!(event,tauri::RunEvent::ExitRequested{..}|tauri::RunEvent::Exit){
+                if let Some(server)=app.try_state::<ccl_alive::AliveServer>(){server.shutdown();}
+            }
+        });
 }

@@ -37,7 +37,7 @@ mod tools;
 use ccl_core::engine::Engine;
 use rusqlite::Connection;
 use serde_json::{json, Value};
-pub use server::{serve, server_test};
+pub use server::{serve, server_test, AliveServer};
 pub use desktop_updates::DesktopUpdates;
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{

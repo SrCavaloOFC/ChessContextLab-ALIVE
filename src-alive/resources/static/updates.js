@@ -31,7 +31,7 @@ const CCLUpdates=(()=>{
   }
   async function refresh(){
     if(requesting||acting)return status;requesting=true;const ticket=generation;
-    try{const fresh=await api('updates');if(ticket===generation){status=fresh;paint();}return status;}catch(error){if(panel?.isConnected&&ticket===generation)panel.querySelector('[data-update-status]').textContent=error.message;return status;}finally{requesting=false;}
+    try{const fresh=await api('updates');if(ticket===generation){status=fresh;paint();}return status;}catch(error){if(panel?.isConnected&&ticket===generation&&status?.phase!=='installing')panel.querySelector('[data-update-status]').textContent=error.message;return status;}finally{requesting=false;}
   }
   async function action(cmd){
     if(acting||active.has(status?.phase))return;

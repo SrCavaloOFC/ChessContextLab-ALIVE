@@ -1,7 +1,7 @@
 use ccl_alive::DesktopUpdates;
 use serde_json::{json, Value};
 use std::{path::PathBuf, sync::{Arc, Mutex}, time::{Duration, SystemTime, UNIX_EPOCH}};
-use tauri::AppHandle;
+use tauri::{AppHandle,Manager};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
 const REPOSITORY: &str = "/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/";
@@ -36,17 +36,25 @@ impl DesktopUpdater {
         let channel=Channel::from_identifier(&app.config().identifier)?;
         let previous=std::fs::read(root.join("updates/last-install.json")).ok().and_then(|b|serde_json::from_slice::<Value>(&b).ok());
         let installed=std::env::current_exe().ok().and_then(|p|p.parent().map(|p|p.join("uninstall.exe").is_file())).unwrap_or(false);
-        let public=json!({"enabled":true,"canInstall":installed&&!test_mode,"channel":channel.name(),"channelLabel":channel.label(),"appId":channel.identifier(),"currentVersion":app.package_info().version.to_string(),"phase":"idle","availableVersion":null,"downloaded":0,"total":null,"lastChecked":null,"lastError":null,"lastInstall":previous});
+        let prior_error=previous.as_ref().and_then(|p|p["error"].as_str()).map(str::to_owned);
+        let public=json!({"enabled":true,"canInstall":installed&&!test_mode,"channel":channel.name(),"channelLabel":channel.label(),"appId":channel.identifier(),"currentVersion":app.package_info().version.to_string(),"phase":"idle","availableVersion":null,"downloaded":0,"total":null,"lastChecked":null,"lastError":prior_error,"lastInstall":previous});
         Ok(Self{app,channel,root,state:Arc::new(Mutex::new(State{public,update:None})),test_mode})
     }
     pub fn startup(&self){
         if self.test_mode{return;}
         let this=self.clone();std::thread::spawn(move||{if this.restore_cached().is_ok_and(|ready|ready){return;}std::thread::sleep(Duration::from_secs(4));let _=this.action("check",None);});
     }
+    fn builder(&self)->tauri_plugin_updater::UpdaterBuilder{
+        let app=self.app.clone();
+        self.app.updater_builder().pubkey(self.channel.public_key()).on_before_exit(move||{
+            if let Some(server)=app.try_state::<ccl_alive::AliveServer>(){server.shutdown();}
+            app.cleanup_before_exit();
+        })
+    }
     fn restore_cached(&self)->Result<bool,String>{
         let Ok(raw)=std::fs::read(self.root.join("updates/package.json"))else{return Ok(false)};
         let raw:Value=serde_json::from_slice(&raw).map_err(|_|"Pacote salvo inválido.")?;
-        let updater=self.app.updater_builder().pubkey(self.channel.public_key()).build().map_err(|_|"Atualizador indisponível.")?;
+        let updater=self.builder().build().map_err(|_|"Atualizador indisponível.")?;
         let Some(update)=updater.restore_update(raw).map_err(|_|"Pacote salvo inválido.")?else{return Ok(false)};
         validate_manifest(self.channel,&update.raw_json,&update.download_url)?;
         let bytes=std::fs::read(self.package()).map_err(|_|"Pacote salvo ausente.")?;
@@ -59,7 +67,7 @@ impl DesktopUpdater {
     fn package(&self)->PathBuf{self.root.join("updates/package.exe")}
     fn fail(&self,message:&str){if let Ok(mut state)=self.state.lock(){state.public["phase"]=json!("error");state.public["lastError"]=json!(message);}}
     async fn check(&self)->Result<(),String>{
-        let updater=self.app.updater_builder().pubkey(self.channel.public_key()).endpoints(vec![self.channel.endpoint().parse().map_err(|_|"Endereço do canal inválido.")?]).map_err(|_|"Não foi possível configurar o canal.")?.timeout(Duration::from_secs(25)).build().map_err(|_|"Não foi possível iniciar a consulta de atualização.")?;
+        let updater=self.builder().endpoints(vec![self.channel.endpoint().parse().map_err(|_|"Endereço do canal inválido.")?]).map_err(|_|"Não foi possível configurar o canal.")?.timeout(Duration::from_secs(25)).build().map_err(|_|"Não foi possível iniciar a consulta de atualização.")?;
         let result=updater.check().await.map_err(|_|"Não foi possível consultar o GitHub. Verifique a conexão e tente novamente.")?;
         let mut ready=false;
         if let Some(ref update)=result {
@@ -87,12 +95,17 @@ impl DesktopUpdater {
     fn install(&self,update:Update,backup:String)->Result<(),String>{
         let bytes=std::fs::read(self.package()).map_err(|_|"O pacote não está disponível. Baixe novamente.")?;
         update.verify(&bytes).map_err(|_|"O pacote salvo não passou na verificação. Baixe novamente.")?;
-        let audit=json!({"from":self.app.package_info().version.to_string(),"to":update.version,"channel":self.channel.name(),"backup":backup,"sourceCommit":update.raw_json["source_commit"]});
+        let mut audit=json!({"from":self.app.package_info().version.to_string(),"to":update.version,"channel":self.channel.name(),"backup":backup,"sourceCommit":update.raw_json["source_commit"]});
         std::fs::write(self.root.join("updates/last-install.json"),serde_json::to_vec(&audit).map_err(|_|"Registro inválido.")?).map_err(|_|"Não foi possível registrar o backup da atualização.")?;
         // Give the loopback response time to reach the UI before the standard
         // Tauri installer closes this process and restarts the same product.
         std::thread::sleep(Duration::from_millis(800));
-        update.install(bytes).map_err(|_|"O Windows não conseguiu aplicar a atualização. Seu backup está preservado.".into())
+        if update.install(bytes).is_err(){
+            audit["error"]=json!("O Windows não conseguiu aplicar a atualização. A versão anterior foi reaberta e o backup está preservado.");
+            let _=std::fs::write(self.root.join("updates/last-install.json"),serde_json::to_vec(&audit).unwrap_or_default());
+            self.app.restart();
+        }
+        Ok(())
     }
 }
 

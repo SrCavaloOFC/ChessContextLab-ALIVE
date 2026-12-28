@@ -28,21 +28,20 @@ impl AliveServer {
         *self.updates.service.lock().map_err(error)? = Some(service);
         Ok(())
     }
+    pub fn shutdown(&self) {
+        self.stop.store(true, Ordering::Relaxed);
+        if let Ok(mut a)=self.state.lock() {
+            for job in a.jobs.values_mut(){job["cancel"]=json!(true);}
+            for signal in a.review_cancel.values().chain(a.bot_cancel.values()){signal.store(true,Ordering::Relaxed);}
+            // Release executable handles and external-table aliases before an
+            // updater replaces files. process::exit does not run Rust Drop.
+            a.engine=None;a.review_engine=None;
+        }
+    }
 }
 impl Drop for AliveServer {
     fn drop(&mut self) {
-        self.stop.store(true, Ordering::Relaxed);
-        if let Ok(mut a) = self.state.lock() {
-            for job in a.jobs.values_mut() {
-                job["cancel"] = json!(true);
-            }
-            for signal in a.review_cancel.values() {
-                signal.store(true, Ordering::Relaxed);
-            }
-            for signal in a.bot_cancel.values() {
-                signal.store(true, Ordering::Relaxed);
-            }
-        }
+        self.shutdown();
     }
 }
 
