@@ -18,7 +18,19 @@ function Await-Phase([string]$Base,[string[]]$Phases,[int]$Seconds=90) {
     while((Get-Date)-lt $deadline){$s=Api $Base 'updates';if($s.phase -in $Phases){return $s};if($s.phase -eq 'error'){throw $s.lastError};Start-Sleep -Milliseconds 300}
     throw 'A atualização excedeu o prazo de homologação.'
 }
-function Data-Hashes([string]$Root) { $values=@{};Get-ChildItem -LiteralPath (Join-Path $Root 'data') -Filter '*.sqlite3' -File|ForEach-Object{$values[$_.Name]=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash};return $values }
+function Data-Hashes([string]$Root) {
+    $values=@{}
+    foreach($name in @('training.sqlite3','library.sqlite3','tactics.sqlite3')) {
+        $digest=(Get-FileHash -LiteralPath (Join-Path $Root "data\$name") -Algorithm SHA256 -ErrorAction Stop).Hash
+        Require ($digest -match '^[A-Fa-f0-9]{64}$') "Hash do banco ausente: $name"
+        $values[$name]=$digest
+    }
+    return $values
+}
+function Close-Owned($OwnedProcess) {
+    Require ($OwnedProcess.CloseMainWindow()) 'Não foi possível fechar a janela do aplicativo de homologação.'
+    Require ($OwnedProcess.WaitForExit(30000)) 'O aplicativo de homologação não liberou os arquivos.'
+}
 $official=$null;$testing=$null
 try {
     Save-Report
@@ -36,7 +48,9 @@ try {
     Pass 'Duas instalações, dois perfis e dois servidores locais funcionam simultaneamente'
     Api $officialBase 'prefs' @{autoReview=$false;volume=29;__update_sentinel='official-untouched'}|Out-Null
     $officialGame=Api $officialBase 'start' @{mode='local';side='white'};$officialGame=Api $officialBase 'move' @{id=$officialGame.id;revision=$officialGame.revision;uci='e2e4'};$officialGame=Api $officialBase 'finish' @{id=$officialGame.id;revision=$officialGame.revision}
-    $officialHash=(Get-FileHash -LiteralPath $officialExe -Algorithm SHA256).Hash;$officialData=Data-Hashes $officialRoot
+    Close-Owned $official
+    $officialHash=(Get-FileHash -LiteralPath $officialExe -Algorithm SHA256 -ErrorAction Stop).Hash;$officialData=Data-Hashes $officialRoot
+    $official=Start-Process -FilePath $officialExe -WindowStyle Hidden -PassThru;$officialBase=Base-For $official
     Api $testingBase 'prefs' @{autoReview=$false;volume=37;__update_sentinel='testing-preserved'}|Out-Null
     $testGame=Api $testingBase 'start' @{mode='local';side='white'};$testGame=Api $testingBase 'move' @{id=$testGame.id;revision=$testGame.revision;uci='d2d4'}
     $pgnFile=Join-Path $testingRoot 'games\Updater-Preservation.pgn';'[Event "Updater preservation"]'|Set-Content -LiteralPath $pgnFile -Encoding UTF8;$pgnHash=(Get-FileHash -LiteralPath $pgnFile -Algorithm SHA256).Hash
@@ -62,8 +76,11 @@ try {
     $audit=Get-Content -LiteralPath (Join-Path $testingRoot 'updates\last-install.json') -Raw|ConvertFrom-Json;$backup=Join-Path (Join-Path $testingRoot 'backups') $audit.backup;Require (Test-Path -LiteralPath $backup -PathType Leaf) 'Backup anterior à atualização ausente.'
     Add-Type -AssemblyName System.IO.Compression.FileSystem;$zip=[System.IO.Compression.ZipFile]::OpenRead($backup);try{foreach($name in @('data/training.sqlite3','data/library.sqlite3','data/tactics.sqlite3','games/Updater-Preservation.pgn')){Require ($null -ne $zip.GetEntry($name)) "Backup incompleto: $name"}}finally{$zip.Dispose()};Pass 'Backup automático contém os três bancos e o PGN anteriores à aplicação'
     Require ((Get-FileHash -LiteralPath $officialExe -Algorithm SHA256).Hash -eq $officialHash) 'A instalação oficial foi alterada pela cópia.'
+    Require ((Api $officialBase 'dashboard').profile.__update_sentinel -eq 'official-untouched') 'O perfil oficial foi substituído.'
+    Close-Owned $official
     $afterOfficial=Data-Hashes $officialRoot;foreach($name in $officialData.Keys){Require ($officialData[$name] -eq $afterOfficial[$name]) "Dados oficiais divergiram: $name"}
-    Require ((Api $officialBase 'dashboard').profile.__update_sentinel -eq 'official-untouched') 'O perfil oficial foi substituído.';Pass 'Executável e bancos oficiais ficam idênticos durante toda a atualização da cópia'
+    $report.officialDataBefore=$officialData;$report.officialDataAfter=$afterOfficial
+    Pass 'Executável e bancos oficiais ficam idênticos durante toda a atualização da cópia'
     $report.status='passed';$report.baselineVersion=$expected.baselineVersion;$report.targetVersion=$new.currentVersion;$report.channel=$new.channel;$report.officialUnchanged=$true;$report.cacheResumed=$true;$report.manualInstallerInteraction=$false;$report.backupVerified=$true;Save-Report
 }catch{$report.status='failed';$report.error=$_.Exception.Message;Save-Report;throw}
 finally{foreach($owned in @($official,$testing)){if($owned){$owned.Refresh();if(!$owned.HasExited){Stop-Process -Id $owned.Id -Force -ErrorAction SilentlyContinue}}}}
