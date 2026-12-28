@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {read,root,requireCI,readFeed,releaseForTag,api,repository} from './update-release-lib.mjs';
+import {read,root,requireCI,readFeed,releaseForTag,api,repository,assertAdvance} from './update-release-lib.mjs';
 import {pinPromotion} from './update-approval-policy.mjs';
 import {requireTestingUpdate} from './update-workflow-evidence.mjs';
 const operation=process.env.CCL_UPDATE_OPERATION;
@@ -10,6 +10,7 @@ const commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',w
 if(process.env.CCL_UPDATE_SOURCE)assert.equal(commit,process.env.CCL_UPDATE_SOURCE);
 const version=(await read(root+'/src-alive/tauri.conf.json')).version;assert.match(version,/^\d+\.\d+\.\d+$/);requireCI(commit);
 const channel=['verify-only','testing'].includes(operation)?'testing':'official',result={operation,channel,version,commit,environment:channel==='testing'?'testing':'official-build'};
+if(operation==='testing')assertAdvance(readFeed('testing'),{channel:'testing',version,source_commit:commit});
 if(channel==='official'){
   const tested=readFeed('testing');assert.equal(tested?.version,version);assert.equal(tested?.source_commit,commit);requireTestingUpdate(tested);
   if(operation==='promote-official'){

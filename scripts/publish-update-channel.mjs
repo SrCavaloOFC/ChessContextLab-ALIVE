@@ -34,5 +34,5 @@ if(operation!=='prepare-official'){
   api('PATCH',`repos/${repository}/releases/${release.id}`,{draft:false,prerelease:build.channel==='testing',make_latest:build.channel==='official'?'true':'false'});
   writeFeed(manifest,approval);
 }
-const result={status:operation==='prepare-official'?'awaiting-user-validation':'published',channel:build.channel,version:build.version,sourceCommit:build.sourceCommit,release:`https://github.com/${repository}/releases/tag/${tag}`,feed:`https://raw.githubusercontent.com/${repository}/update-feeds/channels/${build.channel}.json`,ci,approved:!!approval,completedAt:new Date().toISOString()};
+const result={status:operation==='prepare-official'?'awaiting-user-validation':'published',channel:build.channel,version:build.version,sourceCommit:build.sourceCommit,release:`https://github.com/${repository}/releases/tag/${tag}`,feed:`https://raw.githubusercontent.com/${repository}/update-feeds/channels/${build.channel}.json`,ci,testingQualification,approved:!!approval,completedAt:new Date().toISOString()};
 await fs.writeFile(path.join(directory,'publication.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

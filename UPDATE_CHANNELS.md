@@ -21,6 +21,8 @@ Nunca aprove uma versão em nome do usuário apenas porque testes automáticos p
 
 As versões publicadas são imutáveis e os arquivos dos canais avançam por commit Git atômico. O histórico dos arquivos e das aprovações é preservado na branch `update-feeds`. Uma correção posterior usa um número de versão maior; o aplicativo não faz downgrade automático.
 
+Incremente a versão antes de publicar outra atualização em Testes. Para repetir uma verificação sem publicar, use **verify-only**. Se a publicação de Testes já terminou e apenas a atualização real falhou, use **Re-run failed jobs** no mesmo workflow: os artefatos originais serão reutilizados, sem reconstruir ou substituir o pacote publicado.
+
 ## Assinatura e automação
 
 As chaves de atualização são distintas por canal. As chaves privadas locais ficam fora do repositório, protegidas pelo Windows DPAPI e pelas permissões do usuário. Somente chaves públicas entram no código. Essa assinatura é a autenticação dos pacotes do atualizador; ela não substitui o certificado Authenticode do Windows.
