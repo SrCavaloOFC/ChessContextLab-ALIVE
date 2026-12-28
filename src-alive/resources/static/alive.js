@@ -774,4 +774,7 @@ $("#peek5").onclick = async () => {
   }, 3000);
 };
 enableScene5();
-boot();
+// Later deferred modules extend dashboard, preferences and navigation. Start
+// only after all of them have executed, including on a warm-cache reload.
+if (document.readyState === "complete") boot();
+else document.addEventListener("DOMContentLoaded", boot, { once: true });

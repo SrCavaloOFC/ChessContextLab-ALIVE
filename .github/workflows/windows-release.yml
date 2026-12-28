@@ -49,7 +49,7 @@ jobs:
         shell: pwsh
         run: |
           $env:CCL_ALIVE_APP = Join-Path $PWD 'target/release/chess-context-lab-alive.exe'
-          foreach ($test in @('test-alive-api', 'test-mind', 'test-stability-failures', 'test-aurea', 'test-release-automation')) {
+          foreach ($test in @('test-alive-api', 'test-mind', 'test-stability-failures', 'test-startup-order', 'test-aurea', 'test-release-automation')) {
             node "scripts/$test.mjs"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -79,6 +79,9 @@ jobs:
         with:
           name: ccl-windows-qualification
           path: |
+            reports/startup-order.json
+            reports/aurea-integration.json
+            reports/aurea-screenshots/
             reports/release-automation.json
             ${{ runner.temp }}/release-round/qualification-reports/
             ${{ runner.temp }}/release-round/debug-reports/

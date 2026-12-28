@@ -6,7 +6,7 @@ import {flowHarness,root,receipt} from './flow-harness.mjs';
 const h=await flowHarness('aurea-integration-'),checks=[],errors=[],external=[];
 const pass=label=>{checks.push(label);console.log('OK',label);};
 const screenshots=path.join(root,'reports/aurea-screenshots');await fs.mkdir(screenshots,{recursive:true});
-let page;
+let page,themeUnderTest;
 try{
  const initial=await h.api('aurea');assert.equal(initial.validAttempts,0);assert.equal(initial.uniqueSolved,0);assert.equal(initial.calendar.length,84);
  const db=new DatabaseSync(path.join(h.profile,'data/training.sqlite3'));
@@ -43,6 +43,7 @@ try{
  await page.selectOption('#aureaTheme','classic');assert.equal(await page.getAttribute('body','data-aurea'),'classic');await page.click('#settingsModal .close');await page.waitForFunction(()=>!document.querySelector('#settingsModal').open&&document.body.dataset.aurea==='aurea');assert.equal((await h.api('dashboard')).profile.aureaTheme,undefined);
  pass('Dez categorias de configurações funcionam; fechar a prévia cancela a troca de tema');
  for(const theme of ['classic','pure','contrast','aurea']){
+  themeUnderTest=theme;
   await page.click('#settings');await page.click('[data-aurea-category=appearance]');await page.selectOption('#aureaTheme',theme);await page.click('#savePrefs');await page.waitForFunction(()=>!document.querySelector('#settingsModal').open);assert.equal((await h.api('dashboard')).profile.aureaTheme,theme);await page.reload();await page.waitForFunction(t=>Aurea.metrics&&document.body.dataset.aurea===t,theme);
  }
  pass('Quatro temas persistem após recarregamento sem criar páginas ou dados separados');
@@ -79,4 +80,11 @@ try{
  pass('Dashboard sem transbordamento de 390px a 4K; movimento reduzido continua respeitado');
  assert.equal(await page.evaluate(()=>[...document.images].filter(i=>!i.complete||i.naturalWidth===0).length),0);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  await receipt('aurea-integration.json',{status:'passed',checks,layouts,uiErrors:errors,externalRequests:external,physicalPlaybackAudited:false,displayFpsGuaranteed:false});
+}catch(error){
+ const state=page?await page.evaluate(()=>({scene,navigation,theme:document.body.dataset.aurea,savedTheme:pref.aureaTheme,metrics:!!Aurea.metrics,active:dash?.active,home:!!document.querySelector('#aureaHome'),messages:document.body.innerText.slice(-2500)})).catch(e=>({error:e.message})):null;
+ const failure={status:'failed',themeUnderTest,error:error.stack,state,uiErrors:errors,externalRequests:external};
+ console.error('AUREA failure:',JSON.stringify(failure,null,2));
+ await fs.writeFile(path.join(screenshots,'failure.json'),JSON.stringify(failure,null,2)+'\n');
+ await page?.screenshot({path:path.join(screenshots,'failure.png'),fullPage:true}).catch(()=>{});
+ throw error;
 }finally{await h.close();}
