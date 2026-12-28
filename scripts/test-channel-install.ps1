@@ -63,6 +63,10 @@ try{
     try{Api $base 'updates' @{cmd='install'}|Out-Null}catch{$blocked=$_.Exception.Response.StatusCode.value__ -eq 400};Require $blocked 'Timed training did not block installation.'
     Api $base 'tactic/abandon' @{token=$timed.token}|Out-Null;Pass 'Timed training blocks installation'
   }
+  # Dashboard creates today's daily challenge. Complete that initialization
+  # before the backup so the backup and the later closed-profile snapshot
+  # refer to the same saved state, regardless of WebView startup timing.
+  Api $base 'dashboard'|Out-Null
   $backup=Api $base 'backup' @{};Close-Owned $owned
   $snapshot=Join-Path $OutputDirectory 'before-profile.json';Run-Node -Arguments @((Join-Path $PSScriptRoot 'profile-preservation.mjs'),'snapshot',$profile,$snapshot)
   if($Mode -eq 'preserve'){
