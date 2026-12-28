@@ -50,7 +50,9 @@ try {
     $officialGame=Api $officialBase 'start' @{mode='local';side='white'};$officialGame=Api $officialBase 'move' @{id=$officialGame.id;revision=$officialGame.revision;uci='e2e4'};$officialGame=Api $officialBase 'finish' @{id=$officialGame.id;revision=$officialGame.revision}
     Close-Owned $official
     $officialHash=(Get-FileHash -LiteralPath $officialExe -Algorithm SHA256 -ErrorAction Stop).Hash;$officialData=Data-Hashes $officialRoot
-    $official=Start-Process -FilePath $officialExe -WindowStyle Hidden -PassThru;$officialBase=Base-For $official
+    # Keep the control profile closed between byte-level snapshots. Opening the
+    # legacy app runs PRAGMA user_version=5 and may change SQLite's header even
+    # without a user edit. Concurrent servers were verified above.
     Api $testingBase 'prefs' @{autoReview=$false;volume=37;__update_sentinel='testing-preserved'}|Out-Null
     $testGame=Api $testingBase 'start' @{mode='local';side='white'};$testGame=Api $testingBase 'move' @{id=$testGame.id;revision=$testGame.revision;uci='d2d4'}
     $pgnFile=Join-Path $testingRoot 'games\Updater-Preservation.pgn';'[Event "Updater preservation"]'|Set-Content -LiteralPath $pgnFile -Encoding UTF8;$pgnHash=(Get-FileHash -LiteralPath $pgnFile -Algorithm SHA256).Hash
@@ -76,10 +78,10 @@ try {
     $audit=Get-Content -LiteralPath (Join-Path $testingRoot 'updates\last-install.json') -Raw|ConvertFrom-Json;$backup=Join-Path (Join-Path $testingRoot 'backups') $audit.backup;Require (Test-Path -LiteralPath $backup -PathType Leaf) 'Backup anterior à atualização ausente.'
     Add-Type -AssemblyName System.IO.Compression.FileSystem;$zip=[System.IO.Compression.ZipFile]::OpenRead($backup);try{foreach($name in @('data/training.sqlite3','data/library.sqlite3','data/tactics.sqlite3','games/Updater-Preservation.pgn')){Require ($null -ne $zip.GetEntry($name)) "Backup incompleto: $name"}}finally{$zip.Dispose()};Pass 'Backup automático contém os três bancos e o PGN anteriores à aplicação'
     Require ((Get-FileHash -LiteralPath $officialExe -Algorithm SHA256).Hash -eq $officialHash) 'A instalação oficial foi alterada pela cópia.'
-    Require ((Api $officialBase 'dashboard').profile.__update_sentinel -eq 'official-untouched') 'O perfil oficial foi substituído.'
-    Close-Owned $official
     $afterOfficial=Data-Hashes $officialRoot;foreach($name in $officialData.Keys){Require ($officialData[$name] -eq $afterOfficial[$name]) "Dados oficiais divergiram: $name"}
     $report.officialDataBefore=$officialData;$report.officialDataAfter=$afterOfficial
+    $official=Start-Process -FilePath $officialExe -WindowStyle Hidden -PassThru;$officialBase=Base-For $official
+    Require ((Api $officialBase 'dashboard').profile.__update_sentinel -eq 'official-untouched') 'O perfil oficial foi substituído.'
     Pass 'Executável e bancos oficiais ficam idênticos durante toda a atualização da cópia'
     $report.status='passed';$report.baselineVersion=$expected.baselineVersion;$report.targetVersion=$new.currentVersion;$report.channel=$new.channel;$report.officialUnchanged=$true;$report.cacheResumed=$true;$report.manualInstallerInteraction=$false;$report.backupVerified=$true;Save-Report
 }catch{$report.status='failed';$report.error=$_.Exception.Message;Save-Report;throw}
