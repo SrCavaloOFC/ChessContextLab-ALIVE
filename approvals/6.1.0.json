@@ -1,0 +1,9 @@
+{
+  "scope": "official",
+  "method": "explicit-user-approval",
+  "version": "6.1.0",
+  "sourceCommit": "64bd62a05f948dc5293de0073d387ce6454fbf2e",
+  "testingInstallerSha256": "8c45af93dd037e3c85f3bedd7feb62acac66910e93df1c91ee352e40db6ffc87",
+  "approvedAt": "2026-12-28T06:27:57.437Z",
+  "confirmation": "User tested Testing 6.1.0, confirmed it works, and explicitly authorized promotion and updater activation while preserving data."
+}
