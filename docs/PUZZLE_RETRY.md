@@ -22,6 +22,12 @@ nem cobra novamente pela repetição. Nas decisões pessoais, esse acerto não �
 contado como reconhecimento independente na repetição espaçada. Relógios,
 prazos e erros de séries não são reiniciados pela retentativa.
 
+Uma decisão contextualizada mantém a mesma posição durante suas tentativas.
+Se a resposta HTTP se perder, uma nova tentativa manual com o mesmo lance pode
+recuperar o feedback em cache, sem duplicar seu registro. Nos problemas com
+vários lances, a revisão da posição continua obrigatória para impedir respostas
+antigas de sobrescrever o progresso.
+
 Tentativas antigas salvas como erradas podem usar **Continuar desta posição**,
 mantendo o prefixo aceito e a pontuação já registrada. A atualização não muda o
 esquema dos dados nem substitui partidas, preferências ou histórico pessoal.

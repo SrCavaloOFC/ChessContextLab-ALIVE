@@ -509,7 +509,10 @@ async function submitTask(uci, deeper=false) {
   box.textContent = lesson ? "Conferindo…" : "Comparando as candidatas com Stockfish…";
   busy = true;
   try {
-    const r = await request4(lesson ? "lesson" : "judge", { id: task.id, token: task.token, revision:task.revision||0, uci, deeper });
+    // A decision token identifies one immutable FEN until acceptance. Unlike
+    // multi-ply puzzles, its feedback revision does not change the position.
+    // A manual retry after a lost response must still reach the cached result.
+    const r = await request4(lesson ? "lesson" : "judge", { id: task.id, token: task.token, uci, deeper });
     if (old !== task || game?.aux !== "task") return;
     const ok = lesson ? r.ok : r.verdict === "accepted",
       uncertain = r.verdict === "uncertain";
