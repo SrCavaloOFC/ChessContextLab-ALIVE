@@ -18,17 +18,14 @@ const PuzzleCoach = (() => {
   const valid = v => !!v && v === view && v.note.isConnected && v.owner === owner() && !q('main').hidden;
   const portrait = c => c ? MindReview.portrait(c.id, 'explaining') : '';
   function settle() { if (!stage && !moving.size) for (const resolve of waiters.splice(0)) resolve(); }
-  function cancelDelay(s) { clearTimeout(s.timer); s.resolveDelay?.(); s.resolveDelay = null; }
-  function pause() {
-    if (!stage) return;
-    stage.run++; stage.playing = false; cancelDelay(stage); controls(stage);
-  }
   function stop(reason = 'return') {
     const s = stage; if (!s) { settle(); return; }
-    stage = null; s.run++; cancelDelay(s); s.motion.dispose(); s.resize.disconnect(); s.host.remove();
+    stage = null; s.motion.dispose(); s.resize.disconnect(); s.host.remove();
     if (s.aria === null) board.removeAttribute('aria-hidden'); else board.setAttribute('aria-hidden', s.aria);
     s.v.card.querySelector('[data-coach-demo-controls]')?.remove();
     s.v.card.querySelector('[data-coach-show]')?.removeAttribute('disabled');
+    const speech=s.v.card.querySelector('.puzzleCoachSpeech'),actions=s.v.card.querySelector('[data-coach-actions]');
+    if(speech)speech.hidden=s.speechHidden;if(actions)actions.hidden=s.actionsHidden;
     highlight(); settle();
     window.dispatchEvent(new CustomEvent('puzzle-coach:stop', {detail:{reason,key:s.v.key}}));
   }
@@ -75,8 +72,8 @@ const PuzzleCoach = (() => {
     const actions = card.querySelector('[data-coach-actions]'); actions.replaceChildren();
     if (feedback?.steps?.length) {
       const label = feedback.verdict==='uncertain'?'Mostrar análise provisória':'Mostrar a resposta no tabuleiro';
-      const show = button(label,safe(()=>start(false)),'soft'); show.dataset.coachShow = ''; actions.append(show);
-      const option = document.createElement('label'); option.className = 'puzzleCoachAuto'; option.innerHTML = '<input type="checkbox" data-coach-auto '+(pref.puzzleCoachAuto!==false?'checked':'')+'> Mostrar automaticamente em problemas sem relógio';
+      const show = button(label,safe(()=>start()),'soft'); show.dataset.coachShow = ''; actions.append(show);
+      const option = document.createElement('label'); option.className = 'puzzleCoachAuto'; option.innerHTML = '<input type="checkbox" data-coach-auto '+(pref.puzzleCoachAuto!==false?'checked':'')+'> Abrir a orientação após a análise, em problemas sem relógio';
       option.querySelector('input').onchange = safe(e=>savePrefs({puzzleCoachAuto:e.target.checked})); actions.append(option);
       const notice = document.createElement('small'); notice.textContent = deadline ? 'O relógio continua. A demonstração é opcional neste treino cronometrado.' : feedback.source==='legal_board'?'Exemplo de resposta legal para entender a posição.':'Variante calculada: uma resposta possível, sujeita às demais defesas e trocas.'; actions.append(notice);
     }
@@ -104,10 +101,11 @@ const PuzzleCoach = (() => {
   }
   function controls(s) {
     const root = s.v.card.querySelector('[data-coach-demo-controls]'); if (!root) return;
-    root.querySelector('output').textContent = s.at+' / '+s.v.feedback.steps.length;
-    root.querySelector('[data-coach-prev]').disabled = s.at===0;
-    root.querySelector('[data-coach-next]').disabled = s.at===s.v.feedback.steps.length;
-    root.querySelector('[data-coach-play]').textContent = s.playing?'Pausar':'Reproduzir';
+    const done=s.at===s.v.feedback.steps.length;
+    root.querySelector('output').textContent = 'Etapa '+s.at+' de '+s.v.feedback.steps.length;
+    const next=root.querySelector('[data-coach-next]'),back=root.querySelector('[data-coach-return]');
+    next.hidden=done;next.disabled=!!s.advancing;back.hidden=!done;back.disabled=!!s.advancing;
+    const action=s.host.querySelector('[data-coach-exit]');action.textContent=done?'Voltar à minha tentativa':'Próximo';action.disabled=!!s.advancing;
   }
   async function frame(s,at) {
     if (s !== stage || !valid(s.v)) return;
@@ -118,40 +116,32 @@ const PuzzleCoach = (() => {
     await s.motion.present([{fen:at?steps[at-1].fen:s.v.feedback.fen,uci,move,reverse,at,context:'coach:'+s.v.key,key:'coach:'+s.v.key+':'+(++s.serial),animate:!!move,sound:false}],{replace:true});
     if (s === stage) paint(s);
   }
-  function delay(s,ms) { return new Promise(resolve=>{s.resolveDelay=resolve;s.timer=setTimeout(()=>{s.resolveDelay=null;resolve();},ms);}); }
-  async function play(s) {
-    pause(); if (s !== stage) return;
-    const run = ++s.run; s.playing = true; controls(s);
-    if (s.at===s.v.feedback.steps.length) await frame(s,0);
-    while (s===stage && s.run===run && s.at<s.v.feedback.steps.length && valid(s.v)) {
-      await delay(s,700); if (s!==stage||s.run!==run) return;
-      await frame(s,s.at+1);
-    }
-    if (s!==stage||s.run!==run) return;
-    s.playing = false; controls(s);
-    if (s.automatic) { await delay(s,1600); if(s===stage&&s.run===run)stop('auto-complete'); }
+  async function advance(s) {
+    if(s!==stage||s.advancing||s.at>=s.v.feedback.steps.length)return;
+    s.advancing=true;controls(s);
+    try{await frame(s,s.at+1);}finally{if(s===stage){s.advancing=false;controls(s);}}
   }
-  async function start(automatic) {
+  async function start() {
     await ready(); const v = view;
     if (busy||!valid(v)||!v.feedback?.steps?.length) return;
     stop('replay');
-    const host = document.createElement('div'); host.className = 'puzzleCoachStage'; host.innerHTML = '<div class="puzzleCoachBadge"><span>Demonstração do treinador · hipótese</span><button data-coach-exit>Voltar à tentativa</button></div><div id="puzzleCoachBoard" role="group" aria-label="Demonstração da sua jogada e da resposta adversária"></div>';
+    const host = document.createElement('div'); host.className = 'puzzleCoachStage'; host.innerHTML = '<div class="puzzleCoachBadge"><span>Demonstração do treinador · hipótese</span><button data-coach-exit>Próximo</button></div><div id="puzzleCoachBoard" role="group" aria-label="Demonstração da sua jogada e da resposta adversária"></div>';
     q('#arena').append(host); const element=host.querySelector('#puzzleCoachBoard'),cells=new Map();
     for(let i=0;i<64;i++){const x=i%8,y=i>>3,sq=files[flipped?7-x:x]+(flipped?y+1:8-y),cell=document.createElement('div');cell.className='square'+((x+y)%2?' dark':'');cell.dataset.square=sq;cell.setAttribute('aria-label',sq);cell.innerHTML='<span class="coord">'+sq+'</span>';element.append(cell);cells.set(sq,cell);}
-    const s={v,host,element,cells,at:0,serial:0,run:0,playing:false,automatic,flip:flipped,aria:board.getAttribute('aria-hidden')}; stage=s;board.setAttribute('aria-hidden','true');
-    host.querySelector('[data-coach-exit]').onclick=()=>stop('retry');
+    const speech=v.card.querySelector('.puzzleCoachSpeech'),actions=v.card.querySelector('[data-coach-actions]');
+    const s={v,host,element,cells,at:0,serial:0,advancing:false,flip:flipped,aria:board.getAttribute('aria-hidden'),speechHidden:speech.hidden,actionsHidden:actions.hidden}; stage=s;board.setAttribute('aria-hidden','true');
+    host.querySelector('[data-coach-exit]').onclick=safe(()=>s.at<s.v.feedback.steps.length?advance(s):stop('retry'));
     s.motion=new ContextMotionEngine.Surface({element,cells,piece:token5,getDuration:()=>ContextMotionEngine.duration(),onFrame:()=>paint(s)});
     s.resize=new ResizeObserver(()=>align(s));s.resize.observe(board);align(s);
-    const controlsRoot=document.createElement('div');controlsRoot.dataset.coachDemoControls='';controlsRoot.innerHTML='<p data-coach-step role="status"></p><div class="puzzleCoachControls"><button class="soft" data-coach-prev aria-label="Etapa anterior">Anterior</button><button class="soft" data-coach-play>Pausar</button><button class="soft" data-coach-next aria-label="Próxima etapa">Próxima etapa</button><output aria-label="Etapa da demonstração"></output></div><button class="primary wide" data-coach-return>Voltar à minha tentativa</button>';
-    v.card.append(controlsRoot);v.card.querySelector('[data-coach-show]').disabled=true;
+    const controlsRoot=document.createElement('div');controlsRoot.dataset.coachDemoControls='';controlsRoot.innerHTML='<output aria-label="Etapa da demonstração"></output><p data-coach-step role="status"></p><button class="primary wide" data-coach-next>Próximo</button><button class="primary wide" data-coach-return hidden>Voltar à minha tentativa</button>';
+    speech.before(controlsRoot);speech.hidden=true;actions.hidden=true;v.card.querySelector('[data-coach-show]').disabled=true;
     controlsRoot.querySelector('[data-coach-return]').onclick=()=>stop('retry');
-    for(const [selector,delta] of [['[data-coach-prev]',-1],['[data-coach-next]',1]])controlsRoot.querySelector(selector).onclick=safe(async()=>{pause();await s.motion.wait();await frame(s,s.at+delta);});
-    controlsRoot.querySelector('[data-coach-play]').onclick=safe(()=>s.playing?pause():play(s));
-    highlight();await frame(s,0);await play(s);
+    controlsRoot.querySelector('[data-coach-next]').onclick=safe(()=>advance(s));
+    highlight();await frame(s,0);
   }
   function beginMove() { const action={owner:owner()};moving.add(action);latestMove=action;return action; }
   async function afterMove(action) {
-    try { if(action===latestMove&&action.owner===owner()&&!busy&&valid(view)&&view.feedback?.verdict==='inferior'&&pref.puzzleCoachAuto!==false&&!view.deadline)await start(true); }
+    try { if(action===latestMove&&action.owner===owner()&&!busy&&valid(view)&&view.feedback?.verdict==='inferior'&&pref.puzzleCoachAuto!==false&&!view.deadline)await start(); }
     catch(e){stop('error');message(e.message);}
     finally { moving.delete(action);settle(); }
   }
@@ -161,5 +151,6 @@ const PuzzleCoach = (() => {
   const oldDashboard=dashboard;dashboard=function(...args){const r=oldDashboard(...args);ready().then(welcome).catch(e=>message(e.message));return r;};
   const oldPrefs=savePrefs;savePrefs=async function(...args){await oldPrefs(...args);stage?.motion.refreshAppearance();header();welcome();};
   window.addEventListener('pagehide',()=>stop('pagehide'));
-  return {mount,ready,chooser,beginMove,afterMove,stop,wait:()=>!stage&&!moving.size?Promise.resolve():new Promise(resolve=>waiters.push(resolve)),get active(){return !!stage;},get demonstration(){return stage?{index:stage.at,steps:stage.v.feedback.steps,key:stage.v.key,playing:stage.playing,fen:stage.at?stage.v.feedback.steps[stage.at-1].fen:stage.v.feedback.fen}:null;},get selected(){return coach()?.id||'helena';}};
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage&&!q('dialog[open]')){e.preventDefault();e.stopPropagation();stop('cancel');}},true);
+  return {mount,ready,chooser,beginMove,afterMove,stop,wait:()=>!stage&&!moving.size?Promise.resolve():new Promise(resolve=>waiters.push(resolve)),get pending(){return moving.size>0;},get active(){return !!stage;},get demonstration(){return stage?{index:stage.at,steps:stage.v.feedback.steps,key:stage.v.key,playing:false,advancing:stage.advancing,fen:stage.at?stage.v.feedback.steps[stage.at-1].fen:stage.v.feedback.fen}:null;},get selected(){return coach()?.id||'helena';}};
 })();

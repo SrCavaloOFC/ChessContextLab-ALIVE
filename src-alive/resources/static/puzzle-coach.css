@@ -8,8 +8,9 @@
 .puzzleCoachSpeech p{line-height:1.65}
 .puzzleCoachAuto{display:flex;align-items:center;gap:8px;font-size:.8rem;margin-top:12px}
 .puzzleCoachAuto input{width:auto}
-.puzzleCoachControls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
-.puzzleCoachControls output{margin-left:auto}
+[data-coach-demo-controls]{margin:12px 0;border-left:3px solid var(--accent);padding-left:12px}
+[data-coach-demo-controls] output{display:block;float:none;font-size:.8rem;color:var(--muted)}
+[data-coach-demo-controls] p{line-height:1.65}
 #arena{position:relative}
 .puzzleCoachStage{position:absolute;z-index:15;isolation:isolate;box-shadow:0 0 0 3px var(--accent);border-radius:8px}
 #puzzleCoachBoard{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);width:100%;height:100%;position:relative;isolation:isolate;container-type:inline-size;border-radius:8px;overflow:hidden}
@@ -27,4 +28,4 @@
 #puzzleCoachChooser{max-width:480px;width:calc(100% - 32px);max-height:85vh;overflow:auto}
 #puzzleCoachChooser [data-coach-preview]{margin:20px 0}
 #puzzleCoachChooser .mindPortrait{width:100px;height:120px}
-@media(max-width:560px){.puzzleCoachWelcome{gap:12px;padding:14px;align-items:flex-start}.puzzleCoachWelcome .mindPortrait{width:64px;height:78px;flex-basis:64px}.puzzleCoachWelcome .pair{display:flex;flex-direction:column}.puzzleCoachWelcome h2{font-size:1.1rem}.puzzleCoachCard{padding:10px}.puzzleCoachControls button{padding:8px}.puzzleCoachCard [data-coach-heading]{gap:8px}}
+@media(max-width:560px){.puzzleCoachWelcome{gap:12px;padding:14px;align-items:flex-start}.puzzleCoachWelcome .mindPortrait{width:64px;height:78px;flex-basis:64px}.puzzleCoachWelcome .pair{display:flex;flex-direction:column}.puzzleCoachWelcome h2{font-size:1.1rem}.puzzleCoachCard{padding:10px}.puzzleCoachCard [data-coach-heading]{gap:8px}}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID} from 'node:crypto';import {DatabaseSync} from 'node:sqlite';
-import {flowHarness,root,receipt} from './flow-harness.mjs';
+import {flowHarness,root,receipt,finishCoach} from './flow-harness.mjs';
 const h=await flowHarness('puzzle-retry-'),checks=[],errors=[],timings={};
 const pass=s=>{checks.push(s);console.log('OK',s);};
 const db=fn=>{const c=new DatabaseSync(path.join(h.profile,'data/training.sqlite3'));c.exec('PRAGMA busy_timeout=5000');try{return fn(c);}finally{c.close();}};
@@ -19,7 +19,7 @@ async function clickMove(u){
  await page.waitForFunction(()=>canPlay());const revision=await page.evaluate(()=>attempt.revision||0);
  for(const sq of [u.slice(0,2),u.slice(2,4)])await page.locator('#chessboard [data-square='+sq+']').click();
  if(u.length===5){await page.waitForFunction(()=>document.querySelector('#promotionModal').open);await page.getByRole('button',{name:await page.evaluate(t=>names[t],u[4]),exact:true}).click();}
- await page.waitForFunction(rev=>!busy&&(attempt.revision||0)>rev,revision);await page.evaluate(async()=>{await mainMotion.wait();if(typeof PuzzleCoach!=='undefined')await PuzzleCoach.wait();});
+ await page.waitForFunction(rev=>!busy&&(attempt.revision||0)>rev,revision);await page.evaluate(()=>mainMotion.wait());await finishCoach(page);
 }
 try{
  await h.api('prefs',{autoReview:false,pack:'silent',pieces:'entalhe',autoqueen:false,spaced:true});await h.api('settings',{threads:1,hash:32,skill:20,depth:16,multipv:2,search_ms:400});
@@ -44,7 +44,7 @@ try{
  a=await seed('08hQ1');await page.evaluate(a=>{displayAttempt(a);puzzleRequest={mode:'free',auto:true};},a);const promotionLine=puzzle(a.pid).line.split(' ');await clickMove(promotionLine[0]);const partial=await page.evaluate(()=>({token:attempt.token,done:attempt.done,fen:game.initial}));assert.equal(partial.done.length,2);
  const wrongPromotion=promotionLine[2].slice(0,4)+'b';await page.waitForFunction(()=>canPlay());const from=wrongPromotion.slice(0,2),to=wrongPromotion.slice(2,4);await page.locator('#chessboard [data-square='+from+']').hover();await page.mouse.down();await page.waitForFunction(s=>drag?.from===s,from);const rect=await page.locator('#chessboard [data-square='+to+']').boundingBox();await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2,{steps:5});await page.mouse.up();await page.waitForFunction(()=>document.querySelector('#promotionModal').open);await page.getByRole('button',{name:'Bispo',exact:true}).click();
  await page.waitForFunction(s=>{const el=mainMotion.tokens[s],c=surface.get(s);if(!el||busy||el.classList.contains('drag')||el.style.transform)return false;const x=el.getBoundingClientRect(),r=c.getBoundingClientRect();return Math.abs(x.x+x.width/2-r.x-r.width/2)<1&&Math.abs(x.y+x.height/2-r.y-r.height/2)<1;},from);
- await page.evaluate(()=>PuzzleCoach.wait());assert.equal(await page.evaluate(()=>attempt.token),partial.token);assert.deepEqual(await page.evaluate(()=>attempt.done),partial.done);assert.equal(await page.evaluate(()=>game.initial),partial.fen);assert.equal(await page.locator('#advance').count(),0);assert.equal(await page.locator('#chessboard [data-square=f7] .piece').count(),0);assert.match(await page.locator('#puzzleNote').textContent(),/mate|resposta/);
+ await finishCoach(page);assert.equal(await page.evaluate(()=>attempt.token),partial.token);assert.deepEqual(await page.evaluate(()=>attempt.done),partial.done);assert.equal(await page.evaluate(()=>game.initial),partial.fen);assert.equal(await page.locator('#advance').count(),0);assert.equal(await page.locator('#chessboard [data-square=f7] .piece').count(),0);assert.match(await page.locator('#puzzleNote').textContent(),/mate|resposta/);
  await page.waitForTimeout(1400);assert.equal(await page.evaluate(()=>attempt.token),partial.token);assert.equal(await page.locator('#advance').count(),0);assert.equal(await page.evaluate(()=>canPlay()),true);
  await fs.mkdir(path.join(root,'reports/puzzle-retry'),{recursive:true});await page.screenshot({path:path.join(root,'reports/puzzle-retry/partial-promotion-feedback.png'),fullPage:true});await page.click('#hint');await page.waitForFunction(()=>!busy&&document.querySelector('#puzzleNote').textContent.includes('Dica'));assert.deepEqual(await page.evaluate(()=>attempt.done),partial.done);assert.equal(await page.locator('#advance').count(),0);
  await page.evaluate(()=>{puzzleRequest.auto=false;});const rookMate=promotionLine[2].slice(0,4)+'r';assert.match((await h.api('study',{fen:partial.fen,moves:[rookMate]})).history[0].san,/#$/);await clickMove(rookMate);assert.equal(await page.evaluate(()=>attempt.result),'solved');assert.deepEqual((await page.evaluate(()=>attempt.done)).slice(0,2),partial.done);
@@ -58,9 +58,9 @@ try{
  await page.evaluate(id=>decisionPage(id),drill);await page.waitForFunction(()=>game?.aux==='task'&&canPlay());const context=await page.evaluate(()=>({token:task.token,fen:game.initial,legal:game.legal}));
  let contextPosts=0;await page.route('**/api/experience',async route=>{if(route.request().postDataJSON().cmd!=='judge')return route.continue();contextPosts++;await route.fetch();await route.fulfill({status:503,contentType:'application/json',body:'{"error":"Resposta contextual perdida após a confirmação"}'});});
  await page.evaluate(()=>sendMove('b8c6'));await page.unroute('**/api/experience');assert.equal(contextPosts,1);assert.equal(await page.evaluate(()=>game.initial),context.fen);assert.equal(await page.evaluate(()=>canPlay()),true);
- t=performance.now();await page.evaluate(()=>sendMove('b8c6'));timings.contextFeedbackMs=performance.now()-t;
+ t=performance.now();await page.evaluate(()=>sendMove('b8c6'));timings.contextFeedbackMs=performance.now()-t;await finishCoach(page);
  assert.equal(await page.evaluate(()=>task.token),context.token);assert.equal(await page.evaluate(()=>game.initial),context.fen);assert.ok(await page.evaluate(()=>game.legal.length));assert.match(await page.locator('#taskNote').textContent(),/mate|adversário/);assert.equal(await page.getByRole('button',{name:'Outra decisão',exact:true}).count(),0);assert.equal(await page.evaluate(()=>canPlay()),true);
- const logged=db(c=>c.prepare('SELECT count(*) n FROM decisions WHERE item=?').get('drill-'+drill).n);await page.evaluate(()=>sendMove('b8c6'));assert.equal(db(c=>c.prepare('SELECT count(*) n FROM decisions WHERE item=?').get('drill-'+drill).n),logged);
+ const logged=db(c=>c.prepare('SELECT count(*) n FROM decisions WHERE item=?').get('drill-'+drill).n);await page.evaluate(()=>sendMove('b8c6'));await finishCoach(page);assert.equal(db(c=>c.prepare('SELECT count(*) n FROM decisions WHERE item=?').get('drill-'+drill).n),logged);
  await page.screenshot({path:path.join(root,'reports/puzzle-retry/context-feedback.png'),fullPage:true});await page.evaluate(()=>sendMove('d8h4'));assert.match(await page.locator('#taskNote').textContent(),/Decisão aceita/);assert.equal(await page.evaluate(()=>game.legal.length),0);assert.equal(db(c=>c.prepare('SELECT step FROM study_review WHERE drill=?').get(drill).step),0);assert.deepEqual((await h.api('state?id='+imported.id)).history,original.history);
  pass('Decisão contextualizada recupera resposta perdida por retentativa manual, explica o lance e mantém token/FEN/jogadas; cache evita registro duplicado e acerto assistido não avança como reconhecimento independente');
 
