@@ -94,6 +94,15 @@ window.addEventListener('load', async () => {
         await savePrefs(soundPrefs);
         flowNative.soundPacks={packs:soundProof,decodedFiles:27,cacheReused:true,ownOpponentDistinct:true,selectionSaved:true,offlinePcmRendered:true,gameUnchanged:JSON.stringify(await api('state?id='+game.id))===tableBefore};
         if(!flowNative.soundPacks.gameUnchanged)throw Error('Escolha de som alterou a partida nativa');
+        const queueContext=new OfflineAudioContext(1,48000,48000),queueOptions={...pref,pack:'standard',mute:false,volume:50,movesVolume:80,disabled:[],audioScope:'game'};
+        await ContextResonance.preload('standard',queueContext);
+        ContextResonance.play('move',queueOptions,queueContext);const ownClip={...ContextResonance.diagnostics().lastPlayed};
+        ContextResonance.play('opponent',queueOptions,queueContext);const opponentClip={...ContextResonance.diagnostics().lastPlayed};
+        if(opponentClip.when<ownClip.when+ownClip.duration||ownClip.file===opponentClip.file)throw Error('Fila nativa sobrepôs os dois efeitos');
+        const queuedPcm=await queueContext.startRendering(),boundary=Math.round(opponentClip.when*queuedPcm.sampleRate);let firstPeak=0,secondPeak=0;
+        for(const [i,v] of queuedPcm.getChannelData(0).entries()){if(i<boundary)firstPeak=Math.max(firstPeak,Math.abs(v));else secondPeak=Math.max(secondPeak,Math.abs(v));}
+        if(!(firstPeak>0&&secondPeak>0&&firstPeak<=1&&secondPeak<=1))throw Error('Fila nativa perdeu um dos efeitos PCM');
+        ContextResonance.cancel('game');flowNative.gameAudioQueue={noOverlap:true,ownOpponentDistinct:true,firstPcmPeak:firstPeak,secondPcmPeak:secondPeak};
         flowNative.tableRefinement={previewCancelled:true,applied:'aurea',family:'entalhe',personalCombinationPersisted:true,promotions:['q','r','b','n','cancel'],gameUnchanged:true};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
         const nativeBoard=document.querySelectorAll('#chessboard .square').length;

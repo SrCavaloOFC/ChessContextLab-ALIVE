@@ -6,6 +6,8 @@ Padrão, Metal e Mármore usam somente os nove arquivos fornecidos por pacote: c
 
 A revisão com o treinador, suas variantes e a revisão rápida usam os mesmos arquivos dos lances reais. Avanço, retorno e salto direto para um lance reproduzem o efeito correspondente; ir à posição inicial e redesenhar a mesma posição não criam um novo som. A orientação dos problemas também usa esses efeitos, mantendo o avanço por clique.
 
+Efeitos da partida são reproduzidos em sequência, inclusive quando o jogador responde instantaneamente ao bot ou usa premove. Só o áudio aguarda o fim do arquivo anterior; o lance e o relógio não aguardam a reprodução. Cancelar a apresentação ou trocar as preferências descarta também os sons pendentes. A revisão continua seguindo a navegação escolhida pelo jogador.
+
 Em um problema elegível para rating, o primeiro erro cobra 10 pontos. Se a ajuda vier antes do erro — dica, solução ou análise assistida — cobra 15 pontos. A primeira penalidade fica fixa: dicas seguintes, erros, retomada e conclusão não cobram nem devolvem pontos. Uma ajuda após um primeiro lance correto também impede ganho e cobra 15 se ainda não houve penalidade. O limite inferior de rating já existente é mantido. Treino livre, revisão de problemas já praticados e outras modalidades sem rating continuam sem alterar pontos.
 
 O primeiro registro e seu marcador na tentativa são gravados na mesma transação. Falha de gravação reverte ambos. Pedidos repetidos e respostas perdidas não duplicam a pontuação; notas históricas já registradas não são recalculadas. A ajuda deixa o problema aberto e os lances corretos permanecem preservados.

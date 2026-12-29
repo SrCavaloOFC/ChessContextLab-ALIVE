@@ -49,7 +49,7 @@ const ContextResonance = (() => {
     return Promise.all(clips.map(clip=>{const file='sound-'+pack+'-'+clip+'.wav';return context?load(context,file):bytes(file);}));
   }
 
-  function state(context){let s=contexts.get(context);if(!s){const limiter=context.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=8;limiter.ratio.value=12;limiter.attack.value=.002;limiter.release.value=.08;limiter.connect(context.destination);s={context,limiter,buffers:new Map(),loading:new Map(),voices:new Set(),generation:0,scopeGeneration:new Map(),lastPlayed:null,lastError:null};contexts.set(context,s);}return s;}
+  function state(context){let s=contexts.get(context);if(!s){const limiter=context.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=8;limiter.ratio.value=12;limiter.attack.value=.002;limiter.release.value=.08;limiter.connect(context.destination);s={context,limiter,buffers:new Map(),loading:new Map(),voices:new Set(),nextByScope:new Map(),generation:0,scopeGeneration:new Map(),lastPlayed:null,lastError:null};contexts.set(context,s);}return s;}
   function buffer(context,name,pack,actor='self'){const file=fileFor(name,pack,actor);return file?state(context).buffers.get('file:'+file)||null:null;}
   function channel(name,o){return o.audioReview?'reviewVolume':name==='capture'?'capturesVolume':['start','end'].includes(name)?'resultVolume':'movesVolume';}
   function play(name,o=pref,context=ac){
@@ -61,15 +61,19 @@ const ContextResonance = (() => {
       const generation=s.generation,scopeGeneration=s.scopeGeneration.get(scope)||0;
       return preload(pack,context).then(()=>generation===s.generation&&scopeGeneration===(s.scopeGeneration.get(scope)||0)?play(name,o,context):false).catch(e=>{s.lastError=e.message;return false;});
     }
-    if(s.voices.size>=8){const oldest=[...s.voices].find(v=>v.cclAudioScope===scope)||[...s.voices].find(v=>v.cclAudioScope==='preview');if(!oldest)return false;s.voices.delete(oldest);oldest.stop();}
+    if(s.voices.size>=8){if(scope==='game')return false;const oldest=[...s.voices].find(v=>v.cclAudioScope===scope)||[...s.voices].find(v=>v.cclAudioScope==='preview');if(!oldest)return false;s.voices.delete(oldest);oldest.stop();}
     const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer(context,name,pack,o.audioActor);source.connect(gain);gain.connect(s.limiter);gain.gain.value=volume*.58;source.cclAudioScope=scope;
-    const when=context.currentTime;source.onended=()=>{s.voices.delete(source);source.disconnect();gain.disconnect();};s.voices.add(source);source.start(when);
+    // Queue audio only: a fast human reply or premove must not overlap the
+    // preceding clip. The chess move and the backend clock remain immediate.
+    const when=scope==='game'?Math.max(context.currentTime,s.nextByScope.get(scope)||0):context.currentTime;
+    if(scope==='game')s.nextByScope.set(scope,when+source.buffer.duration);
+    source.onended=()=>{s.voices.delete(source);source.disconnect();gain.disconnect();};s.voices.add(source);source.start(when);
     s.lastPlayed={pack,event,file,scope,when,duration:source.buffer.duration,channel:bus,gain:gain.gain.value};dispatchEvent(new CustomEvent('resonance:play',{detail:{...s.lastPlayed}}));return true;
   }
   function cancel(scope=null){
     if(!current)return;
     for(const voice of [...current.voices])if(!scope||voice.cclAudioScope===scope){try{voice.stop();}catch(_){}current.voices.delete(voice);}
-    if(scope)current.scopeGeneration.set(scope,(current.scopeGeneration.get(scope)||0)+1);else current.generation++;
+    if(scope){current.nextByScope.delete(scope);current.scopeGeneration.set(scope,(current.scopeGeneration.get(scope)||0)+1);}else{current.nextByScope.clear();current.generation++;}
   }
   addEventListener('flow:cancel',e=>{if(e.detail.board==='flowPreview')cancel('preview');else if(e.detail.board==='chessboard'){cancel('game');cancel('review');}else cancel('review');});addEventListener('pagehide',()=>cancel());
   preload(pref.pack,null).catch(()=>{});
