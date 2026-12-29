@@ -21,6 +21,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
+    # GitHub hides draft releases from tokens without push access. The plan
+    # must read the prepared Official release to pin it before owner review.
+    permissions:
+      contents: write
+      actions: read
     if: >-
       github.actor == github.repository_owner &&
       (github.event_name == 'workflow_dispatch' ||
