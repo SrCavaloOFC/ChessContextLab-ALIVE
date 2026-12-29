@@ -1,0 +1,16 @@
+{
+  "version": "6.1.5",
+  "notes": "Chess Context Lab 6.1.5 · cópia de testes. Atualizações pelo programa, perfis separados e correção do arraste.",
+  "pub_date": "2026-12-29T21:13:24.335Z",
+  "channel": "testing",
+  "app_id": "lab.chesscontext.alive.testing",
+  "source_commit": "ae2a5c6963fb14d06e7511a5734dd2599940d0ca",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/ccl-v6.1.5-testing/ChessContextLab-6.1.5-testing-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRcG10b0pha1pEOWhvKzd4S0cyeHluOWkrR1FIUVFLTEtlcXpxZXJraFpjSmE4RnRhSVJvcVJNdTlPbG9yZjRKQXp1RGU2OTViNW1qcjBvNXJDZktHTzIwUEJtRzA5U0FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTc4ODAwCWZpbGU6Q2hlc3MgQ29udGV4dCBMYWIgVEVTVEVTXzYuMS41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjo2LjEuNQorZmh1N0NSa3RzRGhBM2tzV1NoQkh0M0U1TUFzeFduVjFIRHFIam5nNEtEbFNVc0lpcFlKSldETUh4cjJ2enVjai9CQ0gzbXpRWHF4aG5qdS9hN3VCdz09Cg==",
+      "sha256": "4edcc72014d62086e39371ab646762caad4860a8a240c8fb7d94d89d8bc82b7f",
+      "size": 176328182
+    }
+  }
+}
