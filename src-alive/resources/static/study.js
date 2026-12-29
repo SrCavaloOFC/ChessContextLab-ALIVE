@@ -243,7 +243,7 @@ function displayAttempt(a, animation = null) {
     abandoned: "Tentativa encerrada",
     assisted: "Estudo com auxílio",
   }[r];
-  const messageText = a.feedback?.why || (a.uncertain
+  const messageText = a.feedback?.plainWhy || a.feedback?.why || (a.uncertain
     ? "Alternativa inconclusiva. Precisa de análise adicional. Tente outra linha ou use a análise livre, sem penalidade por este lance."
     : r
       ? r === "wrong"
@@ -358,6 +358,7 @@ function displayAttempt(a, animation = null) {
         )
       : go("puzzles");
   puzzleTime();
+  if(typeof PuzzleCoach!=='undefined')PuzzleCoach.mount({note:$('#puzzleNote'),feedback:a.feedback,key:a.token+':'+(a.revision||0),deadline:a.deadline});
 }
 async function openStudy(fen, context = null, line = [], backToken = null) {
   if (dash.active && !context) return resume();

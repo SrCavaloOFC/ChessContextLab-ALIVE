@@ -71,3 +71,12 @@ Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versã
 - Primeira pontuação preservada uma vez; repetição e conclusão assistida não geram novas penalidades nem vitórias com rating.
 - Retomada de tentativas antigas, cache de feedback e recuperação após resposta HTTP perdida preservam o progresso.
 - Nove grupos de regressão e caso nativo WebView2 integrados à homologação existente. Dados e pacote de áudio preservados. Detalhes em `docs/PUZZLE_RETRY.md`.
+
+## 6.1.3 — treinador visual nos problemas
+
+- Treinador padrão identificado na abertura, com escolha persistente e troca dentro do problema.
+- Explicações com nomes completos das peças, sem exigir que o iniciante saiba SAN.
+- Demonstração da tentativa e da resposta adversária no tabuleiro, com setas, captura e animação FLOW.
+- Controles de pausa, etapas, reprodução e retorno à mesma tentativa, preservando os lances corretos.
+- Apresentação automática opcional sem relógio; em treino cronometrado, o relógio continua e a demonstração é manual.
+- Feedback da 6.1.2 atualizado sem nova pontuação. Nove grupos de testes visuais e caso nativo adicionados à homologação existente. Dados e áudio preservados. Detalhes em `docs/PUZZLE_COACH.md`.

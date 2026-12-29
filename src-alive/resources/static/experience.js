@@ -499,6 +499,7 @@ async function decisionPage(id = null) {
     id ? "Exercício pessoal" : "Context Decision",
     `<div class="kicker">DECISÃO · SEM RATING</div><h2>Qual é seu lance?</h2><p>${id ? "Posição da sua partida." : "Posição da biblioteca local."} Compare ameaças e planos antes de mover. A busca considera alternativas.</p>${linkTo("coach", "Context Coach", "award", "text")}`,
   );
+  if(typeof PuzzleCoach!=='undefined')PuzzleCoach.mount({note:$('#taskNote'),key:task.token+':'+(task.revision||0)});
 }
 async function submitTask(uci, deeper=false) {
   if (busy) return;
@@ -517,7 +518,7 @@ async function submitTask(uci, deeper=false) {
     const ok = lesson ? r.ok : r.verdict === "accepted",
       uncertain = r.verdict === "uncertain";
     if(!lesson&&r.revision!==undefined)task.revision=r.revision;
-    box.innerHTML = `<b>${ok ? (lesson ? "Objetivo cumprido" : "Decisão aceita") : uncertain ? "Análise inconclusiva" : lesson ? "Tente novamente" : "Alternativa inferior"}</b><p>${esc(r.why)}</p>`;
+    box.innerHTML = `<b>${ok ? (lesson ? "Objetivo cumprido" : "Decisão aceita") : uncertain ? "Análise inconclusiva" : lesson ? "Tente novamente" : "Alternativa inferior"}</b><p>${esc(r.feedback?.plainWhy||r.why)}</p>`;
     if (r.ref&&ok)
       for (const [k, line] of [
         ["Sua linha", r.actual],
@@ -558,6 +559,7 @@ async function submitTask(uci, deeper=false) {
       if (task === old && game?.aux === "task") tone(ok ? "right" : "wrong");
     }
     if(!ok&&!lesson){box.append(document.createTextNode(' Tente outra jogada desta mesma posição.'));if(uncertain)box.append(button('Analisar mais esta jogada',()=>submitTask(uci,true),'soft'));}
+    if(!lesson&&typeof PuzzleCoach!=='undefined')PuzzleCoach.mount({note:box,feedback:ok?null:r.feedback,key:task.token+':'+(task.revision||0)});
   } finally {
     if (task === old) busy = false;
     highlight();

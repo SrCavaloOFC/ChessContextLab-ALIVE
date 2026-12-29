@@ -166,7 +166,7 @@ window.addEventListener('load', async () => {
             const shown=await api('tactic/reveal',{token:fixture.token,revision:fixture.revision||0});solution=shown.solution;
             if(solution.length!==3)continue;
             const middle=await api('study',{fen:shown.fen,moves:solution.slice(0,2)});
-            for(const u of middle.legal){const candidate=await api('study',{fen:middle.fen,moves:[u]});if(!candidate.history[0].san.endsWith('#')){badMove=u;break;}}
+            for(const u of middle.legal){const candidate=await api('study',{fen:middle.fen,moves:[u]});if(!candidate.history[0].san.endsWith('#')&&candidate.legal.length){badMove=u;break;}}
         }
         if(!badMove)throw Error('Fixture nativa de dois lances não encontrada');
         const practice=await api('tactic/start',{mode:'free',retry:true});displayAttempt(practice);
@@ -175,6 +175,17 @@ window.addEventListener('load', async () => {
         const held=mainMotion.tokens[badMove.slice(0,2)];mainMotion.holdDrag(held);held.style.transform='translate(24px,12px)';
         await sendMove(badMove,true);await mainMotion.wait();
         if(attempt.result!==null||attempt.gradedResult!=='wrong'||attempt.token!==retainedToken||JSON.stringify(attempt.done)!==retained||game.initial!==retainedFen||document.querySelector('#advance')||!canPlay()||held.classList.contains('drag')||held.style.transform||!document.querySelector('#puzzleNote').textContent.includes('mesma posição'))throw Error('Problema nativo perdeu o prefixo ou encerrou após o lance inadequado');
+        await PuzzleCoach.chooser();document.querySelector('#puzzleCoachSelect').value='elena';document.querySelector('#puzzleCoachSelect').dispatchEvent(new Event('change'));document.querySelector('[data-coach-confirm]').click();
+        await wait(()=>!document.querySelector('#puzzleCoachChooser')&&pref.mind?.coach==='elena');
+        document.querySelector('[data-coach-show]').click();await wait(()=>PuzzleCoach.active&&PuzzleCoach.demonstration.playing);
+        document.querySelector('[data-coach-play]').click();await wait(()=>!PuzzleCoach.demonstration.playing&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+        while(PuzzleCoach.demonstration.index>0){const target=PuzzleCoach.demonstration.index-1;document.querySelector('[data-coach-prev]').click();await wait(()=>PuzzleCoach.demonstration.index===target&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));}
+        document.querySelector('[data-coach-next]').click();await wait(()=>PuzzleCoach.demonstration.index===1&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+        const expectedReply=attempt.feedback.steps[1].uci;
+        if(document.querySelector('#puzzleCoachBoard [data-coach-arrow]')?.getAttribute('data-coach-arrow')!==expectedReply||canPlay()||game.initial!==retainedFen||JSON.stringify(attempt.done)!==retained||!attempt.feedback.plainWhy||!document.querySelector('.puzzleCoachCard').textContent.includes('Elena Voss'))throw Error('Treinador nativo não mostrou a resposta real na mesma tentativa');
+        document.querySelector('[data-coach-exit]').click();await PuzzleCoach.wait();
+        if(!canPlay()||game.initial!==retainedFen||JSON.stringify(attempt.done)!==retained||(await api('dashboard')).profile.mind.coach!=='elena')throw Error('Treinador nativo perdeu a escolha ou a posição ao retornar');
+        flowNative.puzzleCoach={coach:'elena',selectionSaved:true,plainLanguage:true,replyArrow:true,hypotheticalOnly:true,correctPrefixPreserved:true,returnedToSameAttempt:true};
         await sendMove(solution[2]);await mainMotion.wait();
         if(attempt.result!=='solved'||JSON.stringify(attempt.done.slice(0,2))!==retained)throw Error('Retentativa nativa não concluiu a mesma combinação');
         flowNative.puzzleRetry={correctPrefixPreserved:true,wrongMoveReturned:true,feedbackPresent:true,noNextOnFailure:true,sameToken:true,completedAfterRetry:true,fixtureSolutionRevealedInSeparateAttempt:true};

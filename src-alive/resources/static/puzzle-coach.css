@@ -1,0 +1,30 @@
+.puzzleCoachCard{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel,#121b21)}
+.puzzleCoachCard [data-coach-heading]{display:flex;align-items:center;gap:12px}
+.puzzleCoachCard .mindPortrait{width:64px;min-width:0;height:72px;flex:0 0 64px;border-radius:10px}
+.puzzleCoachCard [data-coach-heading]>div{flex:1;min-width:0}
+.puzzleCoachCard small{display:block;margin:8px 0;color:var(--muted)}
+.puzzleCoachCard [data-coach-intro]{font-size:.85rem;color:var(--muted);margin:10px 0}
+.puzzleCoachSpeech{border-left:3px solid var(--accent);padding-left:12px}
+.puzzleCoachSpeech p{line-height:1.65}
+.puzzleCoachAuto{display:flex;align-items:center;gap:8px;font-size:.8rem;margin-top:12px}
+.puzzleCoachAuto input{width:auto}
+.puzzleCoachControls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.puzzleCoachControls output{margin-left:auto}
+#arena{position:relative}
+.puzzleCoachStage{position:absolute;z-index:15;isolation:isolate;box-shadow:0 0 0 3px var(--accent);border-radius:8px}
+#puzzleCoachBoard{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);width:100%;height:100%;position:relative;isolation:isolate;container-type:inline-size;border-radius:8px;overflow:hidden}
+#puzzleCoachBoard .square{border:0;padding:0;position:relative;display:grid;place-items:center}
+#puzzleCoachBoard .square .piece{position:absolute}
+#puzzleCoachBoard .coord{position:absolute;bottom:2px;left:3px;z-index:4;font-size:clamp(8px,1.6cqw,14px);opacity:.8}
+#puzzleCoachBoard .coachFrom{box-shadow:inset 0 0 0 4px #f4ce75}
+#puzzleCoachBoard .coachTarget{background-image:radial-gradient(#f47f7480,transparent 72%)}
+.puzzleCoachBadge{position:absolute;left:0;right:0;top:-38px;z-index:20;background:#101820;border:1px solid #d4ad65;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 6px;font-size:clamp(9px,1.5vw,12px);color:#f4ce75}
+.puzzleCoachBadge button{padding:4px 8px;min-height:24px;font-size:inherit;background:#d4ad65;color:#151b20;white-space:nowrap}
+.puzzleCoachWelcome{display:flex;gap:20px;align-items:center;margin:0 0 20px;padding:20px;border:1px solid var(--accent);border-radius:14px;background:var(--panel,#121b21)}
+.puzzleCoachWelcome .mindPortrait{width:96px;min-width:0;height:112px;flex:0 0 96px;border-radius:14px}
+.puzzleCoachWelcome h2{margin:6px 0}
+.puzzleCoachWelcome p{max-width:65ch}
+#puzzleCoachChooser{max-width:480px;width:calc(100% - 32px);max-height:85vh;overflow:auto}
+#puzzleCoachChooser [data-coach-preview]{margin:20px 0}
+#puzzleCoachChooser .mindPortrait{width:100px;height:120px}
+@media(max-width:560px){.puzzleCoachWelcome{gap:12px;padding:14px;align-items:flex-start}.puzzleCoachWelcome .mindPortrait{width:64px;height:78px;flex-basis:64px}.puzzleCoachWelcome .pair{display:flex;flex-direction:column}.puzzleCoachWelcome h2{font-size:1.1rem}.puzzleCoachCard{padding:10px}.puzzleCoachControls button{padding:8px}.puzzleCoachCard [data-coach-heading]{gap:8px}}
