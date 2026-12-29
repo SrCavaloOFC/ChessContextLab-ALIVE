@@ -49,7 +49,7 @@ const defaults = {
   autoBackup: false,
   spaced: true,
   dialogue: false,
-  pack: "original",
+  pack: "standard",
   capturesVolume: 80,
   reviewVolume: 50,
   interfaceVolume: 35,
@@ -111,7 +111,7 @@ function winState() {
         : "loss";
 }
 function endSound() {
-  const key = winState();
+  const key = winState() || (typeof ContextResonance !== 'undefined' && ContextResonance.isRecorded(pref.pack) && game.finished ? 'end' : '');
   const id = game.id;
   if (key) mainMotion.wait().then(() => {
     if (game?.id === id && game.finished && endSound.played !== id) {
@@ -212,6 +212,7 @@ function queueMove(sq) {
     queued = selected + sq;
     if (squareEl(selected).dataset.piece?.toLowerCase() === "p" && "18".includes(sq[1])) queued += "q";
     selected = null;
+    if (typeof ContextResonance !== 'undefined' && ContextResonance.isRecorded(pref.pack)) tone('premove');
   }
   highlight();
   paintMarks();

@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "provenance": "MP3 files supplied by the project owner are retained unchanged. Playback WAV files are decoded PCM copies of those MP3 files; no replacement audio was generated.",
+  "packs": [
+    {
+      "id": "standard",
+      "label": "Padrão",
+      "sourceArchive": "Som para o Xadrez [Padrão].rar",
+      "sourceArchiveSha256": "931af9e499d88497cccca56b4e9e1180f14c0c0622f296c29fd5bff30d2d894a",
+      "samples": {
+        "capture": {
+          "file": "sound-standard-capture.wav",
+          "sourceFile": "Reproduzir Captura de Padrão.mp3",
+          "sha256": "9baee06a22f7cc8f09e59e22d658e7c8af0951e034d55aaa0b5cb15a81e0fd05",
+          "bytes": 142418,
+          "originalFile": "sound-standard-capture.mp3",
+          "originalSha256": "7158a77f3eb9a763fe723e9c9291819de8748444a1192d10383159fd8175709b",
+          "originalBytes": 6889
+        },
+        "game-end": {
+          "file": "sound-standard-game-end.wav",
+          "sourceFile": "Reproduzir Fim da Partida de Padrão.mp3",
+          "sha256": "13bf3350749c47e621d233f1ca9efa5cd88e5504dff3e67c141b9f9aacfd5a5d",
+          "bytes": 109378,
+          "originalFile": "sound-standard-game-end.mp3",
+          "originalSha256": "9b53d24c925bcc96b05ca4808ff1198293f0bb3422176927cef5d3a10c4c9023",
+          "originalBytes": 5353
+        },
+        "game-start": {
+          "file": "sound-standard-game-start.wav",
+          "sourceFile": "Reproduzir Início da Partida de Padrão.mp3",
+          "sha256": "b73d699d0f2bc7824ab0b7efe8e99f1c983e631b3de440b1f937b5fe12569039",
+          "bytes": 105738,
+          "originalFile": "sound-standard-game-start.mp3",
+          "originalSha256": "cdb01ddc68a1406abd065597ec604053dd9ea8e20636f27d41a6fe1d6b1a835d",
+          "originalBytes": 5353
+        },
+        "move-opponent": {
+          "file": "sound-standard-move-opponent.wav",
+          "sourceFile": "Reproduzir Lance do Adversário de Padrão.mp3",
+          "sha256": "a49425239fc7f232193004ff9f03f08912a69c146c32c703f5d7e8d11fd7eb70",
+          "bytes": 58682,
+          "originalFile": "sound-standard-move-opponent.mp3",
+          "originalSha256": "0931855637e50e4edbc7916ec7a66cca2f0eee763e1c791ff774a9945517ea61",
+          "originalBytes": 3433
+        },
+        "move-self": {
+          "file": "sound-standard-move-self.wav",
+          "sourceFile": "Reproduzir Lance Próprio de Padrão.mp3",
+          "sha256": "8c13933229d6db3f785a4c10b907a3af3fc73ba7d9c527779b263f48ecb29189",
+          "bytes": 59146,
+          "originalFile": "sound-standard-move-self.mp3",
+          "originalSha256": "3a2eb75af1334c06dafd735c23388a560285e0df9436a44d27adc95a010a8547",
+          "originalBytes": 3433
+        },
+        "move-check": {
+          "file": "sound-standard-move-check.wav",
+          "sourceFile": "Reproduzir Lances de Xeque de Padrão.mp3",
+          "sha256": "45fbed4efb74b3a8ddda91aa8a10cfe1910f2d500906712edffb037ccb971afd",
+          "bytes": 127650,
+          "originalFile": "sound-standard-move-check.mp3",
+          "originalSha256": "ef4764a74d19d0db1659e413e8afadc25f1e8cfba83a4a76e6e64f28f3077d52",
+          "originalBytes": 6121
+        },
+        "premove": {
+          "file": "sound-standard-premove.wav",
+          "sourceFile": "Reproduzir Premove de Padrão.mp3",
+          "sha256": "a49425239fc7f232193004ff9f03f08912a69c146c32c703f5d7e8d11fd7eb70",
+          "bytes": 58682,
+          "originalFile": "sound-standard-premove.mp3",
+          "originalSha256": "0931855637e50e4edbc7916ec7a66cca2f0eee763e1c791ff774a9945517ea61",
+          "originalBytes": 3433
+        },
+        "promote": {
+          "file": "sound-standard-promote.wav",
+          "sourceFile": "Reproduzir Promover de Padrão.mp3",
+          "sha256": "f94fd203211bb38ee11280e1df8e3f81defd939c558efdd6fe731410bbca75e2",
+          "bytes": 100762,
+          "originalFile": "sound-standard-promote.mp3",
+          "originalSha256": "69219212aa2dce6031d6a641f8813779809bdff33562a8418d8e003eea465815",
+          "originalBytes": 4969
+        },
+        "castle": {
+          "file": "sound-standard-castle.wav",
+          "sourceFile": "Reproduzir Roque de Padrão.mp3",
+          "sha256": "a0070cdc004b66b06bda4a62f1c391004add7914441b7d946007e68dd18caddc",
+          "bytes": 102698,
+          "originalFile": "sound-standard-castle.mp3",
+          "originalSha256": "da05719e6b3f0d04a2ac1a551e643ab14f4e840ae3b9410c0ea15ba4bcac5010",
+          "originalBytes": 5353
+        }
+      },
+      "bundle": "sound-pack-standard.json",
+      "bundleSha256": "b7417a879fb2e08d14993ccef8a03e2c60d83963bbc3d150bdfc69d26aa240fe",
+      "bundleBytes": 1153916
+    },
+    {
+      "id": "metal",
+      "label": "Metal",
+      "sourceArchive": "Som Para Xadrez [Metal].rar",
+      "sourceArchiveSha256": "aa27aca49aadc7345753323281ca712ad60849ffe335639210c4fa8876b7b3c8",
+      "samples": {
+        "capture": {
+          "file": "sound-metal-capture.wav",
+          "sourceFile": "capture.mp3",
+          "sha256": "98ce10738c23742deed1fe13256d25a8571734728da3a5ee0a78476a291d52c6",
+          "bytes": 132354,
+          "originalFile": "sound-metal-capture.mp3",
+          "originalSha256": "13eb133d8d243cb161d1fb36ad187b3affe8ea42e7a4a03080177b945f0578cc",
+          "originalBytes": 6940
+        },
+        "castle": {
+          "file": "sound-metal-castle.wav",
+          "sourceFile": "castle.mp3",
+          "sha256": "90810cc56e1438171c39c9b02bee9fb8629fc356a242a79740293f681534b64e",
+          "bytes": 113434,
+          "originalFile": "sound-metal-castle.mp3",
+          "originalSha256": "13fbe50b98115bcf21b8a1e62a650e4f8dd2c8687e61d193b12da8740bcfcaf6",
+          "originalBytes": 6104
+        },
+        "game-end": {
+          "file": "sound-metal-game-end.wav",
+          "sourceFile": "game-end.mp3",
+          "sha256": "4ca4d36291cb87eea6515f60b7ac6ddda20caacad823bbd712cec45809c145ea",
+          "bytes": 573354,
+          "originalFile": "sound-metal-game-end.mp3",
+          "originalSha256": "68dcfad5254efa006b4f660fd912764c2d9db332e8c5149449e38dff2cf0df9b",
+          "originalBytes": 27002
+        },
+        "game-start": {
+          "file": "sound-metal-game-start.wav",
+          "sourceFile": "game-start.mp3",
+          "sha256": "223b8512f504ca087d643a96b61aed4859582a582dd7c398919cfb63b2ae4b19",
+          "bytes": 573354,
+          "originalFile": "sound-metal-game-start.mp3",
+          "originalSha256": "a5b48eb9b62b451cac396a553488778790aa24508231b1e71f01c38f8f5064c9",
+          "originalBytes": 27002
+        },
+        "move-check": {
+          "file": "sound-metal-move-check.wav",
+          "sourceFile": "move-check.mp3",
+          "sha256": "ad35a205a2025c208b7233c625c36f67358b93ba0917bf06d57e7aa950824e02",
+          "bytes": 84578,
+          "originalFile": "sound-metal-move-check.mp3",
+          "originalSha256": "ab5eb47d72381b5bb49ab3c7f711810b4dc0e78398652f521a79f0b607669d82",
+          "originalBytes": 4850
+        },
+        "move-opponent": {
+          "file": "sound-metal-move-opponent.wav",
+          "sourceFile": "move-opponent.mp3",
+          "sha256": "719ba7ec5cedd523cc81135c9db3455ec0599564e7cee04cb3cc1ae12fb16979",
+          "bytes": 88258,
+          "originalFile": "sound-metal-move-opponent.mp3",
+          "originalSha256": "acf5e7b3c0263ef231479f6d5b0266c19978b483f0727edf0bf66e5738e63f46",
+          "originalBytes": 4850
+        },
+        "move-self": {
+          "file": "sound-metal-move-self.wav",
+          "sourceFile": "move-self.mp3",
+          "sha256": "febf97868156ee65dd234aa6f2e85af9081a0656b26f9ba2435e03e739cd1a35",
+          "bytes": 88258,
+          "originalFile": "sound-metal-move-self.mp3",
+          "originalSha256": "109ec2f96d66c4d750711641e906ac0bf7921166bba587f97f2c5536d7d3f2a7",
+          "originalBytes": 4850
+        },
+        "premove": {
+          "file": "sound-metal-premove.wav",
+          "sourceFile": "premove.mp3",
+          "sha256": "2103e8f5c4d9a23cb8bf916784368003923d34b55c2fff991d68e83d58a56b90",
+          "bytes": 89362,
+          "originalFile": "sound-metal-premove.mp3",
+          "originalSha256": "796f58a1eefee520371192c722ce7df63e39570dbbe8a6bc4fb86c9e54876d37",
+          "originalBytes": 4850
+        },
+        "promote": {
+          "file": "sound-metal-promote.wav",
+          "sourceFile": "promote.mp3",
+          "sha256": "83f635cfb0ab226c440e6dd07379bd0398b193b93ce1d17bd78d63699f70cd72",
+          "bytes": 133458,
+          "originalFile": "sound-metal-promote.mp3",
+          "originalSha256": "01a413fa2cee6e401f046e58a93cb3224489462b21b0e8d9f8266b3beb87cd99",
+          "originalBytes": 6940
+        }
+      },
+      "bundle": "sound-pack-metal.json",
+      "bundleSha256": "df9a1357152ce318921cbe18c1f0748aac740eb62eab4a6aec89bfd9798b4099",
+      "bundleBytes": 2502226
+    },
+    {
+      "id": "marble",
+      "label": "Mármore",
+      "sourceArchive": "Som para o Xadrez [Mármore].rar",
+      "sourceArchiveSha256": "7e73c83e1f209d944225ebbe22f9e7f20063d67afc08a4a9d7e7cc8a82de39a8",
+      "samples": {
+        "capture": {
+          "file": "sound-marble-capture.wav",
+          "sourceFile": "capture.mp3",
+          "sha256": "c0d2492c186c38ed803d21d7d98802599ad45b917310583a8b5e0d4be867985f",
+          "bytes": 60322,
+          "originalFile": "sound-marble-capture.mp3",
+          "originalSha256": "9a6ac6f9b4a66cfadb2b478cb7ed66804fee1dfd2940fcf317d217a1bb4af62e",
+          "originalBytes": 3596
+        },
+        "castle": {
+          "file": "sound-marble-castle.wav",
+          "sourceFile": "castle.mp3",
+          "sha256": "22887dbeb0962acc5faad3d6332465e18ee2556415d188a66c213106b778fd5b",
+          "bytes": 84762,
+          "originalFile": "sound-marble-castle.mp3",
+          "originalSha256": "64f2ca60bc2a4ea8df4a613222875a80985b804a4688510faa9b591f5100aac4",
+          "originalBytes": 4850
+        },
+        "game-end": {
+          "file": "sound-marble-game-end.wav",
+          "sourceFile": "game-end.mp3",
+          "sha256": "3427f31fb0f154fb2027be1924912205bff9429a15864dc69a364700f1ee86fe",
+          "bytes": 352858,
+          "originalFile": "sound-marble-game-end.mp3",
+          "originalSha256": "6ccc0e401e0728790ef961c2c44940a9818f195032a88ff0cadad4054c28804e",
+          "originalBytes": 16971
+        },
+        "game-start": {
+          "file": "sound-marble-game-start.wav",
+          "sourceFile": "game-start.mp3",
+          "sha256": "db46a402cc2797fcff6aca3c0cdc5c931556e44c90c181fea16ffecb9495d029",
+          "bytes": 220554,
+          "originalFile": "sound-marble-game-start.mp3",
+          "originalSha256": "15e97cdf3903255dcd325e6f141a462af625439a45779864a042ef619a40bffe",
+          "originalBytes": 10702
+        },
+        "move-check": {
+          "file": "sound-marble-move-check.wav",
+          "sourceFile": "move-check.mp3",
+          "sha256": "be2672b3efae13f3224dd27ce9af03df4746ad32398402ad31cbc7eaf221fc34",
+          "bytes": 176458,
+          "originalFile": "sound-marble-move-check.mp3",
+          "originalSha256": "ef0c682b8ef05747d53a0d21ab0c52c53f1d3a220241ccb34b713f33141e309c",
+          "originalBytes": 9030
+        },
+        "move-opponent": {
+          "file": "sound-marble-move-opponent.wav",
+          "sourceFile": "move-opponent.mp3",
+          "sha256": "0f9d19087ba6aa94e8abe317b3b4b25e0a2e461e256260ca460fde5892b144ef",
+          "bytes": 55730,
+          "originalFile": "sound-marble-move-opponent.mp3",
+          "originalSha256": "8fb0149c6e13470bccc049ed0665c495b1e40ad9e65a5e0aecc36937a9e88df2",
+          "originalBytes": 3596
+        },
+        "move-self": {
+          "file": "sound-marble-move-self.wav",
+          "sourceFile": "move-self.mp3",
+          "sha256": "6aeaac0a7092dd5e0bb7a232dd425b0452f0b4890a829909ff79ac9669beed51",
+          "bytes": 55730,
+          "originalFile": "sound-marble-move-self.mp3",
+          "originalSha256": "856e96496c1b6ec3ecf585d395c622e7255eaf6821e54562a84aa78096190b74",
+          "originalBytes": 3596
+        },
+        "premove": {
+          "file": "sound-marble-premove.wav",
+          "sourceFile": "premove.mp3",
+          "sha256": "54ebf8ab2363de0f2f48c69a64e13cad2e5904e2cc1fd15c5f4a7245401dd204",
+          "bytes": 55730,
+          "originalFile": "sound-marble-premove.mp3",
+          "originalSha256": "ac1edcf4752657913fe41337a9f4243301db29897a281400ed3b13600d2b7936",
+          "originalBytes": 3596
+        },
+        "promote": {
+          "file": "sound-marble-promote.wav",
+          "sourceFile": "promote.mp3",
+          "sha256": "0eafc1a4f1d223059bc6531f58773f4841ecb5c6a71c370ac26f5c8d5202af4b",
+          "bytes": 132354,
+          "originalFile": "sound-marble-promote.mp3",
+          "originalSha256": "a6c3627a56d82abadc174bb3c80b5e69000be083f3cc271cdc63ecc769fdd485",
+          "originalBytes": 6940
+        }
+      },
+      "bundle": "sound-pack-marble.json",
+      "bundleSha256": "35b0b324c4cb2df02102333c5ad6eca029eee319625ddc2341a812ededf07806",
+      "bundleBytes": 1593020
+    }
+  ],
+  "conversion": {
+    "tool": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "codec": "pcm_f32le",
+    "channelsAndSampleRate": "Preserved from each source",
+    "filters": [],
+    "metadata": "Removed from playback copy; original MP3 retained"
+  },
+  "transport": "One local JSON container per pack, containing the exact playback WAV bytes as base64. PCM samples are read directly into AudioBuffer without a codec dependency."
+}

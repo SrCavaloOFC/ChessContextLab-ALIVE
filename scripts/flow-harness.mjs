@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 import {testProfile} from './test-profile.mjs';
 
 export const root=path.resolve(import.meta.dirname,'..');
-export async function runtimeSnapshot(){const names=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8',windowsHide:true}).split('\0').filter(f=>/\.rs$|(^|\/)Cargo\.(toml|lock)$|src-alive\/src\/(desktop-test|updates-test)\.js$|src-alive\/(tauri(\.testing)?\.conf|update-keys)\.json$|src-alive\/resources\/collections\/mystery\.json$|src-alive\/resources\/static\/.*\.(js|css|html|svg)$/.test(f)).sort();const files={};for(const f of names)files[f]=createHash('sha256').update(await fs.readFile(path.join(root,f))).digest('hex');return files;}
+export async function runtimeSnapshot(){const names=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{cwd:root,encoding:'utf8',windowsHide:true}).split('\0').filter(f=>/\.rs$|(^|\/)Cargo\.(toml|lock)$|src-alive\/src\/(desktop-test|updates-test)\.js$|src-alive\/(tauri(\.testing)?\.conf|update-keys)\.json$|src-alive\/resources\/collections\/mystery\.json$|src-alive\/resources\/static\/.*\.(js|css|html|svg|mp3|wav|json)$/.test(f)).sort();const files={};for(const f of names)files[f]=createHash('sha256').update(await fs.readFile(path.join(root,f))).digest('hex');return files;}
 const sourceHashes=await runtimeSnapshot(),startedAt=new Date().toISOString();
 const executedBackends=[];
 export async function flowHarness(label='flow-test-') {

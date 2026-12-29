@@ -71,6 +71,29 @@ window.addEventListener('load', async () => {
         document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
         const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
         const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};
+        const soundPrefs={pack:pref.pack,activeTable:pref.activeTable},soundProof=[];
+        for(const pack of ['standard','metal','marble']){
+            FlowUI.quickSettings();const select=document.querySelector('#flowQuick [data-quick=pack]');
+            select.value=pack;select.dispatchEvent(new Event('input',{bubbles:true}));await FlowUI.pendingSave;
+            if((await api('dashboard')).profile.pack!==pack)throw Error('Pacote sonoro não persistiu no WebView2');
+            document.querySelector('#flowQuick').close();
+            // close is queued; its preview teardown intentionally cancels preview
+            // voices. Finish that lifecycle before measuring a new PCM source.
+            await wait(()=>!document.querySelector('#flowPreview'));
+            const context=new OfflineAudioContext(1,48000,48000),decoded=await ContextResonance.preload(pack,context);
+            if(decoded.length!==9||decoded.some(b=>b.duration<=0||b.duration>10))throw Error('Pacote PCM incompleto no WebView2');
+            const self=ContextResonance.buffer(context,'move',pack,'self'),opponent=ContextResonance.buffer(context,'move',pack,'opponent');
+            if(self===opponent||self!==ContextResonance.buffer(context,'move',pack,'self'))throw Error('Cache ou lados do áudio incorretos');
+            if(ContextResonance.play('capture',{...pref,mute:false,volume:50,capturesVolume:80,disabled:[],audioScope:'preview'},context)!==true)throw Error('Captura nativa não iniciou: '+pack);
+            if(ContextResonance.diagnostics().lastPlayed.file!=='sound-'+pack+'-capture.wav')throw Error('Captura não usou o arquivo do pacote');
+            const rendered=await context.startRendering(),samples=rendered.getChannelData(0);let peak=0;
+            for(const v of samples)peak=Math.max(peak,Math.abs(v));
+            if(!(peak>0.0001&&peak<=1))throw Error('Renderização PCM do pacote sonoro vazia ou inválida: '+pack+' · '+peak);
+            ContextResonance.cancel('preview');soundProof.push({pack,decoded:decoded.length,capturePeak:peak});
+        }
+        await savePrefs(soundPrefs);
+        flowNative.soundPacks={packs:soundProof,decodedFiles:27,cacheReused:true,ownOpponentDistinct:true,selectionSaved:true,offlinePcmRendered:true,gameUnchanged:JSON.stringify(await api('state?id='+game.id))===tableBefore};
+        if(!flowNative.soundPacks.gameUnchanged)throw Error('Escolha de som alterou a partida nativa');
         flowNative.tableRefinement={previewCancelled:true,applied:'aurea',family:'entalhe',personalCombinationPersisted:true,promotions:['q','r','b','n','cancel'],gameUnchanged:true};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
         const nativeBoard=document.querySelectorAll('#chessboard .square').length;

@@ -87,3 +87,10 @@ Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versã
 - A última posição aguarda Voltar à minha tentativa; nenhum temporizador executa lances ou fecha a orientação.
 - A abertura automática opcional continua disponível, com a reprodução sempre manual.
 - Testes visuais e WebView2 verificam espera por clique e preservação do prefixo correto, pontuação e dados. Publicação primeiro em Testes.
+
+## 6.1.5 — pacotes de som fornecidos pelo proprietário
+
+- Padrão, Metal e Mármore nas configurações completas e rápidas, com escolha persistente e suporte às combinações de mesa.
+- Nove efeitos por pacote, distinguindo lance próprio e adversário e mantendo os arquivos MP3 originais.
+- Reprodução PCM em cache com carregamento local por pacote, sem dependência de codec MP3; volume, silêncio e cancelamento mantidos.
+- Oito grupos de testes de áudio e prova WebView2 integrados à homologação existente. Dados e escolhas anteriores preservados. Detalhes em docs/SOUND_PACKS.md.
