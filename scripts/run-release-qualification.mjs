@@ -27,7 +27,7 @@ export async function runRound({app,resources,channel,directory}){
       });
       const proof=script==='test-update-release-policy'?JSON.parse(log.trim().split(/\r?\n/).findLast(s=>s.startsWith('{'))):JSON.parse((await fs.readFile(output,'utf8')).replace(/^\ufeff/,''));
       assert.equal(proof.status,'passed');
-      // Keep all eight installed/signature/approval proofs. Bind the five new
+      // Keep all eight installed/signature/approval proofs. Bind the additional
       // suites inside the hashed FLOW proof instead of bypassing those gates.
       if(script==='test-flow-motion')proof.refinement=await runRefinement({env,onLog:s=>{log+=s;process.stdout.write(s);}});
       const file=path.join(proofs,name),bytes=JSON.stringify(proof,null,2)+'\n';await fs.writeFile(file,bytes);

@@ -172,8 +172,21 @@ impl Alive {
             .map_err(error)
     }
     fn attempt_finish(&self, a: &mut Value, result: &str) -> Result<()> {
+        self.attempt_outcome(a,result,false)
+    }
+    fn attempt_outcome(&self, a: &mut Value, result: &str, keep_open: bool) -> Result<()> {
         if !a["result"].is_null() {
             return Ok(());
+        }
+        // The first scored outcome remains immutable. Learning retries must
+        // neither charge a second loss nor turn feedback into a rated success.
+        if !a["gradedResult"].is_null(){
+            if !keep_open{a["result"]=json!(result);}
+            if matches!(result,"timeout"|"abandoned"|"assisted"){
+                if a["session"].is_object(){a["session"]["end"]=json!(true);}
+                if a["series"].is_object(){a["series"]["ended"]=json!(true);}
+            }
+            return self.put("attempt",a);
         }
         let p = self.puzzle(string(a, "pid"))?;
         let now = stamp();
@@ -245,8 +258,9 @@ impl Alive {
         }
         merge(
             a,
-            &json!({"result":result,"delta":delta,"ratingAfter":rating+delta,"competitive":eligible}),
+            &json!({"result":if keep_open{Value::Null}else{json!(result)},"gradedResult":result,"delta":delta,"ratingAfter":rating+delta,"competitive":eligible}),
         );
+        if keep_open { a["assisted"]=json!(true); }
         if a["mode"] == "daily" && result == "solved" && !flag(a, "assisted") && a["day"] == date()
         {
             let n = self
@@ -471,6 +485,7 @@ impl Alive {
         let mut state = a.clone();
         merge(&mut state, &p);
         state.as_object_mut().unwrap().remove("line");
+        state.as_object_mut().unwrap().remove("feedbackKey");
         state["now"] = json!(now);
         state["current"] = json!(chess::fen(&b));
         state["frames"] = json!(frames);
@@ -524,8 +539,13 @@ impl Alive {
         if a["token"] != d["token"] {
             return Err("O problema mudou. Reabra o treino.".into());
         }
+        if d["revision"].is_number() && integer(d,"revision",0)!=integer(&a,"revision",0){return Err("A posição mudou. Aguarde a recuperação do problema.".into());}
         self.public_attempt(&mut a)?;
         match cmd {
+            "resume" if a["result"]=="wrong" => {
+                a["gradedResult"]=json!("wrong");a["result"]=Value::Null;a["assisted"]=json!(true);
+                a["note"]=json!("Continue desta posição. Os lances corretos e a pontuação da primeira tentativa foram preservados.");
+            }
             "favorite" => {
                 if self
                     .db
@@ -552,6 +572,7 @@ impl Alive {
                 let mut line = texts(&a["line"])?;
                 match cmd {
                     "hint" => {
+                        for key in ["feedback","feedbackKey","note","uncertain","rejectedMove"]{a.as_object_mut().unwrap().remove(key);}
                         a["hints"] = json!(integer(&a, "hints", 0) + 1);
                         let u = line.get(k).ok_or("Linha completa")?;
                         a["hint"] = json!(&u[..if a["hint"].is_null() { 2 } else { u.len() }]);
@@ -562,7 +583,8 @@ impl Alive {
                             chess::move_line(string(&p, "fen"), &texts(&a["done"])?, false)?;
                         let u = string(d, "uci");
                         chess::mv(&b, u)?;
-                        for key in ["hint", "uncertain", "note"] {
+                        let previous_feedback=a["feedback"].clone();let previous_key=a["feedbackKey"].clone();
+                        for key in ["hint", "uncertain", "note", "feedback", "feedbackKey", "rejectedMove"] {
                             a.as_object_mut().unwrap().remove(key);
                         }
                         let mut ok = Some(true);
@@ -572,21 +594,35 @@ impl Alive {
                             } else {
                                 0
                             };
-                            let (accepted, alternative, note) =
-                                self.alternative(&b, &line[k..], u, mate)?;
+                            a["rejectedMove"]=json!(u);
+                            let prefs=self.prefs()?;let key=format!("{k}:{u}:{}:{}:{}:{}",self.settings,prefs["engine_path"],prefs["syzygy"],flag(d,"deeper"));
+                            let (accepted, alternative, note, feedback) = if !flag(d,"deeper")&&previous_key==key && previous_feedback.is_object(){
+                                let mut cached=previous_feedback;cached["cached"]=json!(true);
+                                (if cached["verdict"]=="inferior"{Some(false)}else{None},None,string(&cached,"why").to_owned(),cached)
+                            }else if mate==1 {
+                                let mut after=b.clone();after.play_unchecked(chess::mv(&b,u)?);
+                                let accepted=after.is_checkmate();
+                                let f=super::training_feedback::explain(&b,u,if accepted{"accepted"}else{"inferior"},None,None,mate)?;
+                                (Some(accepted),accepted.then(||vec![u.to_owned()]),string(&f,"why").to_owned(),f)
+                            }else{self.alternative(&b, &line[k..], u, mate,flag(d,"deeper"))?};
                             ok = accepted;
                             a["note"] = json!(note);
+                            if accepted!=Some(true){a["feedback"]=feedback;a["feedbackKey"]=json!(key);}
                             if let Some(alt) = alternative {
                                 line.truncate(k);
                                 line.extend(alt);
                                 a["line"] = json!(line);
                             }
                             if ok.is_none() {
-                                a["uncertain"] = json!(true);
+                                a["uncertain"] = json!(true);a["assisted"]=json!(true);a["eligible"]=json!(false);a["hints"]=json!(integer(&a,"hints",0).max(1));
                             }
                         }
                         if ok == Some(false) {
-                            self.attempt_finish(&mut a, "wrong")?;
+                            a["retryCount"]=json!(integer(&a,"retryCount",0)+1);
+                            // Score the first attempt exactly as before, then
+                            // keep this token/FEN/prefix available for practice.
+                            self.attempt_outcome(&mut a,"wrong",true)?;
+                            a["eligible"]=json!(false);a["hints"]=json!(integer(&a,"hints",0).max(1));
                         } else if ok == Some(true) {
                             a["done"]
                                 .as_array_mut()
@@ -602,6 +638,7 @@ impl Alive {
             }
             _ => {}
         }
+        a["revision"]=json!(integer(&a,"revision",0)+1);
         self.put("attempt", &a)?;
         self.public_attempt(&mut a)
     }
@@ -611,12 +648,13 @@ impl Alive {
         line: &[String],
         uci: &str,
         mate: i64,
-    ) -> Result<(Option<bool>, Option<Vec<String>>, String)> {
+        deeper: bool,
+    ) -> Result<(Option<bool>, Option<Vec<String>>, String, Value)> {
         let mut test = b.clone();
         test.play_unchecked(chess::mv(b, uci)?);
         let roots = vec![uci.to_owned(), line[0].clone()];
         let depth = integer(&self.settings, "depth", 14).max(16) as u32;
-        let ms = integer(&self.settings, "search_ms", 1200).max(1500) as u64;
+        let ms = if deeper{1800}else{integer(&self.settings, "search_ms", 600).clamp(250,700)} as u64;
         let lines = self.engine(false)?.analyse_roots(
             b,
             &chess::fen(b),
@@ -630,82 +668,49 @@ impl Alive {
         );
         let lines = match lines {
             Ok(v) => v,
-            Err(e) => return Ok((None, None, e)),
+            Err(e) => return Ok((None, None, e,Value::Null)),
         };
         let actual = lines
             .iter()
             .find(|e| e.pv.first().is_some_and(|v| v == uci));
         let reference = lines.iter().find(|e| e.pv.first() == line.first());
         let (Some(actual), Some(reference)) = (actual, reference) else {
-            return Ok((None, None, "Busca incompleta.".into()));
+            return Ok((None, None, "Busca incompleta. Tente novamente desta posição.".into(),Value::Null));
         };
         let a = chess::variation(b, actual, b.turn());
         let r = chess::variation(b, reference, b.turn());
         let depth = actual.depth.min(reference.depth);
-        let note = format!(
-            "Stockfish · prof. {depth} · sua opção {} · referência {}.",
-            a["text"], r["text"]
-        );
-        if test.is_checkmate() {
-            return Ok((Some(true), Some(vec![uci.into()]), note));
-        }
-        let am = integer(&a, "mate", 0);
-        if mate > 0 {
-            if am > 0 && am <= mate {
-                let (after, _) = chess::move_line(&chess::fen(b), &actual.pv, false)?;
-                if after.is_checkmate() && actual.pv.len() <= ((2 * mate - 1) as usize) {
-                    if mate <= 3
-                        && prove_mate(&test, b.turn(), 2 * mate - 2, &mut 18000) != Some(true)
-                    {
-                        return Ok((
-                            None,
-                            None,
-                            format!("{note} As defesas não foram confirmadas no limite de busca."),
-                        ));
-                    }
-                    return Ok((Some(true), Some(actual.pv.clone()), note));
+        let conclude=|decision:Option<bool>,branch:Option<Vec<String>>,extra:&str|->Result<(Option<bool>,Option<Vec<String>>,String,Value)>{
+            let mut feedback=super::training_feedback::explain(b,uci,match decision{Some(true)=>"accepted",Some(false)=>"inferior",None=>"uncertain"},Some(&a),Some(&r),mate)?;
+            if !extra.is_empty(){feedback["why"]=json!(format!("{} {extra}",string(&feedback,"why")));}
+            Ok((decision,branch,string(&feedback,"why").to_owned(),feedback))
+        };
+        if test.is_checkmate(){return conclude(Some(true),Some(vec![uci.into()]),"");}
+        let am=integer(&a,"mate",0);
+        if mate>0{
+            if am>0&&am<=mate{
+                let (after,_)=chess::move_line(&chess::fen(b),&actual.pv,false)?;
+                if after.is_checkmate()&&actual.pv.len()<=((2*mate-1)as usize){
+                    if mate<=3&&prove_mate(&test,b.turn(),2*mate-2,&mut 18000)!=Some(true){return conclude(None,None,"As defesas não foram confirmadas no limite de busca.");}
+                    return conclude(Some(true),Some(actual.pv.clone()),"");
                 }
             }
-            if mate == 1 || test.is_game_over() || am < 0 || am > mate && depth >= 12 {
-                return Ok((Some(false), None, note));
-            }
-            return Ok((None, None, note));
+            if mate==1||test.is_game_over()||am<0||am>mate&&depth>=12{return conclude(Some(false),None,"");}
+            return conclude(None,None,"");
         }
-        let score = |v: &Value| {
-            v["cp"]
-                .as_i64()
-                .unwrap_or_else(|| integer(v, "mate", 0).signum() * 100000)
-        };
-        let (a, r) = (score(&a), score(&r));
-        if depth < 10 {
-            return Ok((None, None, note));
+        let score=|v:&Value|v["cp"].as_i64().unwrap_or_else(||integer(v,"mate",0).signum()*100000);
+        let (av,rv)=(score(&a),score(&r));
+        if depth<10{return conclude(None,None,"");}
+        if rv-av>=100||rv>=100&&av<=0{return conclude(Some(false),None,"");}
+        if rv-av<=30&&(av>=100||rv<100&&av>=-25){
+            let mut length=line.len().min(actual.pv.len());if length%2==0{length=length.saturating_sub(1);}
+            if length<line.len()&&am==0{return conclude(None,None,"");}
+            let (orig,_)=chess::move_line(&chess::fen(b),line,false)?;
+            let (branch,_)=chess::move_line(&chess::fen(b),&actual.pv[..length],false)?;
+            if chess::material(&orig,b.turn())>chess::material(b,b.turn())&&chess::material(&branch,b.turn())<=chess::material(b,b.turn())&&am<=0{return conclude(None,None,"Ganho material ainda não confirmado.");}
+            return conclude(Some(true),Some(actual.pv[..length].to_vec()),"");
         }
-        if r - a >= 100 || r >= 100 && a <= 0 {
-            return Ok((Some(false), None, note));
-        }
-        if r - a <= 30 && (a >= 100 || r < 100 && a >= -25) {
-            let mut length = line.len().min(actual.pv.len());
-            if length % 2 == 0 {
-                length = length.saturating_sub(1);
-            }
-            if length < line.len() && am == 0 {
-                return Ok((None, None, note));
-            }
-            let (orig, _) = chess::move_line(&chess::fen(b), line, false)?;
-            let (branch, _) = chess::move_line(&chess::fen(b), &actual.pv[..length], false)?;
-            if chess::material(&orig, b.turn()) > chess::material(b, b.turn())
-                && chess::material(&branch, b.turn()) <= chess::material(b, b.turn())
-                && am <= 0
-            {
-                return Ok((
-                    None,
-                    None,
-                    format!("{note} Ganho material ainda não confirmado."),
-                ));
-            }
-            return Ok((Some(true), Some(actual.pv[..length].to_vec()), note));
-        }
-        Ok((None, None, note))
+        conclude(None,None,"")
     }
     pub fn attempts(&self, page: i64) -> Result<Value> {
         let mut stmt=self.db.prepare("SELECT pid,mode,result,stamp,seconds,delta,rating,difficulty,competitive FROM attempts ORDER BY id DESC LIMIT 21 OFFSET ?").map_err(error)?;

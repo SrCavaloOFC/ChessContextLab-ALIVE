@@ -34,6 +34,7 @@ mod review;
 mod server;
 mod stats;
 mod tactics;
+mod training_feedback;
 mod tools;
 
 use ccl_core::engine::Engine;
