@@ -28,10 +28,11 @@ esquema dos dados nem substitui partidas, preferências ou histórico pessoal.
 
 ## Verificação
 
-`node scripts/test-puzzle-retry.mjs` executa oito grupos com perfil temporário:
+`node scripts/test-puzzle-retry.mjs` executa nove grupos com perfil temporário:
 mate em um, combinação de dois lances, retomada legada pela interface, promoção
 arrastada com avanço automático ligado, perda da resposta HTTP, decisão pessoal,
-retorno inconclusivo com análise adicional e série cronometrada. O teste nativo
+retorno inconclusivo com análise adicional, série cronometrada e ganho material
+avaliado pelo Stockfish sem objetivo de mate. O teste nativo
 WebView2 também verifica a combinação e o retorno da peça. A suíte participa da
 homologação de cada instalador no GitHub, dentro da prova FLOW já exigida.
 

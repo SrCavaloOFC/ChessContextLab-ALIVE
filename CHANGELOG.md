@@ -70,4 +70,4 @@ Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versã
 - Decisões contextualizadas permitem nova tentativa na mesma posição, com análise adicional explícita se a busca for inconclusiva.
 - Primeira pontuação preservada uma vez; repetição e conclusão assistida não geram novas penalidades nem vitórias com rating.
 - Retomada de tentativas antigas, cache de feedback e recuperação após resposta HTTP perdida preservam o progresso.
-- Oito grupos de regressão e caso nativo WebView2 integrados à homologação existente. Dados e pacote de áudio preservados. Detalhes em `docs/PUZZLE_RETRY.md`.
+- Nove grupos de regressão e caso nativo WebView2 integrados à homologação existente. Dados e pacote de áudio preservados. Detalhes em `docs/PUZZLE_RETRY.md`.
