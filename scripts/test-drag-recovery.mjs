@@ -40,6 +40,7 @@ try{
     return state;
   }
   async function atOrigin(square){
+    await page.evaluate(()=>typeof PuzzleCoach!=='undefined'?PuzzleCoach.wait():Promise.resolve());
     await page.waitForFunction(square=>{
       const token=mainMotion.tokens[square],cell=surface.get(square);if(!token||!cell)return false;
       const t=token.getBoundingClientRect(),c=cell.getBoundingClientRect();
