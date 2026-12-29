@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {flowHarness,receipt} from './flow-harness.mjs';
+import {flowHarness,receipt,finishCoach} from './flow-harness.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import path from 'node:path';
 import fs from 'node:fs/promises';
@@ -40,7 +40,7 @@ try{
     return state;
   }
   async function atOrigin(square){
-    await page.evaluate(()=>typeof PuzzleCoach!=='undefined'?PuzzleCoach.wait():Promise.resolve());
+    await finishCoach(page);
     await page.waitForFunction(square=>{
       const token=mainMotion.tokens[square],cell=surface.get(square);if(!token||!cell)return false;
       const t=token.getBoundingClientRect(),c=cell.getBoundingClientRect();

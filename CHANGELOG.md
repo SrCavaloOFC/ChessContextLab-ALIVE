@@ -80,3 +80,10 @@ Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versã
 - Controles de pausa, etapas, reprodução e retorno à mesma tentativa, preservando os lances corretos.
 - Apresentação automática opcional sem relógio; em treino cronometrado, o relógio continua e a demonstração é manual.
 - Feedback da 6.1.2 atualizado sem nova pontuação. Nove grupos de testes visuais e caso nativo adicionados à homologação existente. Dados e áudio preservados. Detalhes em `docs/PUZZLE_COACH.md`.
+
+## 6.1.4 — demonstração no ritmo do jogador
+
+- Cada lance do treinador avança somente ao clicar em Próximo, com explicação da etapa atual.
+- A última posição aguarda Voltar à minha tentativa; nenhum temporizador executa lances ou fecha a orientação.
+- A abertura automática opcional continua disponível, com a reprodução sempre manual.
+- Testes visuais e WebView2 verificam espera por clique e preservação do prefixo correto, pontuação e dados. Publicação primeiro em Testes.
