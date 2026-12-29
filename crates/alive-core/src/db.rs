@@ -151,7 +151,10 @@ impl Alive {
         Ok(())
     }
     pub fn prefs(&self) -> Result<Value> {
-        Ok(self.kv("prefs")?.unwrap_or_else(|| json!({})))
+        let mut prefs=self.kv("prefs")?.unwrap_or_else(|| json!({}));
+        crate::audio::normalize(&mut prefs);
+        prefs["flow"]=crate::flow::preferences(&prefs["flow"]).unwrap_or_else(|_|json!({"rhythm":"natural","min_ms":1000,"max_ms":2000,"variation":0.5}));
+        Ok(prefs)
     }
     pub fn save_prefs(&mut self, d: &Value) -> Result<Value> {
         if !d.is_object() || d.to_string().len() > 20000 {
@@ -206,6 +209,7 @@ impl Alive {
             update["syzygy"] = json!(path);
         }
         merge(&mut prefs, &update);
+        crate::audio::normalize(&mut prefs);
         self.put("prefs", &prefs)?;
         Ok(prefs)
     }

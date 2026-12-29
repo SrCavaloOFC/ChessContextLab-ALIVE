@@ -175,6 +175,13 @@ impl Alive {
         self.attempt_outcome(a,result,false)
     }
     fn attempt_outcome(&self, a: &mut Value, result: &str, keep_open: bool) -> Result<()> {
+        // Persist the first grade and its attempt marker atomically, including
+        // when a request is interrupted before its response reaches the UI.
+        let transaction=self.db.unchecked_transaction().map_err(error)?;
+        self.attempt_outcome_inner(a,result,keep_open)?;
+        transaction.commit().map_err(error)
+    }
+    fn attempt_outcome_inner(&self, a: &mut Value, result: &str, keep_open: bool) -> Result<()> {
         if !a["result"].is_null() {
             return Ok(());
         }
@@ -182,7 +189,7 @@ impl Alive {
         // neither charge a second loss nor turn feedback into a rated success.
         if !a["gradedResult"].is_null(){
             if !keep_open{a["result"]=json!(result);}
-            if matches!(result,"timeout"|"abandoned"|"assisted"){
+            if !keep_open && matches!(result,"timeout"|"abandoned"|"assisted"){
                 if a["session"].is_object(){a["session"]["end"]=json!(true);}
                 if a["series"].is_object(){a["series"]["ended"]=json!(true);}
             }
@@ -209,13 +216,15 @@ impl Alive {
                 |r| r.get(0),
             )
             .map_err(error)?;
-        let eligible = a["mode"] == "rated" && !flag(a, "assisted") && n == 0;
+        let eligible = a["mode"] == "rated" && n == 0;
         let expected = 1. / (1. + 10f64.powf((integer(&p, "rating", 1200) - rating) as f64 / 400.));
         let delta = if eligible {
-            if result == "solved" {
-                (32. * (1. - expected) * 0.4f64.powi(integer(a, "hints", 0) as i32)).round() as i64
-            } else {
-                (-32. * expected * if result == "abandoned" { 0.65 } else { 1. }).round() as i64
+            match result {
+                "wrong"=>-10,
+                "assisted"=>-15,
+                "solved" if integer(a,"hints",0)>0||flag(a,"assisted")=>0,
+                "solved"=>(32. * (1. - expected)).round() as i64,
+                _=>(-32. * expected * if result == "abandoned" { 0.65 } else { 1. }).round() as i64,
             }
         } else {
             0
@@ -278,7 +287,7 @@ impl Alive {
             s["correct"] = json!(integer(s, "correct", 0) + i64::from(result == "solved"));
             s["end"] = json!(
                 integer(s, "completed", 0) >= integer(s, "size", 0)
-                    || matches!(result, "assisted" | "abandoned")
+                    || matches!(result, "assisted" | "abandoned") && !keep_open
             );
         }
         let mode = string(a, "mode").to_owned();
@@ -287,7 +296,7 @@ impl Alive {
             s["solved"] = json!(integer(s, "solved", 0) + i64::from(result == "solved"));
             s["errors"] = json!(integer(s, "errors", 0) + i64::from(result != "solved"));
             s["ended"] = json!(
-                matches!(result, "timeout" | "abandoned" | "assisted")
+                matches!(result, "timeout" | "abandoned" | "assisted") && !keep_open
                     || mode == "survival" && integer(s, "errors", 0) >= integer(s, "lives", 3)
             );
             self.db
@@ -566,12 +575,16 @@ impl Alive {
                 }
             }
             "reveal" => {
-                self.attempt_finish(&mut a, "abandoned")?;
+                a["hints"]=json!(integer(&a,"hints",0).max(1));
+                self.attempt_outcome(&mut a, "assisted",true)?;
+                a["assisted"]=json!(true);a["eligible"]=json!(false);
                 a["revealed"] = json!(true);
             }
             "assist" => {
+                a["hints"]=json!(integer(&a,"hints",0).max(1));
+                self.attempt_outcome(&mut a, "assisted",true)?;
                 a["assisted"] = json!(true);
-                self.attempt_finish(&mut a, "assisted")?;
+                a["eligible"]=json!(false);
             }
             "abandon" => self.attempt_finish(&mut a, "abandoned")?,
             _ if a["result"].is_null() => {
@@ -583,6 +596,8 @@ impl Alive {
                         a["hints"] = json!(integer(&a, "hints", 0) + 1);
                         let u = line.get(k).ok_or("Linha completa")?;
                         a["hint"] = json!(&u[..if a["hint"].is_null() { 2 } else { u.len() }]);
+                        self.attempt_outcome(&mut a,"assisted",true)?;
+                        a["assisted"]=json!(true);a["eligible"]=json!(false);
                     }
                     "move" => {
                         let p = self.puzzle(string(&a, "pid"))?;

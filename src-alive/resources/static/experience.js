@@ -169,7 +169,7 @@ function updateGameTools() {
     return;
   }
   const list = [];
-  if (game.clock) list.push("Relógio contínuo · sem espera estética · apresentação instantânea");
+  if (game.clock) list.push("Relógio contínuo · o adversário aguarda antes de responder");
   if (game.local && ply === moves().length)
     $("#turn").textContent =
       (game.side === "white" ? "Brancas" : "Negras") + " jogam" + (moves().at(-1)?.check ? " · Xeque" : "");

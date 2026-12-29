@@ -113,7 +113,7 @@ const PuzzleCoach = (() => {
     at = Math.max(0,Math.min(steps.length,at)); s.at = at;
     const forward = at===prior+1, reverse = at===prior-1, move = forward?steps[at-1]:reverse?steps[prior-1]:null;
     const uci = move ? reverse?reverseMove(move.uci):move.uci : null;
-    await s.motion.present([{fen:at?steps[at-1].fen:s.v.feedback.fen,uci,move,reverse,at,context:'coach:'+s.v.key,key:'coach:'+s.v.key+':'+(++s.serial),animate:!!move,sound:false}],{replace:true});
+    await s.motion.present([{fen:at?steps[at-1].fen:s.v.feedback.fen,uci,move,reverse,at,context:'coach:'+s.v.key,key:'coach:'+s.v.key+':'+(++s.serial),animate:!!move,sound:!!move&&pref.flowReviewSound===true}],{replace:true});
     if (s === stage) paint(s);
   }
   async function advance(s) {

@@ -87,9 +87,10 @@ const MindReview = (() => {
   function draw(){if(!alive())return;const fen=currentFen(),pieces=parseFen(fen),context=g.id+':'+(demo?'demo:'+demo.moves.join(','):alt?'try:'+index:'review'),at=demo?demoIndex:index;
     const prior=motion?.requested,records=demo?demo.moves.map((uci,i)=>({uci,fen:demo.positions[i+1],san:demo.san[i]})):g.history;
     if(motion&&(!prior||prior.fen!==fen||prior.context!==context||prior.at!==at)){
-      let u=null,move=records[Math.max(at,prior?.at||0)-1],reverse=false;
-      if(prior?.context===context&&Math.abs(at-prior.at)===1){u=move?.uci;reverse=at<prior.at;if(reverse&&u)u=reverseMove(u);}
-      motion.present([{fen,context,at,move,uci:u,reverse,key:'mind:'+g.id+':'+(++motionSerial),animate:!!u,sound:!!u&&pref.flowReviewSound===true}],{replace:true});
+      let u=null,move=null,reverse=false;
+      if(prior?.context===context&&Math.abs(at-prior.at)===1){move=records[Math.max(at,prior.at)-1];u=move?.uci;reverse=at<prior.at;if(reverse&&u)u=reverseMove(u);}
+      else if(prior?.context===context&&at>0&&at!==prior.at)move=records[at-1];
+      motion.present([{fen,context,at,move,uci:u,reverse,key:'mind:'+g.id+':'+(++motionSerial),animate:!!u,sound:!!move&&pref.flowReviewSound===true}],{replace:true});
     }
     displayedFen=fen;lastDrawIndex=index;
     q('#mindAt').textContent=demo?'Variante '+demoIndex+'/'+(demo.positions.length-1):alt?'Nova tentativa · posição anterior':index+' / '+g.history.length;

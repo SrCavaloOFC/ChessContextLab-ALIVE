@@ -237,7 +237,7 @@ function displayAttempt(a, animation = null) {
   const r = a.result,
     series = a.series;
   const verdict = {
-    solved: a.gradedResult==='wrong'?"Resolvido após o feedback":"Problema resolvido",
+    solved: a.gradedResult&&a.gradedResult!=='solved'?"Resolvido com auxílio · sem pontos adicionais":"Problema resolvido",
     timeout: "Tempo esgotado",
     wrong: "Lance insuficiente",
     abandoned: "Tentativa encerrada",
@@ -271,8 +271,8 @@ function displayAttempt(a, animation = null) {
  ${series ? `<div class="metricRow">${series.ended ? "Fim da série" : "Série"} · ${series.solved} acertos · ${series.errors} erros</div>` : ""}
  ${a.session ? `<div class="metricRow">${a.session.end ? "Sessão encerrada" : "Sessão"} · ${a.session.completed} de ${a.session.size} · ${a.session.correct} acertos</div>` : ""}
  <div class="metricRow">${a.day && a.mode === "daily" ? a.day : "Problema #" + esc(a.id)} <strong>${a.rating} <span id="puzzleTimer"></span></strong></div>
- ${a.mode === "rated" && a.eligible === false && !r && a.gradedResult!=='wrong' ? "<small>Treino assistido ou já praticado · Sem alteração no rating</small>" : ""}
- ${!r&&a.gradedResult==='wrong'?'<small>'+(a.mode==='rated'||a.series||a.session?'A pontuação da primeira tentativa foi preservada. Você pode continuar este mesmo problema como treino assistido, sem nova penalidade por repetir a jogada.':'Treino assistido: continue da mesma posição.')+'</small>':''}
+ ${a.mode === "rated" && a.eligible === false && !r && !a.gradedResult ? "<small>Treino assistido ou já praticado · Sem alteração no rating</small>" : ""}
+ ${!r&&a.gradedResult?'<div class="metricRow" id="puzzleGrade">Pontuação desta tentativa <b>'+(a.competitive?(a.delta>0?'+':'')+a.delta+' · '+a.ratingAfter:'Sem alteração')+'</b></div><small>Esta pontuação fica fixa neste problema. Novos erros, dicas ou a solução não descontam mais pontos. Concluir com auxílio não dá pontos.</small>':''}
  <p id="puzzleNote">${esc(messageText)}</p>
  ${a.uncertain&&a.rejectedMove?'<button id="puzzleDeeper" class="soft">Analisar mais esta jogada</button>':''}
  ${a.note && !a.feedback ? `<small>${esc(a.note)}</small>` : ""}
@@ -302,7 +302,7 @@ function displayAttempt(a, animation = null) {
   if ($("#reveal"))
     $("#reveal").onclick = () =>
       !a.result
-        ? confirmAction("Mostrar solução?", "A tentativa será encerrada por abandono.", "Ver solução", () =>
+        ? confirmAction("Mostrar solução?", "A solução conta como ajuda: −15 pontos se ainda não houve penalidade neste problema. Você poderá continuar para praticar, sem ganhar pontos.", "Ver solução", () =>
             tacticAction("reveal"),
           )
         : tacticAction("reveal");

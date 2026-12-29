@@ -94,3 +94,12 @@ Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versã
 - Nove efeitos por pacote, distinguindo lance próprio e adversário e mantendo os arquivos MP3 originais.
 - Reprodução PCM em cache com carregamento local por pacote, sem dependência de codec MP3; volume, silêncio e cancelamento mantidos.
 - Oito grupos de testes de áudio e prova WebView2 integrados à homologação existente. Dados e escolhas anteriores preservados. Detalhes em docs/SOUND_PACKS.md.
+
+# AUREA 6.1.6 — espera, revisão sonora e pontuação fixa
+
+- Bots aguardam 1–2 segundos após o cálculo, inclusive com relógio e preferências antigas; o jogador responde sem espera adicional.
+- Apenas nove efeitos por pacote Padrão, Metal e Mármore; removidos alertas e ambientes extras.
+- Revisão com treinador e saltos na lista usam os mesmos sons dos lances.
+- Primeiro erro: −10; primeira ajuda antes de erro: −15. Uma penalidade por problema, sem ganho ao concluir com ajuda.
+- Nota e marcador persistidos atomicamente; prefixo correto, dados e preferências visuais preservados.
+- Nova suíte de oito grupos inclui os 32 bots, relógio, revisão sonora, falha de gravação e requisições simultâneas.
