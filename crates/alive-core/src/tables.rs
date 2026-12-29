@@ -6,7 +6,7 @@ fn choices(key: &str) -> Option<&'static [&'static str]> {
     match key {
         "pieces" => Some(&["lab", "flat", "ink", "entalhe"]),
         "squares" => Some(&["green", "walnut", "ice", "plum", "graphite", "emerald", "midnight", "ivory", "cup", "custom", "aurea", "obsidian", "aureaWalnut", "tournament"]),
-        "pack" => Some(&["original", "classic", "wood", "tournament", "digital", "minimal", "silent"]),
+        "pack" => Some(&["standard", "metal", "marble", "original", "classic", "wood", "tournament", "digital", "minimal", "silent"]),
         "motionCharacter" => Some(&["precise", "tactile", "expressive"]),
         "tableAmbience" => Some(&["none", "rain", "soft"]),
         "flowMotion" => Some(&["instant", "competitive", "classic", "natural", "smooth", "cinematic", "custom"]),

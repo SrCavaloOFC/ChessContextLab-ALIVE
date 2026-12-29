@@ -555,7 +555,7 @@ function buildPrefs() {
  ${check("autoReview", "Analisar ao terminar a partida")}${check("rotate", "Girar na troca de jogador local")}${check("weekly", "Resumo semanal no início")}${check("autoBackup", "Backup diário na abertura")}${check("spaced", "Agendar revisões táticas")}${check("dialogue", "Comentários dos bots")}
  ${check("click", "Mover por clique ou toque")}${check("drag", "Arrastar e soltar")}${check("premove", "Antecipar um lance")}${check("autoqueen", "Promover automaticamente a dama")}${check("legal", "Destacar destinos legais")}${check("confirmMove", "Confirmar lance")}${check("confirmEnd", "Confirmar encerramento e abandono")}${check("taken", "Exibir peças capturadas")}${check("adv", "Exibir diferença material")}
  <small>Para anotar, use o botão direito. Combine com Shift, Alt ou Ctrl para trocar a cor.</small></div><div class="prefPane">
- ${field("pack", "Pacote sonoro", { original: "Context Original", wood: "Madeira", classic: "Clássico", digital: "Digital", minimal: "Minimalista", tournament: "Torneio", silent: "Silencioso" })}
+ ${field("pack", "Pacote sonoro", ContextResonance.labels)}
  ${field("motionStyle", "Movimento", { full: "Completo", reduced: "Reduzido", min: "Mínimo", off: "Desativado" })}
  ${range("ambientVolume", "Ambiente da partida")}<small>Ative o ambiente manualmente ao jogar. Não começa sozinho.</small>
  ${range("clockVolume", "Relógios")}${range("resultVolume", "Resultados")}${range("puzzleVolume", "Desafios")}

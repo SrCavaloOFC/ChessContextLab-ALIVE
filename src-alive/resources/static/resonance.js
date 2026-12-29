@@ -101,7 +101,9 @@ addEventListener("flow:land", e => {
   if (f.board === "chessboard" && !$("#portal").hidden) return;
   flowSoundEvents.add(f.key);
   if (flowSoundEvents.size > 256) flowSoundEvents.delete(flowSoundEvents.values().next().value);
-  moveSound(f.move);
+  const owner = f.board === 'mindBoard' && typeof MindReview !== 'undefined' ? MindReview.state.g : game;
+  const rotated = f.board === 'mindBoard' ? document.querySelector('#mindBoard [data-sq]')?.dataset.sq === 'h1' : flipped;
+  moveSound(f.move, {...pref,audioSide:owner?.local ? (rotated ? 'black' : 'white') : owner?.side});
   if (f.board === "chessboard" && f.move.san?.includes("#") && !pref.disabled.includes("mate")) endSound.mateGame = f.context;
 });
 function ambience5(mode) {
