@@ -222,6 +222,9 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24.24.0'
+      - name: Install locked dependencies for approval verification
+        shell: pwsh
+        run: npm ci
       - name: Check actual owner review and record the pinned approval
         shell: pwsh
         run: node scripts/create-reviewed-approval.mjs (Join-Path $env:RUNNER_TEMP 'approval.json')
@@ -231,8 +234,6 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal --target x86_64-pc-windows-msvc
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup default 1.100.1-x86_64-pc-windows-msvc
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npm ci
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --release --locked -p chess-context-lab-alive
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
