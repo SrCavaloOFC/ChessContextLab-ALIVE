@@ -62,3 +62,12 @@ Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versã
 - Exercícios pessoais podem começar antes da decisão real, em ramificação assistida.
 - Mistério recebe sete referências variadas ao banco atual; alternativas usam MIND.
 - Cinco suítes adicionais integradas à qualificação instalada, sem remover as oito provas anteriores. Oficial continua dependendo da aprovação do proprietário.
+
+## 6.1.2 — feedback e retentativa na mesma posição
+
+- Lance inferior explica a consequência e mantém o problema aberto, sem oferecer avanço após o erro.
+- Combinações preservam os lances corretos e a resposta adversária; somente o lance inadequado retorna.
+- Decisões contextualizadas permitem nova tentativa na mesma posição, com análise adicional explícita se a busca for inconclusiva.
+- Primeira pontuação preservada uma vez; repetição e conclusão assistida não geram novas penalidades nem vitórias com rating.
+- Retomada de tentativas antigas, cache de feedback e recuperação após resposta HTTP perdida preservam o progresso.
+- Nove grupos de regressão e caso nativo WebView2 integrados à homologação existente. Dados e pacote de áudio preservados. Detalhes em `docs/PUZZLE_RETRY.md`.

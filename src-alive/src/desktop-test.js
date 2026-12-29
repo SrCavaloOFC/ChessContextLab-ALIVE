@@ -160,6 +160,24 @@ window.addEventListener('load', async () => {
         show(await api('finish',{id:game.id,revision:game.revision}));
         if(JSON.stringify((await api('state?id='+contextual.id)).history)!==contextHistory)throw Error('Contexto nativo modificou a partida original');
         flowNative.contextualExercise={origin:contextual.id,targetPly:3,startPly:1,historicalReply:true,assisted:true,originalPreserved:true};
+        let fixture,solution,badMove;
+        for(let n=0;n<8&&!badMove;n++){
+            fixture=await api('tactic/start',{mode:'free',theme:'mateIn2',band:'easy'});
+            const shown=await api('tactic/reveal',{token:fixture.token,revision:fixture.revision||0});solution=shown.solution;
+            if(solution.length!==3)continue;
+            const middle=await api('study',{fen:shown.fen,moves:solution.slice(0,2)});
+            for(const u of middle.legal){const candidate=await api('study',{fen:middle.fen,moves:[u]});if(!candidate.history[0].san.endsWith('#')){badMove=u;break;}}
+        }
+        if(!badMove)throw Error('Fixture nativa de dois lances não encontrada');
+        const practice=await api('tactic/start',{mode:'free',retry:true});displayAttempt(practice);
+        await tacticAction('move',{uci:solution[0]});await mainMotion.wait();
+        const retained=JSON.stringify(attempt.done),retainedFen=game.initial,retainedToken=attempt.token;
+        const held=mainMotion.tokens[badMove.slice(0,2)];mainMotion.holdDrag(held);held.style.transform='translate(24px,12px)';
+        await sendMove(badMove,true);await mainMotion.wait();
+        if(attempt.result!==null||attempt.gradedResult!=='wrong'||attempt.token!==retainedToken||JSON.stringify(attempt.done)!==retained||game.initial!==retainedFen||document.querySelector('#advance')||!canPlay()||held.classList.contains('drag')||held.style.transform||!document.querySelector('#puzzleNote').textContent.includes('mesma posição'))throw Error('Problema nativo perdeu o prefixo ou encerrou após o lance inadequado');
+        await sendMove(solution[2]);await mainMotion.wait();
+        if(attempt.result!=='solved'||JSON.stringify(attempt.done.slice(0,2))!==retained)throw Error('Retentativa nativa não concluiu a mesma combinação');
+        flowNative.puzzleRetry={correctPrefixPreserved:true,wrongMoveReturned:true,feedbackPresent:true,noNextOnFailure:true,sameToken:true,completedAfterRetry:true,fixtureSolutionRevealedInSeparateAttempt:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

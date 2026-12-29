@@ -500,7 +500,7 @@ async function decisionPage(id = null) {
     `<div class="kicker">DECISÃO · SEM RATING</div><h2>Qual é seu lance?</h2><p>${id ? "Posição da sua partida." : "Posição da biblioteca local."} Compare ameaças e planos antes de mover. A busca considera alternativas.</p>${linkTo("coach", "Context Coach", "award", "text")}`,
   );
 }
-async function submitTask(uci) {
+async function submitTask(uci, deeper=false) {
   if (busy) return;
   if (task.kind === "opening") return openingPage([...task.moves, uci]);
   const lesson = task.kind === "lesson",
@@ -509,12 +509,16 @@ async function submitTask(uci) {
   box.textContent = lesson ? "Conferindo…" : "Comparando as candidatas com Stockfish…";
   busy = true;
   try {
-    const r = await request4(lesson ? "lesson" : "judge", { id: task.id, token: task.token, uci });
+    // A decision token identifies one immutable FEN until acceptance. Unlike
+    // multi-ply puzzles, its feedback revision does not change the position.
+    // A manual retry after a lost response must still reach the cached result.
+    const r = await request4(lesson ? "lesson" : "judge", { id: task.id, token: task.token, uci, deeper });
     if (old !== task || game?.aux !== "task") return;
     const ok = lesson ? r.ok : r.verdict === "accepted",
       uncertain = r.verdict === "uncertain";
+    if(!lesson&&r.revision!==undefined)task.revision=r.revision;
     box.innerHTML = `<b>${ok ? (lesson ? "Objetivo cumprido" : "Decisão aceita") : uncertain ? "Análise inconclusiva" : lesson ? "Tente novamente" : "Alternativa inferior"}</b><p>${esc(r.why)}</p>`;
-    if (r.ref)
+    if (r.ref&&ok)
       for (const [k, line] of [
         ["Sua linha", r.actual],
         ["Referência", r.ref],
@@ -523,7 +527,8 @@ async function submitTask(uci) {
           "beforeend",
           `<div class="key4"><b>${k} · ${esc(line.text)} · prof. ${line.depth}</b><p>${esc(line.san)}</p></div>`,
         );
-    if (!uncertain && (!lesson || ok)) {
+    if(!ok&&!lesson&&r.actual?.san)box.insertAdjacentHTML('beforeend','<details><summary>Ver a variante da sua jogada</summary><p>'+esc(r.actual.san)+'</p><small>Variante calculada · profundidade '+r.actual.depth+'.</small></details>');
+    if (ok) {
       game.legal = [];
       const fen = r.fen || (await api("study", { fen: old.fen, moves: [uci] })).fen;
       game.initial = fen;
@@ -552,7 +557,7 @@ async function submitTask(uci) {
       await mainMotion.wait();
       if (task === old && game?.aux === "task") tone(ok ? "right" : "wrong");
     }
-    if (uncertain) box.append(button("Outra decisão", () => decisionPage(), "soft"));
+    if(!ok&&!lesson){box.append(document.createTextNode(' Tente outra jogada desta mesma posição.'));if(uncertain)box.append(button('Analisar mais esta jogada',()=>submitTask(uci,true),'soft'));}
   } finally {
     if (task === old) busy = false;
     highlight();

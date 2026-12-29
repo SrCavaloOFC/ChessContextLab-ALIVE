@@ -95,9 +95,10 @@ try{
   }
   assert.ok(wrong,'Mate-in-one fixture must offer a legal move that does not give mate');
   await dragUci(wrong);
-  await page.waitForFunction(()=>!busy&&(attempt.result==='wrong'||attempt.uncertain||attempt.done.length>0),null,{timeout:30000});
-  const judged=await page.evaluate(()=>({result:attempt.result,uncertain:attempt.uncertain,fen:game.initial,done:attempt.done}));
+  await page.waitForFunction(()=>!busy&&(attempt.gradedResult==='wrong'||attempt.uncertain||attempt.done.length>0),null,{timeout:30000});
+  const judged=await page.evaluate(()=>({result:attempt.result,gradedResult:attempt.gradedResult,uncertain:attempt.uncertain,fen:game.initial,done:attempt.done}));
   assert.equal(judged.fen,puzzleState.fen,'Fixture must exercise a rejected or inconclusive legal alternative');
+  assert.equal(judged.result,null,'A rejected puzzle stays open for learning');assert.equal(await page.locator('#advance').count(),0);
   await atOrigin(wrong.slice(0,2));pass('Problema real: alternativa legal rejeitada/inconclusiva retorna sem alterar FEN',{pid:puzzle.id,uci:wrong,...judged});
 
   for(const response of ['wrong','uncertain','http']){
