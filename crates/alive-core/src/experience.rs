@@ -677,7 +677,7 @@ impl Alive {
         let prefs=self.prefs()?;let feedback_key=format!("{u}:{}:{}:{}:{}",self.settings,prefs["engine_path"],prefs["syzygy"],flag(d,"deeper"));
         if !flag(d,"deeper")&&item["feedbackKey"]==feedback_key&&item["lastFeedback"].is_object(){
             let mut cached=item["lastFeedback"].clone();
-            if !cached["feedback"]["steps"].is_array(){let f=super::training_feedback::explain(&p,u,string(&cached,"verdict"),cached["actual"].is_object().then_some(&cached["actual"]),cached["ref"].is_object().then_some(&cached["ref"]),0)?;cached["feedback"]=f.clone();cached["why"]=f["why"].clone();}
+            if !cached["feedback"]["steps"].is_array(){let f=super::training_feedback::explain(&p,u,string(&cached,"verdict"),cached["actual"].is_object().then_some(&cached["actual"]),cached["ref"].is_object().then_some(&cached["ref"]),0)?;if cached["feedback"].is_object(){for field in ["plainWhy","steps","mateLimit"]{cached["feedback"][field]=f[field].clone();}}else{cached["feedback"]=f;}}
             item["revision"]=json!(integer(&item,"revision",0)+1);cached["revision"]=item["revision"].clone();cached["assisted"]=json!(true);cached["independent"]=json!(false);cached["cached"]=json!(true);item["lastFeedback"]=cached.clone();self.put("decision",&item)?;return Ok(cached);
         }
         let depth=integer(&self.settings,"depth",14).max(16) as u32;

@@ -485,7 +485,8 @@ impl Alive {
         if a["feedback"].is_object() && !a["feedback"]["steps"].is_array() {
             let old = &a["feedback"];
             let mate = if integer(&p,"mate",0)>0 { (integer(&p,"mate",0)-list(&a["done"]).len() as i64/2).max(1) } else { 0 };
-            a["feedback"] = super::training_feedback::explain(&b,string(old,"uci"),string(old,"verdict"),old["actual"].is_object().then_some(&old["actual"]),old["reference"].is_object().then_some(&old["reference"]),mate)?;
+            let visual = super::training_feedback::explain(&b,string(old,"uci"),string(old,"verdict"),old["actual"].is_object().then_some(&old["actual"]),old["reference"].is_object().then_some(&old["reference"]),mate)?;
+            for field in ["plainWhy","steps","mateLimit"] { a["feedback"][field]=visual[field].clone(); }
             self.put("attempt",a)?;
         }
         let mut state = a.clone();
