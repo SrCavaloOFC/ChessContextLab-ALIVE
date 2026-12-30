@@ -75,7 +75,16 @@ try{
   await page.evaluate(async()=>{MindReview.jumpTo(1);await MindReview.waitForMotion();MindReview.jumpTo(3);await MindReview.waitForMotion();});
   const heard=await page.evaluate(()=>{removeEventListener('resonance:play',reviewListener);return reviewAudio;});assert.deepEqual(heard.map(e=>e.file),['move-self','move-opponent','capture','capture','move-self','capture'].map(s=>'sound-'+pack+'-'+s+'.wav'));assert.ok(heard.every(e=>e.channel==='reviewVolume'));
  }
+ a=await h.api('tactic/start',{mode:'rated',theme:'mateIn1',band:'easy'});a=await command('move',a,{uci:await wrong(a)});const replayRating=a.ratingAfter,replayPrefix=[...a.done];
+ await page.evaluate(async a=>{MindReview.stop();displayAttempt(a);wake();await ContextResonance.preload(pref.pack,ac);window.coachReplaySounds=[];window.coachReplayListen=e=>{if(e.detail.scope==='review')coachReplaySounds.push(e.detail);};addEventListener('resonance:play',coachReplayListen);},a);
+ for(let i=0;i<2;i++){
+  await page.click('[data-coach-show]');await page.waitForFunction(()=>PuzzleCoach.active&&PuzzleCoach.demonstration.index===0&&!PuzzleCoach.demonstration.advancing&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+  await page.click('[data-coach-exit]');await page.waitForFunction(()=>PuzzleCoach.demonstration.index===1&&!PuzzleCoach.demonstration.advancing&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+  assert.equal(await page.evaluate(()=>coachReplaySounds.length),i+1,'Reopening the same guide must play the move again');await page.keyboard.press('Escape');await page.waitForFunction(()=>!PuzzleCoach.active);
+ }
+ const replaySounds=await page.evaluate(()=>{removeEventListener('resonance:play',coachReplayListen);return coachReplaySounds;});assert.equal(replaySounds[0].file,replaySounds[1].file);
+ const resumed=await h.api('tactic/state',{});assert.equal(resumed.token,a.token);assert.equal(resumed.ratingAfter,replayRating);assert.deepEqual(resumed.done,replayPrefix);
  const saved=await h.api('state?id='+imported.id);assert.deepEqual(saved.history,review.history);assert.deepEqual(errors,[]);
- pass('Revisão com o treinador reproduz os mesmos arquivos de lance próprio, adversário e captura nos três pacotes, sem alterar o histórico');
+ pass('Revisão reproduz os três pacotes e reabrir a mesma demonstração mantém o som, sem alterar histórico, progresso ou rating');
  await receipt('audio-rhythm-rating.json',{status:'passed',checks,errors,timings,physicalListeningTested:false,personalProfileUsed:false});
 }finally{bank.close();await h.close();}

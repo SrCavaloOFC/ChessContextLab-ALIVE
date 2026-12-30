@@ -3,7 +3,7 @@
 // token, accepted prefix and scoring stay owned by the existing training APIs.
 const PuzzleCoach = (() => {
   const q = s => document.querySelector(s);
-  let catalogue = [], loading, view = null, stage = null, latestMove;
+  let catalogue = [], loading, view = null, stage = null, latestMove, frameSerial = 0;
   const moving = new Set(), waiters = [];
   const safe = fn => (...args) => Promise.resolve().then(() => fn(...args)).catch(e => message(e.message));
   const owner = () => navigation + ':' + game?.aux + ':' + (game?.aux === 'puzzle' ? attempt?.token : task?.token);
@@ -113,7 +113,7 @@ const PuzzleCoach = (() => {
     at = Math.max(0,Math.min(steps.length,at)); s.at = at;
     const forward = at===prior+1, reverse = at===prior-1, move = forward?steps[at-1]:reverse?steps[prior-1]:null;
     const uci = move ? reverse?reverseMove(move.uci):move.uci : null;
-    await s.motion.present([{fen:at?steps[at-1].fen:s.v.feedback.fen,uci,move,reverse,at,context:'coach:'+s.v.key,key:'coach:'+s.v.key+':'+(++s.serial),animate:!!move,sound:!!move&&pref.flowReviewSound===true}],{replace:true});
+    await s.motion.present([{fen:at?steps[at-1].fen:s.v.feedback.fen,uci,move,reverse,at,context:'coach:'+s.v.key,key:'coach:'+s.v.key+':'+(++frameSerial),animate:!!move,sound:!!move&&pref.flowReviewSound===true}],{replace:true});
     if (s === stage) paint(s);
   }
   async function advance(s) {
