@@ -33,7 +33,9 @@ try{
   const page=await h.page({setup:async page=>{await page.route('**/api/updates',async route=>{
     if(offline)return route.abort('failed');
     if(route.request().method()==='POST'){
-      const cmd=route.request().postDataJSON().cmd;commands.push(cmd);
+      const cmd=route.request().postDataJSON().cmd;
+      if(cmd==='check')await new Promise(resolve=>setTimeout(resolve,200));
+      commands.push(cmd);
       if(cmd==='install'&&blockInstall)return route.fulfill({status:400,contentType:'application/json',body:'{"error":"Conclua ou encerre a partida antes de atualizar."}'});
       state.phase=cmd==='check'?'checking':cmd==='download'?'downloading':'installing';state.lastError=null;
     }else gets++;
@@ -45,7 +47,9 @@ try{
   await page.locator('#settings').click();await page.locator('#updatePanel').waitFor({state:'visible'});
   await page.locator('[data-aurea-category=board]').click();assert.equal(await page.locator('#updatePanel').isVisible(),false);
   await page.locator('[data-aurea-category=general]').click();assert.equal(await page.locator('#updatePanel').isVisible(),true);pass('Atualizações aparecem em Geral sem alterar as categorias existentes');
-  await page.locator('[data-update-check]').click();assert.equal(await page.locator('[data-update-check]').isDisabled(),true);assert.deepEqual(commands,['check']);
+  // Disabling the button is synchronous; observing the command waits for HTTP.
+  const checked=page.waitForResponse(r=>r.url().endsWith('/api/updates')&&r.request().method()==='POST'&&r.request().postDataJSON().cmd==='check');
+  await page.locator('[data-update-check]').click();assert.equal(await page.locator('[data-update-check]').isDisabled(),true);await checked;assert.deepEqual([...commands],['check']);
   state={...state,phase:'available',availableVersion:'6.1.1',notes:'Notas <script>window.unwanted=true</script>'};await page.waitForFunction(()=>CCLUpdates.status?.phase==='available');
   assert.equal(await page.locator('[data-update-download]').isVisible(),true);assert.equal(await page.evaluate(()=>window.unwanted),undefined);pass('Consulta, disponibilidade e notas funcionam sem executar HTML');
   await page.locator('[data-update-download]').click();state={...state,total:1000,downloaded:400};await page.waitForFunction(()=>document.querySelector('#updatePanel progress')?.value===400);

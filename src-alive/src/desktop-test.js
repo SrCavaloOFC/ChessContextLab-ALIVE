@@ -269,6 +269,13 @@ window.addEventListener('load', async () => {
         await savePrefs({pieces:priorSkin});
         if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Troca de skin alterou a posição nativa');
         flowNative.pieceSkins={sets:PieceSkins.sets.length,decodedFiles:decodedSkins,allBoardPiecesMatched:true,positionPreserved:true,aspectAndScalePreserved:true};
+        await savePrefs({pieces:'skin-traco-livre'});
+        await studio5({...game,initial:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',history:[],mode:'local',local:true,result:'*',duration:0,names:{White:'Brancas',Black:'Negras'}},0);
+        const studioCanvas=document.querySelector('.studio5 canvas'),studioContext=studioCanvas.getContext('2d'),studioW=studioCanvas.width,studioH=studioCanvas.height,studioSize=Math.floor(Math.min(studioW*.86,studioH*.68)/8)*8,studioCell=studioSize/8,studioX=(studioW-studioSize)/2,studioY=(studioH-studioSize)/2;
+        for(const [c,r]of [[4,6],[6,7],[4,1]]){const bg=(r+c)%2?[84,128,120]:[226,235,225],data=studioContext.getImageData(Math.round(studioX+(c+.2)*studioCell),Math.round(studioY+(r+.2)*studioCell),Math.floor(.6*studioCell),Math.floor(.6*studioCell)).data;let painted=0;for(let i=0;i<data.length;i+=4)if(Math.abs(data[i]-bg[0])+Math.abs(data[i+1]-bg[1])+Math.abs(data[i+2]-bg[2])>15)painted++;if(painted<=20)throw Error('Peça ausente na exportação nativa do Studio');}
+        document.querySelector('dialog.media5').close();await savePrefs({pieces:priorSkin});
+        if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Studio alterou a posição nativa');
+        flowNative.studioSkins={skin:'skin-traco-livre',whitePawnPainted:true,whiteKnightPainted:true,blackPawnPainted:true,canvasReadable:true,positionPreserved:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
