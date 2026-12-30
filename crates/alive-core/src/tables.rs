@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 fn choices(key: &str) -> Option<&'static [&'static str]> {
     match key {
-        "pieces" => Some(&["lab", "flat", "ink", "entalhe"]),
+        "pieces" => Some(&["lab", "flat", "ink", "entalhe", "skin-cristal", "skin-tecido", "skin-corte-real", "skin-ametista", "skin-titanio", "skin-nebula", "skin-perola", "skin-oficina", "skin-chamas", "skin-sorrisos", "skin-pixel", "skin-pergaminho", "skin-savana", "skin-contorno"]),
         "squares" => Some(&["green", "walnut", "ice", "plum", "graphite", "emerald", "midnight", "ivory", "cup", "custom", "aurea", "obsidian", "aureaWalnut", "tournament"]),
         "pack" => Some(&["standard", "metal", "marble", "original", "classic", "wood", "tournament", "digital", "minimal", "silent"]),
         "motionCharacter" => Some(&["precise", "tactile", "expressive"]),
@@ -64,6 +64,16 @@ pub fn validate_selection(current: &Value, delta: &Value) -> Result<()> {
 
 #[cfg(test)] mod tests {
     use super::*;
+    #[test] fn supplied_skin_catalog_is_accepted_in_profiles_and_combinations() {
+        let catalog: Value=serde_json::from_str(include_str!("../../../src-alive/resources/static/piece-skins.json")).unwrap();
+        let sets=catalog["sets"].as_array().unwrap();assert_eq!(sets.len(),14);
+        for set in sets {
+            let id=set["id"].as_str().unwrap();assert_eq!(set["pieces"].as_object().unwrap().len(),12);
+            assert!(validate_preferences(&json!({"pieces":id,"tableCombinations":[{"id":"skin","name":"Minha mesa","components":{"pieces":id}}]})).is_ok());
+        }
+        assert_eq!(choices("pieces").unwrap().len(),sets.len()+4);
+        assert!(validate_preferences(&json!({"pieces":"skin-../../outside"})).is_err());
+    }
     #[test] fn combinations_validate_before_any_profile_write() {
         let good = json!({"tableCombinations":[{"id":"sample-1","name":"Minha mesa","components":{"pieces":"entalhe","squares":"aurea","motionCharacter":"tactile","tableAmbience":"none","pack":"wood","pieceScale":91}}],"activeTable":"personal:sample-1"});
         assert!(validate_preferences(&good).is_ok());assert!(validate_selection(&json!({}), &good).is_ok());

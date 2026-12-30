@@ -250,6 +250,20 @@ window.addEventListener('load', async () => {
         rated=await api('tactic/move',{token:rated.token,revision:rated.revision,uci:rated.hint});
         if(rated.result!=='solved'||rated.ratingAfter!==ratingBefore-15||(await api('dashboard')).stats.rate!==ratingBefore-15)throw Error('Conclusão assistida nativa ganhou pontos ou descontou novamente');
         flowNative.puzzleRating={firstHintMinus15:true,repeatedHintNoExtraLoss:true,keptOpen:true,assistedSolveNoGain:true};
+        const skinPosition=game.initial,skinHistory=JSON.stringify(game.history),priorSkin=pref.pieces;
+        let decodedSkins=0;
+        for(const set of PieceSkins.sets){
+            await savePrefs({pieces:set.id});await mainMotion.wait();
+            if([...document.querySelectorAll('#chessboard .piece')].some(p=>p.dataset.pieceFamily!==set.id||!p.querySelector('image')))throw Error('Skin incompleta no tabuleiro nativo: '+set.id);
+            for(const symbol of 'KQRBNPkqrbnp'){
+                const image=new Image();image.src=PieceSkins.image(symbol,set.id);await image.decode();
+                if(!image.naturalWidth||!image.naturalHeight)throw Error('Imagem nativa inválida: '+set.id+symbol);
+                decodedSkins++;
+            }
+        }
+        await savePrefs({pieces:priorSkin});
+        if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Troca de skin alterou a posição nativa');
+        flowNative.pieceSkins={sets:PieceSkins.sets.length,decodedFiles:decodedSkins,allBoardPiecesMatched:true,positionPreserved:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

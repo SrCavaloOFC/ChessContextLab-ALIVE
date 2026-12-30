@@ -1,0 +1,946 @@
+{
+  "schema": 1,
+  "sourceArchive": "Skins Das Pesas de xadrez.rar",
+  "sourceArchiveSha256": "c2b8ebad8e98eb8d07c25358e20bd693c672b13455de25687fde9c05c840fd39",
+  "providedFiles": 546,
+  "sets": [
+    {
+      "id": "skin-cristal",
+      "name": "Cristal",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-cristal-wk.webp",
+          "original": "wk (170)_21.webp",
+          "sha256": "bd61476dd7fa51d617d88660c79ec50e5c14c67ac69c27348633bad7cae561bf"
+        },
+        "N": {
+          "file": "piece-skin-cristal-wn.webp",
+          "original": "wk (16)_21.webp",
+          "sha256": "83b753922553345f70d2929e9dd9986566169f7b0a310c90fe2d89c882654919"
+        },
+        "P": {
+          "file": "piece-skin-cristal-wp.webp",
+          "original": "wk (30)_21.webp",
+          "sha256": "85685a1e980a8b1955c76cf5bbf23e5c2fe9ca41fe576ef314acb9da2bbdcc37"
+        },
+        "Q": {
+          "file": "piece-skin-cristal-wq.webp",
+          "original": "wk (44)_21.webp",
+          "sha256": "cdda3eecd7e581f8003b537989589aae87bb555a0b61c035892fd01a1dfdc34a"
+        },
+        "R": {
+          "file": "piece-skin-cristal-wr.webp",
+          "original": "wk (58)_21.webp",
+          "sha256": "fd98f97f8b81d5a7bc84d9d714fb962e279287949130abed163ea3a9d1d06347"
+        },
+        "b": {
+          "file": "piece-skin-cristal-bb.webp",
+          "original": "wk (72)_21.webp",
+          "sha256": "bba0429189f4a971fd677ef177811eb642f5e963f6a918a3babfde984fcb70a8"
+        },
+        "k": {
+          "file": "piece-skin-cristal-bk.webp",
+          "original": "wk (86)_21.webp",
+          "sha256": "ba04bc0c4ad896fa0cde87e67280441190cc61bff5b86bde90345d52eb66dd20"
+        },
+        "n": {
+          "file": "piece-skin-cristal-bn.webp",
+          "original": "wk (100)_21.webp",
+          "sha256": "41734feb2bf38bb945bff5b955d18aa621038e2eaa4209254d9ff2d229024625"
+        },
+        "p": {
+          "file": "piece-skin-cristal-bp.webp",
+          "original": "wk (114)_21.webp",
+          "sha256": "64c183b92b029c6bbae7e4244f17463c057f5cdfcb809858e0dc17f894e0c8c1"
+        },
+        "q": {
+          "file": "piece-skin-cristal-bq.webp",
+          "original": "wk (128)_21.webp",
+          "sha256": "5d8431ec4c5013e2a7b7e06da6271595859264fbaa02e0712dd1350fd9c99c90"
+        },
+        "r": {
+          "file": "piece-skin-cristal-br.webp",
+          "original": "wk (142)_21.webp",
+          "sha256": "0b8f6b5da3f47c745a5bb662de95f83f3b155cf114fd96e879d1c2328c8bb949"
+        },
+        "B": {
+          "file": "piece-skin-cristal-wb.webp",
+          "original": "wk (156)_21.webp",
+          "sha256": "b44718259a386dee58b823135da0257511a218c65beb4d15ba4d2e4f1bf75f5d"
+        }
+      }
+    },
+    {
+      "id": "skin-tecido",
+      "name": "Trama",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-tecido-wk.webp",
+          "original": "wk (171)_21.webp",
+          "sha256": "cae2deba60163bcba391308d4142b8ea410de7fd7c1222b3366c7b63684debd9"
+        },
+        "N": {
+          "file": "piece-skin-tecido-wn.webp",
+          "original": "wk (17)_21.webp",
+          "sha256": "93248b303d7078bc0fc95cca555ffc0cc0b605e2594ff354d2420ec39972941e"
+        },
+        "P": {
+          "file": "piece-skin-tecido-wp.webp",
+          "original": "wk (31)_21.webp",
+          "sha256": "518a8d444e2a8db646205fe48efe2f5c343f1667ff150f397f5dd9839191445c"
+        },
+        "Q": {
+          "file": "piece-skin-tecido-wq.webp",
+          "original": "wk (45)_21.webp",
+          "sha256": "6df7883636c72d1d614ea0c5bfaf560816f385541142a8b9873f935f18063ab8"
+        },
+        "R": {
+          "file": "piece-skin-tecido-wr.webp",
+          "original": "wk (59)_21.webp",
+          "sha256": "1b40ffdf1ef0fc227535143cb6b7b35e953877b99e6f15973c03c7ae0119dc25"
+        },
+        "b": {
+          "file": "piece-skin-tecido-bb.webp",
+          "original": "wk (73)_21.webp",
+          "sha256": "e2bbbdcb4bc3db9a06511884c9c6a93d9fa27a011dcf9eb9b0b2152a25c2c6bb"
+        },
+        "k": {
+          "file": "piece-skin-tecido-bk.webp",
+          "original": "wk (87)_21.webp",
+          "sha256": "f49c8790fe6945bf61522e64be240391646dee09494499741ff58b69ccd93906"
+        },
+        "n": {
+          "file": "piece-skin-tecido-bn.webp",
+          "original": "wk (101)_21.webp",
+          "sha256": "9c8b2de488d1e1f3ac2d913fae5f39e152082d64c5cded81b3c113869a6bfa3a"
+        },
+        "p": {
+          "file": "piece-skin-tecido-bp.webp",
+          "original": "wk (115)_21.webp",
+          "sha256": "2f2c3c118b4f63431221bcec3a8d493b94747531d155fb576a1db7a8b1ba74c3"
+        },
+        "q": {
+          "file": "piece-skin-tecido-bq.webp",
+          "original": "wk (129)_21.webp",
+          "sha256": "956f3997580cd45925d3b98acc76ff4753e5b33fa0d9760fea7f948c9327737c"
+        },
+        "r": {
+          "file": "piece-skin-tecido-br.webp",
+          "original": "wk (143)_21.webp",
+          "sha256": "fed39b50abfca7f3b5e36de871f225868b011f1de9e2858aa08b82db80ef6823"
+        },
+        "B": {
+          "file": "piece-skin-tecido-wb.webp",
+          "original": "wk (157)_21.webp",
+          "sha256": "d2360b2630592cd52e4f0687836e4f00c6130ce36b61e08dceeb141c9488f591"
+        }
+      }
+    },
+    {
+      "id": "skin-corte-real",
+      "name": "Corte Real",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-corte-real-wk.webp",
+          "original": "wk (4)_21.webp",
+          "sha256": "6d9d4f8d30c172268bf79b0fae5759e5e34b8375bf04f44067615aa2610096d2"
+        },
+        "N": {
+          "file": "piece-skin-corte-real-wn.webp",
+          "original": "wk (18)_21.webp",
+          "sha256": "ddfd836cca6478f1a2c50529af3fb42e6848700af9f182eec91330f5727ad313"
+        },
+        "P": {
+          "file": "piece-skin-corte-real-wp.webp",
+          "original": "wk (32)_21.webp",
+          "sha256": "089b01e77706b094e9d43332f7a9103ab2417cec4b023d2bfa24bc4aad648b19"
+        },
+        "Q": {
+          "file": "piece-skin-corte-real-wq.webp",
+          "original": "wk (46)_21.webp",
+          "sha256": "264893eb023375cd4003e692d9d98aa02782a68a3cc70a9343ac328cdb7e18e7"
+        },
+        "R": {
+          "file": "piece-skin-corte-real-wr.webp",
+          "original": "wk (60)_21.webp",
+          "sha256": "295b2db3e8454fd7e456196767a3ac8cc03d5d6c31569f0cb6318b8f3238f535"
+        },
+        "b": {
+          "file": "piece-skin-corte-real-bb.webp",
+          "original": "wk (74)_21.webp",
+          "sha256": "e6d7bf80be4447b20d2925f180d1bd48185e4d8181e2e57b985a2e0075251141"
+        },
+        "k": {
+          "file": "piece-skin-corte-real-bk.webp",
+          "original": "wk (88)_21.webp",
+          "sha256": "29590a5b82291e8419edaf43f4ee78ae9e6c585aa3508ed604f49d4c4acf8627"
+        },
+        "n": {
+          "file": "piece-skin-corte-real-bn.webp",
+          "original": "wk (102)_21.webp",
+          "sha256": "a60c72eab2fb8ab20c1862f04ba9d5f0977484d3efc3e695da9e44418d8997bd"
+        },
+        "p": {
+          "file": "piece-skin-corte-real-bp.webp",
+          "original": "wk (116)_21.webp",
+          "sha256": "456c996276d0eb1e8f9cf57d278a01f30a3522b9535c372b31abe0031858e0a3"
+        },
+        "q": {
+          "file": "piece-skin-corte-real-bq.webp",
+          "original": "wk (130)_21.webp",
+          "sha256": "cd21b551652251f85dc2720d87f789ac3c872f84fbefdeb5b3024e0c612acf5d"
+        },
+        "r": {
+          "file": "piece-skin-corte-real-br.webp",
+          "original": "wk (144)_21.webp",
+          "sha256": "bb282001aca5cb7bdbf02468af16f2b5fd3c9d75108e369d895e92c0dba15726"
+        },
+        "B": {
+          "file": "piece-skin-corte-real-wb.webp",
+          "original": "wk (158)_21.webp",
+          "sha256": "4a7ab3a03230c0ffb794a1683c4cb251e41ee5e31090cb8e787db5acc85b4dd1"
+        }
+      }
+    },
+    {
+      "id": "skin-ametista",
+      "name": "Ametista",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-ametista-wk.webp",
+          "original": "wk (5)_21.webp",
+          "sha256": "0b8a58566f287a6b2f21a4bb3c7e11660e35eb4bb26f3eb5e53004a8f93ec04d"
+        },
+        "N": {
+          "file": "piece-skin-ametista-wn.webp",
+          "original": "wk (19)_21.webp",
+          "sha256": "03787d7a629d4418f2c1b5ea7feb06bff07841a7939af2617360d44cef373aaa"
+        },
+        "P": {
+          "file": "piece-skin-ametista-wp.webp",
+          "original": "wk (33)_21.webp",
+          "sha256": "2a3980d5810abdbfacdb64c5dd806cdbd82c73c441d14aea731121d662e58e6c"
+        },
+        "Q": {
+          "file": "piece-skin-ametista-wq.webp",
+          "original": "wk (47)_21.webp",
+          "sha256": "562c82c0d585da84982950ebea703ce4ed8465162b648e00abf096b626d09a83"
+        },
+        "R": {
+          "file": "piece-skin-ametista-wr.webp",
+          "original": "wk (61)_21.webp",
+          "sha256": "0384d1e2423e421a47367ae1a82272f462b63513fa6b0c82ed2f633e8aab31a9"
+        },
+        "b": {
+          "file": "piece-skin-ametista-bb.webp",
+          "original": "wk (75)_21.webp",
+          "sha256": "d4861e8426e0d5f8e94c2ca08849f7a7ad435f19d3dde5e8618a35a964bf4cdb"
+        },
+        "k": {
+          "file": "piece-skin-ametista-bk.webp",
+          "original": "wk (89)_21.webp",
+          "sha256": "8079f2cd31f2e7ff272bfe1cb423478f1c62a40fea26b83e0f547640f92b8032"
+        },
+        "n": {
+          "file": "piece-skin-ametista-bn.webp",
+          "original": "wk (103)_21.webp",
+          "sha256": "e58950ecc4fc5e0938223c4c34041aa934aa6a6378c39b970c64c82cffa9064a"
+        },
+        "p": {
+          "file": "piece-skin-ametista-bp.webp",
+          "original": "wk (117)_21.webp",
+          "sha256": "2f04997f2e02efbd9a09cca9f233a0c23428694417eab7f8669608bd94e8f2b8"
+        },
+        "q": {
+          "file": "piece-skin-ametista-bq.webp",
+          "original": "wk (131)_21.webp",
+          "sha256": "eee993c3b7c3ba4e3960a012c9b60d64fa6d75875a589191bceba3827a6770a3"
+        },
+        "r": {
+          "file": "piece-skin-ametista-br.webp",
+          "original": "wk (145)_21.webp",
+          "sha256": "cc5794067145f1801764f830a2f154b67c1b18e247ff8bf60317020ec9766bd8"
+        },
+        "B": {
+          "file": "piece-skin-ametista-wb.webp",
+          "original": "wk (159)_21.webp",
+          "sha256": "38614a14bbfbd117cf42d03e3fdab78c8ddac722a2ed83fccd04d74a277674c7"
+        }
+      }
+    },
+    {
+      "id": "skin-titanio",
+      "name": "Titânio",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-titanio-wk.webp",
+          "original": "wk (6)_21.webp",
+          "sha256": "37331c153a6f5d5f2dc527fbda6008dc97fc158326ac7a202bc77c1c28efd842"
+        },
+        "N": {
+          "file": "piece-skin-titanio-wn.webp",
+          "original": "wk (20)_21.webp",
+          "sha256": "5f10eb4097adf1fe510a19ba5845ff10f7e9566c5c4f50f63a49401a905092d9"
+        },
+        "P": {
+          "file": "piece-skin-titanio-wp.webp",
+          "original": "wk (34)_21.webp",
+          "sha256": "cd049a1ff5900eb27acdb2defdf042d5d34ae24d12a308a84e2f08c9eaed1bb6"
+        },
+        "Q": {
+          "file": "piece-skin-titanio-wq.webp",
+          "original": "wk (48)_21.webp",
+          "sha256": "c8b6528f581493ded108b5519597abdab093196fd74af9a6792d8aa3784533b3"
+        },
+        "R": {
+          "file": "piece-skin-titanio-wr.webp",
+          "original": "wk (62)_21.webp",
+          "sha256": "cbf5aeb713a6e4107a4b2cddc11217497f5170799599b213d9ecc44c85bfe320"
+        },
+        "b": {
+          "file": "piece-skin-titanio-bb.webp",
+          "original": "wk (76)_21.webp",
+          "sha256": "dde28d504b164a8044849b12dae0ecdf8b8819a07304cc59cd2fe216a36e72c9"
+        },
+        "k": {
+          "file": "piece-skin-titanio-bk.webp",
+          "original": "wk (90)_21.webp",
+          "sha256": "a813b9e00ccef78b0c26e3757fb94249468e4ccb783e45742b9d1d61bf92969c"
+        },
+        "n": {
+          "file": "piece-skin-titanio-bn.webp",
+          "original": "wk (104)_21.webp",
+          "sha256": "a1eeb64090a4240606c6d5887a10c761e14ee2ac8d7dcc5bfe4b8268514570e4"
+        },
+        "p": {
+          "file": "piece-skin-titanio-bp.webp",
+          "original": "wk (118)_21.webp",
+          "sha256": "9cc91dbb1a6056398819b1cfaef955bb353c807d7c0496fcf3d1f048261bf0d4"
+        },
+        "q": {
+          "file": "piece-skin-titanio-bq.webp",
+          "original": "wk (132)_21.webp",
+          "sha256": "751d16ee0f9cb963c2c3d89acddde82023a923e4fb7c7462675fab1815429783"
+        },
+        "r": {
+          "file": "piece-skin-titanio-br.webp",
+          "original": "wk (146)_21.webp",
+          "sha256": "cc52f8df7ad8fc8fde7ed7c7413225805394b7d31f3aa0bdb2b7d333143cbf49"
+        },
+        "B": {
+          "file": "piece-skin-titanio-wb.webp",
+          "original": "wk (160)_21.webp",
+          "sha256": "90fbb813a60129d4f52c92b2ccee75656728590126c50226e13683a4aa67d8f6"
+        }
+      }
+    },
+    {
+      "id": "skin-nebula",
+      "name": "Nébula",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-nebula-wk.webp",
+          "original": "wk (7)_21.webp",
+          "sha256": "df5a6007c558bf678c89b3dce36671ded568ea37ed955ca26bed5ff979546ece"
+        },
+        "N": {
+          "file": "piece-skin-nebula-wn.webp",
+          "original": "wk (21)_21.webp",
+          "sha256": "56dc1e908b4fc3485a528a2aef557056c71b3d0a0d4d2e142aa881223951f77f"
+        },
+        "P": {
+          "file": "piece-skin-nebula-wp.webp",
+          "original": "wk (35)_21.webp",
+          "sha256": "a6fc085698f708a29234441a1069945c983a5ccf18cc03a4c1005487b6b16ef7"
+        },
+        "Q": {
+          "file": "piece-skin-nebula-wq.webp",
+          "original": "wk (49)_21.webp",
+          "sha256": "e514264d90d436e91dfd8e829ffe7ae04c755c4c736c15bd5cc8c628adae944d"
+        },
+        "R": {
+          "file": "piece-skin-nebula-wr.webp",
+          "original": "wk (63)_21.webp",
+          "sha256": "dcc349729d6f9accf3e8b4135f15ee08b4ee67048b04fd50c4a705b4783e753d"
+        },
+        "b": {
+          "file": "piece-skin-nebula-bb.webp",
+          "original": "wk (77)_21.webp",
+          "sha256": "948a98cf9157adb1f3fd424e352b978891809015d6f85f07c329f5146e2e2c84"
+        },
+        "k": {
+          "file": "piece-skin-nebula-bk.webp",
+          "original": "wk (91)_21.webp",
+          "sha256": "243a1a8bd4cc3236d8169d13a6b995de9ecc382ade90ea83df61624c74576c70"
+        },
+        "n": {
+          "file": "piece-skin-nebula-bn.webp",
+          "original": "wk (105)_21.webp",
+          "sha256": "97f9ae3877b0b80680243baefb4fe2491918705ecc5ce0e984dc1bff326908ee"
+        },
+        "p": {
+          "file": "piece-skin-nebula-bp.webp",
+          "original": "wk (119)_21.webp",
+          "sha256": "835403790cdc836f0c6a20963a14ca6f4446ebd2963af1ff757f0d4ac4770b28"
+        },
+        "q": {
+          "file": "piece-skin-nebula-bq.webp",
+          "original": "wk (133)_21.webp",
+          "sha256": "fb91777ffb273fd7c86e679c106e43a3e85a6d4356aed75c5bc59b2961259b6a"
+        },
+        "r": {
+          "file": "piece-skin-nebula-br.webp",
+          "original": "wk (147)_21.webp",
+          "sha256": "65835f1aff2279ee25a5b30314142a1660384fecc85a2f5abf60508107d09bf0"
+        },
+        "B": {
+          "file": "piece-skin-nebula-wb.webp",
+          "original": "wk (161)_21.webp",
+          "sha256": "f2857d670b3ecb47c6c35446f0f7624720c56f033d8359575975a6b83b97a823"
+        }
+      }
+    },
+    {
+      "id": "skin-perola",
+      "name": "Pérola",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-perola-wk.webp",
+          "original": "wk (8)_21.webp",
+          "sha256": "a1ba9bc3efebb5edb511a7c96f13346b8c7e6eeb516f5c3aedf8b1f08fecfb4b"
+        },
+        "N": {
+          "file": "piece-skin-perola-wn.webp",
+          "original": "wk (22)_21.webp",
+          "sha256": "67838fda2f44c1762d91102d8aa2cf3df34b1c013c310d253edf54fadd08c9ae"
+        },
+        "P": {
+          "file": "piece-skin-perola-wp.webp",
+          "original": "wk (36)_21.webp",
+          "sha256": "d98c33e928b6ba68dd70615aec7a5b88d859db2639c99bc0622d29cccd570bdc"
+        },
+        "Q": {
+          "file": "piece-skin-perola-wq.webp",
+          "original": "wk (50)_21.webp",
+          "sha256": "57a2c798ebf70b42d2548d3b6dce87c078014447f82e1f2dfc25d1411a6f1933"
+        },
+        "R": {
+          "file": "piece-skin-perola-wr.webp",
+          "original": "wk (64)_21.webp",
+          "sha256": "f376fcba0fef1113ad92a58b7db5aa1aa039a039c187b5ef59afa4f2004c0288"
+        },
+        "b": {
+          "file": "piece-skin-perola-bb.webp",
+          "original": "wk (78)_21.webp",
+          "sha256": "6c492d08820665976937d777b462ad85f3a6c1b61ac2c73ece0cb91228bf2e82"
+        },
+        "k": {
+          "file": "piece-skin-perola-bk.webp",
+          "original": "wk (92)_21.webp",
+          "sha256": "22401ca40ad008c1bd5559347723955e4f93084b8bd65c39407c0a0aba8c91cc"
+        },
+        "n": {
+          "file": "piece-skin-perola-bn.webp",
+          "original": "wk (106)_21.webp",
+          "sha256": "42a3dcccebc9afa7b57ca7ad9b36f370236d0d8568602ddf3299ebb510d4a783"
+        },
+        "p": {
+          "file": "piece-skin-perola-bp.webp",
+          "original": "wk (120)_21.webp",
+          "sha256": "018c277f1b249fb01381194d1370b3062441cc8a0a25c8d99b37631b5506a9ad"
+        },
+        "q": {
+          "file": "piece-skin-perola-bq.webp",
+          "original": "wk (134)_21.webp",
+          "sha256": "033e62bade6436009353b9df9544a9b400f5b26d53ed407963572954a941c27a"
+        },
+        "r": {
+          "file": "piece-skin-perola-br.webp",
+          "original": "wk (148)_21.webp",
+          "sha256": "b2954e6841b73fd07d30f5668f6f98f276470c986c623f23029d46b914b6bb0d"
+        },
+        "B": {
+          "file": "piece-skin-perola-wb.webp",
+          "original": "wk (162)_21.webp",
+          "sha256": "445b29b00445453a31a50a6a2e2501ad3c619ffe9757c1977b26419e135c6554"
+        }
+      }
+    },
+    {
+      "id": "skin-oficina",
+      "name": "Oficina",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-oficina-wk.webp",
+          "original": "wk (9)_21.webp",
+          "sha256": "2e1a38284f43347692dd93231b81a69e16e432df0d3c54ddf4f5cbd982a1487f"
+        },
+        "N": {
+          "file": "piece-skin-oficina-wn.webp",
+          "original": "wk (23)_21.webp",
+          "sha256": "d6ad3a0f531a9e90a1dce8cba1ebeb998077b6455d6fe09fa3fb5bdaf47489f8"
+        },
+        "P": {
+          "file": "piece-skin-oficina-wp.webp",
+          "original": "wk (37)_21.webp",
+          "sha256": "5c6fb79e75c36f9ab75a03338910dbe75e09166ef0d9262ee41b8aa8b30c3d33"
+        },
+        "Q": {
+          "file": "piece-skin-oficina-wq.webp",
+          "original": "wk (51)_21.webp",
+          "sha256": "21d0051b06040b2ffe64fdd23f77a047c02ee0b55b17ef6b29e19981aeb9fd01"
+        },
+        "R": {
+          "file": "piece-skin-oficina-wr.webp",
+          "original": "wk (65)_21.webp",
+          "sha256": "68405a0f234e2748439ec3e492422fb2162c64e7a0c93ff953b7e9a773940f03"
+        },
+        "b": {
+          "file": "piece-skin-oficina-bb.webp",
+          "original": "wk (79)_21.webp",
+          "sha256": "07f3476c60ac799eb67594490fb15fa7216aa9c7180146c79d3e771ab2ce0ccc"
+        },
+        "k": {
+          "file": "piece-skin-oficina-bk.webp",
+          "original": "wk (93)_21.webp",
+          "sha256": "b6aa04b2bc790e01beb078a4c8b951bea6da6a4f7d9520d8aa33a4c75e5b1353"
+        },
+        "n": {
+          "file": "piece-skin-oficina-bn.webp",
+          "original": "wk (107)_21.webp",
+          "sha256": "198c2b1641c1adecbbe186660271a060a9229f6c95c2ace125a088b25dceff2a"
+        },
+        "p": {
+          "file": "piece-skin-oficina-bp.webp",
+          "original": "wk (121)_21.webp",
+          "sha256": "bcb9141df5f95ac814d785a1ed59e271d38e683b9aefae98e42e6a2a304ef11f"
+        },
+        "q": {
+          "file": "piece-skin-oficina-bq.webp",
+          "original": "wk (135)_21.webp",
+          "sha256": "a89f64669d618819d4cd0da745d90c3879370a518aeb986f1aa4612a2f85dd05"
+        },
+        "r": {
+          "file": "piece-skin-oficina-br.webp",
+          "original": "wk (149)_21.webp",
+          "sha256": "1e859281975f9dc4f9e1ca635d0874ce10511867b8fc38246cfeb3ddeae2b20f"
+        },
+        "B": {
+          "file": "piece-skin-oficina-wb.webp",
+          "original": "wk (163)_21.webp",
+          "sha256": "7cd6278153dadc42c268f60af798955ca34482efab66bf76fd3a70a107720137"
+        }
+      }
+    },
+    {
+      "id": "skin-chamas",
+      "name": "Chamas",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-chamas-wk.webp",
+          "original": "wk (10)_21.webp",
+          "sha256": "afde30f82fc9381a9763dbc689dc06d6f8488c37ed2f8ffad64bd240f22061df"
+        },
+        "N": {
+          "file": "piece-skin-chamas-wn.webp",
+          "original": "wk (24)_21.webp",
+          "sha256": "8ae5e35cc472b17dc3180a52b35a21f00af092eef39b4905767dce89aab9b4b6"
+        },
+        "P": {
+          "file": "piece-skin-chamas-wp.webp",
+          "original": "wk (38)_21.webp",
+          "sha256": "cd5e68037fc3810809d4c38faf39480f50996ba41b92e4918fa1c16c245d31f3"
+        },
+        "Q": {
+          "file": "piece-skin-chamas-wq.webp",
+          "original": "wk (52)_21.webp",
+          "sha256": "47d372f01620e9f3ce0e83088279fcab57bc78d6dd9416fe0a9079c83617cddf"
+        },
+        "R": {
+          "file": "piece-skin-chamas-wr.webp",
+          "original": "wk (66)_21.webp",
+          "sha256": "30656a7dbe7ff744c233ad7bc3419a99739fa1b36be3971bafab0400463ef19f"
+        },
+        "b": {
+          "file": "piece-skin-chamas-bb.webp",
+          "original": "wk (80)_21.webp",
+          "sha256": "a91d00e7d3585f75fa6b1d2cd77e4f3d9ab1ee811ea852fac33c784a89c58598"
+        },
+        "k": {
+          "file": "piece-skin-chamas-bk.webp",
+          "original": "wk (94)_21.webp",
+          "sha256": "d158b114beea7396435a0495d4697217213b4c1db1ae411b2518a98776c10fb3"
+        },
+        "n": {
+          "file": "piece-skin-chamas-bn.webp",
+          "original": "wk (108)_21.webp",
+          "sha256": "6393afc37e7dff81acdb806c445822e98d5429673b752a0f50a29899f3d38c9d"
+        },
+        "p": {
+          "file": "piece-skin-chamas-bp.webp",
+          "original": "wk (122)_21.webp",
+          "sha256": "ccd0eeb9de9a6c0b5b8391c67f601def3971b9c75e5631ea480c5c9900d1fc43"
+        },
+        "q": {
+          "file": "piece-skin-chamas-bq.webp",
+          "original": "wk (136)_21.webp",
+          "sha256": "9fb544b0e1f5a275f78560e0e36baedb93aa467f54c1c3f8c74887b3a009d9fb"
+        },
+        "r": {
+          "file": "piece-skin-chamas-br.webp",
+          "original": "wk (150)_21.webp",
+          "sha256": "a674371c90e4d2f80cc83abae90d2ea1866eb656f7875afcdba2ef97e8865380"
+        },
+        "B": {
+          "file": "piece-skin-chamas-wb.webp",
+          "original": "wk (164)_21.webp",
+          "sha256": "ac18d5af0bdba016fa1924acdd3946f671513549837d37486753c88b336075f3"
+        }
+      }
+    },
+    {
+      "id": "skin-sorrisos",
+      "name": "Sorrisos",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-sorrisos-wk.webp",
+          "original": "wk (11)_21.webp",
+          "sha256": "23e20d50eabdcb7b35a318a976c6bd82279a77d78d98003805144a8170bfbffa"
+        },
+        "N": {
+          "file": "piece-skin-sorrisos-wn.webp",
+          "original": "wk (25)_21.webp",
+          "sha256": "42abc6568dc7f5c8bc30d9a50b3e9f78a55feacc7169b3b78a2121656aa46488"
+        },
+        "P": {
+          "file": "piece-skin-sorrisos-wp.webp",
+          "original": "wk (39)_21.webp",
+          "sha256": "4ef04171bd8c84267f354e4e6b5ee3a6641a6f10c3034d109a49ee338582adf3"
+        },
+        "Q": {
+          "file": "piece-skin-sorrisos-wq.webp",
+          "original": "wk (53)_21.webp",
+          "sha256": "bb0551fe6e764732eecfebe849287958de389094c483b977f669ac3f34757aa6"
+        },
+        "R": {
+          "file": "piece-skin-sorrisos-wr.webp",
+          "original": "wk (67)_21.webp",
+          "sha256": "8d4ad545451b53609fc4a8040b86edce7411adfe7c2284dda14ab02f92a6eab7"
+        },
+        "b": {
+          "file": "piece-skin-sorrisos-bb.webp",
+          "original": "wk (81)_21.webp",
+          "sha256": "1d9734bc2950a0c67a8026f59a3991025f116b435004783b63ddc88c254682c2"
+        },
+        "k": {
+          "file": "piece-skin-sorrisos-bk.webp",
+          "original": "wk (95)_21.webp",
+          "sha256": "502538387236152015fb578504174149ed373ccf8ec15dfad186455053bbaeb0"
+        },
+        "n": {
+          "file": "piece-skin-sorrisos-bn.webp",
+          "original": "wk (109)_21.webp",
+          "sha256": "e661b8f122c9c5650be6b9c76f6e5182ce942cc38dff0d3dda51fd5867fef86f"
+        },
+        "p": {
+          "file": "piece-skin-sorrisos-bp.webp",
+          "original": "wk (123)_21.webp",
+          "sha256": "bea141de4eb02628117803228ead8b8a4a2404ba8dc36c80af872b44a10f5d9d"
+        },
+        "q": {
+          "file": "piece-skin-sorrisos-bq.webp",
+          "original": "wk (137)_21.webp",
+          "sha256": "b0280d2861c631df1e11013af0260b4724d5278669265ae3c4564ced607d3087"
+        },
+        "r": {
+          "file": "piece-skin-sorrisos-br.webp",
+          "original": "wk (151)_21.webp",
+          "sha256": "cd6b857b99f8c15b58ebb78abe40b6bd8b981722723d95c846993b2119f4b05e"
+        },
+        "B": {
+          "file": "piece-skin-sorrisos-wb.webp",
+          "original": "wk (165)_21.webp",
+          "sha256": "d12d4c936636c78299b96ad40a2123ce56ef07ba90de4a6121de22969caec9c7"
+        }
+      }
+    },
+    {
+      "id": "skin-pixel",
+      "name": "Pixel",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-pixel-wk.webp",
+          "original": "wk (12)_21.webp",
+          "sha256": "7c510c1f5c631203d39d1f546f67cfdb4d6375de7253f3ca7a4234ea3f85c9c8"
+        },
+        "N": {
+          "file": "piece-skin-pixel-wn.webp",
+          "original": "wk (26)_21.webp",
+          "sha256": "e0ff02b8c36eb11738bbf7f3d386448c040937eab5f47dff355bccba20c2180f"
+        },
+        "P": {
+          "file": "piece-skin-pixel-wp.webp",
+          "original": "wk (40)_21.webp",
+          "sha256": "62dbf99db38564405b74b1e7a4f780338538e7ab717b5fa3401a7b98f6da5b4a"
+        },
+        "Q": {
+          "file": "piece-skin-pixel-wq.webp",
+          "original": "wk (54)_21.webp",
+          "sha256": "8344cebc422285fc0cef99102eda7e3f806c5321b3e460fe30bdc31490ee2ad8"
+        },
+        "R": {
+          "file": "piece-skin-pixel-wr.webp",
+          "original": "wk (68)_21.webp",
+          "sha256": "a55ed8b25f04079e2f4e405416a8ff3064ad7d4d4366d38bb43c3f488951b091"
+        },
+        "b": {
+          "file": "piece-skin-pixel-bb.webp",
+          "original": "wk (82)_21.webp",
+          "sha256": "b0f2c18000839c459c6dd0026d13a06eef5edb45d956950a8245bb0d5da71b2d"
+        },
+        "k": {
+          "file": "piece-skin-pixel-bk.webp",
+          "original": "wk (96)_21.webp",
+          "sha256": "18f38208ad15139eb928aa11b7cc9ca811702554c83b38440efbe32354ee60f0"
+        },
+        "n": {
+          "file": "piece-skin-pixel-bn.webp",
+          "original": "wk (110)_21.webp",
+          "sha256": "ed3c164446fcdf0bd0693fce033cc6033d7108a140fa96ca9974f8912ea58aaf"
+        },
+        "p": {
+          "file": "piece-skin-pixel-bp.webp",
+          "original": "wk (124)_21.webp",
+          "sha256": "106ce6ee08bc09a4bc7dfdb24617c4003a00372ef231e7fe302c62d5ee37085c"
+        },
+        "q": {
+          "file": "piece-skin-pixel-bq.webp",
+          "original": "wk (138)_21.webp",
+          "sha256": "0a3ece00c7c4c652aea1010b8a5bc8212ac7e5085803a55454af037bdde9330f"
+        },
+        "r": {
+          "file": "piece-skin-pixel-br.webp",
+          "original": "wk (152)_21.webp",
+          "sha256": "0a026a42f5133b3243e9db967e796922f837d09c265a6ad984951ff455306cea"
+        },
+        "B": {
+          "file": "piece-skin-pixel-wb.webp",
+          "original": "wk (166)_21.webp",
+          "sha256": "3fc580aa0916d00e00e1004a0b2650f21f751733a990208a6e0eb445c280d2d6"
+        }
+      }
+    },
+    {
+      "id": "skin-pergaminho",
+      "name": "Pergaminho",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-pergaminho-wk.webp",
+          "original": "wk (13)_21.webp",
+          "sha256": "535c5c92d32f6b70ee9707d2a2bcb4277dff5d8c50171968676ca7cde93d7076"
+        },
+        "N": {
+          "file": "piece-skin-pergaminho-wn.webp",
+          "original": "wk (27)_21.webp",
+          "sha256": "2f36f4bae44491f2031645594c7b911b031830ab8fafa8e9f0926ebbc6b76d9a"
+        },
+        "P": {
+          "file": "piece-skin-pergaminho-wp.webp",
+          "original": "wk (41)_21.webp",
+          "sha256": "f5d712a6f9b622c96fb91dfa7042deb46b3560107349723984777b1a81ea1280"
+        },
+        "Q": {
+          "file": "piece-skin-pergaminho-wq.webp",
+          "original": "wk (55)_21.webp",
+          "sha256": "262d700f825959f51677fd3f0eb05eb23775e1e13af772511061bdcd75ce1bad"
+        },
+        "R": {
+          "file": "piece-skin-pergaminho-wr.webp",
+          "original": "wk (69)_21.webp",
+          "sha256": "141f451f51119d038181879541944949371d40b3b00602522b27cace91775405"
+        },
+        "b": {
+          "file": "piece-skin-pergaminho-bb.webp",
+          "original": "wk (83)_21.webp",
+          "sha256": "27cdef46601118df3daffe549833c107746b3a3de33dcb7a5131da77b8ec921b"
+        },
+        "k": {
+          "file": "piece-skin-pergaminho-bk.webp",
+          "original": "wk (97)_21.webp",
+          "sha256": "e1110185fedd1355d0fc7bb2d2a54a781feb9be2a1a5513ee7d7dbbd0862bbb4"
+        },
+        "n": {
+          "file": "piece-skin-pergaminho-bn.webp",
+          "original": "wk (111)_21.webp",
+          "sha256": "1b840f318b1efc75f4a73b592d98f3786b088d0df5d7b7050fe3347262db7316"
+        },
+        "p": {
+          "file": "piece-skin-pergaminho-bp.webp",
+          "original": "wk (125)_21.webp",
+          "sha256": "23d8fcd8f36e35b0693f4349b87b03df0de9968d7db5fa4bfcefe6c527c79fa6"
+        },
+        "q": {
+          "file": "piece-skin-pergaminho-bq.webp",
+          "original": "wk (139)_21.webp",
+          "sha256": "bccbacb80716f5784a772013033babe381a43373ff250257934d75645c4fe758"
+        },
+        "r": {
+          "file": "piece-skin-pergaminho-br.webp",
+          "original": "wk (153)_21.webp",
+          "sha256": "ab17f9f91db2eb62d878872fb4f71fd622cfec5f212fb2eb47cdd60fe6e76679"
+        },
+        "B": {
+          "file": "piece-skin-pergaminho-wb.webp",
+          "original": "wk (167)_21.webp",
+          "sha256": "4d74421c73f92f29dd75cdd9c94e63fe59fa7ebcd7108a5314664b3bd8bd61cf"
+        }
+      }
+    },
+    {
+      "id": "skin-savana",
+      "name": "Savana",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-savana-wk.webp",
+          "original": "wk (14)_21.webp",
+          "sha256": "017bcc7a1883137b6b73b1d7538518228313df14dfe446e84efd663dddad5757"
+        },
+        "N": {
+          "file": "piece-skin-savana-wn.webp",
+          "original": "wk (28)_21.webp",
+          "sha256": "edac21e938634205fded4e8340d126387469c00bb58c77ddb6948e6fcba100ff"
+        },
+        "P": {
+          "file": "piece-skin-savana-wp.webp",
+          "original": "wk (42)_21.webp",
+          "sha256": "1c7e4d1127f74559f26ec3abd23634ac23f0141372b25d20e658927a80b95711"
+        },
+        "Q": {
+          "file": "piece-skin-savana-wq.webp",
+          "original": "wk (56)_21.webp",
+          "sha256": "d39cb291d19e96b32839e98a4caff7168f644879a65cdf35239d3ef8dc9d971f"
+        },
+        "R": {
+          "file": "piece-skin-savana-wr.webp",
+          "original": "wk (70)_21.webp",
+          "sha256": "57d94a13298354d4ed98cbc4022abcb2ca5ce50a2007f44ff85361fe6a3d84e1"
+        },
+        "b": {
+          "file": "piece-skin-savana-bb.webp",
+          "original": "wk (84)_21.webp",
+          "sha256": "e079eb34fc075800dae559fe6130c9589f088cd1b3247bc154e6b4f30ffc4523"
+        },
+        "k": {
+          "file": "piece-skin-savana-bk.webp",
+          "original": "wk (98)_21.webp",
+          "sha256": "f1a61712ba2cbd02f413429c7db99db41cc83eed927bc37cf6374c81a3042a56"
+        },
+        "n": {
+          "file": "piece-skin-savana-bn.webp",
+          "original": "wk (112)_21.webp",
+          "sha256": "1cc01579c04ac3e4ccc819204b3b02a42c6a8c6fa566ffe973cdda75c7b4b140"
+        },
+        "p": {
+          "file": "piece-skin-savana-bp.webp",
+          "original": "wk (126)_21.webp",
+          "sha256": "c5962bfe2aba98fb618096088958c985f60c70f630ddbbc21e5bfe3cf126429d"
+        },
+        "q": {
+          "file": "piece-skin-savana-bq.webp",
+          "original": "wk (140)_21.webp",
+          "sha256": "c311b0b230a66c43a6547206a932c95301c05c65d1bf2aa810b1df930b9f9342"
+        },
+        "r": {
+          "file": "piece-skin-savana-br.webp",
+          "original": "wk (154)_21.webp",
+          "sha256": "2b814d6cfaad490cdcb8daae04059d6e4c8b42cad5938b60fbc0e48f472065f1"
+        },
+        "B": {
+          "file": "piece-skin-savana-wb.webp",
+          "original": "wk (168)_21.webp",
+          "sha256": "f95b5252ce3b3593b0ae52d554decc68990102fa792a338c30525fef86aa4234"
+        }
+      }
+    },
+    {
+      "id": "skin-contorno",
+      "name": "Contorno",
+      "complete": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-contorno-wk.webp",
+          "original": "wk (15)_21.webp",
+          "sha256": "3370aa5cd7403245cb7c2b9e0514b8c4bc1fc4df4eb69686277e2622326bfb19"
+        },
+        "N": {
+          "file": "piece-skin-contorno-wn.webp",
+          "original": "wk (29)_21.webp",
+          "sha256": "71d9ed9974eeb1362c6eb02f4227695a33e592995e21b425cd9cb383ecd82f5b"
+        },
+        "P": {
+          "file": "piece-skin-contorno-wp.webp",
+          "original": "wk (43)_21.webp",
+          "sha256": "bdca981479f18a0e315b017c0abc8c872812f14fbd7dfbfcf661b9d548b66699"
+        },
+        "Q": {
+          "file": "piece-skin-contorno-wq.webp",
+          "original": "wk (57)_21.webp",
+          "sha256": "fa676db15734b030dbb425ec21ce657c4e44aa4128a357a7c15a8cbdb445151c"
+        },
+        "R": {
+          "file": "piece-skin-contorno-wr.webp",
+          "original": "wk (71)_21.webp",
+          "sha256": "78609dd03808c8490518ec277d8f307a587fc9c9a7285eaacc3fc4c80304dfca"
+        },
+        "b": {
+          "file": "piece-skin-contorno-bb.webp",
+          "original": "wk (85)_21.webp",
+          "sha256": "2a287745ef206364f479abf32c06f30974b02399a5d52dac0a4cf0e852c89d57"
+        },
+        "k": {
+          "file": "piece-skin-contorno-bk.webp",
+          "original": "wk (99)_21.webp",
+          "sha256": "c1bc4ac5f6c575c28d853a038dc194b4e8e993a3fea19d37e1e5da4e2da7c79d"
+        },
+        "n": {
+          "file": "piece-skin-contorno-bn.webp",
+          "original": "wk (113)_21.webp",
+          "sha256": "3cf53065090b9f87c687713c0556b0b8f3a50165bd5dedab9ada6ab09cf856ae"
+        },
+        "p": {
+          "file": "piece-skin-contorno-bp.webp",
+          "original": "wk (127)_21.webp",
+          "sha256": "64add9770cea9475c92fa951f4df58c229493177694218131ce70e8375661514"
+        },
+        "q": {
+          "file": "piece-skin-contorno-bq.webp",
+          "original": "wk (141)_21.webp",
+          "sha256": "69a47a231137e91d9d948ce9b057adc3d2d95d25fc73719c80f655f1e418c404"
+        },
+        "r": {
+          "file": "piece-skin-contorno-br.webp",
+          "original": "wk (155)_21.webp",
+          "sha256": "3aa7d84583d9495c783d5635dc626602c081a8680f8b7f0017088ba6961e2604"
+        },
+        "B": {
+          "file": "piece-skin-contorno-wb.webp",
+          "original": "wk (169)_21.webp",
+          "sha256": "b3f992be7d10e9050d2df16a8a4321fc2d88fb5238f62289d31c837dfbb24e62"
+        }
+      }
+    }
+  ]
+}

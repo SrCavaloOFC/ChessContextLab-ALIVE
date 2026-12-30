@@ -4,6 +4,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 const root=path.resolve(import.meta.dirname,'..');
 export const refinementSuites=new Map([
+ ['test-piece-skins','piece-skins.json'],
  ['test-entalhe-pilot','entalhe-pilot.json'],['test-table-personalization','table-personalization.json'],
  ['test-table-motion-preview','table-motion-preview.json'],['test-context-exercise','context-exercise.json'],['test-mystery-context','mystery-context.json'],['test-puzzle-retry','puzzle-retry.json'],['test-puzzle-coach','puzzle-coach.json'],['test-sound-packs','sound-packs.json'],['test-audio-rhythm-rating','audio-rhythm-rating.json']
 ]);

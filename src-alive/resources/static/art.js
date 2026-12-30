@@ -84,6 +84,9 @@ function entalhePiece(p) {
   return `<svg aria-hidden="true" class="piece ${light?'white':'black'}" data-piece-symbol="${p}" data-piece-family="entalhe" viewBox="0 0 64 64"><metadata>Entalhe original vector geometry; Chess Context Lab; CC0-1.0</metadata><g class="pieceSculpt"><g fill="${body}" stroke="${edge}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${entalheShapes[type]}<path d="M19 49H45L49 53V58H15V53Z"/></g><path d="M17 54H47V56H17Z" fill="${shade}"/><path d="M21 51H43M25 32L24 40" fill="none" stroke="${glint}" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>${type==='n'?`<circle cx="28" cy="19" r="1.5" fill="${edge}"/>`:''}</g></svg>`;
 }
 function piece(p, family = activePieceFamily) {
+  family=Object.hasOwn(PieceSkins.labels,family)?family:'lab';
+  const image=PieceSkins.image(p,family);
+  if(image)return `<svg aria-hidden="true" class="piece ${p===p.toUpperCase()?'white':'black'}" data-piece-symbol="${p}" data-piece-family="${family}" viewBox="0 0 64 64"><g class="pieceSculpt"><image href="${image}" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></g></svg>`;
   if (family === 'entalhe') return entalhePiece(p);
   const type = p.toLowerCase();
   return (

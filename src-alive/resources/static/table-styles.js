@@ -2,7 +2,7 @@
 // Drafts live in the existing FLOW quick settings and isolated preview. Apply
 // writes one preference delta; the active game and application theme stay put.
 const TableStyles=(()=>{
-  const families=new Set(['lab','flat','ink','entalhe']);
+  const families=new Set(Object.keys(PieceSkins.labels));
   const characters={precise:'Preciso',tactile:'Tátil',expressive:'Expressivo'};
   const componentKeys=['squares','pieces','pack','motionCharacter','tableAmbience','pieceScale','shadows','edges','lightColor','darkColor','flowMotion'];
   const presets=[
@@ -31,7 +31,7 @@ const TableStyles=(()=>{
       const value=o[el.dataset.quick];if(value===undefined)continue;
       if(el.type==='checkbox')el.checked=!!value;else el.value=String(value);
     }
-    FlowUI.updatePreview();
+    PieceSkins.refresh(root.closest('#flowQuick'));FlowUI.updatePreview();
   }
   function begin(values={},selection=pref.activeTable||''){
     session??={draft:{...pref},changed:new Set(),combinations:structuredClone(pref.tableCombinations||[]),selection};
@@ -110,7 +110,7 @@ const TableStyles=(()=>{
     if(changed){
       for(const surface of ContextMotionEngine.boards)surface.refreshAppearance();
       for(const svg of document.querySelectorAll('svg.piece[data-piece-symbol]')){
-        if(svg.closest('#chessboard,#mindBoard,.flowPreview,#miniTheme'))continue;
+        if(svg.closest('#chessboard,#mindBoard,.flowPreview,#miniTheme,.pieceLibrary'))continue;
         const template=document.createElement('template');template.innerHTML=piece(svg.dataset.pieceSymbol,family);
         refreshPieceSVG(svg,template.content.firstElementChild);
       }
