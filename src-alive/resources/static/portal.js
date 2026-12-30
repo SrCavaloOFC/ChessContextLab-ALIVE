@@ -539,7 +539,7 @@ function buildPrefs() {
   area.innerHTML = `<div class="tabs">${tabs.map((t, i) => `<button data-tab="${i}">${t}</button>`).join("")}</div><div class="prefPane">
  ${field("theme", "Interface", { original: "Original", dark: "Escura", light: "Clara" })}
  ${field("squares", "Tabuleiro", { green: "Jade original", walnut: "Nogueira", ice: "Ardósia", plum: "Ameixa", graphite: "Grafite", emerald: "Esmeralda", midnight: "Meia-noite", ivory: "Marfim", cup: "Torneio", custom: "Minhas cores" })}
- ${field("pieces", "Peças", { lab: "Lab", flat: "Silhueta", ink: "Marfim e azul" })}
+ ${field("pieces", "Peças", PieceSkins.labels)}
  <div id="miniTheme" class="full" aria-label="Prévia de peças e casas"></div>
  <label>Casa clara personalizada<input type="color" data-pref="lightColor" value="${esc(pref.lightColor)}"></label>
  <label>Casa escura personalizada<input type="color" data-pref="darkColor" value="${esc(pref.darkColor)}"></label>
@@ -555,17 +555,18 @@ function buildPrefs() {
  ${check("autoReview", "Analisar ao terminar a partida")}${check("rotate", "Girar na troca de jogador local")}${check("weekly", "Resumo semanal no início")}${check("autoBackup", "Backup diário na abertura")}${check("spaced", "Agendar revisões táticas")}${check("dialogue", "Comentários dos bots")}
  ${check("click", "Mover por clique ou toque")}${check("drag", "Arrastar e soltar")}${check("premove", "Antecipar um lance")}${check("autoqueen", "Promover automaticamente a dama")}${check("legal", "Destacar destinos legais")}${check("confirmMove", "Confirmar lance")}${check("confirmEnd", "Confirmar encerramento e abandono")}${check("taken", "Exibir peças capturadas")}${check("adv", "Exibir diferença material")}
  <small>Para anotar, use o botão direito. Combine com Shift, Alt ou Ctrl para trocar a cor.</small></div><div class="prefPane">
- ${field("pack", "Pacote sonoro", { original: "Context Original", wood: "Madeira", classic: "Clássico", digital: "Digital", minimal: "Minimalista", tournament: "Torneio", silent: "Silencioso" })}
+ ${field("pack", "Pacote sonoro", ContextResonance.labels)}
  ${field("motionStyle", "Movimento", { full: "Completo", reduced: "Reduzido", min: "Mínimo", off: "Desativado" })}
- ${range("ambientVolume", "Ambiente da partida")}<small>Ative o ambiente manualmente ao jogar. Não começa sozinho.</small>
- ${range("clockVolume", "Relógios")}${range("resultVolume", "Resultados")}${range("puzzleVolume", "Desafios")}
- ${check("motion", "Animações")}${range("speed", "Duração (ms)", 0, 500)}${check("notify", "Notificações internas")}${check("mute", "Silenciar tudo")}${range("volume", "Volume geral")}${range("movesVolume", "Lances")}${range("alertVolume", "Notificações")}
+
+ ${range("resultVolume", "Início e fim da partida")}
+ ${check("motion", "Animações")}${range("speed", "Duração (ms)", 0, 500)}${check("notify", "Notificações internas")}${check("mute", "Silenciar tudo")}${range("volume", "Volume geral")}${range("movesVolume", "Lances")}
  <div class="soundGrid">${Object.entries(sounds)
    .map(
      ([key, [label]]) =>
        `<div><input type="checkbox" aria-label="Ativar ${label}" data-snd="${key}" ${pref.disabled.includes(key) ? "" : "checked"}><button data-listen="${key}" title="Ouvir">${label} ▷</button></div>`,
    )
    .join("")}</div></div><button class="primary wide" id="savePrefs">Salvar configurações</button>`;
+  PieceSkins.mount(area.querySelector('[data-pref="pieces"]'));
   preview5();
   const tab = (n) => {
     [$("#perf"), ...$$(".prefPane")].forEach((el, i) => (el.hidden = i !== n));

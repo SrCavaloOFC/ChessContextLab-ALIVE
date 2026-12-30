@@ -226,11 +226,7 @@ impl Alive {
         rows.map(|r| source(r.map_err(error)?)).collect()
     }
     pub fn themed(&self, mode: &str, white: bool) -> Result<Value> {
-        let mode = if mode == "mystery" {
-            ["context", "defense", "turnaround", "chaos"][random(4)]
-        } else {
-            mode
-        };
+        if mode == "mystery" { return self.mystery_source(white); }
         if mode == "context" {
             return self.choose(&json!("random"), &json!({}));
         }
@@ -255,6 +251,23 @@ impl Alive {
             .map_err(error)?;
         let mut record = source(record)?;
         record["sample"] = (*sample).clone();
+        Ok(record)
+    }
+    fn mystery_source(&self, white: bool) -> Result<Value> {
+        let catalogue: Value=serde_json::from_slice(&std::fs::read(self.resources.join("collections/mystery.json")).map_err(error)?).map_err(error)?;
+        if catalogue["schema"]!=1 { return Err("Seleção Mistério incompatível.".into()); }
+        let candidates=list(&catalogue["cases"]).iter().filter(|c|c["white"].as_bool()==Some(white)).collect::<Vec<_>>();
+        let sample=candidates.get(random(candidates.len())).ok_or("Seleção Mistério ausente para esta cor.")?;
+        let mut record=source(self.library.query_row("SELECT id,tags,moves FROM records WHERE digest=?",[string(sample,"digest")],row).map_err(error)?)?;
+        let moves=texts(&record["moves"])?;let start=integer(sample,"start_ply",0);let target=integer(sample,"decision_ply",0);
+        if start<1 || target<start || target as usize>moves.len() { return Err("Janela Mistério inválida.".into()); }
+        let (initial,_)=chess::move_line(chess::INITIAL,&moves[..start as usize-1],false)?;
+        let (decision,_)=chess::move_line(chess::INITIAL,&moves[..target as usize-1],false)?;
+        // Digest + exact FEN + full legal continuation bind the curated reference.
+        if chess::fen(&decision)!=string(sample,"fen") || initial.turn().is_white()!=white || decision.turn().is_white()!=white { return Err("Referência Mistério não corresponde à partida local.".into()); }
+        chess::move_line(&chess::fen(&initial),&moves[start as usize-1..],false)?;
+        record["initial"]=json!(chess::fen(&initial));record["moves"]=json!(moves[start as usize-1..]);
+        let mut evidence=(**sample).clone();evidence["mode"]=json!("mystery");evidence["ply"]=json!(target-start+1);record["sample"]=evidence;
         Ok(record)
     }
     pub fn scan_library(&mut self, seeded: bool) -> Result<()> {

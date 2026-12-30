@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {flowHarness,receipt} from './flow-harness.mjs';
+import {flowHarness,receipt,finishCoach} from './flow-harness.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import path from 'node:path';
 import fs from 'node:fs/promises';
@@ -10,6 +10,7 @@ let page,lastDrag;const errors=[];
 try{
   await fs.mkdir('reports',{recursive:true});
   await fs.unlink('reports/drag-recovery-failure.json').catch(e=>{if(e.code!=='ENOENT')throw e;});
+  if(process.env.CCL_TEST_PIECES||process.env.CCL_TEST_CHARACTER)await h.api('prefs',{pieces:process.env.CCL_TEST_PIECES||'lab',motionCharacter:process.env.CCL_TEST_CHARACTER||'precise'});
   page=await h.page();
   page.on('pageerror',e=>errors.push(e.stack));
   await page.evaluate(()=>{pref.motion=true;pref.motionStyle='full';pref.flowMotion='classic';pref.confirmMove=false;});
@@ -39,6 +40,7 @@ try{
     return state;
   }
   async function atOrigin(square){
+    await finishCoach(page);
     await page.waitForFunction(square=>{
       const token=mainMotion.tokens[square],cell=surface.get(square);if(!token||!cell)return false;
       const t=token.getBoundingClientRect(),c=cell.getBoundingClientRect();
@@ -94,9 +96,10 @@ try{
   }
   assert.ok(wrong,'Mate-in-one fixture must offer a legal move that does not give mate');
   await dragUci(wrong);
-  await page.waitForFunction(()=>!busy&&(attempt.result==='wrong'||attempt.uncertain||attempt.done.length>0),null,{timeout:30000});
-  const judged=await page.evaluate(()=>({result:attempt.result,uncertain:attempt.uncertain,fen:game.initial,done:attempt.done}));
+  await page.waitForFunction(()=>!busy&&(attempt.gradedResult==='wrong'||attempt.uncertain||attempt.done.length>0),null,{timeout:30000});
+  const judged=await page.evaluate(()=>({result:attempt.result,gradedResult:attempt.gradedResult,uncertain:attempt.uncertain,fen:game.initial,done:attempt.done}));
   assert.equal(judged.fen,puzzleState.fen,'Fixture must exercise a rejected or inconclusive legal alternative');
+  assert.equal(judged.result,null,'A rejected puzzle stays open for learning');assert.equal(await page.locator('#advance').count(),0);
   await atOrigin(wrong.slice(0,2));pass('Problema real: alternativa legal rejeitada/inconclusiva retorna sem alterar FEN',{pid:puzzle.id,uci:wrong,...judged});
 
   for(const response of ['wrong','uncertain','http']){

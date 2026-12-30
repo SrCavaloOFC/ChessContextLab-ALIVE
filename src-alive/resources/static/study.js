@@ -1,5 +1,6 @@
 "use strict";
 let studyEpoch = 0;
+let tacticEpoch = 0;
 let studySearching = false;
 function cancelStudySearch() {
   if (!studySearching) return;
@@ -24,7 +25,7 @@ function puzzlePage(mode = "rated") {
     dash.bank.toLocaleString("pt-BR") + " posições na biblioteca local · Base Lichess CC0",
     `<div class="dashGrid">${tile(
       "Preparar treino",
-      (dash.attempt && !dash.attempt.result
+      (dash.attempt && (!dash.attempt.result||dash.attempt.result==='wrong')
         ? linkTo("resumePuzzle", "Continuar problema", "play", "soft wide")
         : "") +
         `<div class="formStack">
@@ -146,15 +147,18 @@ function puzzleTime() {
 async function tacticAction(cmd, more = {}) {
   if (busy) return;
   const previous = attempt;
+  const nav = navigation;
+  const ticket=++tacticEpoch;
   busy = true;
   try {
-    const a = await api("tactic/" + cmd, { ...more, token: attempt.token });
-    if (game?.aux !== "puzzle" || previous.token !== attempt.token) return;
+    const a = await api("tactic/" + cmd, { ...more, token: previous.token, revision:previous.revision||0 });
+    if (ticket!==tacticEpoch||navigation!==nav||game?.aux !== "puzzle" || previous.token !== attempt.token||(a.revision||0)<(attempt.revision||0)) return;
     busy = false;
     displayAttempt(a, cmd === "move" ? a.done.at(-1) : null);
     await mainMotion.wait();
-    if (game?.aux !== "puzzle" || attempt?.token !== a.token) return a;
-    if (a.result && !previous.result) {
+    if (ticket!==tacticEpoch||game?.aux !== "puzzle" || attempt?.token !== a.token) return a;
+    if(cmd==='move'&&a.feedback?.verdict==='inferior')tone('wrong');
+    if ((a.result && !previous.result)||(a.gradedResult&&!previous.gradedResult)) {
       if (a.result === "solved") tone(a.completed ? "daily" : "right");
       if (a.result === "wrong" || a.result === "timeout") tone("wrong");
       if (a.delta > 0) setTimeout(() => tone("rise"), 320);
@@ -173,8 +177,15 @@ async function tacticAction(cmd, more = {}) {
         }, 1250);
     }
     return a;
+  } catch(error) {
+    // Recover authoritative progress after a lost response, without repeating
+    // a mutating move or dropping an already accepted pair of plies.
+    if(ticket===tacticEpoch&&navigation===nav&&game?.aux==='puzzle'&&attempt?.token===previous.token){
+      try{const current=await api('tactic/state',{});if(ticket===tacticEpoch&&navigation===nav&&game?.aux==='puzzle'&&current?.token===previous.token&&(current.revision||0)>=(attempt.revision||0))displayAttempt(current);}catch{}
+    }
+    throw error;
   } finally {
-    busy = false;
+    if(ticket===tacticEpoch&&navigation===nav&&game?.aux==='puzzle'&&attempt?.token===previous.token)busy = false;
   }
 }
 async function puzzleMove(uci) {
@@ -226,13 +237,13 @@ function displayAttempt(a, animation = null) {
   const r = a.result,
     series = a.series;
   const verdict = {
-    solved: "Problema resolvido",
+    solved: a.gradedResult&&a.gradedResult!=='solved'?"Resolvido com auxílio · sem pontos adicionais":"Problema resolvido",
     timeout: "Tempo esgotado",
     wrong: "Lance insuficiente",
     abandoned: "Tentativa encerrada",
     assisted: "Estudo com auxílio",
   }[r];
-  const messageText = a.uncertain
+  const messageText = a.feedback?.plainWhy || a.feedback?.why || (a.uncertain
     ? "Alternativa inconclusiva. Precisa de análise adicional. Tente outra linha ou use a análise livre, sem penalidade por este lance."
     : r
       ? r === "wrong"
@@ -242,7 +253,7 @@ function displayAttempt(a, animation = null) {
         ? "Dica · " + a.hint
         : a.done.length
           ? "Encontre a continuação."
-          : "Encontre o melhor lance.";
+          : "Encontre o melhor lance.");
   const next = a.session?.end
     ? "Concluir sessão"
     : a.mode === "spaced"
@@ -256,16 +267,19 @@ function displayAttempt(a, animation = null) {
           : "Próximo";
   $("#extra").innerHTML = `<div class="card puzzleBody">
  <div class="row"><div class="kicker">${modes[a.mode]}</div><button id="favorite" title="Favoritar" aria-label="Favoritar" class="icon ${a.favorite ? "chosen" : ""}">${icon("star")}</button></div>
- <h2 class="${r === "solved" ? "best" : r === "wrong" ? "blunder" : ""}">${verdict || (a.mate ? "Mate em até " + a.mate : "Sua vez")}</h2>
+ <h2 class="${r === "solved" ? "best" : r === "wrong" ? "blunder" : ""}">${verdict || (a.feedback?.verdict==='inferior'?'Tente novamente deste lance':a.uncertain?'Análise inconclusiva':a.mate ? "Mate em até " + a.mate : "Sua vez")}</h2>
  ${series ? `<div class="metricRow">${series.ended ? "Fim da série" : "Série"} · ${series.solved} acertos · ${series.errors} erros</div>` : ""}
  ${a.session ? `<div class="metricRow">${a.session.end ? "Sessão encerrada" : "Sessão"} · ${a.session.completed} de ${a.session.size} · ${a.session.correct} acertos</div>` : ""}
  <div class="metricRow">${a.day && a.mode === "daily" ? a.day : "Problema #" + esc(a.id)} <strong>${a.rating} <span id="puzzleTimer"></span></strong></div>
- ${a.mode === "rated" && a.eligible === false && !r ? "<small>Já praticado · Sem alteração no rating</small>" : ""}
+ ${a.mode === "rated" && a.eligible === false && !r && !a.gradedResult ? "<small>Treino assistido ou já praticado · Sem alteração no rating</small>" : ""}
+ ${!r&&a.gradedResult?'<div class="metricRow" id="puzzleGrade">Pontuação desta tentativa <b>'+(a.competitive?(a.delta>0?'+':'')+a.delta+' · '+a.ratingAfter:'Sem alteração')+'</b></div><small>Esta pontuação fica fixa neste problema. Novos erros, dicas ou a solução não descontam mais pontos. Concluir com auxílio não dá pontos.</small>':''}
  <p id="puzzleNote">${esc(messageText)}</p>
- ${a.note ? `<small>${esc(a.note)}</small>` : ""}
+ ${a.uncertain&&a.rejectedMove?'<button id="puzzleDeeper" class="soft">Analisar mais esta jogada</button>':''}
+ ${a.note && !a.feedback ? `<small>${esc(a.note)}</small>` : ""}
+ ${a.feedback?.actual?.san?`<details><summary>Ver a variante da sua jogada</summary><p>${esc(a.feedback.actual.san)}</p><small>Variante calculada · profundidade ${a.feedback.depth}. Não é uma demonstração de todas as defesas.</small></details>`:''}
  ${
    r
-     ? `<div class="metricRow">Rating interno <b>${a.competitive ? (a.delta > 0 ? "+" : "") + a.delta + " · " + a.ratingAfter : "Sem alteração"}</b></div>
+     ? `<div class="metricRow">${a.gradedResult==='wrong'?'Pontuação da primeira tentativa':'Rating interno'} <b>${a.competitive ? (a.delta > 0 ? "+" : "") + a.delta + " · " + a.ratingAfter : "Sem alteração"}</b></div>
  <p>${a.themes
    .split(" ")
    .map((t) => dash.themes[t])
@@ -274,8 +288,8 @@ function displayAttempt(a, animation = null) {
      : ""
  }
  ${a.san ? `<p><b>${esc(a.san)}</b></p><button id="puzzleLine" class="text">Reproduzir solução</button>` : ""}
- ${r ? `<button id="advance" class="primary wide">${next} ${icon("next")}</button>` : ""}
- <div class="pair">${r ? '<button class="soft" id="retryPuzzle">Refazer</button>' : '<button class="soft" id="hint">Dica</button>'}
+ ${r && r!=='wrong' ? `<button id="advance" class="primary wide">${next} ${icon("next")}</button>` : ""}
+ <div class="pair">${r ? '<button class="soft" id="retryPuzzle">'+(r==='wrong'?'Continuar desta posição':'Refazer')+'</button>' : '<button class="soft" id="hint">Dica</button>'}
  ${!a.san ? '<button class="soft" id="reveal">Solução</button>' : '<button class="soft" id="inspectPuzzle">Analisar</button>'}</div>
  ${!a.san ? '<button class="text" id="inspectPuzzle">Analisar com Stockfish</button>' : ""}
  ${a.url ? `<a target="_blank" rel="noreferrer" href="${esc(a.url)}">Partida original ↗</a>` : ""}
@@ -284,14 +298,15 @@ function displayAttempt(a, animation = null) {
   if (!newBoard && a.hint) paintMarks();
   $("#favorite").onclick = () => tacticAction("favorite");
   if ($("#hint")) $("#hint").onclick = () => tacticAction("hint");
+  if($('#puzzleDeeper'))$('#puzzleDeeper').onclick=()=>tacticAction('move',{uci:a.rejectedMove,deeper:true});
   if ($("#reveal"))
     $("#reveal").onclick = () =>
       !a.result
-        ? confirmAction("Mostrar solução?", "A tentativa será encerrada por abandono.", "Ver solução", () =>
+        ? confirmAction("Mostrar solução?", "A solução conta como ajuda: −15 pontos se ainda não houve penalidade neste problema. Você poderá continuar para praticar, sem ganhar pontos.", "Ver solução", () =>
             tacticAction("reveal"),
           )
         : tacticAction("reveal");
-  if ($("#retryPuzzle")) $("#retryPuzzle").onclick = () => startPuzzle({ retry: true, mode: "free" });
+  if ($("#retryPuzzle")) $("#retryPuzzle").onclick = () => r==='wrong'?tacticAction('resume'):startPuzzle({ retry: true, mode: "free" });
   if ($("#advance"))
     $("#advance").onclick = () =>
       a.session?.end
@@ -343,6 +358,7 @@ function displayAttempt(a, animation = null) {
         )
       : go("puzzles");
   puzzleTime();
+  if(typeof PuzzleCoach!=='undefined')PuzzleCoach.mount({note:$('#puzzleNote'),feedback:a.feedback,key:a.token+':'+(a.revision||0),deadline:a.deadline});
 }
 async function openStudy(fen, context = null, line = [], backToken = null) {
   if (dash.active && !context) return resume();

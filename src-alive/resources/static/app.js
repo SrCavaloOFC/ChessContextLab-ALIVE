@@ -21,6 +21,7 @@ const live = () => game && !game.finished && !game.aux;
 const canPlay = () =>
   game &&
   !busy &&
+  !(typeof PuzzleCoach !== "undefined" && PuzzleCoach.active) &&
   !(typeof mainMotion !== "undefined" && mainMotion.busy && !game.pending) &&
   !game.finished &&
   game.mode !== "blindgame" &&
@@ -196,7 +197,7 @@ board.onpointermove = (e) => {
     drag.moved = true;
     mainMotion.holdDrag(drag.token);
   }
-  drag.token.style.transform = `translate(${x}px,${y}px) scale(1.12)`;
+  drag.token.style.transform = `translate(${x}px,${y}px)`;
   $(".square.hover")?.classList.remove("hover");
   document.elementFromPoint(e.clientX, e.clientY)?.closest(".square")?.classList.add("hover");
 };
@@ -534,6 +535,7 @@ async function sendMove(uci, dragged = false, confirmed = false) {
   selected = null;
   clearMarks();
   if (game.aux) {
+    const coaching = typeof PuzzleCoach !== "undefined" ? PuzzleCoach.beginMove() : null;
     const token = mainMotion.tokens[uci.slice(0, 2)], ticket = token && mainMotion.drags.get(token);
     const nav = navigation;
     try {
@@ -544,6 +546,7 @@ async function sendMove(uci, dragged = false, confirmed = false) {
       if (navigation === nav) message(e.message);
     } finally {
       if (ticket) await mainMotion.returnDrag(token, ticket);
+      if (coaching) await PuzzleCoach.afterMove(coaching);
     }
     return;
   }

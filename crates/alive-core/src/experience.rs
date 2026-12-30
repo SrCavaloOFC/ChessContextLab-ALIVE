@@ -658,13 +658,13 @@ impl Alive {
             )
         };
         let p = chess::board(&fen, false)?;
-        let mut item = json!({"token":id(),"fen":fen,"kind":kind});
+        let mut item = json!({"token":id(),"revision":0,"fen":fen,"kind":kind});
         self.put("decision", &item)?;
         item["legal"] = json!(chess::legal(&p));
         Ok(item)
     }
     fn judge(&mut self, d: &Value) -> Result<Value> {
-        let item = self
+        let mut item = self
             .kv("decision")?
             .ok_or("Decisão já registrada ou posição alterada.")?;
         if item["token"] != d["token"] {
@@ -673,46 +673,22 @@ impl Alive {
         let p = chess::board(string(&item, "fen"), false)?;
         let u = string(d, "uci");
         let m = chess::mv(&p, u)?;
-        let depth = integer(&self.settings, "depth", 14).max(15) as u32;
-        let lines = self.lines(
-            &p,
-            &[],
-            string(&item, "fen"),
-            1,
-            Some(2000),
-            Some(depth),
-            20,
-            false,
-        )?;
-        let best = lines[0].pv.first().ok_or("Busca incompleta")?.clone();
-        let roots = if best == u {
-            vec![best.clone()]
-        } else {
-            vec![best.clone(), u.to_owned()]
-        };
-        let lines = self.engine(false)?.analyse_roots(
-            &p,
-            string(&item, "fen"),
-            &[],
-            2000,
-            depth,
-            20,
-            roots.len(),
-            &roots,
-            &AtomicBool::new(false),
-        )?;
-        let a = lines.iter().find(|e| e.pv.first().is_some_and(|v| v == u));
-        let b = lines.iter().find(|e| e.pv.first() == Some(&best));
-        let (Some(a), Some(b)) = (a, b) else {
-            return Ok(
-                json!({"verdict":"uncertain","why":"Profundidade insuficiente. Nenhum resultado registrado."}),
-            );
-        };
-        if a.depth.min(b.depth) < 10 {
-            return Ok(
-                json!({"verdict":"uncertain","why":"Profundidade insuficiente. Nenhum resultado registrado."}),
-            );
+        if d["revision"].is_number()&&integer(d,"revision",0)!=integer(&item,"revision",0){return Err("A posição mudou. Reabra a decisão atual.".into());}
+        let prefs=self.prefs()?;let feedback_key=format!("{u}:{}:{}:{}:{}",self.settings,prefs["engine_path"],prefs["syzygy"],flag(d,"deeper"));
+        if !flag(d,"deeper")&&item["feedbackKey"]==feedback_key&&item["lastFeedback"].is_object(){
+            let mut cached=item["lastFeedback"].clone();
+            if !cached["feedback"]["steps"].is_array(){let f=super::training_feedback::explain(&p,u,string(&cached,"verdict"),cached["actual"].is_object().then_some(&cached["actual"]),cached["ref"].is_object().then_some(&cached["ref"]),0)?;if cached["feedback"].is_object(){for field in ["plainWhy","steps","mateLimit"]{cached["feedback"][field]=f[field].clone();}}else{cached["feedback"]=f;}}
+            item["revision"]=json!(integer(&item,"revision",0)+1);cached["revision"]=item["revision"].clone();cached["assisted"]=json!(true);cached["independent"]=json!(false);cached["cached"]=json!(true);item["lastFeedback"]=cached.clone();self.put("decision",&item)?;return Ok(cached);
         }
+        let depth=integer(&self.settings,"depth",14).max(16) as u32;
+        let ms=if flag(d,"deeper"){1800}else{400};
+        let lines=self.lines(&p,&[],string(&item,"fen"),2,Some(ms),Some(depth),20,false)?;
+        let best=lines.first().and_then(|e|e.pv.first()).ok_or("Busca incompleta")?.clone();
+        let roots=if best==u{vec![best.clone()]}else{vec![best.clone(),u.to_owned()]};
+        let lines=if lines.iter().any(|e|e.pv.first().is_some_and(|v|v==u)){lines}else{self.engine(false)?.analyse_roots(&p,string(&item,"fen"),&[],ms,depth,20,roots.len(),&roots,&AtomicBool::new(false))?};
+        let actual=lines.iter().find(|e|e.pv.first().is_some_and(|v|v==u));let reference=lines.iter().find(|e|e.pv.first()==Some(&best));
+        let (Some(a),Some(b))=(actual,reference)else{return Ok(json!({"verdict":"uncertain","why":"Busca incompleta. Tente novamente desta posição ou peça mais análise.","revision":item["revision"]}));};
+        if a.depth.min(b.depth)<10{return Ok(json!({"verdict":"uncertain","why":"Profundidade insuficiente. Nenhum resultado registrado; tente novamente desta posição.","revision":item["revision"]}));}
         let actual = chess::variation(&p, a, p.turn());
         let reference = chess::variation(&p, b, p.turn());
         let ma = integer(&actual, "mate", 0);
@@ -721,9 +697,9 @@ impl Alive {
             ma > 0 && ma <= mr
         } else if let (Some(a), Some(b)) = (actual["cp"].as_i64(), reference["cp"].as_i64()) {
             if (36..=74).contains(&(b - a)) {
-                return Ok(
-                    json!({"verdict":"uncertain","why":"Diferença na faixa de incerteza de 36 a 74 cp. Tente outra opção.","ref":reference,"actual":actual}),
-                );
+                let feedback=super::training_feedback::explain(&p,u,"uncertain",Some(&actual),Some(&reference),0)?;
+                item["revision"]=json!(integer(&item,"revision",0)+1);item["feedbackShown"]=json!(true);
+                let result=json!({"verdict":"uncertain","why":feedback["why"],"ref":feedback["reference"],"actual":actual,"feedback":feedback,"revision":item["revision"],"assisted":true,"independent":false});item["feedbackKey"]=json!(feedback_key);item["lastFeedback"]=result.clone();self.put("decision",&item)?;return Ok(result);
             }
             a >= b - 35
         } else {
@@ -737,7 +713,11 @@ impl Alive {
         } else {
             "A busca encontrou uma resposta mais forte à sua escolha. Compare as variantes."
         };
-        let result = json!({"verdict":verdict,"why":why,"ref":reference,"actual":actual,"played":SanPlus::from_move(p,m).to_string()});
+        let feedback=super::training_feedback::explain(&p,u,verdict,Some(&actual),Some(&reference),0)?;
+        let mut after=p.clone();after.play_unchecked(m);
+        let assisted=integer(&item,"attempts",0)>0||flag(&item,"feedbackShown");
+        item["attempts"]=json!(integer(&item,"attempts",0)+1);item["revision"]=json!(integer(&item,"revision",0)+1);
+        let result=json!({"verdict":verdict,"why":if ok{why.to_owned()}else{string(&feedback,"why").to_owned()},"ref":if ok{reference}else{feedback["reference"].clone()},"actual":actual,"played":SanPlus::from_move(p,m).to_string(),"fen":chess::fen(&after),"revision":item["revision"],"feedback":feedback,"assisted":assisted,"independent":!assisted});
         self.db
             .execute(
                 "INSERT INTO decisions(item,stamp,uci,verdict,evidence) VALUES(?,?,?,?,?)",
@@ -762,7 +742,7 @@ impl Alive {
                 .optional()
                 .map_err(error)?
                 .unwrap_or(-1);
-            let step = if ok { (prev + 1).min(4) } else { 0 };
+            let step = if ok&&!assisted { (prev + 1).min(4) } else { 0 };
             self.db
                 .execute(
                     "REPLACE INTO study_review VALUES(?,?,?,?,?)",
@@ -776,7 +756,7 @@ impl Alive {
                 )
                 .map_err(error)?;
         }
-        self.remove("decision")?;
+        if ok{self.remove("decision")?;}else{item["feedbackKey"]=json!(feedback_key);item["lastFeedback"]=result.clone();item["feedbackShown"]=json!(true);self.put("decision",&item)?;}
         Ok(result)
     }
     fn coach(&self) -> Result<Value> {

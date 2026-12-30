@@ -67,16 +67,47 @@ const drawings = {
       .join(""),
   k: '<path fill="none" stroke-width="3.6" d="M32 4V16M26 9H38"/><path d="M14 49L16 41C-1 23 16 15 26 23Q26 16 32 15Q38 16 38 23C48 15 65 23 48 41L50 49Z"/><path class="line" d="M26 23Q32 28 32 36Q32 28 38 23M16 41Q32 34 48 41M16 45Q32 39 48 45"/>',
 };
-function piece(p) {
+// Entalhe: original geometry, shared baseline and restrained ivory/graphite
+// modelling. No external assets, font glyphs or third-party piece tracings.
+let activePieceFamily = 'lab';
+const entalheShapes = {
+  p: '<circle cx="32" cy="15" r="8"/><path d="M24 25Q32 23 40 25L39 29H25Z"/><path d="M27 30H37C36 36 38 40 43 46L44 49H20L21 46C26 40 28 36 27 30Z"/>',
+  r: '<path d="M15 10H23V16H28V10H36V16H41V10H49V23L44 27L42 45L46 49H18L22 45L20 27L15 23Z"/><path fill="none" d="M20 26H44M22 43H42"/>',
+  n: '<path d="M19 49L20 44Q23 37 31 30L26 26L20 30L13 29L11 25L22 13L23 6L29 11L35 9Q49 16 47 34L45 49Z"/><path fill="none" d="M36 17Q43 27 37 42M14 25L19 24"/>',
+  b: '<path d="M32 6C27 13 19 18 21 26Q22 32 28 34L27 40L21 46L20 49H44L43 46L37 40L36 34Q42 32 43 26C45 18 37 13 32 6Z"/><path fill="none" d="M37 15L29 25M25 34H39M26 40H38"/>',
+  q: '<path d="M17 17L24 26L25 13L32 24L39 13L40 26L47 17L43 33L37 36L38 43L44 49H20L26 43L27 36L21 33Z"/><circle cx="17" cy="14" r="3"/><circle cx="25" cy="10" r="3"/><circle cx="32" cy="7" r="3"/><circle cx="39" cy="10" r="3"/><circle cx="47" cy="14" r="3"/><path fill="none" d="M23 32Q32 29 41 32M27 37H37M25 43H39"/>',
+  k: '<path d="M29 3H35V8H40V13H35V19H29V13H24V8H29Z"/><path d="M24 20Q32 16 40 20L44 25L38 33L37 42L44 49H20L27 42L26 33L20 25Z"/><path fill="none" d="M24 27Q32 23 40 27M26 33H38M27 42H37"/>'
+};
+function entalhePiece(p) {
+  const light=p===p.toUpperCase(),type=p.toLowerCase();
+  const body=light?'#f4ecd9':'#37434c',edge=light?'#4c493e':'#121c23',shade=light?'#c9baa0':'#202c35',glint=light?'#ffffff':'#a0b3be';
+  return `<svg aria-hidden="true" class="piece ${light?'white':'black'}" data-piece-symbol="${p}" data-piece-family="entalhe" viewBox="0 0 64 64"><metadata>Entalhe original vector geometry; Chess Context Lab; CC0-1.0</metadata><g class="pieceSculpt"><g fill="${body}" stroke="${edge}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${entalheShapes[type]}<path d="M19 49H45L49 53V58H15V53Z"/></g><path d="M17 54H47V56H17Z" fill="${shade}"/><path d="M21 51H43M25 32L24 40" fill="none" stroke="${glint}" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>${type==='n'?`<circle cx="28" cy="19" r="1.5" fill="${edge}"/>`:''}</g></svg>`;
+}
+function piece(p, family = activePieceFamily) {
+  family=Object.hasOwn(PieceSkins.labels,family)?family:'lab';
+  const image=PieceSkins.image(p,family);
+  if(image)return `<svg aria-hidden="true" class="piece ${p===p.toUpperCase()?'white':'black'}" data-piece-symbol="${p}" data-piece-family="${family}" viewBox="0 0 64 64"><g class="pieceSculpt"><image href="${image}" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></g></svg>`;
+  if (family === 'entalhe') return entalhePiece(p);
   const type = p.toLowerCase();
   return (
     '<svg aria-hidden="true" class="piece ' +
     (type === p ? "black" : "white") +
-    '" viewBox="0 0 64 64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">' +
-    drawings[type] +
-    base +
+    '" data-piece-symbol="'+p+'" data-piece-family="'+family+'" viewBox="0 0 64 64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">' +
+    '<g class="pieceSculpt">' + drawings[type] +
+    base + '</g>' +
     "</svg>"
   );
+}
+function refreshPieceSVG(el,replacement) {
+  const held=['drag','ghost5'].filter(c=>el.classList.contains(c));
+  el.innerHTML=replacement.innerHTML;
+  for(const attribute of ['class','viewBox','stroke-width','stroke-linejoin','stroke-linecap']){
+    const value=replacement.getAttribute(attribute);
+    if(value===null)el.removeAttribute(attribute);else el.setAttribute(attribute,value);
+  }
+  el.classList.add(...held);
+  el.dataset.pieceFamily=replacement.dataset.pieceFamily;
+  el.dataset.pieceSymbol=replacement.dataset.pieceSymbol;
 }
 document.querySelectorAll("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
 document.querySelectorAll("[data-piece]").forEach((el) => (el.outerHTML = piece(el.dataset.piece)));

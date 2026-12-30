@@ -7,6 +7,7 @@
     <title>Chess Context Lab — 6.0 AUREA</title>
     <link rel="icon" href="/static/aurea-knight.svg" />
     <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/piece-skins.js"></script>
     <script defer src="/static/art.js"></script>
     <script defer src="/static/app.js"></script>
     <link rel="stylesheet" href="/static/portal.css" />
@@ -33,6 +34,7 @@
     <script defer src="/static/mind-report.js"></script>
     <script defer src="/static/mind-hints.js"></script>
     <script defer src="/static/mind-layout.js"></script>
+    <script defer src="/static/mind-context.js"></script>
     <script defer src="/static/flow-ui.js"></script>
     <link rel="stylesheet" href="/static/mind-narration.css" />
     <link rel="stylesheet" href="/static/mind-learning.css" />
@@ -40,8 +42,12 @@
     <link rel="stylesheet" href="/static/flow.css" />
     <link rel="stylesheet" href="/static/aurea.css" />
     <script defer src="/static/aurea.js"></script>
+    <script defer src="/static/table-styles.js"></script>
+    <link rel="stylesheet" href="/static/table-styles.css" />
     <link rel="stylesheet" href="/static/updates.css" />
     <script defer src="/static/updates.js"></script>
+    <link rel="stylesheet" href="/static/puzzle-coach.css" />
+    <script defer src="/static/puzzle-coach.js"></script>
   </head>
   <body data-aurea="aurea">
     <aside id="rail">
@@ -152,10 +158,8 @@
           <button class="text" id="focusBtn" title="Concentração (F)">Concentração</button>
           <button class="text" id="listBtn">Ocultar lances</button>
           <button class="text" id="fullBtn">Tela cheia</button>
-          <select aria-label="Som ambiente" id="soundscape">
+          <select aria-label="Som ambiente" id="soundscape" hidden disabled>
             <option value="none">Sem ambiente</option>
-            <option value="rain">Chuva</option>
-            <option value="soft">Ruído suave</option>
           </select>
         </div>
         <div id="live">
