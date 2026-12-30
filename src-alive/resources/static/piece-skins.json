@@ -941,6 +941,1346 @@
           "sha256": "b3f992be7d10e9050d2df16a8a4321fc2d88fb5238f62289d31c837dfbb24e62"
         }
       }
+    },
+    {
+      "id": "skin-imperial",
+      "name": "Clássico Imperial",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-02-29.zip",
+      "sourceArchiveSha256": "5ef7f13cfe54f7be24d15f6a41dfd95ea6c2702d135d86fb8ed63032853fae45",
+      "sourceTheme": "classic",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-imperial-wk.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wk.png",
+          "sha256": "080b562e14735b7574fb3d7fc30006c355126fe1a0373ee14820635bdb2fe581",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "a506aec05c73c4fd30a01450e081844fe87732adc1814076411a3a4c8f1a1183"
+        },
+        "Q": {
+          "file": "piece-skin-imperial-wq.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wq.png",
+          "sha256": "f92cb930fb40716bc804e1b0a9246d339af3419882da38923e78d59c6241bc23",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "76a0a8ae17fdeab0a7868e891c50d7551729a5e53af50a0f962c49faa0d6a80b"
+        },
+        "R": {
+          "file": "piece-skin-imperial-wr.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wr.png",
+          "sha256": "90793956e8eb1b005a8f3a00c0dae2f6a741033f15495a9ee72188a82560d8fe",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "757a1418e4b3888d64f28f578159b2e2ff9533b3ed8685ff01ec5bd3eaecff80"
+        },
+        "B": {
+          "file": "piece-skin-imperial-wb.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wb.png",
+          "sha256": "09b4ed0e0a2c6bac77682f7309680c34aaac95946953c6c1edb068a6458027f3",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "a7fb0e11824db3107d5be0cfbaca1ecb403153036a9f7864bfc24b37be70dc73"
+        },
+        "N": {
+          "file": "piece-skin-imperial-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wn.png",
+          "sha256": "6bae3cf4fabb4588afe2be428a638545ff3d26c9459b1400851565897bbc4a32",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "6226a263aa5974ef6d0d4697ce883b20b424a609b675ad4bdf1aad3e1b2ff99e"
+        },
+        "P": {
+          "file": "piece-skin-imperial-wp.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wp.png",
+          "sha256": "f74f0a699ef020f8c54b5d9096983540c439f389174dfd384f02d0d2cd3b141d",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "ada5c6f6d214eb68395cbf0e17f633369472cd26353ff6ccccc614217c028932"
+        },
+        "k": {
+          "file": "piece-skin-imperial-bk.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/bk.png",
+          "sha256": "01d41fdd7bd838b59a004fc38e2abbb7446389bf211448c921779fd57ecea256",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "b6ad2676cefc7827e416d881d0760d41c2d63f22170737b1451950eb26ab955a"
+        },
+        "q": {
+          "file": "piece-skin-imperial-bq.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/bq.png",
+          "sha256": "e79a4092333ef3303dcfb73a48f87d0827e6dc3ed3bf8465f26e11053e67fcfb",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "6287d81ed83e456b81cc3057e062c212bd869bd19f2a937913979ae4aa46e8f7"
+        },
+        "r": {
+          "file": "piece-skin-imperial-br.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/br.png",
+          "sha256": "bc3849e4794d57ecf39f7335d1236657fb89563efe62bf501db5f3d5763f931a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "ec381558a0d4e3a5a171cbfbaf5ea99fafd83815bdfd71e6380cf0a8f9ce776e"
+        },
+        "b": {
+          "file": "piece-skin-imperial-bb.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/bb.png",
+          "sha256": "3ffaa366d3f2fb5852789b671a51cd1a88d1e5c393bbbe9a539ad1bafe8ee132",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "489fa8492817ecfcb0f8a520dc2b28335ddde9df864cedf748d3d5be74682e4a"
+        },
+        "n": {
+          "file": "piece-skin-imperial-bn.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/bn.png",
+          "sha256": "6a2276bef88c5becd806a4225de72d4092f90e86366d34a28afaab07f5fb2240",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "326196613c9eec9e46ad00bd91c9be942fa639fe673e2b600da13e494a6062b5"
+        },
+        "p": {
+          "file": "piece-skin-imperial-bp.png",
+          "original": "imagens_2026-12-30T14-02-29.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/bp.png",
+          "sha256": "5b755a4b77a91900ce3e09deba7aae947a8af021c75f341ed6ee2e82c848e48a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "918cbd52d3bf4a2ca2c79618ffe7966484420a1b6a75f8274d6d3428b6cbde3d"
+        }
+      }
+    },
+    {
+      "id": "skin-jornal",
+      "name": "Jornal",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-03-10.zip",
+      "sourceArchiveSha256": "399de4bdaa611af5afdb2cbf19666af6c3b641a9bcea18892c9e982502c6e384",
+      "sourceTheme": "newspaper",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-jornal-wk.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wk.png",
+          "sha256": "4e35323c0c545e79e350b681be892d2151ef4cd64f12296f84bc8924e78507be",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "7ff5216107bdcedb81e8ded60345eb0232ad32120c81b11a6d4f79e1fc2061cf"
+        },
+        "Q": {
+          "file": "piece-skin-jornal-wq.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wq.png",
+          "sha256": "a6d84453c9df3b1336fdb23c678e63cfe1a6ea1f98eed554f577d51e66c9769c",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "6763db2125de0fbacc571b5c8d1b6baf0c5e5f717bfe1194bef254dee8ac96d1"
+        },
+        "R": {
+          "file": "piece-skin-jornal-wr.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wr.png",
+          "sha256": "4e84ec246c6f7a280a5373ae4adb9aca7fb91488f97f25c6be279817076c16d6",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "2498121dec2061029342890263d7f27cf265327d4e22885e3af90f7472e0544d"
+        },
+        "B": {
+          "file": "piece-skin-jornal-wb.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wb.png",
+          "sha256": "59470b1336daa7207191f102266d23fb86f133d5c8881e02ffbce1524bfb7d95",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "47a8471ec49875d45e56943cbd94d721a27d81a5d209757bb8816ce148bd31dd"
+        },
+        "N": {
+          "file": "piece-skin-jornal-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wn.png",
+          "sha256": "b4db02ba3f95d2f7d392dc9ae2c8c5ddae955644f83a44296896423786adcf20",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "1f586966767a9994ff66a14b57d66c7e8f04665806ca6112956b5d088076c94b"
+        },
+        "P": {
+          "file": "piece-skin-jornal-wp.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wp.png",
+          "sha256": "34b6953a8a2d6b037102322ad24d40e460a1f8fb9e63a9cbc1e78023fb1f8810",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "29d34e91c2179e39b1632a41a285db7c7fc74d0e06225ba92ed70cd3866913cf"
+        },
+        "k": {
+          "file": "piece-skin-jornal-bk.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/bk.png",
+          "sha256": "4182394a15223a54d056389b5911f464ec63284dad8d414e6b4a077ffa7bf19e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "520b723b265449495b5ae608e55b1651b170325ac621e45962a9c5bef3600eda"
+        },
+        "q": {
+          "file": "piece-skin-jornal-bq.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/bq.png",
+          "sha256": "c65378f5fb939c4b4018d6e099d6e757f323dda00e3202499d70a49164135be0",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "a7e687828fa6f44b1878cbfd8cc3ad8f3b6709aa011aec245558405ec8128758"
+        },
+        "r": {
+          "file": "piece-skin-jornal-br.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/br.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/br.png",
+          "sha256": "9e1fbb681de07de3021743c3df131a85bc37e1edad8bc2048068295a3c5c6148",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "3c73d354e376bb68e9b2b740a90589aa5f04864055cca99d1cdbc6cbdda44fe2"
+        },
+        "b": {
+          "file": "piece-skin-jornal-bb.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/bb.png",
+          "sha256": "10793b747c37e26ad3ebc29acd7d3300c148f826b8366949898fd6b9ce0f1e4a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "caf1b2d6c2b3ef60b28fc6621090227f2ac96b86c80e50c8b43c7067613d6d4b"
+        },
+        "n": {
+          "file": "piece-skin-jornal-bn.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/bn.png",
+          "sha256": "47be0e6af9aa5d0001b72dfa85508f2fe92cf00987e5d0d6a8afcad99077df0f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "8500876abbb6e107324ca4d573bc2e248c4641d57446fb463d12e0804fd5d3f1"
+        },
+        "p": {
+          "file": "piece-skin-jornal-bp.png",
+          "original": "imagens_2026-12-30T14-03-10.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/bp.png",
+          "sha256": "0e63a3b05bf074c8fcb23877f6b7e9164e267a2e7ba640db2fc7f9acb4ee6bf0",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "88e568963d99a9edd61bd196610b8a9d888d43ce2d5a21d3334abea2bf482d44"
+        }
+      }
+    },
+    {
+      "id": "skin-ouro-fosco",
+      "name": "Ouro Fosco",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-04-00.zip",
+      "sourceArchiveSha256": "68364af457583a0d4d015412b89375610ac62b2d9dc7055c834865955885420d",
+      "sourceTheme": "club",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-ouro-fosco-wk.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wk.png",
+          "sha256": "631a12c30b7b7e8f522dad3fca843132c871f8b5d4fe65e13e5426c687054b50",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "56e48129dfb71f0c2620b343461b93dcfc64b5ac80a71c41244ddac925c7df34"
+        },
+        "Q": {
+          "file": "piece-skin-ouro-fosco-wq.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wq.png",
+          "sha256": "48c3b951bdf7fc70d2cde92732a3b6ded76cab13c37d778b6a3741e28bb04da3",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "2765828c788bd4f1688d389d9737fa0a0c5ec8e49befa347685581161faa97d2"
+        },
+        "R": {
+          "file": "piece-skin-ouro-fosco-wr.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wr.png",
+          "sha256": "6f6f5ca7f2438ddf79ecc450f4a43f07065e360b56abb4460fce9895abbdd427",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4fadcd291763a99a303c6886366fd6658903408f3b158dbc2e141040f870b74d"
+        },
+        "B": {
+          "file": "piece-skin-ouro-fosco-wb.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wb.png",
+          "sha256": "ade7d4716e4d167763b3fac97b521afd2c3daf760222d9ff1d9bd70c098a4d5a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "19a4b36d6ffbfe3cef481ecec333776e2cf696676a2f73341a949b80e6dd2080"
+        },
+        "N": {
+          "file": "piece-skin-ouro-fosco-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wn.png",
+          "sha256": "8dc8afe87ad193d6c3c5f49fa2a0204cb4224f880ed27d141c7e0c3ee071cdf6",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "f4677cbc0b8583aee4206751e504ae3414a07ccc63d035f74c55587cd56d2807"
+        },
+        "P": {
+          "file": "piece-skin-ouro-fosco-wp.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wp.png",
+          "sha256": "730b8d63799a129bc6822fdd687bf796d8bbb9a703f8c93ab7167001f482f257",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "3e79b76ee157a09fd8f5b6e9086e618f14e69ce6d5d393d70806aa6184e9b8f1"
+        },
+        "k": {
+          "file": "piece-skin-ouro-fosco-bk.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/bk.png",
+          "sha256": "df2d599c884833e045a92d84b8b324bcf9e7b74f2c705efd296d8eb320f4db2a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4600f4a0016f3e03974452e155e6a64b8011866b662cddd4ce6140c5ab37c75e"
+        },
+        "q": {
+          "file": "piece-skin-ouro-fosco-bq.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/bq.png",
+          "sha256": "b932161b6c6b1019260b5cfff9ea8747db45f025a2a2a87a3edb442b1247e56f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "87d1f915207c9b7b4d5fdfa0b8a1b4daf05f51ec552fb1abed5ec96d0bb0ec69"
+        },
+        "r": {
+          "file": "piece-skin-ouro-fosco-br.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/br.png",
+          "sha256": "b5cb87e399ac8c9a31ae187cd43fdd7dcf39604d4374ac771cd18ffe07271fca",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "e04e4df8ed8ef26a7ddfaf8e5eb975a42d0942b50951a506bce40a15967ef4a8"
+        },
+        "b": {
+          "file": "piece-skin-ouro-fosco-bb.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/bb.png",
+          "sha256": "424dcf25a601d9ab893715c95bfbc531688eb47137746c6bfb5749e342d179dc",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "7c130f75bc59e0fac71cf67cdfb1b8219773abafcdbd38f4db546881f88618fe"
+        },
+        "n": {
+          "file": "piece-skin-ouro-fosco-bn.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/bn.png",
+          "sha256": "f229cfea93103f2a2657f9b8a69613e8dc5e38773815ad44ec2c6f4268201bfe",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "2d068d280a048044f071dc114fae98ad8a69998451ef84759dbc55ec739bc590"
+        },
+        "p": {
+          "file": "piece-skin-ouro-fosco-bp.png",
+          "original": "imagens_2026-12-30T14-04-00.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/bp.png",
+          "sha256": "3647e524fcbe1d7331b3baceb96e9e4f44df8cdfc3ccbdf6a26e1a39428d076c",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "e819c512784dd9f2f11146aeccd25a4e944ae96a76d35bddf9997be409da06e4"
+        }
+      }
+    },
+    {
+      "id": "skin-cromo",
+      "name": "Cromo",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-04-31.zip",
+      "sourceArchiveSha256": "a2b6595c14f2531d41784a00a968da6e6e623a12099b9bf33ec9a546dccbfe65",
+      "sourceTheme": "metal",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-cromo-wk.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wk.png",
+          "sha256": "57708c8e2fb9b1da7b2deafc9b7be709267f2bb95d76ef7e10a26970b6991fbe",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "cba6398c82dcbc7e6f628afb12e4cefdc5b66dae4a8aed478f166bf5989f2334"
+        },
+        "Q": {
+          "file": "piece-skin-cromo-wq.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wq.png",
+          "sha256": "10d456e2f33d0af01b7db9d26268489dc5e87933eb965139e2fe64ae60acb680",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "2cf809f6a0b4130620fe18c2463274e23c1165d02dca938e3308ed09e90da42b"
+        },
+        "R": {
+          "file": "piece-skin-cromo-wr.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/wr.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wr.png",
+          "sha256": "f302ee5cd7d542ebfe270efdab2365109d6b9ca9e548c3bed370faddee4cb7e7",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4dc90f8bb100996fe93e4541bf83f156f6af97959cb82df3be8dc1b97dd96a23"
+        },
+        "B": {
+          "file": "piece-skin-cromo-wb.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wb.png",
+          "sha256": "86bf375cb28efade6cabf72ac4180368d19047c59fe324087c9107bfd838df2e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "df041e207d6032256a7b4a5d00747914c09077f21a3b00e50f35bfc1ad9bd0cd"
+        },
+        "N": {
+          "file": "piece-skin-cromo-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wn.png",
+          "sha256": "783f21c121c6ae51b17dd8f3cfe495407de339817037ec84b07d5c57c9f999ae",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "51a986fcacdd232babb31f04c0d6c10b61cb7d9a5f9ec052524cdc79018dc59d"
+        },
+        "P": {
+          "file": "piece-skin-cromo-wp.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wp.png",
+          "sha256": "9ca4d7ba9cc0e6babbae1d794f289d511da1d28eff1e75f22b875381eccf10b9",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "c706f208df073cf076bc43c10a0573d96adceef5c99eeecfcbf1aab77ff1dc78"
+        },
+        "k": {
+          "file": "piece-skin-cromo-bk.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/bk.png",
+          "sha256": "16079d5297024f4f9e2dbc6f8b735dc4b829f76b1aa9194105efdbb99550e877",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "feeeb877f03acca9b2e95abde35fd352999ff2c164400971b5d9ebfcd8504f78"
+        },
+        "q": {
+          "file": "piece-skin-cromo-bq.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/bq.png",
+          "sha256": "226dbadf8578e1827f61c6404fe3266e89f00d7b655d723b0664c1e014daab38",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "9fafc424c662dac7385e4e77518472ab98e2ea2adaacdfda5903c79a8b374696"
+        },
+        "r": {
+          "file": "piece-skin-cromo-br.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/br.png",
+          "sha256": "1fc3f07fa8cc04c3ccc78b3c45f61535ba38b5ade000a5562b0899af44833bf2",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "33315e9708277f287106c53f2bce7f5b9a56af2ff6a8090e79708e006c20945c"
+        },
+        "b": {
+          "file": "piece-skin-cromo-bb.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/bb.png",
+          "sha256": "c5481b3b93c5187cbcee2dea697bb31ce37464aed8caa75dac4bceb14bd8efee",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "18962a0fc402fba83af4ed3275e1dd7fe758996924978f6c6b0e85e24954b905"
+        },
+        "n": {
+          "file": "piece-skin-cromo-bn.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/bn.png",
+          "sha256": "4b25a61800721682c0df8074071c2b719370d9e5a9f8f850ba1f757a3a262dd9",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "5237f414ba36e40cff456ae121bd9dcd2c426882a77c3b49aa8761939b953e2d"
+        },
+        "p": {
+          "file": "piece-skin-cromo-bp.png",
+          "original": "imagens_2026-12-30T14-04-31.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/bp.png",
+          "sha256": "d45af5eb592a7e7e09cd2c8e27df1d52f319f48124983acc789f3698ad3232cd",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "60924766ad28dcc77aaa95ee08721cc34a172156a4bdd7c503c8fd54f0b1897b"
+        }
+      }
+    },
+    {
+      "id": "skin-diversao",
+      "name": "Diversão",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-05-11.zip",
+      "sourceArchiveSha256": "7001f921ce924e79b35601db122e16392473605ebfab701fc7ef14fb0b8fbabf",
+      "sourceTheme": "3d_chesskid",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-diversao-wk.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wk.png",
+          "sha256": "ab8d228daf0ca22e8bddc97866b5e07dbbdc5401c6a7cbdcc2fedd3c5e8afca8",
+          "width": 150,
+          "height": 216,
+          "pixelSha256": "47fa211516ff08de0748f2328aad7f408d0a56ed234ea9482df1811aff554b5b"
+        },
+        "Q": {
+          "file": "piece-skin-diversao-wq.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wq.png",
+          "sha256": "5e98482ef9036702b1a486d948c920b08024fea4954cac6208cd1adfae2477f5",
+          "width": 150,
+          "height": 209,
+          "pixelSha256": "ab43559deef752331cfd0f95d2756f91e3f7d27f2283f40dfed03cee5953b858"
+        },
+        "R": {
+          "file": "piece-skin-diversao-wr.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wr.png",
+          "sha256": "7b9cd612cd338d8af9d66ed94ea790fd73c6fe7529db6388a1e16fb734c7185d",
+          "width": 150,
+          "height": 175,
+          "pixelSha256": "94673420bca71a94b681f67cecc318c9b8cd0d457c77e1131ce070dd73b72577"
+        },
+        "B": {
+          "file": "piece-skin-diversao-wb.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wb.png",
+          "sha256": "0d1cfc3c7e25885dca77b263fe8639345c1843e0dd57815f13f1f5cf676f4035",
+          "width": 150,
+          "height": 189,
+          "pixelSha256": "e81e94ebe8727d6185e1e82f94ad7935140344c60d608c9ad9f3ba3d432cb51b"
+        },
+        "N": {
+          "file": "piece-skin-diversao-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wn.png",
+          "sha256": "de8dd8b0dd79fb9ccf39f4f27460988c0a123251d7dbe3eac90ff1c8260a8f42",
+          "width": 150,
+          "height": 191,
+          "pixelSha256": "236ab2e9c667452749dadc7e05abf6682c27d03ee1b99fc0e7de489c74a3fda9"
+        },
+        "P": {
+          "file": "piece-skin-diversao-wp.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wp.png",
+          "sha256": "d7eb6d6bee0509b4855ca4ed998d4a39d4518c7cf21baf18314187cdc0af21f3",
+          "width": 150,
+          "height": 156,
+          "pixelSha256": "045ca28abe814df2ac86a00648fe952790c080f0388fab551f5147a1984ac43b"
+        },
+        "k": {
+          "file": "piece-skin-diversao-bk.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/bk.png",
+          "sha256": "2f3881c25a22cc2641a0ba19a45515859b18d934429005c0eb492b50b440bd98",
+          "width": 150,
+          "height": 216,
+          "pixelSha256": "6533d069cbd060633c7b2d7ff5f7c74d2859a3f2da4f510901ff994593c756cc"
+        },
+        "q": {
+          "file": "piece-skin-diversao-bq.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/bq.png",
+          "sha256": "04a9efb8c1b3eed40f7ffe7fa0055072538c3c5656b5255d9788236f7e9979b9",
+          "width": 150,
+          "height": 209,
+          "pixelSha256": "a4688df2d02967898d1556f84a6daaebd333295c4da6a02a91fca6d1be259b58"
+        },
+        "r": {
+          "file": "piece-skin-diversao-br.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/br.png",
+          "sha256": "a2a4ef90aede4d24d119660283b9f1861ef7e834f9b9318232ff3025842d8457",
+          "width": 150,
+          "height": 175,
+          "pixelSha256": "2acc43ea9b6e87abdefc23b132559b70aac0c01cf47ef69f7c47485b48cb7e07"
+        },
+        "b": {
+          "file": "piece-skin-diversao-bb.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/bb.png",
+          "sha256": "fc9bb01dcc3087ab17c47ebd459bcb11aa45db092c0d6452e9897a3a429a5239",
+          "width": 150,
+          "height": 189,
+          "pixelSha256": "cbfa2df14bf0dda8d15241dcbdb6b011ea7f748ea7edac7ddb8ccc414f31405d"
+        },
+        "n": {
+          "file": "piece-skin-diversao-bn.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/bn.png",
+          "sha256": "f4f4ee7ac524f0dd70c7b218a027ffc3fe421389d1cda7e91934ccb09cea94f1",
+          "width": 150,
+          "height": 191,
+          "pixelSha256": "8da3bf1be1498a74fcdf9de343e31cfe0ee8bdc892073ccf0bb1a3c054527c8b"
+        },
+        "p": {
+          "file": "piece-skin-diversao-bp.png",
+          "original": "imagens_2026-12-30T14-05-11.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/bp.png",
+          "sha256": "a519745228dd03e549e1a8ae5a26100654d1a5101dcc1e241396989d63fd8d4b",
+          "width": 150,
+          "height": 156,
+          "pixelSha256": "c9a0c0771c2c4ff450206806a1eb8c0fc14bdd2e8c551424874f43b4867a6c82"
+        }
+      }
+    },
+    {
+      "id": "skin-oito-bits",
+      "name": "Oito Bits",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-05-25.zip",
+      "sourceArchiveSha256": "f6e8c99372dea4efafcd0bd80a1ac80563e42b32548f7c4e3ee32e9d04de8233",
+      "sourceTheme": "8_bit",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-oito-bits-wk.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wk.png",
+          "sha256": "d46184776a85d7ca9c7bb91c402d0a9d55265dc43cc8d9b50eaec9565973f32d",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "22278974cc4e874cd7d0438d7747dc8ae5c62a64b8fc01a6019c06bcf986613f"
+        },
+        "Q": {
+          "file": "piece-skin-oito-bits-wq.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wq.png",
+          "sha256": "53e00244d03b5b3948713ff5ecfd830af63ab23ff386d01ba839fcd25e0b96ee",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "0f21e8d17cba81bbdff952b2a357cff85f9318a133129da28be80bdf684efe0d"
+        },
+        "R": {
+          "file": "piece-skin-oito-bits-wr.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wr.png",
+          "sha256": "4a4ad0a36a591f7f5d0896e8985a253b5f171f00e77f59508460377b85141d1c",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "c9049bb290ed3c5a8ac863f985a4434b54fc6373d41c88178d2ee90ad999778e"
+        },
+        "B": {
+          "file": "piece-skin-oito-bits-wb.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wb.png",
+          "sha256": "af20094425d931220e687f4f73d2624d1fb9515b888d35f0dba09e3dc5eefac9",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "3049fc1d1aec8a0b3542fdd5e278fd1f8a0fab923f17f4b5aed40f41d6e292cd"
+        },
+        "N": {
+          "file": "piece-skin-oito-bits-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wn.png",
+          "sha256": "a5925029054002290f9e605ce8684f0eac8a650bec182b1b1771ddc334b64917",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "3ae8660012ac55c9eadc3aefeb20451475ab08e961042ebc685ef206cfbbd903"
+        },
+        "P": {
+          "file": "piece-skin-oito-bits-wp.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wp.png",
+          "sha256": "35dd895f6c11cc0022c18ab47c8be45962942e658b143b813dca48eb9b8a8f4e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "5e2330e6741da7a8000ccbce48e2df7b5149f5906f682dda0cfe30840fa5353a"
+        },
+        "k": {
+          "file": "piece-skin-oito-bits-bk.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/bk.png",
+          "sha256": "e1c8632c56d88f6d0387bc7ee1c9e4fa70a40a78ace7a7995f6bd6c91f4bd7c2",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "25d0b46d2d3322d178876ecd74a55486e4ef6bbf1a48e936a6700f9f692d4fcc"
+        },
+        "q": {
+          "file": "piece-skin-oito-bits-bq.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/bq.png",
+          "sha256": "95a41e68872a5e6748ee4085f1961124d0b8646fa63adb70779bcc8384dbf6f3",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "0531e2dc6e02cd3a8934099bea4b443ba07453f33e3d4e0d26390faf32a18ccc"
+        },
+        "r": {
+          "file": "piece-skin-oito-bits-br.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/br.png",
+          "sha256": "91d195a129622837f2aae99301bd88cad2381cc7a9a4d0d84408341d5b493ea3",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4e47abc38b7471b2193dfd1097b9e245513708fe58d1e70d9f0ca3add93cf680"
+        },
+        "b": {
+          "file": "piece-skin-oito-bits-bb.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/bb.png",
+          "sha256": "c9107251341c23512295ceb44bb53010ed17729a45ce9724509788e2a56f5e15",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "50e0de106dc32df45bd73dd312a51959eb4768ec843c8373714d82ab7e8812eb"
+        },
+        "n": {
+          "file": "piece-skin-oito-bits-bn.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/bn.png",
+          "sha256": "57c05574178f775dab0402fde98541f09ef9e6879854f2b0e82b88ce5916e8f9",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "b7f03bce2f5e612002959af5f9560b46dfdf716d420bbcd34bf9c95264c6b13b"
+        },
+        "p": {
+          "file": "piece-skin-oito-bits-bp.png",
+          "original": "imagens_2026-12-30T14-05-25.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/bp.png",
+          "sha256": "d5e20595a15ca9578013af9a90a9c7743a02c09cee42bbbc2b39bc8efbfb4e18",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "72556b04764cc300afe8c7469a545eebaddea38e3566a1d7f524d94cfc9bc3d1"
+        }
+      }
+    },
+    {
+      "id": "skin-neon",
+      "name": "Neon",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-05-39.zip",
+      "sourceArchiveSha256": "261a306705abd6c5fb8c61ed43b417c2e4c0d000787b2aeb198075c2d8ac3d00",
+      "sourceTheme": "neon",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-neon-wk.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/wk.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wk.png",
+          "sha256": "658cf1acb6189063c8fb1519333c162a815e03bab814fa07f561685e7f2ee42b",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "fd0800a8e7e86f11609825e6bf91ea27e4d02b5e6ea6b14c6cc6a12c6ca4ccca"
+        },
+        "Q": {
+          "file": "piece-skin-neon-wq.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/wq.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wq.png",
+          "sha256": "c0807c28427e7feaca01405e5974d001f20a6fc9470c255a6e5b97584e79f7e0",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "f580bf83ded123b81a75d11852be7694f2ae6d1433340a05235f3134179b0739"
+        },
+        "R": {
+          "file": "piece-skin-neon-wr.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/wr.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wr.png",
+          "sha256": "8ae57267e337f4ecaae964b0b7da38013983f4b2cb19292ea0335dff76992f72",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "44e90a2b511816ccbc722fca74257ef10bc30c05ba5ab62b911851664a6c6c26"
+        },
+        "B": {
+          "file": "piece-skin-neon-wb.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/wb.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wb.png",
+          "sha256": "51001044cb8acf2ade07896cc13c0c728887ccb46015bd22809462f9440e368a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "17cba06124d11d294b9edcc5ac10a9540fb5d7c90ab0d372dc5d296c5547e979"
+        },
+        "N": {
+          "file": "piece-skin-neon-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wn.png",
+          "sha256": "b8671b969ed17000a5caba9af3c72e3555a478a78f36246e3ea39a5a2a6b072e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "fce23aaa8dad4210abf2cc47cbe5df30473f1058319b70411cf95bd1149e2570"
+        },
+        "P": {
+          "file": "piece-skin-neon-wp.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/wp.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wp.png",
+          "sha256": "5f596b2aee954ad3c05a1179a3b4544a4a7b68f1b607a67797672e8b9c721c3b",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "36e080ab39e35a982ca6a82646efab716c897918bf899ca85c64919e69d88e74"
+        },
+        "k": {
+          "file": "piece-skin-neon-bk.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/bk.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/bk.png",
+          "sha256": "9dc829bdb47f037354631403206612c98df4a64f11e52687afecacfbca2cf660",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "0460fffa5256b93eebdb6162f9fbfec6502298ba7291fad5c90d88054dd014a8"
+        },
+        "q": {
+          "file": "piece-skin-neon-bq.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/bq.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/bq.png",
+          "sha256": "ccfef8280e72e39427465258751250d8685af6dc29b45a158e647f5ff6091042",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "8d8212be4e9e54310f084d1af441cf14a6f27889b6648a255b6d34f5c6b337e5"
+        },
+        "r": {
+          "file": "piece-skin-neon-br.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/br.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/br.png",
+          "sha256": "062db876747d8426a08c0187f0810d0d5127249d53752ce543687fcfe9e1699d",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "502c3014b105c4b5548c8c323c5d556ea7eb050b6f61a5327888c7f105955f81"
+        },
+        "b": {
+          "file": "piece-skin-neon-bb.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/bb.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/bb.png",
+          "sha256": "55dc6563c603570f17f0444a9531f6ae0968bfd959e28afd781d0a600a7a1558",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "8589225689b7d87526cdb9111577a0ea965b9e071950af225814e20b1a357f92"
+        },
+        "n": {
+          "file": "piece-skin-neon-bn.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/bn.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/bn.png",
+          "sha256": "a3f5ee55dc808412660d418debb5be2b3dfbbaae6c28463cc485ea852f9c0932",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4d27b2175fedeeada1bc1d2e61d38360066a7a059dff6a9a2d4dec083fd039c2"
+        },
+        "p": {
+          "file": "piece-skin-neon-bp.png",
+          "original": "imagens_2026-12-30T14-05-39.zip/imagens/bp.webp",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/bp.png",
+          "sha256": "92510a1c02d68edfc388b096b95802a763c336f84094d78e0fef30cd51f4b194",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "072b501ea7bcefd61cbec5c1400cee99ce8dd7ca07bd1544456ebcc3666cc866"
+        }
+      }
+    },
+    {
+      "id": "skin-grafite-suave",
+      "name": "Grafite Suave",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-06-05.zip",
+      "sourceArchiveSha256": "8674d0cc945cf73673d3267bb5f4b1a4f79fbf269a54facdaab31946b7366a95",
+      "sourceTheme": "light",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-grafite-suave-wk.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wk.png",
+          "sha256": "50a94d6eb48989afef6a7404b9242203909a5d5bea0dbfe97571ec075406c118",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "d4b2607dfaf4a288680b0381f8f793f7f4070b099f5d48b77b13ba38544e02e9"
+        },
+        "Q": {
+          "file": "piece-skin-grafite-suave-wq.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wq.png",
+          "sha256": "02a34a390261f0fa2d92c271fe7b788a7d0edfcbc6b2f514705ab7b2c063b261",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "b29a6ecf8a10bc477fec68062040b14c302193746116210d2aaaa443ff05682d"
+        },
+        "R": {
+          "file": "piece-skin-grafite-suave-wr.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wr.png",
+          "sha256": "b656496f27ea0dbaa92cb8738e3051441e29705f8a823d9048c58c3b9c7e710d",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "3e13739d95d6ea3819edf6b838cdc966d70cebaad996e5e625cf751f871239fc"
+        },
+        "B": {
+          "file": "piece-skin-grafite-suave-wb.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wb.png",
+          "sha256": "033c8554c024f28598eda20bf65996e97dd08e7b4620f00adc04f43054ac3ec3",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "705b97331c0032f273739650dcaa7d9d70f9c03667cf2a7faa4d5910cabc6646"
+        },
+        "N": {
+          "file": "piece-skin-grafite-suave-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wn.png",
+          "sha256": "b5da5f8552255aebd73c3491cf125d24074fa505d1ffaf3504ec528601c09889",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "3a1182a362c97d1e0592ade0ca472cceb1d7aeb2c635e60bf7ff214fa1234201"
+        },
+        "P": {
+          "file": "piece-skin-grafite-suave-wp.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wp.png",
+          "sha256": "2af206fb46a901ca21c989bbbbdb163b1070ec4f2a032f46b4731cd2dca2bb41",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "f8f2180cb5af4982cb9e935c98fd4b9524f6af1e53083e24704f2250a3b45660"
+        },
+        "k": {
+          "file": "piece-skin-grafite-suave-bk.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/bk.png",
+          "sha256": "0121d33f598cfca897fb26e79afc306adbc5b3a74b23fafc188466e7d75075ab",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "b99a77e3d1201c4fa28df796c97bd9163d592f52886007a32509fd0db1da05b0"
+        },
+        "q": {
+          "file": "piece-skin-grafite-suave-bq.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/bq.png",
+          "sha256": "a95ae323e84a095e7203c26e9221fd2e8cefc2e85029fba9e7162d129eb075e1",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "04e03cc5cf274a7d3e418e869ea46443c7485c4188b20133ba8b135974997327"
+        },
+        "r": {
+          "file": "piece-skin-grafite-suave-br.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/br.png",
+          "sha256": "d13b7abae1156bfcdddb9f7af434a1a79b463f2e90d4ae54d56ba5acd91ea52e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "9cd72f642f6796d96bc2db24b60d56a571c00ce726463dfdb049f283cefaf34f"
+        },
+        "b": {
+          "file": "piece-skin-grafite-suave-bb.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/bb.png",
+          "sha256": "bbfc3e80db769caa342058d3b2aa53effa44304d3cdf5dcbe6c1f775f272a9e2",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "ec3de358dcb8a4c45b6727a012202b9a4075ae6e1e4653c06b0591a6c2c12a1b"
+        },
+        "n": {
+          "file": "piece-skin-grafite-suave-bn.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/bn.png",
+          "sha256": "b958883616900c45170ce3774c69e5920c5bf161313826c20b0d03c593f8511f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "118e21496b0e92348cb7ca9cbdd62204dafb0d0accae50bbd0e1c999b8e0692c"
+        },
+        "p": {
+          "file": "piece-skin-grafite-suave-bp.png",
+          "original": "imagens_2026-12-30T14-06-05.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/bp.png",
+          "sha256": "f7b8f32929384238342ea71b1c41b80a8b24014fd585419cf89d6cda5469018f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "6ad9276fe5a5696838ac859f2d52a8afa13e7a72fe6b593c7303b3b0730beb3a"
+        }
+      }
+    },
+    {
+      "id": "skin-torneio",
+      "name": "Torneio",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-06-37.zip",
+      "sourceArchiveSha256": "338ff911c6c4b59173121a15a31cfed6c5c2c9b00867c4a1aa2fec6a66945489",
+      "sourceTheme": "tournament",
+      "suppliedPiecesMatched": 11,
+      "recoveredPieces": [
+        "N"
+      ],
+      "pieces": {
+        "K": {
+          "file": "piece-skin-torneio-wk.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/wk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wk.png",
+          "sha256": "842071810204fca4966a1d27e6ab998dfe380089693ba97bc0488627581df5e3",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "7fb580c35a7d23a645f3f0dbf55e11f27052187227a2e48b6314d89f8ca97d69"
+        },
+        "Q": {
+          "file": "piece-skin-torneio-wq.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/wq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wq.png",
+          "sha256": "715af604ad5030c81d7dad44528b7104e652f4fb3223d01c674839258a716993",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "06306182659d25d3e043dc73320859d98ab10daf4dc0b7b7f47b6c94ee65bbd3"
+        },
+        "R": {
+          "file": "piece-skin-torneio-wr.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/wr.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wr.png",
+          "sha256": "920d236d448d7ab28f2197938fdb3b511833d8adfc716720d07b9a1ba741a10e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "689534f3a4fc4543b59e65ad320a065e8918e531761499c9326fa1e75a8a31d2"
+        },
+        "B": {
+          "file": "piece-skin-torneio-wb.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/wb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wb.png",
+          "sha256": "8e9d239600abc96d28599877308713b9780740ff9f5aa16ac23cc678d8508455",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "aaac46b4e88dc348c68035edc1a83cc39af8ee88a17d45ff81b472dcc5c8115e"
+        },
+        "N": {
+          "file": "piece-skin-torneio-wn.png",
+          "original": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wn.png",
+          "origin": "matching-source",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wn.png",
+          "sha256": "24dd353394dc20c3b996746cbfcca76bed8d25e21a3bfc7babbe747a23b3bf80",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "681edb6097873c6dac07a0cf860d76644ad8ed0c8bb917bda3e0405d161b943f"
+        },
+        "P": {
+          "file": "piece-skin-torneio-wp.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/wp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wp.png",
+          "sha256": "1d316843ed3bb180e002e1969e4552742f14d4850cfa5578e3670703ff3db79f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4726f44db0ac244c43c985cb08e05080d29c484d557288f92bc0144d57a833a6"
+        },
+        "k": {
+          "file": "piece-skin-torneio-bk.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/bk.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/bk.png",
+          "sha256": "ff83d6dc47f48c4e2065bc59edb419ca24db2c485d619f2433378406e7c62898",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "6ba75911da9a4c99483882126cf59bf84e943f0cd811b3c147b91b77018091ab"
+        },
+        "q": {
+          "file": "piece-skin-torneio-bq.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/bq.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/bq.png",
+          "sha256": "d671fd0d9fbc0f8be5bad5d0944f01ed610b408c403f1977003500d51d2f8a8c",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "d0cc4845355ccea660e7efe9509cd1a147c33f8d283eaed32cbc7b42e5c410c0"
+        },
+        "r": {
+          "file": "piece-skin-torneio-br.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/br.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/br.png",
+          "sha256": "d4a881089331d16b3c8a536047347cd4202846cfb3b341af3aed2068ec340564",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "e014442c1cd9bb612043cd382c1bfa799f0e26d4cc37398d02eae8f68655d461"
+        },
+        "b": {
+          "file": "piece-skin-torneio-bb.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/bb.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/bb.png",
+          "sha256": "e26854ba9bee7766c62e4fa0213d83a830fa68155813b59dc67d28d91f26fca7",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "70ab54ba4d3c54b3903fa9c75f8176f52e0915db98a2c7e8e850951bc82b5837"
+        },
+        "n": {
+          "file": "piece-skin-torneio-bn.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/bn.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/bn.png",
+          "sha256": "466c031b119f205c51f2db133feec470d5abdee0db1da63cb1bca37a39929b9d",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4c0a696b9e3cbe1be155d19cdae2f427a1d0f7a299fafecbe13dbb5db7046e34"
+        },
+        "p": {
+          "file": "piece-skin-torneio-bp.png",
+          "original": "imagens_2026-12-30T14-06-37.zip/imagens/bp.png",
+          "origin": "user-archive",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/bp.png",
+          "sha256": "264eaa68943ee67d9b940a428737289f4628215c41959cef79bba1e3d2d6cfd4",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "b7db86480e2b325222f7e819bafb6b9ba83b1e69cc748150ec22f4ee00e1057e"
+        }
+      }
+    }
+  ],
+  "additions": [
+    {
+      "version": "6.1.8",
+      "archives": [
+        {
+          "file": "imagens_2026-12-30T14-02-29.zip",
+          "files": 11,
+          "sha256": "5ef7f13cfe54f7be24d15f6a41dfd95ea6c2702d135d86fb8ed63032853fae45"
+        },
+        {
+          "file": "imagens_2026-12-30T14-03-10.zip",
+          "files": 11,
+          "sha256": "399de4bdaa611af5afdb2cbf19666af6c3b641a9bcea18892c9e982502c6e384"
+        },
+        {
+          "file": "imagens_2026-12-30T14-04-00.zip",
+          "files": 11,
+          "sha256": "68364af457583a0d4d015412b89375610ac62b2d9dc7055c834865955885420d"
+        },
+        {
+          "file": "imagens_2026-12-30T14-04-31.zip",
+          "files": 11,
+          "sha256": "a2b6595c14f2531d41784a00a968da6e6e623a12099b9bf33ec9a546dccbfe65"
+        },
+        {
+          "file": "imagens_2026-12-30T14-04-55.zip",
+          "files": 11,
+          "sha256": "790c74fde42a8f586c143a9866400f43ca6c155d9a37d4839e06d56783ba8d8b"
+        },
+        {
+          "file": "imagens_2026-12-30T14-05-11.zip",
+          "files": 11,
+          "sha256": "7001f921ce924e79b35601db122e16392473605ebfab701fc7ef14fb0b8fbabf"
+        },
+        {
+          "file": "imagens_2026-12-30T14-05-25.zip",
+          "files": 11,
+          "sha256": "f6e8c99372dea4efafcd0bd80a1ac80563e42b32548f7c4e3ee32e9d04de8233"
+        },
+        {
+          "file": "imagens_2026-12-30T14-05-39.zip",
+          "files": 11,
+          "sha256": "261a306705abd6c5fb8c61ed43b417c2e4c0d000787b2aeb198075c2d8ac3d00"
+        },
+        {
+          "file": "imagens_2026-12-30T14-06-05.zip",
+          "files": 11,
+          "sha256": "8674d0cc945cf73673d3267bb5f4b1a4f79fbf269a54facdaab31946b7366a95"
+        },
+        {
+          "file": "imagens_2026-12-30T14-06-22.zip",
+          "files": 11,
+          "sha256": "dbe5865575f76667c0196acde860486257e095870dcf4b088ca0856c72d4e965"
+        },
+        {
+          "file": "imagens_2026-12-30T14-06-37.zip",
+          "files": 11,
+          "sha256": "338ff911c6c4b59173121a15a31cfed6c5c2c9b00867c4a1aa2fec6a66945489"
+        }
+      ],
+      "providedFiles": 121,
+      "completeSets": 9,
+      "recoveredPieces": [
+        {
+          "set": "skin-imperial",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/classic/150/wn.png",
+          "sha256": "6bae3cf4fabb4588afe2be428a638545ff3d26c9459b1400851565897bbc4a32"
+        },
+        {
+          "set": "skin-jornal",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/newspaper/150/wn.png",
+          "sha256": "b4db02ba3f95d2f7d392dc9ae2c8c5ddae955644f83a44296896423786adcf20"
+        },
+        {
+          "set": "skin-ouro-fosco",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/club/150/wn.png",
+          "sha256": "8dc8afe87ad193d6c3c5f49fa2a0204cb4224f880ed27d141c7e0c3ee071cdf6"
+        },
+        {
+          "set": "skin-cromo",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/metal/150/wn.png",
+          "sha256": "783f21c121c6ae51b17dd8f3cfe495407de339817037ec84b07d5c57c9f999ae"
+        },
+        {
+          "set": "skin-diversao",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/3d_chesskid/150/wn.png",
+          "sha256": "de8dd8b0dd79fb9ccf39f4f27460988c0a123251d7dbe3eac90ff1c8260a8f42"
+        },
+        {
+          "set": "skin-oito-bits",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/8_bit/150/wn.png",
+          "sha256": "a5925029054002290f9e605ce8684f0eac8a650bec182b1b1771ddc334b64917"
+        },
+        {
+          "set": "skin-neon",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/neon/150/wn.png",
+          "sha256": "b8671b969ed17000a5caba9af3c72e3555a478a78f36246e3ea39a5a2a6b072e"
+        },
+        {
+          "set": "skin-grafite-suave",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/light/150/wn.png",
+          "sha256": "b5da5f8552255aebd73c3491cf125d24074fa505d1ffaf3504ec528601c09889"
+        },
+        {
+          "set": "skin-torneio",
+          "symbol": "N",
+          "sourceUrl": "https://images.chesscomfiles.com/chess-themes/pieces/tournament/150/wn.png",
+          "sha256": "24dd353394dc20c3b996746cbfcca76bed8d25e21a3bfc7babbe747a23b3bf80"
+        }
+      ],
+      "duplicateArchives": [
+        [
+          "imagens_2026-12-30T14-03-10.zip",
+          "imagens_2026-12-30T14-06-22.zip"
+        ]
+      ],
+      "pending": [
+        {
+          "archive": "imagens_2026-12-30T14-04-55.zip",
+          "missing": [
+            "N"
+          ]
+        }
+      ]
     }
   ]
 }

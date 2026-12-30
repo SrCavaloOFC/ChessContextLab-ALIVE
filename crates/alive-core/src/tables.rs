@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 fn choices(key: &str) -> Option<&'static [&'static str]> {
     match key {
-        "pieces" => Some(&["lab", "flat", "ink", "entalhe", "skin-cristal", "skin-tecido", "skin-corte-real", "skin-ametista", "skin-titanio", "skin-nebula", "skin-perola", "skin-oficina", "skin-chamas", "skin-sorrisos", "skin-pixel", "skin-pergaminho", "skin-savana", "skin-contorno"]),
+        "pieces" => Some(&["lab", "flat", "ink", "entalhe", "skin-cristal", "skin-tecido", "skin-corte-real", "skin-ametista", "skin-titanio", "skin-nebula", "skin-perola", "skin-oficina", "skin-chamas", "skin-sorrisos", "skin-pixel", "skin-pergaminho", "skin-savana", "skin-contorno", "skin-imperial", "skin-jornal", "skin-ouro-fosco", "skin-cromo", "skin-diversao", "skin-oito-bits", "skin-neon", "skin-grafite-suave", "skin-torneio"]),
         "squares" => Some(&["green", "walnut", "ice", "plum", "graphite", "emerald", "midnight", "ivory", "cup", "custom", "aurea", "obsidian", "aureaWalnut", "tournament"]),
         "pack" => Some(&["standard", "metal", "marble", "original", "classic", "wood", "tournament", "digital", "minimal", "silent"]),
         "motionCharacter" => Some(&["precise", "tactile", "expressive"]),
@@ -66,7 +66,7 @@ pub fn validate_selection(current: &Value, delta: &Value) -> Result<()> {
     use super::*;
     #[test] fn supplied_skin_catalog_is_accepted_in_profiles_and_combinations() {
         let catalog: Value=serde_json::from_str(include_str!("../../../src-alive/resources/static/piece-skins.json")).unwrap();
-        let sets=catalog["sets"].as_array().unwrap();assert_eq!(sets.len(),14);
+        let sets=catalog["sets"].as_array().unwrap();assert_eq!(sets.len(),23);
         for set in sets {
             let id=set["id"].as_str().unwrap();assert_eq!(set["pieces"].as_object().unwrap().len(),12);
             assert!(validate_preferences(&json!({"pieces":id,"tableCombinations":[{"id":"skin","name":"Minha mesa","components":{"pieces":id}}]})).is_ok());

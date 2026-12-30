@@ -86,7 +86,7 @@ function entalhePiece(p) {
 function piece(p, family = activePieceFamily) {
   family=Object.hasOwn(PieceSkins.labels,family)?family:'lab';
   const image=PieceSkins.image(p,family);
-  if(image)return `<svg aria-hidden="true" class="piece ${p===p.toUpperCase()?'white':'black'}" data-piece-symbol="${p}" data-piece-family="${family}" viewBox="0 0 64 64"><g class="pieceSculpt"><image href="${image}" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></g></svg>`;
+  if(image){const box=PieceSkins.layout(p,family);return `<svg aria-hidden="true" class="piece ${p===p.toUpperCase()?'white':'black'}" data-piece-symbol="${p}" data-piece-family="${family}" viewBox="0 0 64 64"><g class="pieceSculpt"><image href="${image}" x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" preserveAspectRatio="xMidYMid meet"/></g></svg>`;}
   if (family === 'entalhe') return entalhePiece(p);
   const type = p.toLowerCase();
   return (

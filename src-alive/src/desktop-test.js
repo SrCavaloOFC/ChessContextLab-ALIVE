@@ -255,15 +255,20 @@ window.addEventListener('load', async () => {
         for(const set of PieceSkins.sets){
             await savePrefs({pieces:set.id});await mainMotion.wait();
             if([...document.querySelectorAll('#chessboard .piece')].some(p=>p.dataset.pieceFamily!==set.id||!p.querySelector('image')))throw Error('Skin incompleta no tabuleiro nativo: '+set.id);
+            let scale=null;
             for(const symbol of 'KQRBNPkqrbnp'){
                 const image=new Image();image.src=PieceSkins.image(symbol,set.id);await image.decode();
                 if(!image.naturalWidth||!image.naturalHeight)throw Error('Imagem nativa inválida: '+set.id+symbol);
+                const template=document.createElement('template');template.innerHTML=piece(symbol,set.id);
+                const node=template.content.querySelector('image'),w=+node.getAttribute('width'),h=+node.getAttribute('height'),x=+node.getAttribute('x'),y=+node.getAttribute('y'),ratio=w/image.naturalWidth;
+                if(Math.abs(ratio-h/image.naturalHeight)>1e-8||Math.abs(x+w/2-32)>1e-6||Math.abs(y+h-64)>1e-6||x<-.000001||y<-.000001||(scale!==null&&Math.abs(scale-ratio)>1e-8))throw Error('Proporção nativa incorreta: '+set.id+symbol);
+                scale=ratio;
                 decodedSkins++;
             }
         }
         await savePrefs({pieces:priorSkin});
         if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Troca de skin alterou a posição nativa');
-        flowNative.pieceSkins={sets:PieceSkins.sets.length,decodedFiles:decodedSkins,allBoardPiecesMatched:true,positionPreserved:true};
+        flowNative.pieceSkins={sets:PieceSkins.sets.length,decodedFiles:decodedSkins,allBoardPiecesMatched:true,positionPreserved:true,aspectAndScalePreserved:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
