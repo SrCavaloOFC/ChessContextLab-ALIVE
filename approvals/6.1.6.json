@@ -1,0 +1,12 @@
+{
+  "scope": "official",
+  "method": "github-environment-review",
+  "version": "6.1.6",
+  "sourceCommit": "32eba573969fa0908cd2d10a540525ea6484a8b6",
+  "testingInstallerSha256": "64001c230797d69540d399226e864a06123f233c890ad8901acff2e073942735",
+  "officialInstallerSha256": "5f773535c5804afc2fe9fb400328778390b01bc21146514f49d6372c2f9d0dc9",
+  "officialReleaseId": 503486406,
+  "reviewedBy": "SrCavaloOFC",
+  "approvedAt": "2026-12-30T05:51:30.849Z",
+  "workflowRun": "52689747484"
+}
