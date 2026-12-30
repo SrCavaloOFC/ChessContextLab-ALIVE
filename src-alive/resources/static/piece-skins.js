@@ -153,6 +153,24 @@ const PieceSkins=(()=>{
     "id": "skin-torneio",
     "name": "Torneio",
     "format": "png"
+  },
+  {
+    "id": "skin-traco-livre",
+    "name": "Traço Livre",
+    "formats": {
+      "b": "webp",
+      "k": "webp",
+      "n": "webp",
+      "p": "webp",
+      "q": "webp",
+      "r": "webp",
+      "B": "webp",
+      "K": "webp",
+      "P": "webp",
+      "Q": "webp",
+      "R": "webp",
+      "N": "png"
+    }
   }
 ].map(s=>Object.freeze(s));
   const labels=Object.freeze({lab:'Padrão · Lab',flat:'Silhueta',ink:'Marfim e azul',entalhe:'Entalhe · marfim e grafite',...Object.fromEntries(sets.map(s=>[s.id,s.name]))});

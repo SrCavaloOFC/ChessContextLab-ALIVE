@@ -261,8 +261,8 @@ window.addEventListener('load', async () => {
                 if(!image.naturalWidth||!image.naturalHeight)throw Error('Imagem nativa inválida: '+set.id+symbol);
                 const template=document.createElement('template');template.innerHTML=piece(symbol,set.id);
                 const node=template.content.querySelector('image'),w=+node.getAttribute('width'),h=+node.getAttribute('height'),x=+node.getAttribute('x'),y=+node.getAttribute('y'),ratio=w/image.naturalWidth;
-                if(Math.abs(ratio-h/image.naturalHeight)>1e-8||Math.abs(x+w/2-32)>1e-6||Math.abs(y+h-64)>1e-6||x<-.000001||y<-.000001||(scale!==null&&Math.abs(scale-ratio)>1e-8))throw Error('Proporção nativa incorreta: '+set.id+symbol);
-                scale=ratio;
+                if(Math.abs(ratio-h/image.naturalHeight)>1e-8||Math.abs(x+w/2-32)>1e-6||Math.abs(y+h-64)>1e-6||x<-.000001||y<-.000001||(scale!==null&&Math.abs(scale-w)>1e-8))throw Error('Proporção nativa incorreta: '+set.id+symbol);
+                scale=w;
                 decodedSkins++;
             }
         }

@@ -2147,6 +2147,125 @@
           "pixelSha256": "b7db86480e2b325222f7e819bafb6b9ba83b1e69cc748150ec22f4ee00e1057e"
         }
       }
+    },
+    {
+      "id": "skin-traco-livre",
+      "name": "Traço Livre",
+      "complete": true,
+      "sourceArchive": "imagens_2026-12-30T14-04-55.zip",
+      "sourceArchiveSha256": "790c74fde42a8f586c143a9866400f43ca6c155d9a37d4839e06d56783ba8d8b",
+      "locallyProvidedComplements": [
+        "N"
+      ],
+      "pieces": {
+        "b": {
+          "file": "piece-skin-traco-livre-bb.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/bb.webp",
+          "origin": "user-archive",
+          "sha256": "f11a7ecf4b9e08d79232d5dac9534448d38636f06828fcaa2f03220286e2363f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "e97e94b1b3c646eb7526c366d06670f7435aeebba56c619eac7b9e9f15e2b7d0"
+        },
+        "k": {
+          "file": "piece-skin-traco-livre-bk.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/bk.webp",
+          "origin": "user-archive",
+          "sha256": "0b03d153bc78362d7bf01d9261b00d917602d6eec07246397fa3bd8ad03e215e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "4f87f76caa475756dc287db71aef54057eb47f4b24819a9f469bb215982406a4"
+        },
+        "n": {
+          "file": "piece-skin-traco-livre-bn.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/bn.webp",
+          "origin": "user-archive",
+          "sha256": "cdea2014f9ba004d4f7f834123985572874f6eed9d914c675a1e04ec8ae1d586",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "5e4d713f62ce65030e02377d3dda550174450a0d30f3753934a3b68157054e07"
+        },
+        "p": {
+          "file": "piece-skin-traco-livre-bp.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/bp.webp",
+          "origin": "user-archive",
+          "sha256": "02843bcdd3e713d9cb8018a514fc7135b59f9e5493d01bff318c458873846e37",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "d11a341e0e3afe87ac122e664c475c61b3458f94da0b72b0cd1112f1d986c5ab"
+        },
+        "q": {
+          "file": "piece-skin-traco-livre-bq.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/bq.webp",
+          "origin": "user-archive",
+          "sha256": "e0df9632fdd23826fdf307380db6364a11c5e1b8b4b98b69b790746cbbf444c4",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "5f2c0937181b7360fabadeed0124ec17609daeac93772e39f7cd1176b1413d59"
+        },
+        "r": {
+          "file": "piece-skin-traco-livre-br.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/br.webp",
+          "origin": "user-archive",
+          "sha256": "d0fc375361d1d6c31cf3c1113dada3d4d9ca35402f70fcc1d8940c3db8b74529",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "c592e0ab43838ee804046b0b826b499ca07c646724da6c6c7f95f85c7a1a5ae1"
+        },
+        "B": {
+          "file": "piece-skin-traco-livre-wb.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/wb.webp",
+          "origin": "user-archive",
+          "sha256": "e8eff924105e9770d2953a27d70014f3cd59eba9568cb789e72c97c9dbb4367a",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "a5e9f862e8fdb6de47deb477ee89ac6a088d4fe62fd91acce75ea3abcacdb364"
+        },
+        "K": {
+          "file": "piece-skin-traco-livre-wk.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/wk.webp",
+          "origin": "user-archive",
+          "sha256": "14ae73bf2f0720dff97a5c0833e1f809360c0024577e773d8dff120033fba879",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "8497cdb4c206d68a586c3109413c24b29e4a071ddb2727781031a30d46900266"
+        },
+        "P": {
+          "file": "piece-skin-traco-livre-wp.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/wp.webp",
+          "origin": "user-archive",
+          "sha256": "5c5342d02648a358c906e2f3277998c6e15e477cd2478e13446a57b0c4cd826f",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "36a5a8b247861c9bce2e2258ab0b1c43c593f3f54bb8be2b44f00f1bd3cbfd8d"
+        },
+        "Q": {
+          "file": "piece-skin-traco-livre-wq.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/wq.webp",
+          "origin": "user-archive",
+          "sha256": "7b7da53877059a6203b357ffb0c1a43282e74f3af1ffd8d521a283d982b4e75e",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "7cf816a10d780231d5ef25dd487d019a85595184d5f5b648511c4b2e2e96429a"
+        },
+        "R": {
+          "file": "piece-skin-traco-livre-wr.webp",
+          "original": "imagens_2026-12-30T14-04-55.zip/imagens/wr.webp",
+          "origin": "user-archive",
+          "sha256": "5a343aee3d5a51e127dbae1c47232cbc1bc058d883c05f0c7a4fa17b96db61cc",
+          "width": 150,
+          "height": 150,
+          "pixelSha256": "0600ef084dfe4e4fc26c47662b9651222092e68fbdab5246fd1e33b82f7c420a"
+        },
+        "N": {
+          "file": "piece-skin-traco-livre-wn.png",
+          "original": "imagens_2026-12-30T14-04-55/imagens/Ícone de Cavalo de Xadrez Branco em Vetor.png",
+          "origin": "user-file",
+          "sha256": "6611bf5e8bdcbd1115f6f9b7ece9a86b392993b6202532dfb9f4982929c273f2",
+          "width": 1254,
+          "height": 1254
+        }
+      }
     }
   ],
   "additions": [
@@ -2209,8 +2328,8 @@
           "sha256": "338ff911c6c4b59173121a15a31cfed6c5c2c9b00867c4a1aa2fec6a66945489"
         }
       ],
-      "providedFiles": 121,
-      "completeSets": 9,
+      "providedFiles": 122,
+      "completeSets": 10,
       "recoveredPieces": [
         {
           "set": "skin-imperial",
@@ -2273,12 +2392,14 @@
           "imagens_2026-12-30T14-06-22.zip"
         ]
       ],
-      "pending": [
+      "pending": [],
+      "providedZipFiles": 121,
+      "locallyProvidedComplements": [
         {
-          "archive": "imagens_2026-12-30T14-04-55.zip",
-          "missing": [
-            "N"
-          ]
+          "set": "skin-traco-livre",
+          "symbol": "N",
+          "original": "imagens_2026-12-30T14-04-55/imagens/Ícone de Cavalo de Xadrez Branco em Vetor.png",
+          "sha256": "6611bf5e8bdcbd1115f6f9b7ece9a86b392993b6202532dfb9f4982929c273f2"
         }
       ]
     }
