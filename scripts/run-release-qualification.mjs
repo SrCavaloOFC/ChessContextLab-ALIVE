@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {runtimeSnapshot} from './flow-harness.mjs';
 import {requiredProofs} from './release-qualification-schema.mjs';
+import {runRefinement} from './run-aurea-refinement.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 export async function runRound({app,resources,channel,directory}){
   assert.ok(path.isAbsolute(directory)&&path.isAbsolute(app)&&path.isAbsolute(resources));
@@ -25,7 +26,11 @@ export async function runRound({app,resources,channel,directory}){
         child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(script+' failed '+code+'\n'+log.slice(-3000))));
       });
       const proof=script==='test-update-release-policy'?JSON.parse(log.trim().split(/\r?\n/).findLast(s=>s.startsWith('{'))):JSON.parse((await fs.readFile(output,'utf8')).replace(/^\ufeff/,''));
-      assert.equal(proof.status,'passed');const file=path.join(proofs,name),bytes=JSON.stringify(proof,null,2)+'\n';await fs.writeFile(file,bytes);
+      assert.equal(proof.status,'passed');
+      // Keep all eight installed/signature/approval proofs. Bind the additional
+      // suites inside the hashed FLOW proof instead of bypassing those gates.
+      if(script==='test-flow-motion')proof.refinement=await runRefinement({env,onLog:s=>{log+=s;process.stdout.write(s);}});
+      const file=path.join(proofs,name),bytes=JSON.stringify(proof,null,2)+'\n';await fs.writeFile(file,bytes);
       checks.push({test:script,status:'passed',file:'qualification-reports/'+name,sha256:createHash('sha256').update(bytes).digest('hex'),groups:proof.checks?.length??null});
       console.log('PASS '+script);
     }finally{

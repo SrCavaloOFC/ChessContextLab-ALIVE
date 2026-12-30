@@ -87,9 +87,10 @@ const MindReview = (() => {
   function draw(){if(!alive())return;const fen=currentFen(),pieces=parseFen(fen),context=g.id+':'+(demo?'demo:'+demo.moves.join(','):alt?'try:'+index:'review'),at=demo?demoIndex:index;
     const prior=motion?.requested,records=demo?demo.moves.map((uci,i)=>({uci,fen:demo.positions[i+1],san:demo.san[i]})):g.history;
     if(motion&&(!prior||prior.fen!==fen||prior.context!==context||prior.at!==at)){
-      let u=null,move=records[Math.max(at,prior?.at||0)-1],reverse=false;
-      if(prior?.context===context&&Math.abs(at-prior.at)===1){u=move?.uci;reverse=at<prior.at;if(reverse&&u)u=reverseMove(u);}
-      motion.present([{fen,context,at,move,uci:u,reverse,key:'mind:'+g.id+':'+(++motionSerial),animate:!!u,sound:!!u&&pref.flowReviewSound===true}],{replace:true});
+      let u=null,move=null,reverse=false;
+      if(prior?.context===context&&Math.abs(at-prior.at)===1){move=records[Math.max(at,prior.at)-1];u=move?.uci;reverse=at<prior.at;if(reverse&&u)u=reverseMove(u);}
+      else if(prior?.context===context&&at>0&&at!==prior.at)move=records[at-1];
+      motion.present([{fen,context,at,move,uci:u,reverse,key:'mind:'+g.id+':'+(++motionSerial),animate:!!u,sound:!!move&&pref.flowReviewSound===true}],{replace:true});
     }
     displayedFen=fen;lastDrawIndex=index;
     q('#mindAt').textContent=demo?'Variante '+demoIndex+'/'+(demo.positions.length-1):alt?'Nova tentativa · posição anterior':index+' / '+g.history.length;
@@ -134,5 +135,5 @@ const MindReview = (() => {
   const priorMore=reviewMore;reviewMore=function(){priorMore();if(game?.finished&&game.history.length)q('#reviewTools').prepend(button('Revisão com treinador',safe(()=>open(game)),'primary'))};
   for(const [id,label,fn] of [['mindTrainers','Meus treinadores',trainers],['mindLearningNav','Meu aprendizado',learning]]){const b=button(label,safe(fn),'');b.id=id;b.title=label;q('#rail nav').append(b)}
   const priorGo=go;go=async function(id){stop();return priorGo(id)};
-  return {waitForMotion(){return motion?.wait()||Promise.resolve();},assistance(level){hints=Math.max(hints,Math.min(6,Number(level)||0));},open,trainers,learning,pronounce,refresh,jumpTo,begin,persist,stop,speak,portrait,chooseCoach,chooseDetail,step,nextIndex,revealEvidence,demoTo,get demonstration(){return demo?{...demo,index:demoIndex}:null;},get evidenceHidden(){return !!alt||q('#mindFilter')?.value==='socratic'&&revealAt!==g?.id+':'+index;},get state(){return {g,r,index,coach,detail,prefs,notes,hints,catalogue}}};
+  return {ready:loadCatalogue,waitForMotion(){return motion?.wait()||Promise.resolve();},assistance(level){hints=Math.max(hints,Math.min(6,Number(level)||0));},open,trainers,learning,pronounce,refresh,jumpTo,begin,persist,stop,speak,portrait,chooseCoach,chooseDetail,step,nextIndex,revealEvidence,demoTo,get demonstration(){return demo?{...demo,index:demoIndex}:null;},get evidenceHidden(){return !!alt||q('#mindFilter')?.value==='socratic'&&revealAt!==g?.id+':'+index;},get state(){return {g,r,index,coach,detail,prefs,notes,hints,catalogue}}};
 })();

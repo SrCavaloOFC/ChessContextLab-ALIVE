@@ -158,12 +158,28 @@ async function studio5(g, start) {
   await Promise.all(
     [..."prnbqkPRNBQK!"].map(async (p) => {
       const img = new Image();
+      let drawing = p === "!" ? "" : piece(p);
+      const raster = p === "!" ? "" : PieceSkins.image(p, activePieceFamily);
+      if (raster) {
+        // An SVG loaded as an image cannot load other relative resources.
+        // Embed the local pixels so PNG, GIF and video share the board skin.
+        const response = await fetch(raster);
+        if (!response.ok) throw Error("Não foi possível carregar a peça para exportar.");
+        const blob = await response.blob();
+        const data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(Error("Não foi possível preparar a peça para exportar."));
+          reader.readAsDataURL(blob);
+        });
+        drawing = drawing.replace('href="' + raster + '"', 'href="' + data + '"');
+      }
       img.src =
         p === "!"
           ? "/static/knight.svg"
           : "data:image/svg+xml;charset=utf-8," +
             encodeURIComponent(
-              piece(p)
+              drawing
                 .replace(
                   "<svg ",
                   `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" fill="${isWhite(p) ? "#fffdf5" : "#242a32"}" stroke="${isWhite(p) ? "#192025" : "#10151b"}" `,

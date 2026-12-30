@@ -1,0 +1,28 @@
+.tableEditor{border:1px solid var(--edge,#304047);border-radius:12px;padding:14px;margin-bottom:16px;min-width:0}
+.tableEditor[data-preview=true]{border-color:var(--accent,#d9ae5b)}
+.tableEditor p{font-size:.88rem;line-height:1.5;color:var(--muted,#a4afb8)}
+.tableEditor input{width:100%;max-width:100%;box-sizing:border-box}
+.tableEditor output{display:block;min-height:1.5em;overflow-wrap:anywhere}
+.tableEditor .flowPreviewActions button{padding:8px 12px;min-height:36px}
+.pieceSculpt{transform-box:fill-box;transform-origin:center bottom}
+.pieceLibrary{grid-column:1/-1;min-width:0}
+.pieceLibrary summary{cursor:pointer;padding:12px 0;font-weight:600}
+.pieceSkinGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;max-height:440px;overflow:auto;padding:4px}
+.pieceSkinGrid button{display:block;width:100%;padding:10px;text-align:left;border:1px solid var(--line,#475358);border-radius:10px;background:var(--panel,#182328);color:inherit}
+.pieceSkinGrid button[aria-pressed=true]{border-color:#d4ae5b;box-shadow:0 0 0 1px #d4ae5b}
+.pieceSkinGrid button:focus-visible{outline:2px solid #d4ae5b;outline-offset:2px}
+.pieceSkinRow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#7c898e;margin-top:5px;border-radius:4px}
+.pieceSkinRow .piece{position:static;width:100%;height:auto;aspect-ratio:1;max-height:44px}
+.pieceSkinGrid svg.piece.white{fill:#fffdf5;stroke:#192025}
+.pieceSkinGrid svg.piece.black{fill:#242a32;stroke:#10151b}
+.pieceSkinGrid svg.piece{stroke-width:2.2;filter:drop-shadow(0 2px 1px #15232630)}
+.pieceSkinGrid svg.piece .line{opacity:1}
+.pieceSkinGrid svg.piece.black .line{stroke:#bfc8cb;stroke-width:1.75}
+.pieceSkinGrid svg.piece[data-piece-family=flat]{filter:none;stroke-width:1.3}
+.pieceSkinGrid svg.piece[data-piece-family=flat] .line{opacity:.2}
+.pieceSkinGrid svg.piece[data-piece-family=ink].white{fill:#fff2d6;stroke:#68472f}
+.pieceSkinGrid svg.piece[data-piece-family=ink].black{fill:#213d68;stroke:#0c1d36}
+.piece[data-piece-family=entalhe] .pieceSculpt>g{stroke-width:var(--entalhe-edge,1.7)}
+:is([data-flow-character=tactile],[data-flow-character=expressive])>:is(.square,.mindSquare)>.piece.drag>.pieceSculpt{transform:translateY(-.7px) scale(1.025);transition:transform 70ms ease-out}
+:is([data-flow-character=tactile],[data-flow-character=expressive])[data-flow-shadows=true]>:is(.square,.mindSquare)>.piece.drag>.pieceSculpt{filter:drop-shadow(0 1.5px 1.3px #0005)}
+@media(prefers-reduced-motion:reduce){.pieceSculpt{transform:none!important;filter:none!important;transition:none!important}}

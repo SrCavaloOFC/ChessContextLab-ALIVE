@@ -5,7 +5,16 @@ window.addEventListener('load', async () => {
             try { if (check()) return; } catch (_) {}
             await new Promise(resolve => setTimeout(resolve, 40));
         }
-        throw Error('Tempo de espera da janela WebView2');
+        throw Error('Tempo de espera da janela WebView2: '+String(check).slice(0,220));
+    }
+    async function finishCoach(){
+        await wait(()=>!busy&&!drag&&(PuzzleCoach.active||!PuzzleCoach.pending));
+        while(PuzzleCoach.active){
+            await wait(()=>!PuzzleCoach.demonstration.advancing&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+            const at=PuzzleCoach.demonstration.index;document.querySelector('[data-coach-exit]').click();
+            await wait(()=>!PuzzleCoach.active||PuzzleCoach.demonstration.index===at+1&&!PuzzleCoach.demonstration.advancing&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+        }
+        await PuzzleCoach.wait();
     }
     let result;
     const errors=[];window.addEventListener("error",event=>errors.push(event.message));
@@ -40,9 +49,61 @@ window.addEventListener('load', async () => {
         if(landed.length!==2||landed.map(e=>e.uci).join(',')!==game.history.map(m=>m.uci).join(','))throw Error('FLOW perdeu ordem dos dois meios-lances nativos');
         const starts=flowEvents.filter(e=>e.type==='flow:start');if(starts[1].time<landed[0].time)throw Error('FLOW sobrepôs apresentações nativas');
         FlowUI.quickSettings();const flowProfile=document.querySelector('[data-quick=flowMotion]');flowProfile.value='smooth';flowProfile.dispatchEvent(new Event('input',{bubbles:true}));await FlowUI.pendingSave;
-        if(pref.flowMotion!=='smooth')throw Error('FLOW não salvou preferência nativa');document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
-        const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
+        if(pref.flowMotion!=='smooth')throw Error('FLOW não salvou preferência nativa');
+        const tableBefore=JSON.stringify(await api('state?id='+game.id)),savedTable=pref.activeTable;
+        const selectNative=(selector,value)=>{const el=document.querySelector(selector);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
+        selectNative('#tablePreset','library');
+        if(!TableStyles.previewing||pref.activeTable!==savedTable)throw Error('Prévia nativa alterou a configuração salva');
+        document.querySelector('#tableCancel').click();
+        await wait(()=>!TableStyles.previewing&&!document.querySelector('#tablePreset').disabled);
+        selectNative('#tablePreset','aurea');document.querySelector('#tableApply').click();
+        await wait(()=>!TableStyles.previewing&&pref.activeTable==='aurea'&&!document.querySelector('#tableSave').disabled);
+        if(pref.pieces!=='entalhe'||document.querySelectorAll('#chessboard .piece[data-piece-family=entalhe]').length!==32)throw Error('Família Entalhe incompleta no WebView2');
+        document.querySelector('#tableName').value='Mesa nativa';document.querySelector('#tableSave').click();
+        await wait(()=>pref.tableCombinations.some(c=>c.name==='Mesa nativa'));
+        for(const type of ['q','r','b','n']){
+            document.querySelector('[data-preview=promotion]').click();document.querySelector('[data-preview-piece='+type+']').click();
+            await wait(()=>ContextMotionEngine.boards.find(s=>s.element.id==='flowPreview').tokens.a8?.dataset.flowSymbol===type.toUpperCase());
+        }
+        document.querySelector('[data-preview=promotion]').click();document.querySelector('[data-preview=cancel-promotion]').click();
+        if(JSON.stringify(await api('state?id='+game.id))!==tableBefore)throw Error('Prévia nativa modificou a partida');
+        const tableSaved=(await api('dashboard')).profile;if(!tableSaved.tableCombinations.some(c=>c.name==='Mesa nativa'))throw Error('Combinação nativa não persistiu');
+        document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
+        const offline=new OfflineAudioContext(1,48000,48000),effect=(await ContextResonance.preload('standard',offline),ContextResonance.buffer(offline,'capture','standard')),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
         const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};
+        const soundPrefs={pack:pref.pack,activeTable:pref.activeTable},soundProof=[];
+        for(const pack of ['standard','metal','marble']){
+            FlowUI.quickSettings();const select=document.querySelector('#flowQuick [data-quick=pack]');
+            select.value=pack;select.dispatchEvent(new Event('input',{bubbles:true}));await FlowUI.pendingSave;
+            if((await api('dashboard')).profile.pack!==pack)throw Error('Pacote sonoro não persistiu no WebView2');
+            document.querySelector('#flowQuick').close();
+            // close is queued; its preview teardown intentionally cancels preview
+            // voices. Finish that lifecycle before measuring a new PCM source.
+            await wait(()=>!document.querySelector('#flowPreview'));
+            const context=new OfflineAudioContext(1,48000,48000),decoded=await ContextResonance.preload(pack,context);
+            if(decoded.length!==9||decoded.some(b=>b.duration<=0||b.duration>10))throw Error('Pacote PCM incompleto no WebView2');
+            const self=ContextResonance.buffer(context,'move',pack,'self'),opponent=ContextResonance.buffer(context,'move',pack,'opponent');
+            if(self===opponent||self!==ContextResonance.buffer(context,'move',pack,'self'))throw Error('Cache ou lados do áudio incorretos');
+            if(ContextResonance.play('capture',{...pref,mute:false,volume:50,capturesVolume:80,disabled:[],audioScope:'preview'},context)!==true)throw Error('Captura nativa não iniciou: '+pack);
+            if(ContextResonance.diagnostics().lastPlayed.file!=='sound-'+pack+'-capture.wav')throw Error('Captura não usou o arquivo do pacote');
+            const rendered=await context.startRendering(),samples=rendered.getChannelData(0);let peak=0;
+            for(const v of samples)peak=Math.max(peak,Math.abs(v));
+            if(!(peak>0.0001&&peak<=1))throw Error('Renderização PCM do pacote sonoro vazia ou inválida: '+pack+' · '+peak);
+            ContextResonance.cancel('preview');soundProof.push({pack,decoded:decoded.length,capturePeak:peak});
+        }
+        await savePrefs(soundPrefs);
+        flowNative.soundPacks={packs:soundProof,decodedFiles:27,cacheReused:true,ownOpponentDistinct:true,selectionSaved:true,offlinePcmRendered:true,gameUnchanged:JSON.stringify(await api('state?id='+game.id))===tableBefore};
+        if(!flowNative.soundPacks.gameUnchanged)throw Error('Escolha de som alterou a partida nativa');
+        const queueContext=new OfflineAudioContext(1,48000,48000),queueOptions={...pref,pack:'standard',mute:false,volume:50,movesVolume:80,disabled:[],audioScope:'game'};
+        await ContextResonance.preload('standard',queueContext);
+        ContextResonance.play('move',queueOptions,queueContext);const ownClip={...ContextResonance.diagnostics().lastPlayed};
+        ContextResonance.play('opponent',queueOptions,queueContext);const opponentClip={...ContextResonance.diagnostics().lastPlayed};
+        if(opponentClip.when<ownClip.when+ownClip.duration||ownClip.file===opponentClip.file)throw Error('Fila nativa sobrepôs os dois efeitos');
+        const queuedPcm=await queueContext.startRendering(),boundary=Math.round(opponentClip.when*queuedPcm.sampleRate);let firstPeak=0,secondPeak=0;
+        for(const [i,v] of queuedPcm.getChannelData(0).entries()){if(i<boundary)firstPeak=Math.max(firstPeak,Math.abs(v));else secondPeak=Math.max(secondPeak,Math.abs(v));}
+        if(!(firstPeak>0&&secondPeak>0&&firstPeak<=1&&secondPeak<=1))throw Error('Fila nativa perdeu um dos efeitos PCM');
+        ContextResonance.cancel('game');flowNative.gameAudioQueue={noOverlap:true,ownOpponentDistinct:true,firstPcmPeak:firstPeak,secondPcmPeak:secondPeak};
+        flowNative.tableRefinement={previewCancelled:true,applied:'aurea',family:'entalhe',personalCombinationPersisted:true,promotions:['q','r','b','n','cancel'],gameUnchanged:true};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
         const nativeBoard=document.querySelectorAll('#chessboard .square').length;
         const finished=await api('finish',{id:game.id,revision:game.revision});
@@ -52,6 +113,15 @@ window.addEventListener('load', async () => {
         reviewButton.click();
         await wait(()=>MindReview.state.r?.complete&&document.querySelectorAll('.mindSquare').length===64);
         const evidence=MindReview.state.r.entries;
+        await savePrefs({mute:false,flowReviewSound:true});wake();await ContextResonance.preload(pref.pack,ac);
+        MindReview.jumpTo(0);await MindReview.waitForMotion();
+        const reviewSounds=[],listenReview=e=>{if(e.detail.scope==='review')reviewSounds.push(e.detail);};
+        addEventListener('resonance:play',listenReview);
+        MindReview.step(1);await MindReview.waitForMotion();MindReview.step(1);await MindReview.waitForMotion();
+        removeEventListener('resonance:play',listenReview);
+        if(reviewSounds.length!==2||!reviewSounds[0].file.endsWith('-move-self.wav')||!reviewSounds[1].file.endsWith('-move-opponent.wav')||Object.keys(sounds).length!==9)throw Error('Revisão nativa não reproduziu os nove efeitos fornecidos');
+        flowNative.reviewAudio={sameRecordedFiles:true,ownOpponentDistinct:true,nineEffectsOnly:true,enabled:true};
+        MindReview.jumpTo(1);await MindReview.waitForMotion();
         if(evidence.length!==2||!evidence.every(e=>e.explanation?.text&&e.facts.length))throw Error('Evidências MIND ausentes na janela nativa');
         if(!document.querySelector('#mindExtra')||!document.querySelector('.mindAtlas'))throw Error('Ferramentas MIND não carregaram');
         if(MindReview.state.r.rules!=='mind-evidence-7')throw Error('Regras MIND antigas');
@@ -93,7 +163,7 @@ window.addEventListener('load', async () => {
             tone=function(name,...args){terminalEffects.push(name);return nativeTone(name,...args);};
             game=terminal;ply=game.history.length;render(game.history.at(-1).uci);await mainMotion.wait();endSound();await Promise.resolve();
         }finally{tone=nativeTone;}
-        if(terminalEffects.filter(n=>n==='mate').length!==1||terminalEffects.some(n=>['win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou seu evento sonoro');
+        if(terminalEffects.filter(n=>n==='end').length!==1||terminalEffects.some(n=>['mate','win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou o efeito único de fim da partida: '+terminalEffects.join(','));
         flowNative.terminalMate={san:terminal.history.at(-1).san,landingSound:true,resultSoundNotDuplicated:true};
         const recoveredActions=[];
         for(const action of ['move','peek','resign','start']){
@@ -127,6 +197,85 @@ window.addEventListener('load', async () => {
         await sendMove('e1g1');await mainMotion.wait();
         if(!document.querySelector('#taskNote').textContent.includes('Objetivo cumprido')||mainMotion.tokens.g1?.dataset.flowSymbol!=='K'||mainMotion.tokens.f1?.dataset.flowSymbol!=='R')throw Error('Correção do arraste impediu o roque correto');
         flowNative.dragRecovery={rejectedLegalMoves:4,unchangedFen:true,svgIdentityPreserved:true,visualOriginVerified:true,correctCastleAccepted:true,input:'held SVG and real HTTP; physical mouse covered by browser integration'};
+        const contextual=await api('mind',{cmd:'import',pgn:'[Event "Native contextual fixture"]\n1. f3 e5 2. g4 Qh4# 0-1'});
+        const originalContext=await api('state?id='+contextual.id),contextHistory=JSON.stringify(originalContext.history);
+        await api('mind',{cmd:'start',id:contextual.id,profile:'eco'});
+        await MindReview.open(originalContext,3);
+        await wait(()=>MindReview.state.r?.complete&&document.querySelector('#mindContextWindow')&&!document.querySelector('#mindContextWindow').disabled);
+        document.querySelector('#mindContextWindow').click();selectNative('#mindContextLookback','2');document.querySelector('#mindContextStart').click();
+        await wait(()=>game?.contextExercise?.origin_game===contextual.id&&canPlay());
+        document.querySelector('#chessboard [data-square=f2]').click();document.querySelector('#chessboard [data-square=f3]').click();
+        await wait(()=>game.contextExercise.phase==='decision'&&game.history.length===2&&canPlay());
+        if(!document.querySelector('#contextPracticeInfo').textContent.includes('reencontrou')||!game.assisted)throw Error('Contexto nativo não reencontrou a decisão assistida');
+        show(await api('finish',{id:game.id,revision:game.revision}));
+        if(JSON.stringify((await api('state?id='+contextual.id)).history)!==contextHistory)throw Error('Contexto nativo modificou a partida original');
+        flowNative.contextualExercise={origin:contextual.id,targetPly:3,startPly:1,historicalReply:true,assisted:true,originalPreserved:true};
+        let fixture,solution,badMove;
+        for(let n=0;n<8&&!badMove;n++){
+            fixture=await api('tactic/start',{mode:'free',theme:'mateIn2',band:'easy'});
+            const shown=await api('tactic/reveal',{token:fixture.token,revision:fixture.revision||0});solution=shown.solution;
+            if(solution.length!==3)continue;
+            const middle=await api('study',{fen:shown.fen,moves:solution.slice(0,2)});
+            for(const u of middle.legal){const candidate=await api('study',{fen:middle.fen,moves:[u]});if(!candidate.history[0].san.endsWith('#')&&candidate.legal.length){badMove=u;break;}}
+        }
+        if(!badMove)throw Error('Fixture nativa de dois lances não encontrada');
+        const practice=await api('tactic/start',{mode:'free',retry:true});displayAttempt(practice);
+        await tacticAction('move',{uci:solution[0]});await mainMotion.wait();
+        const retained=JSON.stringify(attempt.done),retainedFen=game.initial,retainedToken=attempt.token;
+        const held=mainMotion.tokens[badMove.slice(0,2)];mainMotion.holdDrag(held);held.style.transform='translate(24px,12px)';
+        await sendMove(badMove,true);await mainMotion.wait();
+        await finishCoach();
+        if(attempt.result!==null||attempt.gradedResult!=='wrong'||attempt.token!==retainedToken||JSON.stringify(attempt.done)!==retained||game.initial!==retainedFen||document.querySelector('#advance')||!canPlay()||held.classList.contains('drag')||held.style.transform||!document.querySelector('#puzzleNote').textContent.includes('mesma posição'))throw Error('Problema nativo perdeu o prefixo ou encerrou após o lance inadequado');
+        await PuzzleCoach.chooser();document.querySelector('#puzzleCoachSelect').value='elena';document.querySelector('#puzzleCoachSelect').dispatchEvent(new Event('change'));document.querySelector('[data-coach-confirm]').click();
+        await wait(()=>!document.querySelector('#puzzleCoachChooser')&&pref.mind?.coach==='elena');
+        document.querySelector('[data-coach-show]').click();await wait(()=>PuzzleCoach.active&&PuzzleCoach.demonstration.index===0&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+        await new Promise(resolve=>setTimeout(resolve,1100));
+        if(PuzzleCoach.demonstration.index!==0||document.querySelector('[data-coach-play]')||document.querySelector('[data-coach-prev]'))throw Error('Treinador avançou sem clique ou manteve reprodução automática');
+        document.querySelector('[data-coach-next]').click();await wait(()=>PuzzleCoach.demonstration.index===1&&!document.querySelector('#puzzleCoachBoard').classList.contains('flowPresenting'));
+        const expectedReply=attempt.feedback.steps[1].uci;
+        if(document.querySelector('#puzzleCoachBoard [data-coach-arrow]')?.getAttribute('data-coach-arrow')!==expectedReply||canPlay()||game.initial!==retainedFen||JSON.stringify(attempt.done)!==retained||!attempt.feedback.plainWhy||!document.querySelector('.puzzleCoachCard').textContent.includes('Elena Voss'))throw Error('Treinador nativo não mostrou a resposta real na mesma tentativa');
+        await new Promise(resolve=>setTimeout(resolve,1100));if(PuzzleCoach.demonstration.index!==1)throw Error('Treinador nativo não aguardou o próximo clique');
+        await finishCoach();
+        if(!canPlay()||game.initial!==retainedFen||JSON.stringify(attempt.done)!==retained||(await api('dashboard')).profile.mind.coach!=='elena')throw Error('Treinador nativo perdeu a escolha ou a posição ao retornar');
+        flowNative.puzzleCoach={coach:'elena',selectionSaved:true,plainLanguage:true,replyArrow:true,hypotheticalOnly:true,correctPrefixPreserved:true,returnedToSameAttempt:true,manualAdvancement:true,waitedForClick:true,explicitReturn:true};
+        await sendMove(solution[2]);await mainMotion.wait();
+        if(attempt.result!=='solved'||JSON.stringify(attempt.done.slice(0,2))!==retained)throw Error('Retentativa nativa não concluiu a mesma combinação');
+        flowNative.puzzleRetry={correctPrefixPreserved:true,wrongMoveReturned:true,feedbackPresent:true,noNextOnFailure:true,sameToken:true,completedAfterRetry:true,fixtureSolutionRevealedInSeparateAttempt:true};
+        const ratingBefore=(await api('dashboard')).stats.rate;
+        let rated=await api('tactic/start',{mode:'rated',theme:'mateIn1',band:'easy'});
+        rated=await api('tactic/hint',{token:rated.token,revision:rated.revision||0});
+        if(rated.delta!==-15||rated.ratingAfter!==ratingBefore-15||rated.result!==null)throw Error('Primeira dica nativa não descontou15 mantendo o problema aberto');
+        rated=await api('tactic/hint',{token:rated.token,revision:rated.revision});
+        if(rated.delta!==-15||rated.ratingAfter!==ratingBefore-15||rated.hint.length<4)throw Error('Dica repetida nativa alterou a penalidade');
+        rated=await api('tactic/move',{token:rated.token,revision:rated.revision,uci:rated.hint});
+        if(rated.result!=='solved'||rated.ratingAfter!==ratingBefore-15||(await api('dashboard')).stats.rate!==ratingBefore-15)throw Error('Conclusão assistida nativa ganhou pontos ou descontou novamente');
+        flowNative.puzzleRating={firstHintMinus15:true,repeatedHintNoExtraLoss:true,keptOpen:true,assistedSolveNoGain:true};
+        const skinPosition=game.initial,skinHistory=JSON.stringify(game.history),priorSkin=pref.pieces;
+        let decodedSkins=0;
+        for(const set of PieceSkins.sets){
+            await savePrefs({pieces:set.id});await mainMotion.wait();
+            if([...document.querySelectorAll('#chessboard .piece')].some(p=>p.dataset.pieceFamily!==set.id||!p.querySelector('image')))throw Error('Skin incompleta no tabuleiro nativo: '+set.id);
+            let scale=null;
+            for(const symbol of 'KQRBNPkqrbnp'){
+                const image=new Image();image.src=PieceSkins.image(symbol,set.id);await image.decode();
+                if(!image.naturalWidth||!image.naturalHeight)throw Error('Imagem nativa inválida: '+set.id+symbol);
+                const template=document.createElement('template');template.innerHTML=piece(symbol,set.id);
+                const node=template.content.querySelector('image'),w=+node.getAttribute('width'),h=+node.getAttribute('height'),x=+node.getAttribute('x'),y=+node.getAttribute('y'),ratio=w/image.naturalWidth;
+                if(Math.abs(ratio-h/image.naturalHeight)>1e-8||Math.abs(x+w/2-32)>1e-6||Math.abs(y+h-64)>1e-6||x<-.000001||y<-.000001||(scale!==null&&Math.abs(scale-w)>1e-8))throw Error('Proporção nativa incorreta: '+set.id+symbol);
+                scale=w;
+                decodedSkins++;
+            }
+        }
+        await savePrefs({pieces:priorSkin});
+        if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Troca de skin alterou a posição nativa');
+        flowNative.pieceSkins={sets:PieceSkins.sets.length,decodedFiles:decodedSkins,allBoardPiecesMatched:true,positionPreserved:true,aspectAndScalePreserved:true};
+        await savePrefs({pieces:'skin-traco-livre'});
+        await studio5({...game,initial:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',history:[],mode:'local',local:true,result:'*',duration:0,names:{White:'Brancas',Black:'Negras'}},0);
+        const studioCanvas=document.querySelector('.studio5 canvas'),studioContext=studioCanvas.getContext('2d'),studioW=studioCanvas.width,studioH=studioCanvas.height,studioSize=Math.floor(Math.min(studioW*.86,studioH*.68)/8)*8,studioCell=studioSize/8,studioX=(studioW-studioSize)/2,studioY=(studioH-studioSize)/2;
+        for(const [c,r]of [[4,6],[6,7],[4,1]]){const bg=(r+c)%2?[84,128,120]:[226,235,225],data=studioContext.getImageData(Math.round(studioX+(c+.2)*studioCell),Math.round(studioY+(r+.2)*studioCell),Math.floor(.6*studioCell),Math.floor(.6*studioCell)).data;let painted=0;for(let i=0;i<data.length;i+=4)if(Math.abs(data[i]-bg[0])+Math.abs(data[i+1]-bg[1])+Math.abs(data[i+2]-bg[2])>15)painted++;if(painted<=20)throw Error('Peça ausente na exportação nativa do Studio');}
+        document.querySelector('dialog.media5').close();await savePrefs({pieces:priorSkin});
+        if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Studio alterou a posição nativa');
+        flowNative.studioSkins={skin:'skin-traco-livre',whitePawnPainted:true,whiteKnightPainted:true,blackPawnPainted:true,canvasReadable:true,positionPreserved:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

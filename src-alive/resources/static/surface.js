@@ -7,13 +7,14 @@ let turnBoard,
   cachedLabels = "",
   prevTokens = {},
   prevSet = {};
-function token5(p) {
-  if (!shapes.has(p)) {
+function token5(p, family = activePieceFamily) {
+  const key=family+':'+p;
+  if (!shapes.has(key)) {
     const template = document.createElement("template");
-    template.innerHTML = piece(p);
-    shapes.set(p, template.content.firstElementChild);
+    template.innerHTML = piece(p,family);
+    shapes.set(key, template.content.firstElementChild);
   }
-  return shapes.get(p).cloneNode(true);
+  return shapes.get(key).cloneNode(true);
 }
 function grid5() {
   if (surface.size && turnBoard === flipped) return;
@@ -68,7 +69,7 @@ function renderBoard(animate=null){
     if(animate&&frameAt>requested.at&&history.length>=frameAt&&(requested.at===0||history[requested.at-1]?.fen===requested.fen)){
       mainMotion.present(history.slice(requested.at,frameAt).map((m,i)=>make(m,requested.at+i+1,m.uci)));
     }else{
-      const f=make({fen,...last},frameAt,animate,!!animate);f.reverse=frameAt<requested.at;if(f.reverse&&animate){f.move=history[requested.at-1];f.sound=pref.flowReviewSound===true;}mainMotion.present([f],{replace:true});
+      const f=make({fen,...last},frameAt,animate,!!animate);f.reverse=frameAt<requested.at;if(f.reverse&&animate){f.move=history[requested.at-1];f.sound=pref.flowReviewSound===true;}else if(!animate&&frameAt>0&&(game?.finished||game?.aux==='study')){f.sound=!!last&&pref.flowReviewSound===true;}mainMotion.present([f],{replace:true});
     }
   }else {decorateBoard5(mainMotion.current||requested,mainMotion.set,mainMotion.tokens);if(game?.finished)requested.live=false;}
   if(focus&&rotated)surface.get(focus)?.focus({preventScroll:true});

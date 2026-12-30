@@ -226,6 +226,9 @@ fn handle(
                     Some("html") => "text/html; charset=utf-8",
                     Some("woff2") => "font/woff2",
                     Some("ttf") => "font/ttf",
+                    Some("mp3") => "audio/mpeg",
+                    Some("wav") => "audio/wav",
+                    Some("json") => "application/json; charset=utf-8",
                     _ => "application/octet-stream",
                 };
                 let sent = request.respond(response(body, 200, mime));

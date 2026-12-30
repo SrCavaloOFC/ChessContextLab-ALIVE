@@ -151,13 +151,17 @@ impl Alive {
         Ok(())
     }
     pub fn prefs(&self) -> Result<Value> {
-        Ok(self.kv("prefs")?.unwrap_or_else(|| json!({})))
+        let mut prefs=self.kv("prefs")?.unwrap_or_else(|| json!({}));
+        crate::audio::normalize(&mut prefs);
+        prefs["flow"]=crate::flow::preferences(&prefs["flow"]).unwrap_or_else(|_|json!({"rhythm":"natural","min_ms":1000,"max_ms":2000,"variation":0.5}));
+        Ok(prefs)
     }
     pub fn save_prefs(&mut self, d: &Value) -> Result<Value> {
         if !d.is_object() || d.to_string().len() > 20000 {
             return Err("Dados de perfil inválidos.".into());
         }
         crate::aurea::validate_preferences(d)?;
+        crate::tables::validate_preferences(d)?;
         let mut prefs = self.prefs()?;
         let mut update = d.clone();
         if !d["flow"].is_null() { update["flow"] = crate::flow::preferences(&d["flow"])?; }
@@ -177,6 +181,7 @@ impl Alive {
         if !d["rival5"].is_null() && !(-1..32).contains(&integer(d, "rival5", -2)) {
             return Err("Rival inválido.".into());
         }
+        crate::tables::validate_selection(&prefs, &update)?;
         if let Some(path) = d["engine_path"].as_str() {
             if !path.trim().is_empty() {
                 let p = Path::new(path);
@@ -204,6 +209,7 @@ impl Alive {
             update["syzygy"] = json!(path);
         }
         merge(&mut prefs, &update);
+        crate::audio::normalize(&mut prefs);
         self.put("prefs", &prefs)?;
         Ok(prefs)
     }

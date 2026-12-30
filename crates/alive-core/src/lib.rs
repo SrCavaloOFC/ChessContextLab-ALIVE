@@ -1,4 +1,5 @@
 mod arena;
+mod audio;
 mod aurea;
 mod chess;
 mod db;
@@ -8,6 +9,7 @@ mod experience;
 mod game;
 mod library;
 mod mind;
+mod mind_context;
 mod mind_classification;
 mod mind_coaches;
 mod mind_local_ai;
@@ -26,12 +28,14 @@ mod mind_voice;
 mod mind_report;
 mod mind_hints;
 mod flow;
+mod tables;
 #[cfg(test)]
 mod mind_tests;
 mod review;
 mod server;
 mod stats;
 mod tactics;
+mod training_feedback;
 mod tools;
 
 use ccl_core::engine::Engine;

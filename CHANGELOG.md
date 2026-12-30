@@ -51,3 +51,55 @@
 - Correção da contagem de trabalhos concluídos, permitindo backup/restauração e reinício de revisão cancelada; preservação de metadados PGN e correção factual de en passant.
 
 Os limites de cada área estão em FEATURE_MATRIX.md e KNOWN_ISSUES.md. A versão pública 5.0 e seus artefatos históricos permanecem separados desta atualização.
+
+## 6.1.1 — refinamento incremental (candidato em validação)
+
+- Família original Entalhe com doze SVGs, mantendo os três conjuntos anteriores.
+- Mesas Áurea, Biblioteca, Observatório e Clube, com prévia e aplicação atômica.
+- Combinações pessoais nas preferências atuais; salvar, renomear e remover.
+- Caráter Preciso/Tátil/Expressivo no FLOW atual; preferência de chegada reavaliada após mudanças durante o lance.
+- Prévia independente de promoção e cancelamento de áudio limitado à prévia.
+- Exercícios pessoais podem começar antes da decisão real, em ramificação assistida.
+- Mistério recebe sete referências variadas ao banco atual; alternativas usam MIND.
+- Cinco suítes adicionais integradas à qualificação instalada, sem remover as oito provas anteriores. Oficial continua dependendo da aprovação do proprietário.
+
+## 6.1.2 — feedback e retentativa na mesma posição
+
+- Lance inferior explica a consequência e mantém o problema aberto, sem oferecer avanço após o erro.
+- Combinações preservam os lances corretos e a resposta adversária; somente o lance inadequado retorna.
+- Decisões contextualizadas permitem nova tentativa na mesma posição, com análise adicional explícita se a busca for inconclusiva.
+- Primeira pontuação preservada uma vez; repetição e conclusão assistida não geram novas penalidades nem vitórias com rating.
+- Retomada de tentativas antigas, cache de feedback e recuperação após resposta HTTP perdida preservam o progresso.
+- Nove grupos de regressão e caso nativo WebView2 integrados à homologação existente. Dados e pacote de áudio preservados. Detalhes em `docs/PUZZLE_RETRY.md`.
+
+## 6.1.3 — treinador visual nos problemas
+
+- Treinador padrão identificado na abertura, com escolha persistente e troca dentro do problema.
+- Explicações com nomes completos das peças, sem exigir que o iniciante saiba SAN.
+- Demonstração da tentativa e da resposta adversária no tabuleiro, com setas, captura e animação FLOW.
+- Controles de pausa, etapas, reprodução e retorno à mesma tentativa, preservando os lances corretos.
+- Apresentação automática opcional sem relógio; em treino cronometrado, o relógio continua e a demonstração é manual.
+- Feedback da 6.1.2 atualizado sem nova pontuação. Nove grupos de testes visuais e caso nativo adicionados à homologação existente. Dados e áudio preservados. Detalhes em `docs/PUZZLE_COACH.md`.
+
+## 6.1.4 — demonstração no ritmo do jogador
+
+- Cada lance do treinador avança somente ao clicar em Próximo, com explicação da etapa atual.
+- A última posição aguarda Voltar à minha tentativa; nenhum temporizador executa lances ou fecha a orientação.
+- A abertura automática opcional continua disponível, com a reprodução sempre manual.
+- Testes visuais e WebView2 verificam espera por clique e preservação do prefixo correto, pontuação e dados. Publicação primeiro em Testes.
+
+## 6.1.5 — pacotes de som fornecidos pelo proprietário
+
+- Padrão, Metal e Mármore nas configurações completas e rápidas, com escolha persistente e suporte às combinações de mesa.
+- Nove efeitos por pacote, distinguindo lance próprio e adversário e mantendo os arquivos MP3 originais.
+- Reprodução PCM em cache com carregamento local por pacote, sem dependência de codec MP3; volume, silêncio e cancelamento mantidos.
+- Oito grupos de testes de áudio e prova WebView2 integrados à homologação existente. Dados e escolhas anteriores preservados. Detalhes em docs/SOUND_PACKS.md.
+
+# AUREA 6.1.6 — espera, revisão sonora e pontuação fixa
+
+- Bots aguardam 1–2 segundos após o cálculo, inclusive com relógio e preferências antigas; o jogador responde sem espera adicional.
+- Apenas nove efeitos por pacote Padrão, Metal e Mármore; removidos alertas e ambientes extras.
+- Revisão com treinador e saltos na lista usam os mesmos sons dos lances.
+- Primeiro erro: −10; primeira ajuda antes de erro: −15. Uma penalidade por problema, sem ganho ao concluir com ajuda.
+- Nota e marcador persistidos atomicamente; prefixo correto, dados e preferências visuais preservados.
+- Nova suíte de oito grupos inclui os 32 bots, relógio, revisão sonora, falha de gravação e requisições simultâneas.
