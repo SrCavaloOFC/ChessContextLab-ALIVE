@@ -51,7 +51,7 @@ try{
     a=await command('start',{mode:'rated',source:'favorites'});a=await solve(a);assert.equal(a.competitive,false);assert.equal(a.ratingAfter,points);
     a=await command('start',{mode:'daily'});const daily=a.pid;a=await solve(a);assert.equal(a.completed,true);a=await command('start',{mode:'daily'});assert.equal(a.pid,daily);a=await solve(a);assert.equal(a.completed,false);
     a=await command('start',{mode:'survival',lives:1});a=await solve(a);a=await command('start',{mode:'survival',next:true});assert.equal(a.series.solved,1);a=await command('abandon',{},a);assert.ok(a.series.ended);
-    a=await command('start',{mode:'race',limit:60});const deadline=a.deadline;a=await solve(a);a=await command('start',{mode:'race',next:true});assert.equal(a.deadline,deadline);a=await command('assist',{},a);assert.equal(a.result,'assisted');
+    a=await command('start',{mode:'race',limit:60});const deadline=a.deadline;a=await solve(a);a=await command('start',{mode:'race',next:true});assert.equal(a.deadline,deadline);a=await command('assist',{},a);assert.equal(a.result,null);assert.equal(a.gradedResult,'assisted');
     a=await command('start',{mode:'free',size:2});a=await solve(a);a=await command('start',{mode:'free',next:true});a=await solve(a);assert.ok(a.session.end);assert.equal(a.session.correct,2);
     done('Problemas competitivos, favoritos, diário, sobrevivência, corrida e sessão');
     const study=await api('study',{pgn:'1. e4 e5 2. Nf3 Nc6 3. Bb5 *',search:true,export:true});assert.equal(study.history.length,5);assert.ok(study.lines.length>=2);assert.match(study.pgn,/Bb5/);

@@ -557,9 +557,9 @@ function buildPrefs() {
  <small>Para anotar, use o botão direito. Combine com Shift, Alt ou Ctrl para trocar a cor.</small></div><div class="prefPane">
  ${field("pack", "Pacote sonoro", ContextResonance.labels)}
  ${field("motionStyle", "Movimento", { full: "Completo", reduced: "Reduzido", min: "Mínimo", off: "Desativado" })}
- ${range("ambientVolume", "Ambiente da partida")}<small>Ative o ambiente manualmente ao jogar. Não começa sozinho.</small>
- ${range("clockVolume", "Relógios")}${range("resultVolume", "Resultados")}${range("puzzleVolume", "Desafios")}
- ${check("motion", "Animações")}${range("speed", "Duração (ms)", 0, 500)}${check("notify", "Notificações internas")}${check("mute", "Silenciar tudo")}${range("volume", "Volume geral")}${range("movesVolume", "Lances")}${range("alertVolume", "Notificações")}
+
+ ${range("resultVolume", "Início e fim da partida")}
+ ${check("motion", "Animações")}${range("speed", "Duração (ms)", 0, 500)}${check("notify", "Notificações internas")}${check("mute", "Silenciar tudo")}${range("volume", "Volume geral")}${range("movesVolume", "Lances")}
  <div class="soundGrid">${Object.entries(sounds)
    .map(
      ([key, [label]]) =>

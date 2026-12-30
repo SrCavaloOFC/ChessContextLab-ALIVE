@@ -6,10 +6,10 @@ const TableStyles=(()=>{
   const characters={precise:'Preciso',tactile:'Tátil',expressive:'Expressivo'};
   const componentKeys=['squares','pieces','pack','motionCharacter','tableAmbience','pieceScale','shadows','edges','lightColor','darkColor','flowMotion'];
   const presets=[
-    {id:'aurea',name:'Áurea',components:{squares:'aurea',pieces:'entalhe',pack:'classic',motionCharacter:'tactile',tableAmbience:'none'}},
-    {id:'library',name:'Biblioteca',components:{squares:'aureaWalnut',pieces:'entalhe',pack:'wood',motionCharacter:'tactile',tableAmbience:'soft'}},
-    {id:'observatory',name:'Observatório',components:{squares:'midnight',pieces:'flat',pack:'minimal',motionCharacter:'precise',tableAmbience:'none'}},
-    {id:'club',name:'Clube',components:{squares:'green',pieces:'lab',pack:'tournament',motionCharacter:'precise',tableAmbience:'none'}}
+    {id:'aurea',name:'Áurea',components:{squares:'aurea',pieces:'entalhe',pack:'standard',motionCharacter:'tactile',tableAmbience:'none'}},
+    {id:'library',name:'Biblioteca',components:{squares:'aureaWalnut',pieces:'entalhe',pack:'marble',motionCharacter:'tactile',tableAmbience:'none'}},
+    {id:'observatory',name:'Observatório',components:{squares:'midnight',pieces:'flat',pack:'metal',motionCharacter:'precise',tableAmbience:'none'}},
+    {id:'club',name:'Clube',components:{squares:'green',pieces:'lab',pack:'standard',motionCharacter:'precise',tableAmbience:'none'}}
   ];
   let session=null,root=null;
   const components=o=>Object.fromEntries(componentKeys.map(k=>[k,o[k]??defaults[k]]));

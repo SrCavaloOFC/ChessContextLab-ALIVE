@@ -38,26 +38,26 @@ try{
  assert.deepEqual(await h.api('state?id='+g.id),g);
  const after=await h.api('aurea');assert.equal(after.validAttempts,before.validAttempts);assert.equal(after.uniqueSolved,before.uniqueSolved);
  pass('Promoção legal nas quatro peças e cancelamento usam uma superfície isolada, sem modificar partida ou progressão');
- const audio=await page.evaluate(()=>{
+ const audio=await page.evaluate(async()=>{
   wake();const results=[];
   const originalTone=tone;let rejectedScope;
   try{tone=(name,o)=>{if(name==='illegal')rejectedScope=o?.audioScope;return originalTone(name,o);};for(const sq of ['a2','a3'])document.querySelector('#flowPreview [data-square='+sq+']').click();}
   finally{tone=originalTone;}
   if(rejectedScope!=='preview')throw Error('Rejected preview move escaped its audio scope');
-  for(const pack of ['wood','original']){
-   ContextResonance.cancel();const voices=[],key=pack==='original'?'createOscillator':'createBufferSource',original=ac[key].bind(ac);
+  for(const pack of ['standard','marble']){
+   await ContextResonance.preload(pack,ac);ContextResonance.cancel();const voices=[],key='createBufferSource',original=ac[key].bind(ac);
    ac[key]=()=>{const voice=original(),stop=voice.stop.bind(voice);voice.stopCalls=0;voice.stop=(...args)=>{voice.stopCalls++;return stop(...args);};voices.push(voice);return voice;};
    try{
     const o={...pref,pack,mute:false,volume:37,disabled:[]};tone('capture',{...o,audioScope:'game'});tone('capture',{...o,audioScope:'preview'});
     const game=voices.filter(v=>v.cclAudioScope==='game'),preview=voices.filter(v=>v.cclAudioScope==='preview'),counts=game.map(v=>v.stopCalls);
     dispatchEvent(new CustomEvent('flow:cancel',{detail:{board:'flowPreview',reason:'test'}}));
-    results.push({pack,game:game.length,preview:preview.length,gamePreserved:game.every((v,i)=>v.stopCalls===counts[i]),previewStopped:preview.every(v=>v.stopCalls>(pack==='original'?1:0))});
+    results.push({pack,game:game.length,preview:preview.length,gamePreserved:game.every((v,i)=>v.stopCalls===counts[i]),previewStopped:preview.every(v=>v.stopCalls>0)});
    }finally{ac[key]=original;ContextResonance.cancel();}
   }
   return results;
  });
  for(const r of audio){assert.ok(r.game>0&&r.preview>0);assert.equal(r.gamePreserved,true);assert.equal(r.previewStopped,true);}
- pass('Cancelar a prévia descarta suas vozes pendentes sem interromper o som da partida, inclusive no pacote Original');
+ pass('Cancelar a prévia descarta suas vozes pendentes sem interromper o som da partida, nos pacotes fornecidos');
  await page.click('#flowQuick form button');await page.waitForFunction(count=>ContextMotionEngine.boards.length===count,start.surfaces-1);assert.equal(await page.evaluate(()=>ContextMotionEngine.boards.length),start.surfaces-1);
  // Same legal en-passant, castling and promotion paths in each drawing family.
  const scenarios=[

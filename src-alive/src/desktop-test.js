@@ -69,7 +69,7 @@ window.addEventListener('load', async () => {
         if(JSON.stringify(await api('state?id='+game.id))!==tableBefore)throw Error('Prévia nativa modificou a partida');
         const tableSaved=(await api('dashboard')).profile;if(!tableSaved.tableCombinations.some(c=>c.name==='Mesa nativa'))throw Error('Combinação nativa não persistiu');
         document.querySelector('#flowQuick').close();await wait(()=>!document.querySelector('#flowPreview'));
-        const offline=new OfflineAudioContext(1,48000,48000),effect=ContextResonance.buffer(offline,'capture','wood'),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
+        const offline=new OfflineAudioContext(1,48000,48000),effect=(await ContextResonance.preload('standard',offline),ContextResonance.buffer(offline,'capture','standard')),source=offline.createBufferSource();source.buffer=effect;source.connect(offline.destination);source.start();const rendered=await offline.startRendering();let effectPeak=0;for(const v of rendered.getChannelData(0))effectPeak=Math.max(effectPeak,Math.abs(v));if(!(effectPeak>0&&effectPeak<1))throw Error('PCM FLOW nativo inválido');
         const flowNative={queue:flowEvents,quickSettingsSaved:true,originalPcmPeak:effectPeak,physicalPlaybackAudited:false};
         const soundPrefs={pack:pref.pack,activeTable:pref.activeTable},soundProof=[];
         for(const pack of ['standard','metal','marble']){
@@ -94,6 +94,15 @@ window.addEventListener('load', async () => {
         await savePrefs(soundPrefs);
         flowNative.soundPacks={packs:soundProof,decodedFiles:27,cacheReused:true,ownOpponentDistinct:true,selectionSaved:true,offlinePcmRendered:true,gameUnchanged:JSON.stringify(await api('state?id='+game.id))===tableBefore};
         if(!flowNative.soundPacks.gameUnchanged)throw Error('Escolha de som alterou a partida nativa');
+        const queueContext=new OfflineAudioContext(1,48000,48000),queueOptions={...pref,pack:'standard',mute:false,volume:50,movesVolume:80,disabled:[],audioScope:'game'};
+        await ContextResonance.preload('standard',queueContext);
+        ContextResonance.play('move',queueOptions,queueContext);const ownClip={...ContextResonance.diagnostics().lastPlayed};
+        ContextResonance.play('opponent',queueOptions,queueContext);const opponentClip={...ContextResonance.diagnostics().lastPlayed};
+        if(opponentClip.when<ownClip.when+ownClip.duration||ownClip.file===opponentClip.file)throw Error('Fila nativa sobrepôs os dois efeitos');
+        const queuedPcm=await queueContext.startRendering(),boundary=Math.round(opponentClip.when*queuedPcm.sampleRate);let firstPeak=0,secondPeak=0;
+        for(const [i,v] of queuedPcm.getChannelData(0).entries()){if(i<boundary)firstPeak=Math.max(firstPeak,Math.abs(v));else secondPeak=Math.max(secondPeak,Math.abs(v));}
+        if(!(firstPeak>0&&secondPeak>0&&firstPeak<=1&&secondPeak<=1))throw Error('Fila nativa perdeu um dos efeitos PCM');
+        ContextResonance.cancel('game');flowNative.gameAudioQueue={noOverlap:true,ownOpponentDistinct:true,firstPcmPeak:firstPeak,secondPcmPeak:secondPeak};
         flowNative.tableRefinement={previewCancelled:true,applied:'aurea',family:'entalhe',personalCombinationPersisted:true,promotions:['q','r','b','n','cancel'],gameUnchanged:true};
         await wait(() => game.history.length === 2 && !game.pending && document.querySelectorAll('#moveList button').length === 2);
         const nativeBoard=document.querySelectorAll('#chessboard .square').length;
@@ -104,6 +113,15 @@ window.addEventListener('load', async () => {
         reviewButton.click();
         await wait(()=>MindReview.state.r?.complete&&document.querySelectorAll('.mindSquare').length===64);
         const evidence=MindReview.state.r.entries;
+        await savePrefs({mute:false,flowReviewSound:true});wake();await ContextResonance.preload(pref.pack,ac);
+        MindReview.jumpTo(0);await MindReview.waitForMotion();
+        const reviewSounds=[],listenReview=e=>{if(e.detail.scope==='review')reviewSounds.push(e.detail);};
+        addEventListener('resonance:play',listenReview);
+        MindReview.step(1);await MindReview.waitForMotion();MindReview.step(1);await MindReview.waitForMotion();
+        removeEventListener('resonance:play',listenReview);
+        if(reviewSounds.length!==2||!reviewSounds[0].file.endsWith('-move-self.wav')||!reviewSounds[1].file.endsWith('-move-opponent.wav')||Object.keys(sounds).length!==9)throw Error('Revisão nativa não reproduziu os nove efeitos fornecidos');
+        flowNative.reviewAudio={sameRecordedFiles:true,ownOpponentDistinct:true,nineEffectsOnly:true,enabled:true};
+        MindReview.jumpTo(1);await MindReview.waitForMotion();
         if(evidence.length!==2||!evidence.every(e=>e.explanation?.text&&e.facts.length))throw Error('Evidências MIND ausentes na janela nativa');
         if(!document.querySelector('#mindExtra')||!document.querySelector('.mindAtlas'))throw Error('Ferramentas MIND não carregaram');
         if(MindReview.state.r.rules!=='mind-evidence-7')throw Error('Regras MIND antigas');
@@ -145,7 +163,7 @@ window.addEventListener('load', async () => {
             tone=function(name,...args){terminalEffects.push(name);return nativeTone(name,...args);};
             game=terminal;ply=game.history.length;render(game.history.at(-1).uci);await mainMotion.wait();endSound();await Promise.resolve();
         }finally{tone=nativeTone;}
-        if(terminalEffects.filter(n=>n==='mate').length!==1||terminalEffects.some(n=>['win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou seu evento sonoro');
+        if(terminalEffects.filter(n=>n==='end').length!==1||terminalEffects.some(n=>['mate','win','loss','draw'].includes(n)))throw Error('O mate nativo perdeu ou duplicou o efeito único de fim da partida: '+terminalEffects.join(','));
         flowNative.terminalMate={san:terminal.history.at(-1).san,landingSound:true,resultSoundNotDuplicated:true};
         const recoveredActions=[];
         for(const action of ['move','peek','resign','start']){
@@ -223,6 +241,15 @@ window.addEventListener('load', async () => {
         await sendMove(solution[2]);await mainMotion.wait();
         if(attempt.result!=='solved'||JSON.stringify(attempt.done.slice(0,2))!==retained)throw Error('Retentativa nativa não concluiu a mesma combinação');
         flowNative.puzzleRetry={correctPrefixPreserved:true,wrongMoveReturned:true,feedbackPresent:true,noNextOnFailure:true,sameToken:true,completedAfterRetry:true,fixtureSolutionRevealedInSeparateAttempt:true};
+        const ratingBefore=(await api('dashboard')).stats.rate;
+        let rated=await api('tactic/start',{mode:'rated',theme:'mateIn1',band:'easy'});
+        rated=await api('tactic/hint',{token:rated.token,revision:rated.revision||0});
+        if(rated.delta!==-15||rated.ratingAfter!==ratingBefore-15||rated.result!==null)throw Error('Primeira dica nativa não descontou15 mantendo o problema aberto');
+        rated=await api('tactic/hint',{token:rated.token,revision:rated.revision});
+        if(rated.delta!==-15||rated.ratingAfter!==ratingBefore-15||rated.hint.length<4)throw Error('Dica repetida nativa alterou a penalidade');
+        rated=await api('tactic/move',{token:rated.token,revision:rated.revision,uci:rated.hint});
+        if(rated.result!=='solved'||rated.ratingAfter!==ratingBefore-15||(await api('dashboard')).stats.rate!==ratingBefore-15)throw Error('Conclusão assistida nativa ganhou pontos ou descontou novamente');
+        flowNative.puzzleRating={firstHintMinus15:true,repeatedHintNoExtraLoss:true,keptOpen:true,assistedSolveNoGain:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
