@@ -31,7 +31,7 @@ const TableStyles=(()=>{
       const value=o[el.dataset.quick];if(value===undefined)continue;
       if(el.type==='checkbox')el.checked=!!value;else el.value=String(value);
     }
-    PieceSkins.refresh(root.closest('#flowQuick'));FlowUI.updatePreview();
+    PieceSkins.refresh(root.closest('#flowQuick'));BoardSkins.refresh(root.closest('#flowQuick'));FlowUI.updatePreview();
   }
   function begin(values={},selection=pref.activeTable||''){
     session??={draft:{...pref},changed:new Set(),combinations:structuredClone(pref.tableCombinations||[]),selection};
@@ -107,6 +107,7 @@ const TableStyles=(()=>{
     const family=families.has(pref.pieces)?pref.pieces:'lab',changed=family!==activePieceFamily;
     activePieceFamily=family;priorApply();document.body.dataset.motionCharacter=pref.motionCharacter||'precise';
     for(const surface of ContextMotionEngine.boards)surface.syncStyle();
+    BoardSkins.refreshMiniatures(pref.squares);
     if(changed){
       for(const surface of ContextMotionEngine.boards)surface.refreshAppearance();
       for(const svg of document.querySelectorAll('svg.piece[data-piece-symbol]')){

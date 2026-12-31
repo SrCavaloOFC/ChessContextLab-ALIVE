@@ -538,7 +538,7 @@ function buildPrefs() {
     `<label>${label}<output>${pref[name]}</output><input type="range" min="${min}" max="${max}" data-pref="${name}" value="${pref[name]}"></label>`;
   area.innerHTML = `<div class="tabs">${tabs.map((t, i) => `<button data-tab="${i}">${t}</button>`).join("")}</div><div class="prefPane">
  ${field("theme", "Interface", { original: "Original", dark: "Escura", light: "Clara" })}
- ${field("squares", "Tabuleiro", { green: "Jade original", walnut: "Nogueira", ice: "Ardósia", plum: "Ameixa", graphite: "Grafite", emerald: "Esmeralda", midnight: "Meia-noite", ivory: "Marfim", cup: "Torneio", custom: "Minhas cores" })}
+ ${field("squares", "Tabuleiro", BoardSkins.labels)}
  ${field("pieces", "Peças", PieceSkins.labels)}
  <div id="miniTheme" class="full" aria-label="Prévia de peças e casas"></div>
  <label>Casa clara personalizada<input type="color" data-pref="lightColor" value="${esc(pref.lightColor)}"></label>
@@ -566,6 +566,7 @@ function buildPrefs() {
        `<div><input type="checkbox" aria-label="Ativar ${label}" data-snd="${key}" ${pref.disabled.includes(key) ? "" : "checked"}><button data-listen="${key}" title="Ouvir">${label} ▷</button></div>`,
    )
    .join("")}</div></div><button class="primary wide" id="savePrefs">Salvar configurações</button>`;
+  BoardSkins.mount(area.querySelector('[data-pref="squares"]'));
   PieceSkins.mount(area.querySelector('[data-pref="pieces"]'));
   preview5();
   const tab = (n) => {

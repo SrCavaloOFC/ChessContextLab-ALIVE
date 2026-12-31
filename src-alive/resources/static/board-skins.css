@@ -1,0 +1,11 @@
+.boardLibrary{grid-column:1/-1;min-width:0}
+.boardLibrary summary{cursor:pointer;padding:12px 0;font-weight:600}
+.boardThemeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;max-height:440px;overflow:auto;padding:4px}
+.boardThemeGrid button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;gap:8px;width:100%;padding:10px;border:1px solid var(--line,#475358);border-radius:10px;background:var(--panel,#182328);color:inherit;text-align:center}
+.boardThemeGrid button[aria-pressed=true]{border-color:#d4ae5b;box-shadow:0 0 0 1px #d4ae5b}
+.boardThemeGrid button:focus-visible{outline:2px solid #d4ae5b;outline-offset:2px}
+.boardThemeGrid img,.boardThemeSwatch{display:block;width:100%;max-width:160px;height:auto;aspect-ratio:1;border-radius:5px}
+.boardThemeSwatch{background:conic-gradient(var(--bd) 25%,var(--bl) 0 50%,var(--bd) 0 75%,var(--bl) 0);background-size:25% 25%}
+[data-board-theme]>.square,[data-board-theme]>.mindSquare{background-color:transparent!important}
+[data-board-theme]>.mindSquare small{color:var(--dark);text-shadow:0 1px 1px var(--light)}
+[data-board-theme]>.mindSquare.dark small{color:var(--light);text-shadow:0 1px 1px var(--dark)}

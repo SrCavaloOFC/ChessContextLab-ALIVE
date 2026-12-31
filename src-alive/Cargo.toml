@@ -1,6 +1,6 @@
 [package]
 name = "chess-context-lab-alive"
-version = "6.1.8"
+version = "6.1.9"
 edition = "2021"
 license = "GPL-3.0-or-later"
 

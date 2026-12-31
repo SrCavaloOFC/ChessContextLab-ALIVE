@@ -276,6 +276,15 @@ window.addEventListener('load', async () => {
         document.querySelector('dialog.media5').close();await savePrefs({pieces:priorSkin});
         if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Studio alterou a posição nativa');
         flowNative.studioSkins={skin:'skin-traco-livre',whitePawnPainted:true,whiteKnightPainted:true,blackPawnPainted:true,canvasReadable:true,positionPreserved:true};
+        const originalBoard=pref.squares;let decodedBoards=0;
+        for(const theme of BoardSkins.sets){
+            await savePrefs({squares:theme.id});
+            if(board.dataset.boardTheme!==theme.id||!board.style.backgroundImage.includes(theme.file))throw Error('Tabuleiro nativo não aplicou o tema: '+theme.id);
+            for(const file of [theme.file,theme.thumbnail]){const image=new Image();image.src='/static/'+file;await image.decode();if(!image.naturalWidth||!image.naturalHeight)throw Error('Imagem de tabuleiro inválida');decodedBoards++;}
+        }
+        await savePrefs({squares:originalBoard});
+        if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Tema do tabuleiro alterou a posição');
+        flowNative.boardSkins={sets:BoardSkins.sets.length,decodedFiles:decodedBoards,allApplied:true,positionPreserved:true,originalSelectionRestored:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

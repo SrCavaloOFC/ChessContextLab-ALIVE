@@ -45,6 +45,7 @@ function readOptions5() {
   return o;
 }
 function theme5(o, target) {
+  BoardSkins.apply(target,o);
   target.style.setProperty('--entalhe-edge',o.edges?'2.6':'1.7');
   target.dataset.squares = o.squares;
   target.dataset.shadows = String(o.shadows);

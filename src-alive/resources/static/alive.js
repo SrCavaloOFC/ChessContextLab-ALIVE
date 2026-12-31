@@ -37,7 +37,7 @@ function miniature5(fen) {
   const m = parseFen(fen);
   return Array.from({ length: 64 }, (_, i) => {
     const p = m[files[i % 8] + (8 - (i >> 3))];
-    return `<i>${p ? piece(p) : ""}</i>`;
+    return `<i style="${BoardSkins.cellStyle(pref.squares,i)}">${p ? piece(p) : ""}</i>`;
   }).join("");
 }
 const pair5 = (t) => esc(t.White || "?") + " × " + esc(t.Black || "?");

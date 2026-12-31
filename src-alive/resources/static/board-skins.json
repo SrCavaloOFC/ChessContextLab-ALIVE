@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "archive": "Themas de tabulero.rar",
+  "archiveSha256": "f834557648e8b0b989ddca01b995a77bb670788fef7d7fdb0f56ca31e68cd891",
+  "sets": [
+    {
+      "id": "board-safira-iluminada",
+      "name": "Safira Iluminada",
+      "file": "board-safira-iluminada.jpg",
+      "thumbnail": "board-safira-iluminada-preview.webp",
+      "width": 1024,
+      "height": 1024,
+      "crop": [
+        43,
+        43,
+        937,
+        937
+      ],
+      "light": "#8dbdce",
+      "dark": "#09508a",
+      "sha256": "205b24f5cf7785ce087b4622bf718ab06e0da37a859645367656b3b12fc799f2",
+      "thumbnailSha256": "fd5f89bb0479f85b3f06269f30fc6233a6397c7eb1b56b02e790892d57a34778",
+      "originalFile": "3dboard.webp",
+      "originalFormat": "jpeg"
+    },
+    {
+      "id": "board-dourado",
+      "name": "Dourado",
+      "file": "board-dourado.png",
+      "thumbnail": "board-dourado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#fbfae9",
+      "dark": "#cea861",
+      "sha256": "38fce8849f631bea9ec6e0dbb8a5dd9da405ba879cd65f0d0529815aeb55b301",
+      "thumbnailSha256": "8e589d7d4a4bdcb3e6eddd969ebd07559df8e663fe17196500a7e2c07daf5b7f",
+      "originalFile": "200 (2).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-pergaminho-areia",
+      "name": "Pergaminho Areia",
+      "file": "board-pergaminho-areia.png",
+      "thumbnail": "board-pergaminho-areia-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#d3c3b6",
+      "dark": "#c3ad9a",
+      "sha256": "923cedbcf16254023b4859e8c6549c9fcd06e1f3af6a19ea83f42914fa30c0b2",
+      "thumbnailSha256": "978fa6037406273b813b31cab02ec433ed513f643dd14204e7fafb739a056ff6",
+      "originalFile": "200 (2).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-cinza-classico",
+      "name": "Cinza Clássico",
+      "file": "board-cinza-classico.png",
+      "thumbnail": "board-cinza-classico-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#d7d4d4",
+      "dark": "#807b76",
+      "sha256": "50b51feadd80cba9856a7eb6d0955104e80d25e75f7d61b1e9522eca5a16b753",
+      "thumbnailSha256": "33dcf99f2e4cd2a795c5b1edbb342062e067fd2f08ab1ae6f95b0728a4bb0061",
+      "originalFile": "200 (3).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-oxido-dourado",
+      "name": "Óxido Dourado",
+      "file": "board-oxido-dourado.png",
+      "thumbnail": "board-oxido-dourado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#929292",
+      "dark": "#a88761",
+      "sha256": "ff26e48664e932bf2273ef10bf4ff4ac8b0c2778d87a5175183dbb383e28817a",
+      "thumbnailSha256": "9fc8493d87aa9e257b7bee0a15af3015855cb64f6832774ea56b05b0f0bb3bfc",
+      "originalFile": "200 (3).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-mel-claro",
+      "name": "Mel Claro",
+      "file": "board-mel-claro.png",
+      "thumbnail": "board-mel-claro-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#edcba5",
+      "dark": "#d8a46d",
+      "sha256": "9251ecc827642261d8af837eeb0f1629d51c266225f823867a3f83943221aac6",
+      "thumbnailSha256": "283e2016c19473574029f14ecf72a6c1d60fc0f1fd6954e854deeb49ab89be75",
+      "originalFile": "200 (4).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-aco-escovado",
+      "name": "Aço Escovado",
+      "file": "board-aco-escovado.png",
+      "thumbnail": "board-aco-escovado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#d9d9d9",
+      "dark": "#747474",
+      "sha256": "fff64f94b3e03e4ef93f716afab1a4d459cd2a804a692fd4083ab6f72c77e548",
+      "thumbnailSha256": "5dad9dff41b20a2a8558bffcec1c4e4b2da749f101e0e5892d09a83baecfb828",
+      "originalFile": "200 (4).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-ambar",
+      "name": "Âmbar",
+      "file": "board-ambar.png",
+      "thumbnail": "board-ambar-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#fae4ae",
+      "dark": "#d18815",
+      "sha256": "4f61288d68f968a578e88cecd079f282f4c4092bcc18c11c2e6b0bfb0e65b3fa",
+      "thumbnailSha256": "0a42f9aae0859badf3a7ffc7fea5865ad05e41cbede52199e6cdb2c9c2115de4",
+      "originalFile": "200 (5).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-verde-floresta",
+      "name": "Verde Floresta",
+      "file": "board-verde-floresta.png",
+      "thumbnail": "board-verde-floresta-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#eaeae7",
+      "dark": "#32674a",
+      "sha256": "74b9f7b836ea8095d7919477c3b4dffccf55dc0e2d39b51813f75c5f598917a6",
+      "thumbnailSha256": "e96c094b3bf5b946e21df45731643c0718855395e9c2ba85db17a83c6f8d8c46",
+      "originalFile": "200 (5).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-terracota",
+      "name": "Terracota",
+      "file": "board-terracota.png",
+      "thumbnail": "board-terracota-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f5dbc3",
+      "dark": "#bb5746",
+      "sha256": "90e986d98a55e223caa6cc3a7da34ecaec283b6dff6bd2379ddf128702e169c8",
+      "thumbnailSha256": "b78f9c50bec01fdc4ccde6c2a8200d87913698f1e9dc8f73a1bda423ca607142",
+      "originalFile": "200 (6).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-raiz-de-nogueira",
+      "name": "Raiz de Nogueira",
+      "file": "board-raiz-de-nogueira.png",
+      "thumbnail": "board-raiz-de-nogueira-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#e8c198",
+      "dark": "#744125",
+      "sha256": "35eb30033820bd7c5f368157eb9acd1600d35cde660992a6a6e00c2c693f2a77",
+      "thumbnailSha256": "c745a14d10267c590f8c7b48a85a8e59c2f60a423492f2cbbedf300c20031355",
+      "originalFile": "200 (6).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-metal-acetinado",
+      "name": "Metal Acetinado",
+      "file": "board-metal-acetinado.png",
+      "thumbnail": "board-metal-acetinado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#c9caca",
+      "dark": "#69605d",
+      "sha256": "3c80b059afa8ebe1296591977a5b7245af3497a84fbfe8def10932364e970aed",
+      "thumbnailSha256": "6776441a9fcfc60421710ee43e0c0df7b10baaedfc900ae9a6126ee02ef5bdb3",
+      "originalFile": "200 (7).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-granito",
+      "name": "Granito",
+      "file": "board-granito.png",
+      "thumbnail": "board-granito-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#b2afa8",
+      "dark": "#514f4d",
+      "sha256": "206f16703e0f764037f5b720431a0d1c5a41e49d7d51925f904c6616adb38f77",
+      "thumbnailSha256": "40fcc39a8986af25d8b2b0d090edb9c207a7a6679743afacf1584a1d4730d55a",
+      "originalFile": "200 (7).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-cinza-nevoa",
+      "name": "Cinza Névoa",
+      "file": "board-cinza-nevoa.png",
+      "thumbnail": "board-cinza-nevoa-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#d8d9d8",
+      "dark": "#a8a9a8",
+      "sha256": "0f926e4db5632322dabc8c41d89b3c4b84afac9d0918894eb1904198dd137c94",
+      "thumbnailSha256": "683e4c0af4c999521360a0d2eee20239f1ee79df9c510c5665bf413445463698",
+      "originalFile": "200 (8).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-acacia",
+      "name": "Acácia",
+      "file": "board-acacia.png",
+      "thumbnail": "board-acacia-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#eec99c",
+      "dark": "#c7713c",
+      "sha256": "7348d9d3f152d7d9dd87f85f13eeaca8eba4e982ce44a6215817b24d09c3388d",
+      "thumbnailSha256": "55221b298a90366d80fc5012393c5f213c64bdbe537903e638c9d187269a7e6e",
+      "originalFile": "200 (8).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-rubi-e-onix",
+      "name": "Rubi e Ônix",
+      "file": "board-rubi-e-onix.png",
+      "thumbnail": "board-rubi-e-onix-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#c74c51",
+      "dark": "#303030",
+      "sha256": "de882dd73843c53143762a085d6321adbadd16be270da3ba5c9dca511c337633",
+      "thumbnailSha256": "c39b117346e44f057812e70343eb6d186d21cdc80bff4a745815a6678f74a54b",
+      "originalFile": "200 (9).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-pedra-antiga",
+      "name": "Pedra Antiga",
+      "file": "board-pedra-antiga.png",
+      "thumbnail": "board-pedra-antiga-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#c2bba5",
+      "dark": "#706b66",
+      "sha256": "b6da2b457325b89f59c4567561eb4d77d8993fc204a12e54c71f85e653deec69",
+      "thumbnailSha256": "ae1c6568c3653f310bef0494232ea5ef55cb9b8eee1ab83ae17a4ba1a46c0540",
+      "originalFile": "200 (9).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-rosa-petala",
+      "name": "Rosa Pétala",
+      "file": "board-rosa-petala.png",
+      "thumbnail": "board-rosa-petala-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#fefffe",
+      "dark": "#fbd9e1",
+      "sha256": "7d4437273f09bf86b223ed247992ac592ca54236a302f6932413812565c929b9",
+      "thumbnailSha256": "237165b086dffc9877402eadda00adeed4863c4fbfbc4ecaeca419f374330b07",
+      "originalFile": "200 (10).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-cristal",
+      "name": "Cristal",
+      "file": "board-cristal.png",
+      "thumbnail": "board-cristal-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#dde6e7",
+      "dark": "#9ca5a3",
+      "sha256": "d042e4399b0ce2d7648d027e15e5c79d9daea3a113324bdd858140d768fe57c9",
+      "thumbnailSha256": "3dfad7ec6830b19d7787a250fcd1243e4f352e0ef8d92f0a59552c83f15a5695",
+      "originalFile": "200 (10).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-cerejeira",
+      "name": "Cerejeira",
+      "file": "board-cerejeira.png",
+      "thumbnail": "board-cerejeira-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#bc9055",
+      "dark": "#693826",
+      "sha256": "7793c1f3efa804563d9a29fdd8682eacc49186f2f2102dc288aa066a6932bc5e",
+      "thumbnailSha256": "584179ab171a233b84edee49b4c5aaec66825418aecc91beee8ce10ffb31849f",
+      "originalFile": "200 (11).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-hachuras",
+      "name": "Hachuras",
+      "file": "board-hachuras.png",
+      "thumbnail": "board-hachuras-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#d0cec5",
+      "dark": "#a5a49d",
+      "sha256": "9e8f616ea1dfcb5376bd9fe57d87401bfc5a0e115c4645fb689117bda1ddb107",
+      "thumbnailSha256": "47ded604d519e3b6b1df43775074d1aaf4541ebb4d4bb8ec446eb142bc36e8e9",
+      "originalFile": "200 (11).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-azul-classico",
+      "name": "Azul Clássico",
+      "file": "board-azul-classico.png",
+      "thumbnail": "board-azul-classico-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#eae9d2",
+      "dark": "#4b7399",
+      "sha256": "f75515b13cb536423a13737cee061b27241d2dc955d267a2a685df25f122d2b1",
+      "thumbnailSha256": "ac00a2f2380de7f4667ce31a851fb78de6c6e0a579afdb282ce3fc06ae7dce72",
+      "originalFile": "200 (12).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-carvalho",
+      "name": "Carvalho",
+      "file": "board-carvalho.png",
+      "thumbnail": "board-carvalho-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#c7a978",
+      "dark": "#7e5836",
+      "sha256": "0a46ef81400f575c87a99e6a04e8afca26c0e12aab1353f37de005c0c03419fa",
+      "thumbnailSha256": "046d0675c68070d6af0c4e8317e6125d7aa0a55d6ed44f9db3cd81249618c3cb",
+      "originalFile": "200 (12).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-verde-jardim",
+      "name": "Verde Jardim",
+      "file": "board-verde-jardim.png",
+      "thumbnail": "board-verde-jardim-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f3f3f4",
+      "dark": "#6a9b41",
+      "sha256": "b6543aa226dc0bae018a23ff455114cc7565673af2d0afeb5d3569c35b6c26ed",
+      "thumbnailSha256": "6ced54cce0d6853a97822a5676597b558922bf29fe292ba304cd478e819de466",
+      "originalFile": "200 (13).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-couro",
+      "name": "Couro",
+      "file": "board-couro.png",
+      "thumbnail": "board-couro-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#ae9989",
+      "dark": "#6f584f",
+      "sha256": "5e402ce54f818860265c8574ec74b5947e50d1539d7efa2d503687cdfcb5afeb",
+      "thumbnailSha256": "ded93885d11e8a49bc6a4c5aeeaef076bba9d42600e5dbb8465456d0a9a8bce1",
+      "originalFile": "200 (13).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-azul-neve",
+      "name": "Azul Neve",
+      "file": "board-azul-neve.png",
+      "thumbnail": "board-azul-neve-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f0f1f0",
+      "dark": "#c4d8e4",
+      "sha256": "f036c88e7dc9fb080f68fdb949f5b079a2408eba4249e3047f5b4e56c1df4ac5",
+      "thumbnailSha256": "f0846d22c93f135f7857db0ca452039b9107f0a85b00b68005b97ebe747e7473",
+      "originalFile": "200 (14).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-calcario",
+      "name": "Calcário",
+      "file": "board-calcario.png",
+      "thumbnail": "board-calcario-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#beb3a8",
+      "dark": "#84796a",
+      "sha256": "4c2c686b6193fec99f013e92bc6759c5f57870025e5a6153d4c24953e39505b7",
+      "thumbnailSha256": "e6bfe610f26fb934b2215631560f950d64b7ac0e293629bcbb719951412124f2",
+      "originalFile": "200 (14).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-nogueira-listrada",
+      "name": "Nogueira Listrada",
+      "file": "board-nogueira-listrada.png",
+      "thumbnail": "board-nogueira-listrada-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#b89c76",
+      "dark": "#74543b",
+      "sha256": "8b78c7e9e2b8b61afb6e8ab96cc9d4a1c49623a87d6227544f891d80ed11ad1d",
+      "thumbnailSha256": "e973b04c71037783b8133e7dff2f72fd7650a7f8c5514d3db547a3d0c3aa05ea",
+      "originalFile": "200 (15).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-quartzo-lilas",
+      "name": "Quartzo Lilás",
+      "file": "board-quartzo-lilas.png",
+      "thumbnail": "board-quartzo-lilas-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#a7acaa",
+      "dark": "#7b6b83",
+      "sha256": "e766681d57859136b02e608db749fecaf60821f3824db403a2ba5ef20580fb6b",
+      "thumbnailSha256": "160db8fc5e912878fe1bbff76b23f76b2c655d5afdc5a7d9caf1f8f1025a5047",
+      "originalFile": "200 (15).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-grafite-azulado",
+      "name": "Grafite Azulado",
+      "file": "board-grafite-azulado.png",
+      "thumbnail": "board-grafite-azulado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#717b8e",
+      "dark": "#29303d",
+      "sha256": "2e9c3d018452e3236dea166ed0191c00c2b51e0b63df45b7e46ebe525f75ac98",
+      "thumbnailSha256": "2e1c31095d57250ffe98772605f1a7d5eccd37fc332ff8cc55609eeab0f51855",
+      "originalFile": "200 (16).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-madeira-dourada",
+      "name": "Madeira Dourada",
+      "file": "board-madeira-dourada.png",
+      "thumbnail": "board-madeira-dourada-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f1ce9d",
+      "dark": "#a07454",
+      "sha256": "aa06f5959b8476f5508f8d9d6415bbc8a8bdf3dd1fbff5259d095a8017eb7f27",
+      "thumbnailSha256": "e0c4e7c095a124888fe3898e9de981ffdc0202efa8cd99ea5e1d1ec2c7d841ba",
+      "originalFile": "200 (16).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-rosa-coral",
+      "name": "Rosa Coral",
+      "file": "board-rosa-coral.png",
+      "thumbnail": "board-rosa-coral-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f5f0f1",
+      "dark": "#ec94a4",
+      "sha256": "2a9adf14ed166c1c4821e46ceded6a42eada03897789ae119b6f166966b91aaf",
+      "thumbnailSha256": "b16ebbf2e14664225b8cf673118bd9291f0e46e4f92ae8dac6ecbdc11ababf89",
+      "originalFile": "200 (17).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-fibra-de-carbono",
+      "name": "Fibra de Carbono",
+      "file": "board-fibra-de-carbono.png",
+      "thumbnail": "board-fibra-de-carbono-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#acaaae",
+      "dark": "#63676e",
+      "sha256": "c712728513d0a8c49e212e7dadaef56e2e462e6dcfe5bf9e5f1c3d62680bfea7",
+      "thumbnailSha256": "50fbf9b7d9d6d7bc8e631e95f2919ae2528b2bc38e5988136c82e3b1f06d2ed7",
+      "originalFile": "200 (17).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-azul-vivo",
+      "name": "Azul Vivo",
+      "file": "board-azul-vivo.png",
+      "thumbnail": "board-azul-vivo-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f2f6fa",
+      "dark": "#5596f2",
+      "sha256": "084ef14c82c93cc55dbec2f4d8dfcbf7558728dbf8d8899fc69cd73554b77575",
+      "thumbnailSha256": "915c256514e35d4181bba33f99d07250177f95b0985b13867e391d779d7711dc",
+      "originalFile": "200 (18).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-jade-contornado",
+      "name": "Jade Contornado",
+      "file": "board-jade-contornado.png",
+      "thumbnail": "board-jade-contornado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f4d5b6",
+      "dark": "#5c8280",
+      "sha256": "e2ef10be33a37d2913e9e316767a0d35346cf991b4c957bc79c2d01896f2c58e",
+      "thumbnailSha256": "8854e87f98b24b55bc02036799b54dbf10e1453eecb5ac9d1f74008f1b3dd44d",
+      "originalFile": "200 (18).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-lavanda",
+      "name": "Lavanda",
+      "file": "board-lavanda.png",
+      "thumbnail": "board-lavanda-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f0f1f0",
+      "dark": "#8476ba",
+      "sha256": "aabadd7db7cffa4fa2d74924df1c5b2e05c7d309997e4a5fd5d1f3ce07117d48",
+      "thumbnailSha256": "d995b61a1fe1a977cd79fd039f29d1082b5268e013c682e11900a207b7c6a0cc",
+      "originalFile": "200 (19).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-jade-lapidado",
+      "name": "Jade Lapidado",
+      "file": "board-jade-lapidado.png",
+      "thumbnail": "board-jade-lapidado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#a6a67a",
+      "dark": "#4d7f51",
+      "sha256": "c1277c266afcdad65aceaae02f91f263b736959b3bb16e79fadafbc1c23dfe7d",
+      "thumbnailSha256": "16d6802e16d332c381144a96bf7f014fb57805c90636c31fc2f7bcc6d743703f",
+      "originalFile": "200 (19).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-marmore-azul",
+      "name": "Mármore Azul",
+      "file": "board-marmore-azul.png",
+      "thumbnail": "board-marmore-azul-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#d1dee3",
+      "dark": "#7fa0b4",
+      "sha256": "028cfa99674055563bbcd3070d2978fea916ddc23f85cf53e3bbbe3b847253d3",
+      "thumbnailSha256": "83a7a0f183d307063d73fe23e5c4b14bf329f53f313feadb30da94ffd92c52cf",
+      "originalFile": "200 (20).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-colmeia",
+      "name": "Colmeia",
+      "file": "board-colmeia.png",
+      "thumbnail": "board-colmeia-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#fff3df",
+      "dark": "#eaba45",
+      "sha256": "f56c11d7699a31d6fb9f1879943b40d8434dd473d2c5a73cd15d7fc1e054782f",
+      "thumbnailSha256": "c962a4a7b09582e497fb9f2eb8461f8763180913a8d57a62284fff59a60abc62",
+      "originalFile": "200 (20).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-canela",
+      "name": "Canela",
+      "file": "board-canela.png",
+      "thumbnail": "board-canela-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#edd6b0",
+      "dark": "#b88762",
+      "sha256": "119b7f101460a3983ed1dbec5f3a6dd1e8c77f61f59448db218579aa29551db9",
+      "thumbnailSha256": "78b00a40d58ced0bbf09ecee0d8022e074a81992ef5c86d0cf18096add3ca6c1",
+      "originalFile": "200 (21).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-pastel",
+      "name": "Pastel",
+      "file": "board-pastel.png",
+      "thumbnail": "board-pastel-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#efe5ff",
+      "dark": "#e5958a",
+      "sha256": "35b1de28593d6c1a1455a7f229905c431decbe4ee37d48e49c8412af9501fa3e",
+      "thumbnailSha256": "d079b69d4b36afea1164e4a99a9353b9346e82d88cd91815a5c9e31b7c4c7e14",
+      "originalFile": "200 (21).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-folhagem-geometrica",
+      "name": "Folhagem Geométrica",
+      "file": "board-folhagem-geometrica.png",
+      "thumbnail": "board-folhagem-geometrica-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#e0e1b9",
+      "dark": "#6e8e49",
+      "sha256": "23ea002ad0d198eca7803fc2570a6a7ba6c8a47e6e8d8ce9cdfc71461777a7b5",
+      "thumbnailSha256": "b38da981aac807b1fe20b6a3c2a8834993ad4fa4097b37db86f8463bdf2b8189",
+      "originalFile": "200 (22).png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-carvalho-natural",
+      "name": "Carvalho Natural",
+      "file": "board-carvalho-natural.png",
+      "thumbnail": "board-carvalho-natural-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#bbab90",
+      "dark": "#6f5949",
+      "sha256": "b43edd0249af6978fef669ee4cd9226de5395be56bf92ad06fb216ce68ae1948",
+      "thumbnailSha256": "6d9ae8526694ea0019e5b40e430730e947460a444f674ecf3b308535efc694be",
+      "originalFile": "200 (22).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-cortica",
+      "name": "Cortiça",
+      "file": "board-cortica.png",
+      "thumbnail": "board-cortica-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#c6ab8a",
+      "dark": "#7e6454",
+      "sha256": "bccc3d3b2a19a7e17dc3bd4954d0b3f26135fbe84cd18cb5f5ab859b5ec783d5",
+      "thumbnailSha256": "7dbb15f948ef39eb54b77aec41920e7698863b2b3aaed435b919e3f052c926b4",
+      "originalFile": "200 (23).webp",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-safira",
+      "name": "Safira",
+      "file": "board-safira.jpg",
+      "thumbnail": "board-safira-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#89b9cb",
+      "dark": "#014784",
+      "sha256": "175d0d1d9f40eb45f93b95b985fcef08bf04df94de2379d8da153ebcae991365",
+      "thumbnailSha256": "053b6b2202524f2cc6f00adb8fe3d40041a1ee4e76ad0771d5dfc184996e3cce",
+      "originalFile": "200.jpg",
+      "originalFormat": "jpeg"
+    },
+    {
+      "id": "board-dourado-suave",
+      "name": "Dourado Suave",
+      "file": "board-dourado-suave.png",
+      "thumbnail": "board-dourado-suave-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#f7f7f7",
+      "dark": "#ccaa6c",
+      "sha256": "a55143a99f91a112bf0ca13763622bcf199931f8572433c65784a0fc7e5cecef",
+      "thumbnailSha256": "0b441d0ee99afbd3040233e2fe74c0e0367ed256aaa20e9c0f3e94d1ed79b60a",
+      "originalFile": "200.png",
+      "originalFormat": "png"
+    },
+    {
+      "id": "board-marmore-dourado",
+      "name": "Mármore Dourado",
+      "file": "board-marmore-dourado.png",
+      "thumbnail": "board-marmore-dourado-preview.webp",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        0,
+        0,
+        1600,
+        1600
+      ],
+      "light": "#dbd6ba",
+      "dark": "#b49c64",
+      "sha256": "4f5dd0d6a6458191724567ef93b3fd72573f78aebc0ac35555c9fa96468662c2",
+      "thumbnailSha256": "82b9e3b5dbee8955eab5d723c1f386042b88d2d6c69a3a23aedf10101023f216",
+      "originalFile": "200.webp",
+      "originalFormat": "png"
+    }
+  ]
+}
