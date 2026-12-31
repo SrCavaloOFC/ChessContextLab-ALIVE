@@ -1,16 +1,16 @@
 {
-  "version": "6.1.7",
-  "notes": "Chess Context Lab 6.1.7 · cópia de testes. Atualizações pelo programa, perfis separados e correção do arraste.",
-  "pub_date": "2026-12-30T13:31:17.684Z",
+  "version": "6.1.8",
+  "notes": "Chess Context Lab 6.1.8 · cópia de testes. Atualizações pelo programa, perfis separados e correção do arraste.",
+  "pub_date": "2026-12-31T00:22:43.558Z",
   "channel": "testing",
   "app_id": "lab.chesscontext.alive.testing",
-  "source_commit": "8864a5ff9b8077394108f3484230de233d3b4719",
+  "source_commit": "6e3d69af3270f05a7e0300f20c333cd83470faa6",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/ccl-v6.1.7-testing/ChessContextLab-6.1.7-testing-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRcG10b0pha1pEOXN4Q1BkUUhGM1l1WGNyNkhDZm9GdmcwdGVEdVRPK01uUUVEVmdzcFIwNFpNS1gvN3VHdGpPWm1zazhpMHk5QStwYkgxUDdJa21TNmQ2anJwNEszRFFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjM3NDc2CWZpbGU6Q2hlc3MgQ29udGV4dCBMYWIgVEVTVEVTXzYuMS43X3g2NC1zZXR1cC5leGUJdmVyc2lvbjo2LjEuNwo5RUJvbWtmMDI0bFYzbU96YjRnRzdGOUdrU1ltdVlabThQdDVNbTFyejQ0b20wNGpadjlyT0xMcUgwUGdJSXBwT1UrcUpwSncyYnNScytlVnJzZEFDZz09Cg==",
-      "sha256": "3cce6b878be30c6f6eb443d3e29a50d928091e016d5393eb77329166213f2c0a",
-      "size": 178802413
+      "url": "https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/ccl-v6.1.8-testing/ChessContextLab-6.1.8-testing-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRcG10b0pha1pEOWllbzZXWGNFNWZWNHJzOVdnU0Z5U1g1QTNSMHhTdUgwazJwOS9IQUVWdldXTnQ0b0ZmRVcyUVI0ZVNISCs5NFZ6NWE2ZVBOTkQxVTNiaGM4WnpmZ0F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc2NTYyCWZpbGU6Q2hlc3MgQ29udGV4dCBMYWIgVEVTVEVTXzYuMS44X3g2NC1zZXR1cC5leGUJdmVyc2lvbjo2LjEuOApxTWs1bXlnbnB2WFlIZEZFTmpjbFkwQlVZNDFCaXU5MlQrdmhrSzgxd01sU0pWTmRLdkFzcCtOeTY2MTIyNjd6a014WWlydUVRc2FDaUdjLzg2VEdDZz09Cg==",
+      "sha256": "5eca559ffe2d350770f1cab2723157bb21052449a07023b86a9c4c1a925fa85e",
+      "size": 179874308
     }
   }
 }
