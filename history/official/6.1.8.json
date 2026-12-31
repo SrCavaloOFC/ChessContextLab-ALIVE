@@ -1,0 +1,16 @@
+{
+  "version": "6.1.8",
+  "notes": "Chess Context Lab 6.1.8 · canal oficial. Atualizações pelo programa, perfis separados e correção do arraste.",
+  "pub_date": "2026-12-31T10:09:21.319Z",
+  "channel": "official",
+  "app_id": "lab.chesscontext.alive",
+  "source_commit": "6e3d69af3270f05a7e0300f20c333cd83470faa6",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/SrCavaloOFC/ChessContextLab-ALIVE/releases/download/ccl-v6.1.8-official/ChessContextLab-6.1.8-official-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTQTdYV0NMRWhINjNOV3k5NnNtU2JQUDZHNjBEQkdqL0VDWkYwSEFwQTVZeUZMUWR2dUJkZmdsVzN1TTZ6S1cwQVd0aXI5cEg4UDdTZHJkRkppOUk5Z25DRlJpNHRMNFEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzExNzYwCWZpbGU6Q2hlc3MgQ29udGV4dCBMYWIgQUxJVkVfNi4xLjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjYuMS44ClRZdlc4Wk9DTmpVUy9FRUN2QjYvTldKTzlTU0NwWmRwdm9ucVdYRFlXRjlIMnJkUFIrMnBnSzRJaC9wRFdhOGsxLzVlMHJ5VGFsclRtNVFUd2xkMERRPT0K",
+      "sha256": "bf04e9ba377496776510f0fd2b9a8f8000125ad5e48572e3aae77a09930c46a6",
+      "size": 180040674
+    }
+  }
+}
