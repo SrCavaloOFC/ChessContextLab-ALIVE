@@ -222,6 +222,7 @@ fn handle(
                     Some("css") => "text/css; charset=utf-8",
                     Some("svg") => "image/svg+xml",
                     Some("png") => "image/png",
+                    Some("jpg" | "jpeg") => "image/jpeg",
                     Some("webp") => "image/webp",
                     Some("html") => "text/html; charset=utf-8",
                     Some("woff2") => "font/woff2",

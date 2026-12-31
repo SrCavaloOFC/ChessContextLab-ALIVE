@@ -108,6 +108,7 @@ function saveMedia5(blob, ext) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 async function studio5(g, start) {
+  const boardTheme=BoardSkins.get(pref.squares);let boardImage=null;
   const images = {},
     media =
       !!window.MediaRecorder &&
@@ -116,7 +117,7 @@ async function studio5(g, start) {
   const modal = modal5(
     "Context Studio",
     `<div class="studio5"><canvas aria-label="Prévia da posição"></canvas><div>
- <div class="pair">${optionField("Formato", "ratio5", { 1: "Quadrado", 0.8: "Publicação 4:5", 0.5625: "Story 9:16", 1.77778: "Horizontal 16:9" }, "1")}${optionField("Tema", "theme5", { jade: "Jade", nut: "Nogueira" }, "jade")}</div>
+ <div class="pair">${optionField("Formato", "ratio5", { 1: "Quadrado", 0.8: "Publicação 4:5", 0.5625: "Story 9:16", 1.77778: "Horizontal 16:9" }, "1")}${optionField("Tabuleiro", "theme5", { table: "Tabuleiro selecionado", jade: "Jade", nut: "Nogueira" }, boardTheme ? "table" : "jade")}</div>
  <div class="pair">${input4("px5", "Largura em pixels", 'type="number" min="480" max="2160" value="1080"')}${optionField("Segundos por lance", "speed5", { 300: "0,3", 750: "0,75", 1500: "1,5" }, 750)}</div>
  <label><span id="at5"></span><input type="range" id="step5" min="0" max="${g.history.length}" value="${start}"></label>
  <div class="mini4"><button id="prev5" class="text">Anterior</button><button id="auto5" class="soft">Reproduzir</button><button id="next5" class="text">Próximo</button></div>
@@ -193,6 +194,7 @@ async function studio5(g, start) {
       images[p] = img;
     }),
   );
+  if(boardTheme)boardImage=await BoardSkins.load(boardTheme.id);
   if (aborted) return;
   disable(false);
   const moveTo = (n, w) => {
@@ -257,7 +259,8 @@ async function studio5(g, start) {
     label(caption, base, 0.031, accent);
     label(stats.join("   ·   "), base + (wide ? 0.075 * S : oy * 0.25), 0.025, "#a0adb4");
     label($("#subtitle5").value, base + (wide ? 0.18 * S : oy * 0.49), 0.025);
-    const flipped = $("#turn5").checked;
+    const flipped = $("#turn5").checked,useBoard=$("#theme5").value==="table",boardColors=BoardSkins.palette(pref.squares,pref);
+    if(useBoard&&boardImage)ctx.drawImage(boardImage,...boardTheme.crop,ox,oy,size,size);
     for (let i = 0; i < 64; i++) {
       const r = i >> 3,
         c = i % 8,
@@ -265,8 +268,8 @@ async function studio5(g, start) {
         q = set[sq],
         left = ox + c * cell,
         top = oy + r * cell;
-      ctx.fillStyle = (r + c) % 2 ? (jade ? "#548078" : "#755d47") : jade ? "#e2ebe1" : "#efe0c3";
-      ctx.fillRect(left, top, cell + 0.5, cell + 0.5);
+      if(!(useBoard&&boardImage)){ctx.fillStyle = useBoard ? boardColors[(r+c)%2] : (r + c) % 2 ? (jade ? "#548078" : "#755d47") : jade ? "#e2ebe1" : "#efe0c3";
+      ctx.fillRect(left, top, cell + 0.5, cell + 0.5);}
       if (m && [m.uci.slice(0, 2), m.uci.slice(2, 4)].includes(sq)) {
         ctx.fillStyle = m.taken ? "#ff9a5bb0" : "#f9d76996";
         ctx.fillRect(left, top, cell, cell);

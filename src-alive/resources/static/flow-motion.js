@@ -31,7 +31,7 @@ const ContextMotionEngine = (() => {
     dispose(){this.resize.disconnect();this.cancel('dispose');boards.delete(this);}
     glyph(el,symbol){refreshPieceSVG(el,this.piece(symbol));el.dataset.flowSymbol=symbol;}
     refreshAppearance(){this.syncStyle();for(const [sq,el]of Object.entries(this.tokens))this.glyph(el,this.set[sq]);}
-    syncStyle(){const o=this.getOptions(),kind=this.getDuration()>0?character(o):'precise';if(this.element.dataset.flowCharacter!==kind){for(const a of this.accents)a.cancel();this.accents.clear();}this.element.dataset.flowCharacter=kind;this.element.dataset.flowShadows=String(o.shadows!==false);return kind;}
+    syncStyle(){const o=this.getOptions();BoardSkins.apply(this.element,o);const kind=this.getDuration()>0?character(o):'precise';if(this.element.dataset.flowCharacter!==kind){for(const a of this.accents)a.cancel();this.accents.clear();}this.element.dataset.flowCharacter=kind;this.element.dataset.flowShadows=String(o.shadows!==false);return kind;}
     accent(el,frames,options){if(!el||!options.duration)return Promise.resolve();const a=el.animate(frames,options);this.animations.add(a);this.accents.add(a);return a.finished.catch(()=>{}).finally(()=>{this.animations.delete(a);this.accents.delete(a);});}
     present(frames,{replace=false}={}){
       if(!frames.length)return this.wait();

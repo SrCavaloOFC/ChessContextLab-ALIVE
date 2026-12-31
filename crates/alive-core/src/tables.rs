@@ -5,7 +5,7 @@ use std::collections::HashSet;
 fn choices(key: &str) -> Option<&'static [&'static str]> {
     match key {
         "pieces" => Some(&["lab", "flat", "ink", "entalhe", "skin-cristal", "skin-tecido", "skin-corte-real", "skin-ametista", "skin-titanio", "skin-nebula", "skin-perola", "skin-oficina", "skin-chamas", "skin-sorrisos", "skin-pixel", "skin-pergaminho", "skin-savana", "skin-contorno", "skin-imperial", "skin-jornal", "skin-ouro-fosco", "skin-cromo", "skin-diversao", "skin-oito-bits", "skin-neon", "skin-grafite-suave", "skin-torneio", "skin-traco-livre"]),
-        "squares" => Some(&["green", "walnut", "ice", "plum", "graphite", "emerald", "midnight", "ivory", "cup", "custom", "aurea", "obsidian", "aureaWalnut", "tournament"]),
+        "squares" => Some(&["green", "walnut", "ice", "plum", "graphite", "emerald", "midnight", "ivory", "cup", "custom", "aurea", "obsidian", "aureaWalnut", "tournament", "board-safira-iluminada", "board-dourado", "board-pergaminho-areia", "board-cinza-classico", "board-oxido-dourado", "board-mel-claro", "board-aco-escovado", "board-ambar", "board-verde-floresta", "board-terracota", "board-raiz-de-nogueira", "board-metal-acetinado", "board-granito", "board-cinza-nevoa", "board-acacia", "board-rubi-e-onix", "board-pedra-antiga", "board-rosa-petala", "board-cristal", "board-cerejeira", "board-hachuras", "board-azul-classico", "board-carvalho", "board-verde-jardim", "board-couro", "board-azul-neve", "board-calcario", "board-nogueira-listrada", "board-quartzo-lilas", "board-grafite-azulado", "board-madeira-dourada", "board-rosa-coral", "board-fibra-de-carbono", "board-azul-vivo", "board-jade-contornado", "board-lavanda", "board-jade-lapidado", "board-marmore-azul", "board-colmeia", "board-canela", "board-pastel", "board-folhagem-geometrica", "board-carvalho-natural", "board-cortica", "board-safira", "board-dourado-suave", "board-marmore-dourado"]),
         "pack" => Some(&["standard", "metal", "marble", "original", "classic", "wood", "tournament", "digital", "minimal", "silent"]),
         "motionCharacter" => Some(&["precise", "tactile", "expressive"]),
         "tableAmbience" => Some(&["none", "rain", "soft"]),
@@ -27,7 +27,7 @@ fn component(key: &str, value: &Value) -> Result<()> {
     if valid { Ok(()) } else { Err(format!("Componente de mesa inválido: {key}")) }
 }
 pub fn validate_preferences(d: &Value) -> Result<()> {
-    for key in ["pieces", "motionCharacter", "tableAmbience"] {
+    for key in ["pieces", "squares", "motionCharacter", "tableAmbience"] {
         if let Some(value) = d.get(key) { component(key, value)?; }
     }
     if let Some(value) = d.get("activeTable") {
@@ -64,6 +64,16 @@ pub fn validate_selection(current: &Value, delta: &Value) -> Result<()> {
 
 #[cfg(test)] mod tests {
     use super::*;
+    #[test] fn supplied_boards_are_valid_in_profiles_and_combinations() {
+        let catalog: Value=serde_json::from_str(include_str!("../../../src-alive/resources/static/board-skins.json")).unwrap();
+        let sets=catalog["sets"].as_array().unwrap();assert_eq!(sets.len(),47);
+        for set in sets {
+            let id=set["id"].as_str().unwrap();
+            assert!(validate_preferences(&json!({"squares":id,"tableCombinations":[{"id":"board","name":"Tabuleiro","components":{"squares":id}}]})).is_ok());
+        }
+        assert_eq!(choices("squares").unwrap().len(),sets.len()+14);
+        for id in ["board-../../outside","https://outside/board.png","unknown-board"] {assert!(validate_preferences(&json!({"squares":id})).is_err());}
+    }
     #[test] fn supplied_skin_catalog_is_accepted_in_profiles_and_combinations() {
         let catalog: Value=serde_json::from_str(include_str!("../../../src-alive/resources/static/piece-skins.json")).unwrap();
         let sets=catalog["sets"].as_array().unwrap();assert_eq!(sets.len(),24);
