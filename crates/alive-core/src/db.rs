@@ -103,6 +103,7 @@ impl Alive {
             engine_error: None,
             jobs: Default::default(),
             review_cancel: Default::default(),
+            review_selections: Default::default(),
             bot_cancel: Default::default(),
             _lock: lock,
         };

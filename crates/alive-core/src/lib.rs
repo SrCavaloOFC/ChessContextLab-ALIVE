@@ -147,6 +147,7 @@ struct Alive {
     engine_error: Option<String>,
     jobs: std::collections::HashMap<String, Value>,
     review_cancel: std::collections::HashMap<String, Arc<std::sync::atomic::AtomicBool>>,
+    review_selections: std::collections::HashMap<String, (i64, f64)>,
     bot_cancel: std::collections::HashMap<String, Arc<std::sync::atomic::AtomicBool>>,
     _lock: std::fs::File,
 }
