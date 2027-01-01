@@ -278,7 +278,7 @@ pub fn explain(e: &Value, c: &Value, requested_level: &str) -> Value {
         exercise["coach"] = c["id"].clone();
     }
     if e["visual"].is_object(){
-        sections.insert(0,json!({"title":format!("{} {}",string(&e["visual"],"symbol"),string(&e["visual"],"label")),"text":e["visual"]["explanation"]}));
+        sections.insert(0,json!({"kind":"move_classification","title":format!("{} {}",string(&e["visual"],"symbol"),string(&e["visual"],"label")),"text":e["visual"]["explanation"]}));
     }
     let mut text = sections
         .iter()

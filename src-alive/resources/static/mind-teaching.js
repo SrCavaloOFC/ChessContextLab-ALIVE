@@ -38,7 +38,7 @@ const MindTeaching=(()=>{
     if(q('#mindRevealEvidence'))q('#mindRevealEvidence').hidden=!masked||['demo','attempt'].includes(kind);
     if(q('#mindCoachChallenge'))q('#mindCoachChallenge').disabled=!e||branch;
     if(q('#mindSuggestedDemo'))q('#mindSuggestedDemo').hidden=!expl?.demonstrate||masked;
-    if(e&&!masked&&expl?.sections)q('#mindSpeech').innerHTML=expl.sections.map(section=>'<section class="mindTeachingSection"><h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p></section>').join('')+(expl.question?'<p class="mindTeachingPrompt">'+esc(expl.question)+'</p>':'');
+    if(e&&!masked&&expl?.sections)q('#mindSpeech').innerHTML=expl.sections.map(section=>'<section class="mindTeachingSection" data-review-section="'+esc(section.kind||'context')+'"><h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p></section>').join('')+(expl.question?'<p class="mindTeachingPrompt">'+esc(expl.question)+'</p>':'');
     else if(e&&masked&&!branch)q('#mindSpeech').textContent=expl.question||'Observe a posição e responda antes de revelar as evidências.';
     q('#mindContextBadges')?.remove();
     if(e&&!masked&&!branch&&(e.badges?.length||e.stability)){

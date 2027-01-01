@@ -136,10 +136,11 @@ const MindReview = (() => {
     select.value=String(branch.id);select.onchange=()=>{variantRequest++;stopVoice();window.dispatchEvent(new Event('mind:navigate'));branch=branches.get(+select.value);picked=null;variantPanel();draw();};saved.append(select);q('#mindVariantForm').before(saved);
     q('#mindVariantBack').onclick=()=>variantTo(branch.at-1);q('#mindVariantNext').onclick=()=>variantTo(branch.at+1);q('#mindVariantReturn').onclick=()=>jumpTo(index);
   }
-  async function startVariant(anchor=Math.max(0,index-1)){
+  async function startVariant(anchor=Math.max(0,index-1)){return openVerifiedLine(anchor,[],0);}
+  async function openVerifiedLine(anchor,moves,at=0){
     const request=++variantRequest,ticket=serial;stopVoice();window.dispatchEvent(new Event('mind:navigate'));
-    const data=await call({cmd:'reviewLine',id:g.id,anchor,moves:[]});if(request!==variantRequest||ticket!==serial||!alive())return;
-    branch={...data,id:++branchSerial,at:0,entries:new Map()};alt=null;demo=null;picked=null;variantPanel();draw();
+    const data=await call({cmd:'reviewLine',id:g.id,anchor,moves});if(request!==variantRequest||ticket!==serial||!alive())return;
+    branch={...data,id:++branchSerial,at:Math.max(0,Math.min(data.records.length,at)),entries:new Map()};alt=null;demo=null;picked=null;variantPanel();draw();
   }
   function variantTo(at){if(!branch)return;variantRequest++;stopVoice();window.dispatchEvent(new Event('mind:navigate'));branch.at=Math.max(0,Math.min(branch.records.length,at));picked=null;draw();}
   async function variantMove(uci){
@@ -173,5 +174,5 @@ const MindReview = (() => {
   const priorMore=reviewMore;reviewMore=function(){priorMore();if(game?.finished&&game.history.length)q('#reviewTools').prepend(button('Revisão com treinador',safe(()=>open(game)),'primary'))};
   for(const [id,label,fn] of [['mindTrainers','Meus treinadores',trainers],['mindLearningNav','Meu aprendizado',learning]]){const b=button(label,safe(fn),'');b.id=id;b.title=label;q('#rail nav').append(b)}
   const priorGo=go;go=async function(id){stop();return priorGo(id)};
-  return {startVariant,variantMove,variantTo,setClassification,classificationContext,get currentEntry(){return entry();},ready:loadCatalogue,waitForMotion(){return motion?.wait()||Promise.resolve();},assistance(level){hints=Math.max(hints,Math.min(6,Number(level)||0));},open,trainers,learning,pronounce,refresh,jumpTo,begin,persist,stop,speak,portrait,chooseCoach,chooseDetail,step,nextIndex,revealEvidence,demoTo,get demonstration(){return demo?{...demo,index:demoIndex}:null;},get evidenceHidden(){return !!alt||q('#mindFilter')?.value==='socratic'&&revealAt!==g?.id+':'+index;},get state(){return {g,r,index,coach,detail,prefs,notes,hints,catalogue}}};
+  return {openVerifiedLine,startVariant,variantMove,variantTo,setClassification,classificationContext,get currentEntry(){return entry();},ready:loadCatalogue,waitForMotion(){return motion?.wait()||Promise.resolve();},assistance(level){hints=Math.max(hints,Math.min(6,Number(level)||0));},open,trainers,learning,pronounce,refresh,jumpTo,begin,persist,stop,speak,portrait,chooseCoach,chooseDetail,step,nextIndex,revealEvidence,demoTo,get demonstration(){return demo?{...demo,index:demoIndex}:null;},get evidenceHidden(){return !!alt||q('#mindFilter')?.value==='socratic'&&revealAt!==g?.id+':'+index;},get state(){return {g,r,index,coach,detail,prefs,notes,hints,catalogue}}};
 })();

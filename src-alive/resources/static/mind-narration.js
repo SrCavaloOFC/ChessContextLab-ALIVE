@@ -60,7 +60,7 @@ const MindNarration=(()=>{
     // for that response before submitting the next clip; skip stale queued work.
     speechQueue=pending.catch(()=>{});return pending;
   }
-  function request(mode){const s=state(),c=MindReview.classificationContext();if(c.kind==='variant'){const e=c.entry;return {cmd:'speechPreview',text:mode==='question'?(e?.explanation?.question||'O que mudou nesta posição?'):e?MindReview.pronounce(e.san)+'. '+e.explanation.text:'Analisando este lance.'};}return {cmd:'speech',id:s.g.id,ply:s.index,coach:s.coach,level:s.detail,mode};}
+  function request(mode){const s=state(),c=MindReview.classificationContext(),qualityVisible=c.prefs.classificationsSide!=='selected'||c.entry?.mover===(c.prefs.classificationPlayer||'white');if(c.kind==='variant'||!qualityVisible){const e=c.entry;return {cmd:'speechPreview',text:mode==='question'?(e?.explanation?.question||'O que mudou nesta posição?'):e?MindReview.pronounce(e.san)+'. '+(q('#mindSpeech')?.textContent||e.explanation.text):'Analisando este lance.'};}return {cmd:'speech',id:s.g.id,ply:s.index,coach:s.coach,level:s.detail,mode};}
   async function read(data,destination){
     audio();stopClip();window.speechSynthesis?.cancel();const ticket=generation;
     status('Preparando voz local…');
