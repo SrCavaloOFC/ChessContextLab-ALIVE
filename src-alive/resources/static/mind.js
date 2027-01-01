@@ -154,6 +154,7 @@ const MindReview = (() => {
   }
   function setClassification(e,context){
     if(context!==classificationContext().key||e.fen_after!==currentFen())return false;
+    if(entry()?.stage==='refined'&&e.stage!=='refined')return false;
     if(branch)branch.entries.set(branch.at,e);
     else if(r){const at=r.entries.findIndex(x=>x.ply===e.ply);if(at<0)r.entries.push(e);else r.entries[at]=e;r.entries.sort((a,b)=>a.ply-b.ply);}
     draw();return true;
