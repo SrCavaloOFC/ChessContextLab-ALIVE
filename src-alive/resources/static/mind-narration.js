@@ -60,7 +60,7 @@ const MindNarration=(()=>{
     // for that response before submitting the next clip; skip stale queued work.
     speechQueue=pending.catch(()=>{});return pending;
   }
-  function request(mode){const s=state();return {cmd:'speech',id:s.g.id,ply:s.index,coach:s.coach,level:s.detail,mode};}
+  function request(mode){const s=state(),c=MindReview.classificationContext();if(c.kind==='variant'){const e=c.entry;return {cmd:'speechPreview',text:mode==='question'?(e?.explanation?.question||'O que mudou nesta posição?'):e?MindReview.pronounce(e.san)+'. '+e.explanation.text:'Analisando este lance.'};}return {cmd:'speech',id:s.g.id,ply:s.index,coach:s.coach,level:s.detail,mode};}
   async function read(data,destination){
     audio();stopClip();window.speechSynthesis?.cancel();const ticket=generation;
     status('Preparando voz local…');
@@ -68,7 +68,7 @@ const MindNarration=(()=>{
     catch(error){if(ticket===generation){status(error.message);throw error;}return false;}
   }
   async function speak(){
-    audio();stopCinema();const s=state();if(!s.r?.entries.some(e=>e.ply===s.index)||s.prefs.coach===false)return false;
+    audio();stopCinema();const s=state();if(!MindReview.currentEntry||s.prefs.coach===false)return false;
     const masked=q('#mindWorkspace')?.dataset.masked==='true';
     // The visible prompt is the source when Socratic evidence is still masked.
     const mode=masked?'question':'comment';return read(request(mode));
@@ -81,6 +81,7 @@ const MindNarration=(()=>{
   }
   function wait(ms){return new Promise(resolve=>{resolveWait=resolve;waitTimer=setTimeout(()=>{resolveWait=null;resolve();},ms);});}
   async function startCinema(){
+    if(MindReview.classificationContext().kind==='variant'){status('Use os botões da variante para avançar no seu ritmo.');return;}
     audio();if(cinema){stop();return;}stopClip();cinema=true;const run=++cinemaGeneration;q('#mindCinema')?.setAttribute('aria-pressed','true');
     try{
       while(cinema&&run===cinemaGeneration&&q('#mindWorkspace')){

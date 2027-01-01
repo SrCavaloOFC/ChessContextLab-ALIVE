@@ -639,6 +639,7 @@ impl Alive {
             })
             .collect::<Vec<_>>();
         let mut state = json!({"id":g["id"],"revision":g["revision"],"history":history,"side":chess::color(if flag(g,"local")&&!finished{p.turn()}else{side(g)}),"local":g["local"],"names":if flag(g,"local"){g["source"]["tags"].clone()}else{Value::Null},"chess960":g["chess960"],"index960":g["index960"],"adaptation":g["adaptation"],"memory5":g["memory5"],"cup":g["cup"],"mask":g["mask"],"aids":g["aids"],"assisted":flag(g,"assisted")||integer(g,"aids",0)>0,"education":g["education"],"fork":g["setup"]["fork"],"finished":finished,"error":g["error"],"legal":[],"initial":g["source"]["initial"].as_str().unwrap_or(INITIAL),"mode":g["mode"],"bot":g["bot"],"clock":clock(g,&p),"pending":flag(g,"pending")&&!finished});
+        if finished {state["source_annotations"]=g["source_annotations"].clone();}
         state["flow_phase"]=if flag(g,"pending"){json!(g["flow_phase"].as_str().unwrap_or("computing"))}else{json!("idle")};
         if g["setup"]["contextExercise"].is_object() {state["contextExercise"]=super::mind_context::view(g);}
         state["flow_timing"]=json!({"compute_ms":g["flow_compute_ms"],"wait_ms":g["flow_wait_ms"]});

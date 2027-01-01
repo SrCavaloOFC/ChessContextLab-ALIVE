@@ -277,6 +277,9 @@ pub fn explain(e: &Value, c: &Value, requested_level: &str) -> Value {
     if exercise.is_object() {
         exercise["coach"] = c["id"].clone();
     }
+    if e["visual"].is_object(){
+        sections.insert(0,json!({"title":format!("{} {}",string(&e["visual"],"symbol"),string(&e["visual"],"label")),"text":e["visual"]["explanation"]}));
+    }
     let mut text = sections
         .iter()
         .map(|s| format!("{}: {}", string(s, "title"), string(s, "text")))

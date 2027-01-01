@@ -35,7 +35,7 @@ child.unref();
 let nativePort;
 for(let i=0;i<150;i++){try{nativePort=Number(await fs.readFile(path.join(profile,'desktop-test-port'),'utf8'));if(nativePort)break;}catch{}await new Promise(r=>setTimeout(r,100));}
 assert.ok(nativePort,'Visible native application did not start');
-const session={pid:child.pid,app,profile,id,port:nativePort,version:JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.conf.json'),'utf8')).version,rules:'mind-evidence-7',pathGuardsPassed:true,timestamp:new Date().toISOString()};
+const session={pid:child.pid,app,profile,id,port:nativePort,version:JSON.parse(await fs.readFile(path.join(root,'src-alive/tauri.conf.json'),'utf8')).version,rules:'mind-evidence-8',pathGuardsPassed:true,timestamp:new Date().toISOString()};
 const report=process.env.CCL_NATIVE_UI_REPORT||'mind-native-ui-session.json';if(!/^[a-z0-9-]+\.json$/.test(report))throw Error('Invalid UI report filename');
 await fs.writeFile(path.join(root,'reports',report),JSON.stringify(session,null,2));
 console.log(JSON.stringify(session,null,2));

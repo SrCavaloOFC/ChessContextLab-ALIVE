@@ -59,7 +59,7 @@ def validate(folder, extract):
                 proof = json.loads(archive.read(root + '/reports/mind-release-evidence.json'))
                 assert proof == qualification
                 assert proof['version'] == receipt['version']
-                assert proof['rules'] == 'mind-evidence-7'
+                assert proof['rules'] == 'mind-evidence-8'
                 installer = next(item for item in receipt['artifacts'] if item['file'].endswith('.exe'))
                 assert proof['installerSha256'] == installer['sha256']
                 for report in proof['reports']:

@@ -1,0 +1,15 @@
+#mindBoard .reviewGradeBadge{position:absolute;right:3%;top:3%;width:clamp(17px,32%,36px);height:auto;aspect-ratio:1;z-index:9;pointer-events:none;filter:drop-shadow(0 1px 2px #000b);transform-origin:center;line-height:0}
+.reviewGradeIcon{display:inline-block;object-fit:contain;vertical-align:middle;flex:none;width:28px;height:28px}
+#mindBoard .reviewGradeBadge .reviewGradeIcon{width:100%;height:100%}
+#mindBoard .reviewGradeTint{position:absolute;inset:0;background:var(--review-grade-color);opacity:.32;pointer-events:none;z-index:1}
+#mindBoard .reviewGraded>svg{z-index:2}
+#mindBoard .reviewGraded.mindAttacked:after{right:auto;left:3%}
+#reviewClassificationCard{margin:12px 0;padding:14px;border:1px solid #c7a86055;border-radius:12px;background:var(--panel,#10191f);color:var(--text,#e4e8e9)}
+#reviewClassificationCard[hidden],#reviewClassificationSummary[hidden]{display:none}
+.reviewGradeHeading{display:flex;gap:10px;align-items:center}.reviewGradeHeading .reviewGradeIcon{width:38px;height:38px}.reviewGradeHeading strong{display:block;font-size:1.1em}.reviewGradeHeading small{display:block;opacity:.8;margin-top:3px}
+#reviewClassificationCard p{line-height:1.55;margin:10px 0}.reviewReclassification{font-size:.9em;color:#d9c49b}
+#reviewClassificationSummary{margin-top:12px;padding:16px;border:1px solid #c7a86033;border-radius:12px}
+.reviewCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.reviewCounts button{display:flex;align-items:center;gap:6px;text-align:left;padding:8px}.reviewCounts button b{margin-left:auto}.reviewCounts button:disabled{opacity:.75}
+#mindMoves button{align-items:center;gap:3px}#mindMoves .reviewGradeIcon{width:23px;height:23px}#reviewClassificationSettings{margin-top:12px;border:1px solid #c7a86044;border-radius:10px;padding:12px}#reviewClassificationSettings label{display:flex;gap:8px;align-items:center;margin:8px 0}
+.reviewLegendItem{display:inline-flex;gap:5px;align-items:center;margin:5px 10px 5px 0}.mindWorkspace.hide-labels .reviewGradeBadge,.mindWorkspace.hide-labels .reviewGradeTint,.mindWorkspace.hide-labels #reviewClassificationCard,.mindWorkspace.hide-labels #reviewClassificationSummary{display:none}
+@media(prefers-reduced-motion:reduce){#mindBoard .reviewGradeBadge{animation:none;transition:none}}

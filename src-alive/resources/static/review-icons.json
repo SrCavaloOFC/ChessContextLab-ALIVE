@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "archive": "Nova pasta (3).rar",
+  "archiveSha256": "64a1a16fdcd5c2253c25aa3c7c34cf419e540c8bc8dad436157a7e4b859452cb",
+  "files": [
+    {
+      "id": "02",
+      "original": "02-duas-exclamacoes-turquesa.png",
+      "sha256": "df899250dbec82e4aade462a9ee91e3144743c1d852ded728f0eecf6600fa47c",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "0,208,160",
+      "optimized": {
+        "64": {
+          "file": "review-icon-02-64.png",
+          "sha256": "b753e24f4ac2d36103e16fc9344903a1c8da3ffa72770d832232fe9d8d4e22e4",
+          "bytes": 2756
+        },
+        "128": {
+          "file": "review-icon-02-128.png",
+          "sha256": "8ba3a6cef611ce3a45a01e75c7929934bfea0ae0dd84be4986696f7644dd8f90",
+          "bytes": 5740
+        },
+        "256": {
+          "file": "review-icon-02-256.png",
+          "sha256": "fd77d4171cb6e6dbbf8c91ad4bf3578d301e69cc8d7c0ccbfaf635273c2198b2",
+          "bytes": 12707
+        }
+      }
+    },
+    {
+      "id": "03",
+      "original": "03-estrela-verde.png",
+      "sha256": "014f2bb3445eabeae3d786d99f480de9275aeef8e02f03b4ae981fa5cb4cdcfc",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "128,184,80",
+      "optimized": {
+        "64": {
+          "file": "review-icon-03-64.png",
+          "sha256": "037d6e02e37c31fbe2cd09cfc1c26846595fba157dae0e191f236150fb000e48",
+          "bytes": 3508
+        },
+        "128": {
+          "file": "review-icon-03-128.png",
+          "sha256": "6fbf07aa894e4c8c1ceefc7a8c3d2cc3aca8e1d99841edbf95ecc2155a2d5cac",
+          "bytes": 7854
+        },
+        "256": {
+          "file": "review-icon-03-256.png",
+          "sha256": "dde590a5b0d2eeb71440f5a3ffeb4b57a920099f20f27ae271834b7893dc2e6d",
+          "bytes": 17759
+        }
+      }
+    },
+    {
+      "id": "04",
+      "original": "04-positivo-verde.png",
+      "sha256": "44d2a58054eef317dfd5146f42bd249617fb5c31af2205d7f652be2cdc48caec",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "128,184,80",
+      "optimized": {
+        "64": {
+          "file": "review-icon-04-64.png",
+          "sha256": "c454844849128ebe69a45f7036a0d46bbdb81d7a2a9b4fdebdad92eaeb9aad8c",
+          "bytes": 3186
+        },
+        "128": {
+          "file": "review-icon-04-128.png",
+          "sha256": "f78ecbb1251ca3f49502d9fb18f8f393e5c5d1b32ba5c68a3970afc4962eadd9",
+          "bytes": 6988
+        },
+        "256": {
+          "file": "review-icon-04-256.png",
+          "sha256": "e74ba4919d397bb70978fc754511f472b6a4de43664ed885ef08c3d1d1283a7b",
+          "bytes": 15520
+        }
+      }
+    },
+    {
+      "id": "05",
+      "original": "05-tres-exclamacoes-rosa.png",
+      "sha256": "be68ccb01e899276dda3b36efe5a01874fc96f91acd28b37c5f7f9a5a35597c3",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "248,80,160",
+      "optimized": {
+        "64": {
+          "file": "review-icon-05-64.png",
+          "sha256": "c5016a17ceaf859ab5d41c5ed10e69cd508006df04cca963f1ae4bc34b34ee98",
+          "bytes": 2995
+        },
+        "128": {
+          "file": "review-icon-05-128.png",
+          "sha256": "cdb8fa12a0b553fb50cdd8fc0a779ca48368eb9be0d34a190e366a50d9085fca",
+          "bytes": 6431
+        },
+        "256": {
+          "file": "review-icon-05-256.png",
+          "sha256": "30abda57016f9b9149f5ecc03b97cffd9c017a7dc3431e9ea6a84a7a66059f64",
+          "bytes": 14188
+        }
+      }
+    },
+    {
+      "id": "06",
+      "original": "06-check-verde.png",
+      "sha256": "258667ba4593545344a46c4217699bbc7e4e7288b91e1a063984fd0315351809",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "128,184,80",
+      "optimized": {
+        "64": {
+          "file": "review-icon-06-64.png",
+          "sha256": "7ce0ed2073fc0d120814ce511d1461880c873e7676ec1cd95e1a875b2625faa1",
+          "bytes": 3284
+        },
+        "128": {
+          "file": "review-icon-06-128.png",
+          "sha256": "8d36f4bdaf813470b386d8c833168cd928868cc4dc80bf9b2ef4387f4a213859",
+          "bytes": 7379
+        },
+        "256": {
+          "file": "review-icon-06-256.png",
+          "sha256": "fca3ff9b67ab48f8c6db88289d20984b1605ec4684a1989b584f0b6f97407ec0",
+          "bytes": 16578
+        }
+      }
+    },
+    {
+      "id": "07",
+      "original": "07-x-vermelho.png",
+      "sha256": "3c7c5377a75b64879a789f321a6abbc92e1388c7246dddb364333316f6297f0a",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "216,32,32",
+      "optimized": {
+        "64": {
+          "file": "review-icon-07-64.png",
+          "sha256": "b852550caebaeeb73c4d0ce38f64233e47ee913ac2731c121b255ae0dc70ecf3",
+          "bytes": 3478
+        },
+        "128": {
+          "file": "review-icon-07-128.png",
+          "sha256": "394098e3b256f12351f520d26941d1c4729a59a9c513ca71fa89d3de8b7c6b11",
+          "bytes": 7922
+        },
+        "256": {
+          "file": "review-icon-07-256.png",
+          "sha256": "07f6b7aac69e062fd5e0355bdd55fadba8166c7dd022993ebe6f6b01f0a6abe1",
+          "bytes": 17965
+        }
+      }
+    },
+    {
+      "id": "08",
+      "original": "08-seta-verde.png",
+      "sha256": "60c48420e2b1a2bc9229538aacf1c0a7998b94fc5addf739ff03cd6ef8aab0b1",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "128,184,80",
+      "optimized": {
+        "64": {
+          "file": "review-icon-08-64.png",
+          "sha256": "1bc5a4ad7f0f67d7a4c38a59ea358993ab6089966a1ffccfa0c680c048b32de6",
+          "bytes": 3051
+        },
+        "128": {
+          "file": "review-icon-08-128.png",
+          "sha256": "2c1d2d9d0231f9d935507612c422149b052f7224bf46dc4f908f6024ad484dd7",
+          "bytes": 6594
+        },
+        "256": {
+          "file": "review-icon-08-256.png",
+          "sha256": "5f094f82a07c45c2e8a587aff01d1d575623bb7178103dc3585fde0b35064fa0",
+          "bytes": 14793
+        }
+      }
+    },
+    {
+      "id": "09",
+      "original": "09-livro-bege.png",
+      "sha256": "b702809fc993f3b3826b15aba48e9ad38664b7d1c97de569935a1bf2f5af439f",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "216,168,128",
+      "optimized": {
+        "64": {
+          "file": "review-icon-09-64.png",
+          "sha256": "b8337db5c210966e7c1fd8baa2cf165d76be469d9f48a8e211ee73f9af13e795",
+          "bytes": 3052
+        },
+        "128": {
+          "file": "review-icon-09-128.png",
+          "sha256": "46572f53a1756725221afc9ea22d7f180f27bdeae5b195c31348f20f0f5f6dfc",
+          "bytes": 6612
+        },
+        "256": {
+          "file": "review-icon-09-256.png",
+          "sha256": "0850c71c4ad4f4d84d589b4dd61a7f780b4867530d13208d98ee0f933716642a",
+          "bytes": 14558
+        }
+      }
+    },
+    {
+      "id": "10",
+      "original": "10-meio-preto.png",
+      "sha256": "f938348f63cebb63969a49c5cad22c3186723a2718d59e93b2571ba3b1c26479",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "optimized": {
+        "64": {
+          "file": "review-icon-10-64.png",
+          "sha256": "e7876851ab791168ad385c799f1fcbdf3dde5e67158fb7e51f8545ec9103d034",
+          "bytes": 3854
+        },
+        "128": {
+          "file": "review-icon-10-128.png",
+          "sha256": "2457fe1231f01523a2253059bd041d205a895fb3b34ecc6e445d20c306e39ca7",
+          "bytes": 8712
+        },
+        "256": {
+          "file": "review-icon-10-256.png",
+          "sha256": "f30364a50e7705d504f6c81c7d6b9898d9c59b77e82084c40985b806dd7e66ae",
+          "bytes": 19870
+        }
+      }
+    },
+    {
+      "id": "11",
+      "original": "11-interrogacao-exclamacao-amarelo.png",
+      "sha256": "a98bb94a98e2c28df245be512ed774839c5c0bd967853547bcfbb497caa78181",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "255,200,0",
+      "optimized": {
+        "64": {
+          "file": "review-icon-11-64.png",
+          "sha256": "d29355b549239faf1dcdc0c87c605c30901e250fc861b801c43fa675bee4b309",
+          "bytes": 3502
+        },
+        "128": {
+          "file": "review-icon-11-128.png",
+          "sha256": "2c6fb9787108f6a33ca9e220bba0f3386cb811c1f639cb2835b06eef2a945994",
+          "bytes": 7805
+        },
+        "256": {
+          "file": "review-icon-11-256.png",
+          "sha256": "8e9be4bfc178e6f83ce225a2fe794ac4f625374094c0ac9535193eba3973a270",
+          "bytes": 17217
+        }
+      }
+    },
+    {
+      "id": "12",
+      "original": "12-rei-caido-vermelho.png",
+      "sha256": "4ec217a88caed52fd37360e2c91a4c15cd2b53fd6c0ce692ea295af640b864a6",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "216,32,32",
+      "optimized": {
+        "64": {
+          "file": "review-icon-12-64.png",
+          "sha256": "05e79eb8ad03bed815441a50cd2c360c1f78fb1d1e46fcca457160781be809d4",
+          "bytes": 3668
+        },
+        "128": {
+          "file": "review-icon-12-128.png",
+          "sha256": "56eed3a5345290438a057af3eb981ea5b07283c48f5016ccfd2b7ad4a0ebc9b6",
+          "bytes": 8120
+        },
+        "256": {
+          "file": "review-icon-12-256.png",
+          "sha256": "a3497beb9f6058991472b361ec9dc99b7bc6596a5896ae4aa9cd417e21199544",
+          "bytes": 18380
+        }
+      }
+    },
+    {
+      "id": "13",
+      "original": "13-exclamacao-interrogacao-roxo.png",
+      "sha256": "d20282079331b2d09747ec821e482cc2905da4a00f0b450240b234e49445b68c",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "120,0,224",
+      "optimized": {
+        "64": {
+          "file": "review-icon-13-64.png",
+          "sha256": "6423d82ff3e02d6343ca9ab0b82ebf6bd12af8de84ad4df61de969724d70bfb9",
+          "bytes": 3821
+        },
+        "128": {
+          "file": "review-icon-13-128.png",
+          "sha256": "9728761f02badb57fe3806602f65e4f588aca89fb7a9431e4714acd60599493e",
+          "bytes": 8278
+        },
+        "256": {
+          "file": "review-icon-13-256.png",
+          "sha256": "407b76d27988e42cf74d00931a2294f1aa7cd6469e378a319af9f13716011622",
+          "bytes": 17827
+        }
+      }
+    },
+    {
+      "id": "14",
+      "original": "14-interrogacao-laranja.png",
+      "sha256": "3ad91427e37f170c5e92e32956ef6036b5278675d7769d64d0f10bfabe8581e8",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "255,104,0",
+      "optimized": {
+        "64": {
+          "file": "review-icon-14-64.png",
+          "sha256": "ea72d75ab0d93cb117e6ec75df29129e3188a24802d62af678bd8de375f571b0",
+          "bytes": 2975
+        },
+        "128": {
+          "file": "review-icon-14-128.png",
+          "sha256": "0891195e31952f012ecd20fa7490913fd4512c9ae91e3b38b789177bf5ee5b15",
+          "bytes": 6682
+        },
+        "256": {
+          "file": "review-icon-14-256.png",
+          "sha256": "d029e7db02fd822c5249330e01b33e470ca811fa30abcc9d9a13c4189bd97e1a",
+          "bytes": 15212
+        }
+      }
+    },
+    {
+      "id": "15",
+      "original": "15-duas-interrogacoes-vermelho.png",
+      "sha256": "c88a71cc83a098be9d3562fb6f59694084351f98c0b528bf729f68f2f3f7e76f",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "216,32,32",
+      "optimized": {
+        "64": {
+          "file": "review-icon-15-64.png",
+          "sha256": "29b8f22969136d669a590f93cd2b46fcd9a0eed2a68f1cac4e7ee9c0ff99c000",
+          "bytes": 3970
+        },
+        "128": {
+          "file": "review-icon-15-128.png",
+          "sha256": "57002181b06fa5c52cd2174f457ee7c985bdd8bf12749b23ed383c3adbf5b183",
+          "bytes": 8933
+        },
+        "256": {
+          "file": "review-icon-15-256.png",
+          "sha256": "38b3388164bc4bc029f4f13a445cff58f39c7f57233d8b2c418d9347e0ed08a4",
+          "bytes": 19679
+        }
+      }
+    },
+    {
+      "id": "16",
+      "original": "16-exclamacao-azul.png",
+      "sha256": "36f6ebcaa7bf75f2c12b4205e413f20603cac8c2ee6dc196d8b009ee5e1f1d0c",
+      "width": 1024,
+      "height": 1024,
+      "transparent": 416298,
+      "crop": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "color": "0,144,200",
+      "optimized": {
+        "64": {
+          "file": "review-icon-16-64.png",
+          "sha256": "a0399dbb656d53ccbaf28a023bfb525fc02084ef43eafae024d042c1d24f7f9b",
+          "bytes": 2399
+        },
+        "128": {
+          "file": "review-icon-16-128.png",
+          "sha256": "60a98ff01adbc51a30926abfb53cdb5883f82212380be6bd327863477442f0ff",
+          "bytes": 5082
+        },
+        "256": {
+          "file": "review-icon-16-256.png",
+          "sha256": "fcefd99ef636fad682ae70c3f8027b2e1a7467df2c423d54e27ac5e2df21ced6",
+          "bytes": 11353
+        }
+      }
+    }
+  ]
+}

@@ -92,11 +92,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "CCL_CANDIDATE=$(Join-Path $env:RUNNER_TEMP 'channel-candidate')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Build signed candidate
+        # The independent rules implementation is used by the installed round.
         if: env.CCL_OPERATION != 'retest-testing'
         shell: pwsh
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         run: node scripts/build-update-channel.mjs $env:CCL_CHANNEL $env:CCL_VERSION $env:CCL_CANDIDATE
+      - name: Install independent chess oracle
+        if: env.CCL_OPERATION != 'retest-testing'
+        shell: pwsh
+        run: |
+          python -m pip install chess==1.11.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          'CCL_PYTHON=python' | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Run the full installed qualification and data preservation round
         if: env.CCL_OPERATION != 'retest-testing'
         shell: pwsh

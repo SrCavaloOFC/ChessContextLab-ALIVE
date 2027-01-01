@@ -124,7 +124,19 @@ window.addEventListener('load', async () => {
         MindReview.jumpTo(1);await MindReview.waitForMotion();
         if(evidence.length!==2||!evidence.every(e=>e.explanation?.text&&e.facts.length))throw Error('Evidências MIND ausentes na janela nativa');
         if(!document.querySelector('#mindExtra')||!document.querySelector('.mindAtlas'))throw Error('Ferramentas MIND não carregaram');
-        if(MindReview.state.r.rules!=='mind-evidence-7')throw Error('Regras MIND antigas');
+        if(MindReview.state.r.rules!=='mind-evidence-8')throw Error('Regras MIND antigas');
+        await wait(()=>document.querySelectorAll('#mindBoard .reviewGradeBadge').length===1);
+        const selectedGrade=MindReview.currentEntry.visual.primary_key;
+        if(document.querySelector('#mindBoard .reviewGradeBadge').dataset.classification!==selectedGrade||document.querySelector('#reviewClassificationCard [data-classification]')?.dataset.classification!==selectedGrade||document.querySelector('#mindMoves [data-mply="1"]')?.dataset.classification!==selectedGrade)throw Error('Classificação divergente na revisão nativa');
+        let classificationAnimations=0;const listenGrade=e=>{if(e.detail.animated)classificationAnimations++;};addEventListener('review:classification-land',listenGrade);
+        await MindReview.refresh();await MindReview.refresh();
+        if(classificationAnimations!==0)throw Error('Atualização repetiu a animação de classificação');
+        MindReview.jumpTo(2);await MindReview.waitForMotion();await wait(()=>!!document.querySelector('#mindBoard [data-sq="'+MindReview.currentEntry.destination+'"] .reviewGradeBadge'));
+        MindReview.jumpTo(0);if(document.querySelector('#mindBoard .reviewGradeBadge'))throw Error('Posição inicial recebeu uma classificação');
+        MindReview.jumpTo(1);await MindReview.waitForMotion();await wait(()=>!!document.querySelector('#mindBoard .reviewGradeBadge'));
+        removeEventListener('review:classification-land',listenGrade);
+        if(document.querySelector('#chessboard .reviewGradeBadge'))throw Error('Classificação vazou para a partida normal');
+        flowNative.reviewClassifications={sameBoardCardList:true,landingDestination:true,noRefreshReplay:true,noInitialBadge:true,noLiveGameHints:true};
         for(const id of ['mindLayoutControls','mindNarrationStatus','mindPhaseReport'])if(!document.getElementById(id))throw Error('Componente ausente: '+id);
         const sourceGame=MindReview.state.g,sourceHistory=JSON.stringify(sourceGame.history);
         document.querySelector('#mindRetry').click();
@@ -286,7 +298,7 @@ window.addEventListener('load', async () => {
         if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Tema do tabuleiro alterou a posição');
         flowNative.boardSkins={sets:BoardSkins.sets.length,decodedFiles:decodedBoards,allApplied:true,positionPreserved:true,originalSelectionRestored:true};
         if(errors.length)throw Error(errors.join('; '));
-        result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-7',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
+        result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-8',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }
     await fetch('/api/prefs',{method:'POST',headers:{'X-Chess-Lab':'1','Content-Type':'application/json'},body:JSON.stringify({__native_test:result})});
 });

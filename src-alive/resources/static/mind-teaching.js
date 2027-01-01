@@ -4,8 +4,8 @@ const MindTeaching=(()=>{
   const call=d=>api('mind',d),state=()=>MindReview.state;
   const safe=fn=>async(...args)=>{try{return await fn(...args)}catch(error){message(error.message)}};
   let generation=0,question=null;const revealed=new Set();
-  const entry=()=>state().r?.entries.find(e=>e.ply===state().index);
-  const frame=()=>[state().g?.id,state().index,entry()?.explanation?.coach||state().coach].join(':');
+  const entry=()=>MindReview.currentEntry;
+  const frame=()=>[MindReview.classificationContext().key,entry()?.explanation?.coach||state().coach].join(':');
   function cancelQuestion(){generation++;question=null;qa('#mindBoard .mindQuestionSelected').forEach(el=>el.classList.remove('mindQuestionSelected'));}
   function button(label,handler,id){const b=document.createElement('button');b.type='button';b.textContent=label;if(id)b.id=id;b.onclick=safe(handler);return b;}
   function option(value,label){const e=document.createElement('option');e.value=value;e.textContent=label;return e;}
@@ -32,10 +32,10 @@ const MindTeaching=(()=>{
     const workspace=q('#mindWorkspace'),e=entry();if(!workspace)return;
     const s=state(),expl=e?.explanation,c=s.catalogue.find(c=>c.id===(expl?.coach||s.coach));
     if(c){q('#mindAvatar').innerHTML=MindReview.portrait(c.id,s.prefs.expressions===false?'neutral':expl?.expression||'neutral');q('#mindSpecialty').textContent=c.specialty+(s.coach==='auto'?' · escolhido para esta posição':'');}
-    const branch=/Variante|Nova tentativa/.test(q('#mindAt')?.textContent||'');
-    const masked=branch||(s.prefs.filter==='socratic'||!!expl?.question_first)&&!revealed.has(frame());workspace.dataset.masked=String(masked);
+    const kind=MindReview.classificationContext().kind,branch=kind!=='original';
+    const masked=['demo','attempt'].includes(kind)||(s.prefs.filter==='socratic'||!!expl?.question_first)&&!revealed.has(frame());workspace.dataset.masked=String(masked);
     for(const selector of ['#mindDetail','#mindGraph','#mindMeter','#mindReport']){const node=q(selector);if(node)node.hidden=masked;}
-    if(q('#mindRevealEvidence'))q('#mindRevealEvidence').hidden=!masked||branch;
+    if(q('#mindRevealEvidence'))q('#mindRevealEvidence').hidden=!masked||['demo','attempt'].includes(kind);
     if(q('#mindCoachChallenge'))q('#mindCoachChallenge').disabled=!e||branch;
     if(q('#mindSuggestedDemo'))q('#mindSuggestedDemo').hidden=!expl?.demonstrate||masked;
     if(e&&!masked&&expl?.sections)q('#mindSpeech').innerHTML=expl.sections.map(section=>'<section class="mindTeachingSection"><h4>'+esc(section.title)+'</h4><p>'+esc(section.text)+'</p></section>').join('')+(expl.question?'<p class="mindTeachingPrompt">'+esc(expl.question)+'</p>':'');

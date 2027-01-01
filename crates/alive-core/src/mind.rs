@@ -6,7 +6,7 @@ use sha2::{Digest, Sha256};
 use shakmaty::{Chess, Position};
 use std::sync::atomic::{AtomicBool, Ordering};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-pub(super) const RULES: &str = "mind-evidence-7";
+pub(super) const RULES: &str = "mind-evidence-8";
 pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
     let exists: bool = db
         .query_row(
@@ -54,7 +54,7 @@ pub fn initialize(db: &Connection, root: &std::path::Path) -> Result<()> {
 fn profiles() -> Value {
     json!({"eco":{"threads":1,"hash":32,"depth":10,"search_ms":100,"multipv":2},"balanced":{"threads":2,"hash":128,"depth":14,"search_ms":350,"multipv":3},"high":{"threads":4,"hash":256,"depth":18,"search_ms":900,"multipv":3},"deep":{"threads":4,"hash":512,"depth":22,"search_ms":2000,"multipv":3}})
 }
-fn settings(d: &Value) -> Result<Value> {
+pub(super) fn settings(d: &Value) -> Result<Value> {
     let p = profiles();
     let profile = d["profile"].as_str().unwrap_or("balanced");
     if profile == "custom" {
@@ -107,7 +107,7 @@ pub(super) fn get_review(a: &Alive, game: &str) -> Result<Option<Value>> {
         .map_err(error)?;
     raw.map(|s| decode(&s)).transpose()
 }
-fn current_review(a: &Alive, game: &str) -> Result<Option<Value>> {
+pub(super) fn current_review(a: &Alive, game: &str) -> Result<Option<Value>> {
     let key = format!("mind:review:{game}");
     if let Some(r) = a
         .jobs
@@ -162,7 +162,7 @@ fn rows(a: &Alive, sql: &str, args: impl rusqlite::Params) -> Result<Vec<Value>>
         .map_err(error)?;
     it.map(|r| decode(&r.map_err(error)?)).collect()
 }
-fn persist(state: &State, key: &str, r: &Value, g: &Value) -> Result<()> {
+pub(super) fn persist(state: &State, key: &str, r: &Value, g: &Value) -> Result<()> {
     let mut a = state.lock().map_err(error)?;
     if let Some(job) = a.jobs.get_mut(key) {
         job["result"] = r.clone();
@@ -232,15 +232,15 @@ fn terminal(p: &Chess, g: &Value, ply: usize) -> Option<Value> {
         None
     }
 }
-struct Search<'a> {
-    state: &'a State,
+pub(super) struct Search<'a> {
+    pub(super) state: &'a State,
     engine: Engine,
-    g: &'a Value,
-    cancel: Arc<AtomicBool>,
+    pub(super) g: &'a Value,
+    pub(super) cancel: Arc<AtomicBool>,
     identity: Value,
 }
 impl Search<'_> {
-    fn evaluate(&mut self, p: &Chess, ply: usize, s: &Value, force: bool) -> Result<Value> {
+    pub(super) fn evaluate(&mut self, p: &Chess, ply: usize, s: &Value, force: bool) -> Result<Value> {
         if self.cancel.load(Ordering::Relaxed) {
             return Err("Análise interrompida; evidências já calculadas preservadas.".into());
         }
@@ -320,6 +320,7 @@ pub(super) fn evidence(
     );
     let mut facts = semantic::facts(p, m, q);
     let opening = super::mind_openings::recognize(q, chess960);
+    let opening_transition = super::mind_openings::transition(p,m,q,chess960);
     if let Some(ref named) = opening { facts.push(super::mind_openings::fact(named)); }
     let sequence = std::iter::once(string(record, "uci").to_owned())
         .chain(
@@ -350,8 +351,10 @@ pub(super) fn evidence(
         }
     }
     let mut badges = super::mind_special::labels(p, m, q, a, b, &classification);
-    if let Some(ref named) = opening {
-        badges.insert(0, json!({"key":"theory","label":"Teoria · referência de abertura","text":"Posição reconhecida no catálogo local. Não altera a avaliação objetiva do lance.","proof":named}));
+    if let Some(ref transition) = opening_transition {
+        badges.insert(0,json!({"key":"theory","label":"Lance teórico · transição catalogada","text":"A posição anterior, a jogada e a posição seguinte constam de uma referência local. Isso não torna um erro objetivamente bom.","proof":transition,"criterion":"ccl-opening-transition-1"}));
+    } else if let Some(ref named)=opening {
+        badges.insert(0,json!({"key":"opening_position","label":"Posição de abertura reconhecida","text":"A posição foi reconhecida; a transição jogada não foi confirmada na referência. Não é uma classificação de qualidade nem confirmação de lance teórico.","proof":named}));
     }
     let before = semantic::snapshot(p);
     let after = semantic::snapshot(q);
@@ -385,20 +388,27 @@ pub(super) fn evidence(
     defense_reductions.sort_by_key(|v|-integer(v,"value",0));defense_reductions.truncate(3);
     for reduced in &defense_reductions{lost.push(json!(format!("O {} em {} passa de {} para {} defensoras geométricas. Isso não comprova perda da peça: legalidade e sequência de trocas importam.",string(reduced,"role"),string(reduced,"square"),reduced["before"],reduced["after"])));}
     let strategic=facts.iter().filter(|f|["weak_square","prophylaxis","favorable_trade","simplification","outpost","king_safety","coordination","space","backward_pawn","passed_pawn"].contains(&string(f,"concept"))).take(8).cloned().collect::<Vec<_>>();
-    Ok(
-        json!({"ply":ply,"fen_before":chess::fen(p),"fen_after":chess::fen(q),"uci":record["uci"],"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"mover":chess::color(p.turn()),"perspective":"white","phase":semantic::phase(p),"before":a,"after":b,"classification":classification,"badges":badges,"opening":opening,"facts":facts,"threats":threats,"position_before":before,"position_after":after,"consequences":{"gained":gained,"lost":lost,"allowed":allowed,"alternative":a["best_san"],"alternative_line":list(&a["lines"]).first(),"strategic":strategic,"defense_reductions":defense_reductions,"intention_inferred":false},"stage":stage}),
-    )
+    let mut result=json!({"ply":ply,"fen_before":chess::fen(p),"fen_after":chess::fen(q),"uci":record["uci"],"san":shakmaty::san::SanPlus::from_move(p.clone(),m).to_string(),"mover":chess::color(p.turn()),"perspective":"white","phase":semantic::phase(p),"before":a,"after":b,"classification":classification,"badges":badges,"opening":opening,"opening_transition":opening_transition,"facts":facts,"threats":threats,"position_before":before,"position_after":after,"consequences":{"gained":gained,"lost":lost,"allowed":allowed,"alternative":a["best_san"],"alternative_line":list(&a["lines"]).first(),"strategic":strategic,"defense_reductions":defense_reductions,"intention_inferred":false},"stage":stage});
+    result["destination"]=json!(m.castling_side().map(|side|side.king_to(p.turn())).unwrap_or(m.to()).to_string());
+    super::mind_visual::attach(&mut result);Ok(result)
 }
-fn summary(r: &Value, g: &Value) -> Value {
+pub(super) fn enrich_entry(e:&mut Value,p:&Chess,q:&Chess,g:&Value,ply:usize,settings:&Value,cancel:&AtomicBool){
+    e["analysis_budget"]=json!({"requested":settings,"before_resources":e["before"]["resources"],"after_resources":e["after"]["resources"],"before_depth":e["before"]["depth"],"after_depth":e["after"]["depth"]});
+    super::mind_super::enrich(e,p,q,g,ply,settings,cancel);super::mind_visual::attach(e);
+}
+pub(super) fn summary(r: &Value, g: &Value) -> Value {
     let entries = list(&r["entries"]);
     let mut counts = json!({});
     let mut accuracy = json!({});
     let mut average = json!({});
     let mut phases = json!({});
     let mut critical = vec![];
+    let mut visual_counts=json!({});let mut by_side=json!({"white":{},"black":{}});
+    for descriptor in list(&super::mind_visual::catalogue()){let k=string(descriptor,"key");visual_counts[k]=json!(0);by_side["white"][k]=json!(0);by_side["black"][k]=json!(0);}
     for e in entries {
         let key = string(&e["classification"], "key");
         counts[key] = json!(integer(&counts, key, 0) + 1);
+        let main=e["visual"]["primary_key"].as_str().unwrap_or(key);visual_counts[main]=json!(integer(&visual_counts,main,0)+1);let side=string(e,"mover");if ["white","black"].contains(&side){by_side[side][main]=json!(integer(&by_side[side],main,0)+1);}
         let phase = string(e, "phase");
         if phases[phase].is_null() {
             phases[phase] = json!([])
@@ -443,7 +453,7 @@ fn summary(r: &Value, g: &Value) -> Value {
             json!(losses.iter().sum::<f64>() / losses.len() as f64)
         }
     }
-    json!({"counts":counts,"accuracy":accuracy,"average_cp":average,"phases":phases,"critical":critical,"coverage":entries.len(),"total":list(&g["history"]).len(),"result":g["result"],"partial_game":g["result"]=="*","context":super::mind_report::build(entries,g,flag(r,"complete"))})
+    json!({"counts":counts,"visual":{"counts":visual_counts,"by_side":by_side,"legend":super::mind_visual::catalogue(),"criterion":super::mind_visual::CRITERION,"preliminary":!flag(r,"complete")},"accuracy":accuracy,"average_cp":average,"phases":phases,"critical":critical,"coverage":entries.len(),"total":list(&g["history"]).len(),"result":g["result"],"partial_game":g["result"]=="*","context":super::mind_report::build(entries,g,flag(r,"complete"))})
 }
 fn fingerprint(path: &std::path::Path, tables: &str) -> Result<Value> {
     let digest = format!("{:x}", Sha256::digest(std::fs::read(path).map_err(error)?));
@@ -475,7 +485,7 @@ pub fn work(state: State, key: String) {
         let j = a.jobs.get_mut(&key).ok_or("Tarefa ausente")?;
         j["status"] = json!("running");
         let job = j.clone();
-        let g = a.get_game(string(&job, "game"))?;
+        let g = if job["kind"]=="mind-move" {job["analysis_game"].clone()} else {a.get_game(string(&job, "game"))?};
         let prefs = a.prefs()?;
         let path = if string(&prefs, "engine_path").is_empty() {
             a.resources
@@ -491,6 +501,7 @@ pub fn work(state: State, key: String) {
     };
     let start = stamp();
     let mut review = job["result"].clone();
+    let mut paused=false;
     let result: Result<Value> = (|| {
         let mut engine = Engine::spawn(&path)?;
         engine.set_background(true);
@@ -512,6 +523,7 @@ pub fn work(state: State, key: String) {
         if job["kind"] == "mind-attempt" {
             return investigate(&mut search, &job);
         }
+        if job["kind"]=="mind-move" {return super::mind_focus::run(&mut search,&job);}
         review["engine"] = json!(search.engine.name);
         let mut quick = s.clone();
         quick["depth"] = json!(integer(s, "depth", 14).min(10));
@@ -524,13 +536,18 @@ pub fn work(state: State, key: String) {
             let mut q = p.clone();
             q.play_unchecked(chess::mv(&p, string(record, "uci"))?);
             let ev = search.evaluate(&q, i + 1, &quick, flag(&job, "force"))?;
-            let e = evidence(&p, &q, record, &previous, &ev, i + 1, "quick", flag(&g, "chess960"))?;
-            review["entries"].as_array_mut().unwrap().push(e);
+            if !list(&review["entries"]).iter().any(|e|e["ply"]==i+1){
+                let mut e = evidence(&p, &q, record, &previous, &ev, i + 1, "quick", flag(&g, "chess960"))?;
+                enrich_entry(&mut e,&p,&q,&g,i+1,&quick,&signal);
+                review["entries"].as_array_mut().unwrap().push(e);
+                review["entries"].as_array_mut().unwrap().sort_by_key(|e|integer(e,"ply",0));
+            }
             review["seconds"] = json!(stamp() - start);
             review["summary"] = summary(&review, &g);
             persist(&state, &key, &review, &g)?;
             p = q;
             previous = ev;
+            if state.lock().map_err(error)?.jobs.values().any(|j|j["kind"]=="mind-move"&&j["status"]=="queued") {paused=true;return Ok(review.clone());}
         }
         review["stage"] = json!("refining");
         persist(&state, &key, &review, &g)?;
@@ -540,8 +557,11 @@ pub fn work(state: State, key: String) {
             let mut q = p.clone();
             q.play_unchecked(chess::mv(&p, string(record, "uci"))?);
             let ev = search.evaluate(&q, i + 1, s, flag(&job, "force"))?;
+            if review["entries"][i]["stage"]=="refined" {p=q;previous=ev;continue;}
             let mut e = evidence(&p, &q, record, &previous, &ev, i + 1, "refined", flag(&g, "chess960"))?;
+            enrich_entry(&mut e,&p,&q,&g,i+1,s,&signal);
             e["previous_classification"] = review["entries"][i]["classification"].clone();
+            e["previous_visual"] = review["entries"][i]["visual"].clone();
             e["stability"] = super::mind_special::stability(&review["entries"][i], &e, &quick, s);
             review["entries"][i] = e;
             review["seconds"] = json!(stamp() - start);
@@ -549,6 +569,7 @@ pub fn work(state: State, key: String) {
             persist(&state, &key, &review, &g)?;
             p = q;
             previous = ev;
+            if state.lock().map_err(error)?.jobs.values().any(|j|j["kind"]=="mind-move"&&j["status"]=="queued") {paused=true;return Ok(review.clone());}
         }
         review["complete"] = json!(true);
         review["stage"] = json!("complete");
@@ -579,13 +600,13 @@ pub fn work(state: State, key: String) {
     }
     if let Ok(mut a) = state.lock() {
         if let Some(j) = a.jobs.get_mut(&key) {
-            j["status"] = json!("done");
+            j["status"] = json!(if paused {"queued"}else{"done"});
             match result {
                 Ok(value) => j["result"] = value,
                 Err(e) => j["error"] = json!(e),
             }
         }
-        a.review_cancel.remove(&key);
+        if !paused {a.review_cancel.remove(&key);}
     }
 }
 fn investigate(s: &mut Search<'_>, job: &Value) -> Result<Value> {
@@ -717,18 +738,29 @@ fn import(a: &mut Alive, raw: &str) -> Result<Value> {
             std::ops::ControlFlow::Continue(())
         }
         fn begin_movetext(&mut self, t: Value) -> std::ops::ControlFlow<Value, Value> {
-            std::ops::ControlFlow::Continue(t)
+            std::ops::ControlFlow::Continue(json!({"tags":t,"annotations":[],"ply":0}))
+        }
+        fn san(&mut self,t:&mut Value,_:pgn_reader::SanPlus)->std::ops::ControlFlow<Value>{
+            t["ply"]=json!(integer(t,"ply",0)+1);std::ops::ControlFlow::Continue(())
+        }
+        fn nag(&mut self,t:&mut Value,n:pgn_reader::Nag)->std::ops::ControlFlow<Value>{
+            let ply=t["ply"].clone();t["annotations"].as_array_mut().unwrap().push(json!({"ply":ply,"kind":"nag","value":n.0,"source":"original_pgn","engine_verdict":false}));std::ops::ControlFlow::Continue(())
+        }
+        fn comment(&mut self,t:&mut Value,c:pgn_reader::RawComment<'_>)->std::ops::ControlFlow<Value>{
+            let ply=t["ply"].clone();let text=String::from_utf8_lossy(c.as_bytes()).chars().take(2000).collect::<String>();t["annotations"].as_array_mut().unwrap().push(json!({"ply":ply,"kind":"comment","text":text,"source":"original_pgn","engine_verdict":false}));std::ops::ControlFlow::Continue(())
         }
         fn end_game(&mut self, t: Value) -> Value {
             t
         }
     }
-    let tags = pgn_reader::Reader::new(std::io::Cursor::new(raw))
+    let metadata = pgn_reader::Reader::new(std::io::Cursor::new(raw))
         .read_game(&mut Tags)
         .map_err(error)?
         .unwrap_or_else(|| json!({}));
+    let tags=metadata["tags"].clone();
     let (_, history) = chess::move_line(&parsed.initial, &parsed.moves, parsed.chess960)?;
     let mut g = json!({"id":id(),"source":{"id":"mind-import","tags":tags,"moves":[],"initial":parsed.initial},"history":history,"finished":true,"result":parsed.result,"message":"PGN importado para revisão","mode":"custom","local":true,"chess960":parsed.chess960,"side":true,"review":null,"aids":0,"revision":0,"setup":{},"original_pgn":raw});
+    g["source_annotations"]=metadata["annotations"].clone();
     a.save_game(&mut g)?;
     Ok(json!({"id":g["id"]}))
 }
@@ -952,7 +984,11 @@ fn memory(a: &Alive, d: &Value) -> Result<Value> {
 }
 pub(super) fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Value) -> Result<String> {
     a.jobs
-        .retain(|_, j| j["status"] != "done" || !string(j, "kind").starts_with("mind"));
+        .retain(|_, j| j["status"] != "done" || j["kind"]=="mind-move"&&j["submitted"].as_f64().unwrap_or(0.)>stamp()-600. || !string(j, "kind").starts_with("mind"));
+    if a.jobs.values().filter(|j|j["kind"]=="mind-move").count()>64 {
+        let mut done=a.jobs.iter().filter(|(_,j)|j["kind"]=="mind-move"&&j["status"]=="done").map(|(k,j)|(k.clone(),j["submitted"].as_f64().unwrap_or(0.))).collect::<Vec<_>>();
+        done.sort_by(|a,b|a.1.total_cmp(&b.1));for(k,_)in done.iter().take(done.len().saturating_sub(32)){a.jobs.remove(k);}
+    }
     if a.jobs
         .values()
         .filter(|j| ["queued", "scheduled", "running"].contains(&string(j, "status")))
@@ -993,7 +1029,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
     match cmd {
         "catalogue" => {
             return Ok(
-                json!({"version":VERSION,"coaches":catalogue(a)?,"profiles":profiles(),"concepts":semantic::concepts(),"usage":rows(a,"SELECT json_object('coach',coach,'sessions',count(*),'last_used',max(stamp)) FROM mind_visits GROUP BY coach",[])?}),
+                json!({"version":VERSION,"coaches":catalogue(a)?,"classifications":super::mind_visual::catalogue(),"profiles":profiles(),"concepts":semantic::concepts(),"usage":rows(a,"SELECT json_object('coach',coach,'sessions',count(*),'last_used',max(stamp)) FROM mind_visits GROUP BY coach",[])?}),
             )
         }
         "import" => return import(a, string(d, "pgn")),
@@ -1021,6 +1057,8 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
                 .ok_or("Tarefa ausente. Investigue novamente.")?;
             return Ok(json!({"status":j["status"],"result":j["result"],"error":j["error"]}));
         }
+        "moveTask" => return super::mind_focus::task(a,d),
+        "cancelMove" => return super::mind_focus::cancel(a,d),
         "saveCoach" => {
             let mut c = d["coach"].clone();
             let name = limit_text(&c["name"], 50);
@@ -1143,6 +1181,8 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
     let key = format!("mind:review:{game}");
     let ply = integer(d, "ply", 0);
     match cmd {
+        "reviewLine"=>super::mind_focus::line(&g,d),
+        "classifyMove"=>super::mind_focus::prepare(a,&g,d),
         "start" => {
             if list(&g["history"]).is_empty() {
                 return Err("A partida não possui lances para revisar.".into());

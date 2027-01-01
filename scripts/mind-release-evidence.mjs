@@ -28,7 +28,7 @@ export async function releaseEvidence(root,version,installer,executable=path.joi
   if(installReports.includes(name)){
    assert.equal(r.installerSha256,installerSha256,'Installer hash does not match: '+name);
    assert.equal(r.native?.version,version,'Installed native test has another version: '+name);
-   assert.equal(r.native?.rules,'mind-evidence-7','Installed native test has old evidence rules: '+name);
+   assert.equal(r.native?.rules,'mind-evidence-8','Installed native test has old evidence rules: '+name);
   }
   reports.push({file:name,sha256:crypto.createHash('sha256').update(publicReport(r)).digest('hex'),sourceReportSha256:await digest(file)});data[name]=r;
  }
@@ -38,7 +38,7 @@ export async function releaseEvidence(root,version,installer,executable=path.joi
  assert.equal(data['mind-studio-native-integration.json'].version,version);
  assert.equal(data['mind-studio-native-integration.json'].actualNativeDownload,true);
  assert.equal(data['mind-hints-integration.json'].independentOraclePassed,true);
- assert.equal(data['mind-integration.json'].review.rules,'mind-evidence-7');
+ assert.equal(data['mind-integration.json'].review.rules,'mind-evidence-8');
  assert.equal(data['mind-expressions.json'].portraits,108);
  assert.equal(data['ui-startup.json'].measurements.length,30);
  assert.equal(data['alive-mind-upgrade-qualification.json'].previousVersion,'5.1.0');
@@ -47,5 +47,5 @@ export async function releaseEvidence(root,version,installer,executable=path.joi
  assert.equal(files.status,0,'Cannot bind source evidence to the repository');
  const sourceHashes={};
  for(const file of files.stdout.split('\0').filter(file=>/\.rs$|(^|\/)Cargo\.(toml|lock)$|src-alive\/src\/desktop-test\.js$|src-alive\/tauri\.conf\.json$|src-alive\/resources\/static\/.*\.(js|css|html)$/.test(file))){sourceHashes[file]=await digest(path.join(root,file));}
- return {version,rules:'mind-evidence-7',executableSha256,installerSha256,sourceHashes,reports,physicalPlaybackAudited:false};
+ return {version,rules:'mind-evidence-8',executableSha256,installerSha256,sourceHashes,reports,physicalPlaybackAudited:false};
 }

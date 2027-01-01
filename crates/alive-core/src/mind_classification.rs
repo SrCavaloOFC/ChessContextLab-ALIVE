@@ -74,8 +74,8 @@ pub fn classify(a: &Value, b: &Value, white: bool, same: bool, legal: usize) -> 
         "blunder" => "Erro grave ??",
         "mistake" => "Erro ?",
         "inaccuracy" => "Imprecisão ?!",
-        "best" => "Melhor ★",
-        "excellent" => "Excelente !",
+        "best" => "Melhor !",
+        "excellent" => "Excelente",
         "very_good" => "Muito bom",
         _ => "Bom ✓",
     };

@@ -1,3 +1,12 @@
+# 6.1.11 · classificações visuais na revisão
+
+- Ícones fornecidos pelo proprietário no tabuleiro, cartão do treinador, lista e resumo, com classificação central e animação sincronizada à chegada.
+- Convenção ! azul, !! turquesa e !!! rosa; detector Super brilhante conservador com árvore legal, comparação de alternativas e limites documentados.
+- Teoria confirmada por transição do catálogo local, distinta de simples reconhecimento de posição.
+- Variantes neutras dentro da revisão com análise própria, múltiplas continuações e partida original preservada.
+- Preferências de exibição/movimento e proteção de respostas socráticas; PGN original e suas anotações separados da avaliação do motor.
+- Rodada automatizada ampliada com oráculo independente e verificações nativas. Publicação inicial em Testes, sem promoção automática para Oficial.
+
 # AUREA 6.0
 
 - Aurea Design System, identidade escura/dourada e fonte editorial local.
