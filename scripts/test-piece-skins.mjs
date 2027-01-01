@@ -6,7 +6,7 @@ const pass=s=>{checks.push(s);console.log('OK',s);};
 const catalog=JSON.parse(await fs.readFile(path.join(root,'src-alive/resources/static/piece-skins.json'),'utf8'));
 const ids=catalog.sets.map(s=>s.id),symbols=[...'KQRBNPkqrbnp'];let page;
 try{
- assert.equal(ids.length,24);assert.equal(new Set(ids).size,ids.length);const sources=new Set(),images=[];
+ assert.equal(ids.length,27);assert.equal(new Set(ids).size,ids.length);const sources=new Set(),images=[];
  for(const set of catalog.sets){assert.equal(set.complete,true);assert.deepEqual(Object.keys(set.pieces).sort(),symbols.toSorted());for(const [symbol,p]of Object.entries(set.pieces)){
   assert.match(p.file,new RegExp('^piece-'+set.id+'-[wb][kqrbnp]\\.(?:webp|png)$'));const response=await fetch(h.base+'/static/'+p.file);assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/^image\/(?:webp|png)/);const data=Buffer.from(await response.arrayBuffer());assert.equal(createHash('sha256').update(data).digest('hex'),p.sha256);sources.add(p.original);images.push({id:set.id,symbol,url:h.base+'/static/'+p.file});
  }}assert.equal(sources.size,ids.length*12);pass(ids.length+' conjuntos completos: '+ids.length*12+' arquivos locais com tipo correto e SHA-256 idêntico aos originais catalogados');
@@ -54,7 +54,7 @@ try{
  await page.evaluate(g=>studio5(g,0),studioGame);
  for(const [id,ext]of [['png5','png'],['gif5','gif']]){const [download]=await Promise.all([page.waitForEvent('download'),page.locator('dialog.media5[open] #'+id).click()]);const bytes=await fs.readFile(await download.path());assert.ok(bytes.length>1000);if(ext==='png')assert.equal(bytes.subarray(1,4).toString(),'PNG');else assert.equal(bytes.subarray(0,6).toString(),'GIF89a');await fs.mkdir(path.join(root,'reports/piece-skins'),{recursive:true});await fs.writeFile(path.join(root,'reports/piece-skins/studio.'+ext),bytes);}
  await page.evaluate(()=>document.querySelector('dialog.media5').close());await page.waitForFunction(()=>!document.querySelector('dialog.media5'));assert.deepEqual(await h.api('state?id='+g.id),studioGame);assert.equal((await h.api('dashboard')).stats.rate,studioRating);
- pass('Context Studio desenha peões e cavalos dos 28 estilos, exporta PNG/GIF legíveis e preserva a partida e o rating');
+ pass('Context Studio desenha peões e cavalos dos 31 estilos, exporta PNG/GIF legíveis e preserva a partida e o rating');
  await page.click('#settings');await page.click('[data-aurea-category=board]');await page.locator('#preferences .pieceLibrary summary').click();await fs.mkdir(path.join(root,'reports/piece-skins'),{recursive:true});await page.screenshot({path:path.join(root,'reports/piece-skins/gallery.png'),fullPage:true});await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:path.join(root,'reports/piece-skins/mobile.png'),fullPage:true});assert.deepEqual(errors,[]);
  pass('Galeria acessível por teclado e layout estreito sem rolagem horizontal ou erros JavaScript');
  await receipt('piece-skins.json',{status:'passed',checks,errors,sets:ids.length,decodedFiles:decoded,profiles:'Isolated temporary profiles; no personal data used'});
