@@ -75,6 +75,8 @@ Classificação só na revisão de partidas encerradas, incluindo importadas. `m
 
 A insígnia pertence ao destino do lance selecionado. Em roque, inclusive Chess960, o destino é o do rei, calculado no backend, não o segundo quadrado da codificação UCI960. O início do efeito aguarda a chegada FLOW. Atualização, treinador, giro, redimensionamento e revisão do mesmo payload não repetem a animação. Revisitas são silenciosas por padrão; existe preferência para repeti-las. Movimento reduzido apresenta a marca estática. Socrático e tentativas ocultam cartão, ícones, títulos e contadores até a revelação pertinente. Demonstrações e variantes sem análise não herdam marca original.
 
+No socrático, revelar uma posição libera somente sua classificação na lista e no tabuleiro. O resumo e o gráfico completos continuam ocultos para preservar os lances seguintes; sair para Revisão completa restaura a visão geral. A casa marcada tem descrição acessível, removida junto da insígnia quando a evidência volta a ficar oculta.
+
 PGN original permanece integral em `original_pgn`, incluindo variantes e comentários. NAGs/comentários da linha principal são metadados de origem separados, nunca provas do motor. Há exportação original e exportação anotada distintas. A interface escapa os comentários como texto.
 
 ## Verificação reproduzível

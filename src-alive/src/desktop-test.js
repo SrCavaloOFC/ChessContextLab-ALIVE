@@ -136,7 +136,12 @@ window.addEventListener('load', async () => {
         MindReview.jumpTo(1);await MindReview.waitForMotion();await wait(()=>!!document.querySelector('#mindBoard .reviewGradeBadge'));
         removeEventListener('review:classification-land',listenGrade);
         if(document.querySelector('#chessboard .reviewGradeBadge'))throw Error('Classificação vazou para a partida normal');
-        flowNative.reviewClassifications={sameBoardCardList:true,landingDestination:true,noRefreshReplay:true,noInitialBadge:true,noLiveGameHints:true};
+        const reviewFilter=document.querySelector('#mindFilter');reviewFilter.value='socratic';reviewFilter.dispatchEvent(new Event('change'));
+        await wait(()=>!document.querySelector('#mindBoard .reviewGradeBadge'));
+        document.querySelector('#mindRevealEvidence').click();await wait(()=>!!document.querySelector('#mindBoard .reviewGradeBadge'));
+        if(document.querySelectorAll('#mindMoves .reviewGradeIcon').length!==1||document.querySelector('#reviewClassificationSummary').textContent||!document.querySelector('#mindReport').hidden)throw Error('Revelar um lance socrático revelou classificações futuras');
+        reviewFilter.value='all';reviewFilter.dispatchEvent(new Event('change'));await wait(()=>!document.querySelector('#mindReport').hidden);
+        flowNative.reviewClassifications={sameBoardCardList:true,landingDestination:true,noRefreshReplay:true,noInitialBadge:true,noLiveGameHints:true,socraticSelectedOnly:true};
         for(const id of ['mindLayoutControls','mindNarrationStatus','mindPhaseReport'])if(!document.getElementById(id))throw Error('Componente ausente: '+id);
         const sourceGame=MindReview.state.g,sourceHistory=JSON.stringify(sourceGame.history);
         document.querySelector('#mindRetry').click();

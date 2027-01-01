@@ -73,12 +73,12 @@ const ReviewClassifications=(()=>{
     if(!Array.isArray(moves)||!moves.length){message('Consulte a sequência legal nas evidências exportadas.');return;}
     await MindReview.openVerifiedLine(before,[...prefix,...moves],prefix.length);
   }
-  function list(c,visible){
+  function list(c,visible,restricted){
     for(const b of qa('#mindMoves [data-mply]')){
       b.querySelector('.reviewGradeIcon')?.remove();b.removeAttribute('title');b.removeAttribute('data-classification');
       const label=b.querySelector('.mindLabel');if(label)label.textContent='';
       const e=state().r?.entries.find(x=>x.ply===+b.dataset.mply),v=e?.visual;
-      if(!visible||!v||!sideVisible(c,e))continue;
+      if(!visible||!v||!sideVisible(c,e)||restricted&&+b.dataset.mply!==c.ply)continue;
       b.dataset.classification=v.primary_key;b.title=v.symbol+' · '+v.label+(v.preliminary?' · Preliminar':'');
       if(label)label.textContent=v.label;if(enabled(c,'listClassifications'))b.insertAdjacentHTML('afterbegin',image(v));
     }
@@ -108,13 +108,14 @@ const ReviewClassifications=(()=>{
   }
   function render(){
     if(!q('#mindWorkspace'))return;const c=context();if(!c.active){clearMark();return;}const review=['original','variant'].includes(c.kind)&&!!c.at;
-    const visible=review&&!c.hidden&&c.prefs.labels!==false;
-    card(c,visible&&(!c.entry||sideVisible(c,c.entry)));list(c,visible&&c.kind==='original');summary(c,visible);
+    const visible=review&&!c.hidden&&c.prefs.labels!==false,restricted=c.prefs.filter==='socratic'||!!c.entry?.explanation?.question_first;
+    card(c,visible&&(!c.entry||sideVisible(c,c.entry)));list(c,visible&&c.kind==='original',restricted);summary(c,visible&&!restricted);
     for(const id of ['mindIntent','mindNote','mindStar','mindSaveNote','mindStudioNarrated','mindContextWindow','mindBranch','mindCinema','mindSocratic','mindPersonalBlind','mindStudySave','mindAsk']){
       const n=q('#'+id);if(!n)continue;if(c.kind==='variant'){if(!n.hasAttribute('data-review-context-lock')){n.dataset.reviewContextLock=String(n.disabled);n.dataset.reviewOriginalTitle=n.getAttribute('title')||'';}n.disabled=true;n.title='Esta ferramenta usa a partida original. Volte à partida para utilizá-la.';}
       else if(n.hasAttribute('data-review-context-lock')){if(id!=='mindContextWindow')n.disabled=n.dataset.reviewContextLock==='true';if(n.dataset.reviewOriginalTitle)n.title=n.dataset.reviewOriginalTitle;else n.removeAttribute('title');delete n.dataset.reviewContextLock;delete n.dataset.reviewOriginalTitle;}
     }
     if(c.kind!=='original')for(const id of ['mindGraph','mindMeter','mindReport']){const n=q('#'+id);if(n)n.hidden=true;}
+    else if(restricted)for(const id of ['mindGraph','mindReport']){const n=q('#'+id);if(n)n.hidden=true;}
     if(!c.entry||['attempt','demo'].includes(c.kind)||c.hidden){qa('#mindBoard .mindAttacked,#mindBoard .mindUndefended').forEach(n=>n.classList.remove('mindAttacked','mindUndefended'));qa('#mindArrows path[stroke]').forEach(n=>n.remove());}
     const detail=q('#mindDetail .mindLabel');if(detail)detail.textContent=visible&&sideVisible(c,c.entry)?(c.entry?.visual?.label||''):'';
     if(visible&&c.entry&&!sideVisible(c,c.entry)&&c.entry.explanation?.sections)q('#mindSpeech').innerHTML=c.entry.explanation.sections.filter(s=>s.kind!=='move_classification').map(s=>'<section class="mindTeachingSection" data-review-section="'+esc(s.kind||'context')+'"><h4>'+esc(s.title)+'</h4><p>'+esc(s.text)+'</p></section>').join('');
