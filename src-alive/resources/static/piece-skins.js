@@ -171,6 +171,21 @@ const PieceSkins=(()=>{
       "R": "webp",
       "N": "png"
     }
+  },
+  {
+    "id": "skin-contorno-autoral",
+    "name": "Contorno Autoral",
+    "format": "png"
+  },
+  {
+    "id": "skin-comemorativa",
+    "name": "Comemorativa",
+    "format": "png"
+  },
+  {
+    "id": "skin-bruxo",
+    "name": "Bruxo",
+    "format": "png"
   }
 ].map(s=>Object.freeze(s));
   const labels=Object.freeze({lab:'Padrão · Lab',flat:'Silhueta',ink:'Marfim e azul',entalhe:'Entalhe · marfim e grafite',...Object.fromEntries(sets.map(s=>[s.id,s.name]))});

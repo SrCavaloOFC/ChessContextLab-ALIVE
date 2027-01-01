@@ -2266,6 +2266,288 @@
           "height": 1254
         }
       }
+    },
+    {
+      "id": "skin-contorno-autoral",
+      "name": "Contorno Autoral",
+      "complete": true,
+      "sourceArchive": "pecas-sem-moldura-com-contorno.rar",
+      "sourceArchiveSha256": "944b8441eef37985eb712fd2c01c747b1e642e2591c675ca5b696518893b222f",
+      "ownerProvided": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-contorno-autoral-wk.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/brancas/rei.png",
+          "sha256": "186ca4dc0e52b7a8fb2b8f0935c8fdf5d1d34a9fcd6d58563eb471ff53d52842",
+          "width": 1024,
+          "height": 1024
+        },
+        "Q": {
+          "file": "piece-skin-contorno-autoral-wq.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/brancas/rainha.png",
+          "sha256": "1bef79dfce259c9a167f1cf82050b72f010fe98cf5823681c35db23f2787e2ca",
+          "width": 1024,
+          "height": 1024
+        },
+        "R": {
+          "file": "piece-skin-contorno-autoral-wr.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/brancas/torre.png",
+          "sha256": "e24f351fabd372429a937f8b25a81975fd08bc6612aee5ef3c690e855ad548cb",
+          "width": 1024,
+          "height": 1024
+        },
+        "B": {
+          "file": "piece-skin-contorno-autoral-wb.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/brancas/bispo.png",
+          "sha256": "cdd32052932b85079e8ae3e6c8b6fff72f2ed0f5e08796768c3e24a6960d6927",
+          "width": 1024,
+          "height": 1024
+        },
+        "N": {
+          "file": "piece-skin-contorno-autoral-wn.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/brancas/cavalo.png",
+          "sha256": "11784e501229e630ac4d883530e6363cab0047c1d84ead1fad6f2b308376a5dc",
+          "width": 1024,
+          "height": 1024
+        },
+        "P": {
+          "file": "piece-skin-contorno-autoral-wp.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/brancas/peao.png",
+          "sha256": "7ae713ddd3e724eb71a9b9212c518a0da69a2c0ed0108cfd660e6debcc15a1f9",
+          "width": 1024,
+          "height": 1024
+        },
+        "k": {
+          "file": "piece-skin-contorno-autoral-bk.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/pretas/rei.png",
+          "sha256": "8cee2c3adf7301486781422530d04634eda62745dd782b11dbe85f3da118be8a",
+          "width": 1024,
+          "height": 1024
+        },
+        "q": {
+          "file": "piece-skin-contorno-autoral-bq.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/pretas/rainha.png",
+          "sha256": "0a89b6531266fb2482e34dac2a0f7ab4b2b3e376cfc5d6234987bcac29af8bcc",
+          "width": 1024,
+          "height": 1024
+        },
+        "r": {
+          "file": "piece-skin-contorno-autoral-br.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/pretas/torre.png",
+          "sha256": "2f78dc9ae7958386b4b2a51540437483febbe962c8b0b56da77672845428d59b",
+          "width": 1024,
+          "height": 1024
+        },
+        "b": {
+          "file": "piece-skin-contorno-autoral-bb.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/pretas/bispo.png",
+          "sha256": "e3933f9f8a0f90ca4d87ca2b98d11876cf47f49aa253fe27839cab075cc79ade",
+          "width": 1024,
+          "height": 1024
+        },
+        "n": {
+          "file": "piece-skin-contorno-autoral-bn.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/pretas/cavalo.png",
+          "sha256": "ebcd6071ec8a7021f756d3f5b13c46f3950df091e030abdfbf3f82355dde7663",
+          "width": 1024,
+          "height": 1024
+        },
+        "p": {
+          "file": "piece-skin-contorno-autoral-bp.png",
+          "original": "pecas-sem-moldura-com-contorno.rar/pretas/peao.png",
+          "sha256": "dfcfea17e35c7c3755a0f62e0f7799367ee4088a07aa547de3ca7599c5861b15",
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "id": "skin-comemorativa",
+      "name": "Comemorativa",
+      "complete": true,
+      "sourceArchive": "Pretas e Brancas Comemorativa .rar",
+      "sourceArchiveSha256": "78e9cd7fc2ea05da8b1a7d2003d8ab6144a11e73b973113a121a8370a96e731e",
+      "ownerProvided": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-comemorativa-wk.png",
+          "original": "Pretas e Brancas Comemorativa .rar/brancas/rei.png",
+          "sha256": "ed9794785344b8b41c3712acc05f867ee1ddc99e3793a3bc7a0f19f5f3118eba",
+          "width": 2048,
+          "height": 2048
+        },
+        "Q": {
+          "file": "piece-skin-comemorativa-wq.png",
+          "original": "Pretas e Brancas Comemorativa .rar/brancas/rainha.png",
+          "sha256": "ffb25700a6582f8cb58bca7fd117dc630780d5664eb080da807c45e047c592aa",
+          "width": 2048,
+          "height": 2048
+        },
+        "R": {
+          "file": "piece-skin-comemorativa-wr.png",
+          "original": "Pretas e Brancas Comemorativa .rar/brancas/torre.png",
+          "sha256": "6f1263156cd5be48d653787270a078e65232c1e5973a3807ca8428f3816186eb",
+          "width": 2048,
+          "height": 2048
+        },
+        "B": {
+          "file": "piece-skin-comemorativa-wb.png",
+          "original": "Pretas e Brancas Comemorativa .rar/brancas/bispo.png",
+          "sha256": "40b458aebd7f9324a1d4243ce6b535db7bf4bc4e7a2ca58e8733edb4d47657a0",
+          "width": 2048,
+          "height": 2048
+        },
+        "N": {
+          "file": "piece-skin-comemorativa-wn.png",
+          "original": "Pretas e Brancas Comemorativa .rar/brancas/cavalo.png",
+          "sha256": "19d17c2e4671a406968b062ba5e67cabfaf897356fd0f9ac909e3a008379de3a",
+          "width": 2048,
+          "height": 2048
+        },
+        "P": {
+          "file": "piece-skin-comemorativa-wp.png",
+          "original": "Pretas e Brancas Comemorativa .rar/brancas/peao.png",
+          "sha256": "ab520d3cf0b4b1240a99fed43084f58d9628c955ee5d6fc94b77046ee160d25b",
+          "width": 2048,
+          "height": 2048
+        },
+        "k": {
+          "file": "piece-skin-comemorativa-bk.png",
+          "original": "Pretas e Brancas Comemorativa .rar/pretas/rei.png",
+          "sha256": "467b9eddc7bbb887589301cb9d2f1defc580308d2775a072b7ff055213a28e07",
+          "width": 2048,
+          "height": 2048
+        },
+        "q": {
+          "file": "piece-skin-comemorativa-bq.png",
+          "original": "Pretas e Brancas Comemorativa .rar/pretas/rainha.png",
+          "sha256": "1b67a2ea16edd61faa4872a91ea3f5412c48bd6715abea295eadcdf4788ca446",
+          "width": 2048,
+          "height": 2048
+        },
+        "r": {
+          "file": "piece-skin-comemorativa-br.png",
+          "original": "Pretas e Brancas Comemorativa .rar/pretas/torre.png",
+          "sha256": "587a282383173727b9a267894519b191fd195f38b4e7a377cf356ae74f91c6e0",
+          "width": 2048,
+          "height": 2048
+        },
+        "b": {
+          "file": "piece-skin-comemorativa-bb.png",
+          "original": "Pretas e Brancas Comemorativa .rar/pretas/bispo.png",
+          "sha256": "3a7f4787cee0cf1cc81039ddba8b48f1fe4cf1ae409e40c886b95b86e44a9580",
+          "width": 2048,
+          "height": 2048
+        },
+        "n": {
+          "file": "piece-skin-comemorativa-bn.png",
+          "original": "Pretas e Brancas Comemorativa .rar/pretas/cavalo.png",
+          "sha256": "c1f675ae03eb1285ed4898a2ba43f3fa1a6059c0bd152e3326a684cd8a677527",
+          "width": 2048,
+          "height": 2048
+        },
+        "p": {
+          "file": "piece-skin-comemorativa-bp.png",
+          "original": "Pretas e Brancas Comemorativa .rar/pretas/peao.png",
+          "sha256": "1cbd249dc7f48ff2b2c783d5ff08e1fe7eca6479785bd50ce841b3feecec2fdd",
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "id": "skin-bruxo",
+      "name": "Bruxo",
+      "complete": true,
+      "sourceArchive": "Branco e preto Bruxo.rar",
+      "sourceArchiveSha256": "fcb6ed2e2016002bd5b4e8221ee6d698a5ed9ff02332ea52cb16634232e84302",
+      "ownerProvided": true,
+      "pieces": {
+        "K": {
+          "file": "piece-skin-bruxo-wk.png",
+          "original": "Branco e preto Bruxo.rar/brancas/rei.png",
+          "sha256": "f4800a9db850aa553457cd1464fb290c98dbf7c841fc8a147c7e582ff954992b",
+          "width": 1024,
+          "height": 1024
+        },
+        "Q": {
+          "file": "piece-skin-bruxo-wq.png",
+          "original": "Branco e preto Bruxo.rar/brancas/rainha.png",
+          "sha256": "8dd84657511ec4c5538015def7325bca1252d5d2b8077ab16545199c563a8eb3",
+          "width": 1024,
+          "height": 1024
+        },
+        "R": {
+          "file": "piece-skin-bruxo-wr.png",
+          "original": "Branco e preto Bruxo.rar/brancas/torre.png",
+          "sha256": "3d1e47000c6f3420004e743098a9c0108368ec43820c2e038e6ce404f2edff7c",
+          "width": 1024,
+          "height": 1024
+        },
+        "B": {
+          "file": "piece-skin-bruxo-wb.png",
+          "original": "Branco e preto Bruxo.rar/brancas/bispo.png",
+          "sha256": "98642e53365c818cd6b2bdc8317f72ec5d23eae69dedf5b9200cd882759a73d5",
+          "width": 1024,
+          "height": 1024
+        },
+        "N": {
+          "file": "piece-skin-bruxo-wn.png",
+          "original": "Branco e preto Bruxo.rar/brancas/cavalo.png",
+          "sha256": "091411833c4432f310054f6d71be834a7eca2e00f63d880fa843cac8d06d0814",
+          "width": 1024,
+          "height": 1024
+        },
+        "P": {
+          "file": "piece-skin-bruxo-wp.png",
+          "original": "Branco e preto Bruxo.rar/brancas/peao.png",
+          "sha256": "7f14b0cf170418b2bb7a9be2b5327f7b535d0c43d4cfe99177c7b0e9134a1d2f",
+          "width": 1024,
+          "height": 1024
+        },
+        "k": {
+          "file": "piece-skin-bruxo-bk.png",
+          "original": "Branco e preto Bruxo.rar/pretas/rei.png",
+          "sha256": "637d9d4c19d5e75342be2b1b7dcebf467d24f1172e638a1ce34b4f960fdf0a72",
+          "width": 1024,
+          "height": 1024
+        },
+        "q": {
+          "file": "piece-skin-bruxo-bq.png",
+          "original": "Branco e preto Bruxo.rar/pretas/rainha.png",
+          "sha256": "10ec7d49fe06714c1103241e80f653c20c59fa571e0ea410b4acdf1907f71ee8",
+          "width": 1024,
+          "height": 1024
+        },
+        "r": {
+          "file": "piece-skin-bruxo-br.png",
+          "original": "Branco e preto Bruxo.rar/pretas/torre.png",
+          "sha256": "99aa5330578a0f9995ceb7d3117bbc1ecafea604817c48dbbdfb50a3eba38d88",
+          "width": 1024,
+          "height": 1024
+        },
+        "b": {
+          "file": "piece-skin-bruxo-bb.png",
+          "original": "Branco e preto Bruxo.rar/pretas/bispo.png",
+          "sha256": "28d7d5d60ac055c37e24ae6bb094970e33dfc356aca4adf80eab720f8c3cdf99",
+          "width": 1024,
+          "height": 1024
+        },
+        "n": {
+          "file": "piece-skin-bruxo-bn.png",
+          "original": "Branco e preto Bruxo.rar/pretas/cavalo.png",
+          "sha256": "d36312a08de48956f8348f75c17766c009f5e9840bc79bef3f398381e682e190",
+          "width": 1024,
+          "height": 1024
+        },
+        "p": {
+          "file": "piece-skin-bruxo-bp.png",
+          "original": "Branco e preto Bruxo.rar/pretas/peao.png",
+          "sha256": "9eabfdb1f984e7ca0d39785cc33143441ff7d54b7d4134caa969e860428aa2ff",
+          "width": 1024,
+          "height": 1024
+        }
+      }
     }
   ],
   "additions": [
@@ -2402,6 +2684,30 @@
           "sha256": "6611bf5e8bdcbd1115f6f9b7ece9a86b392993b6202532dfb9f4982929c273f2"
         }
       ]
+    },
+    {
+      "version": "6.1.10",
+      "providedFiles": 36,
+      "completeSets": 3,
+      "archives": [
+        {
+          "file": "pecas-sem-moldura-com-contorno.rar",
+          "sha256": "944b8441eef37985eb712fd2c01c747b1e642e2591c675ca5b696518893b222f",
+          "files": 12
+        },
+        {
+          "file": "Pretas e Brancas Comemorativa .rar",
+          "sha256": "78e9cd7fc2ea05da8b1a7d2003d8ab6144a11e73b973113a121a8370a96e731e",
+          "files": 12
+        },
+        {
+          "file": "Branco e preto Bruxo.rar",
+          "sha256": "fcb6ed2e2016002bd5b4e8221ee6d698a5ed9ff02332ea52cb16634232e84302",
+          "files": 12
+        }
+      ],
+      "ownerCreated": true,
+      "pending": []
     }
   ]
 }
