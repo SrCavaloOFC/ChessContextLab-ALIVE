@@ -25,7 +25,7 @@ fn stockfish_review_mate_and_persistence() {
     })
     .unwrap();
     assert_eq!(entries.len(), 4);
-    assert_eq!(entries[2].label, "Erro grave ??");
+    assert_eq!(entries[2].label, "Capivarada ??");
     assert_eq!(entries[2].arrows[0], ["d8", "h4"]);
     assert!(entries[2].facts[0].contains("xeque-mate"));
     assert!(entries[0].before.wdl.is_some());

@@ -307,6 +307,18 @@ window.addEventListener('load', async () => {
         await savePrefs({squares:originalBoard});
         if(game.initial!==skinPosition||JSON.stringify(game.history)!==skinHistory)throw Error('Tema do tabuleiro alterou a posição');
         flowNative.boardSkins={sets:BoardSkins.sets.length,decodedFiles:decodedBoards,allApplied:true,positionPreserved:true,originalSelectionRestored:true};
+        MindReview.stop();await refreshDashboard();
+        await savePrefs({mind:{...(pref.mind||{}),labels:true,classificationsSide:'both',boardClassifications:true}});
+        await openStudy(startFen);await wait(()=>!!document.querySelector('#analysisCoachCard'));
+        if(document.querySelector('#chessboard .analysisGradeBadge'))throw Error('Análise nativa marcou posição sem lance');
+        await studyMove('f2f3');await studyMove('e7e5');await studyMove('g2g4');
+        await wait(()=>AnalysisCoach.entry?.stage==='refined'&&AnalysisCoach.entry?.visual?.primary_key==='blunder');
+        await mainMotion.wait();await wait(()=>!!document.querySelector('#chessboard [data-square="g4"] .analysisGradeBadge'));
+        if(!document.querySelector('#analysisCoachEvidence').textContent.includes('Capivarada')||AnalysisCoach.entry.visual.symbol!=='??')throw Error('Capivarada ausente da análise nativa');
+        if(JSON.stringify((await api('state?id='+sourceGame.id)).history)!==sourceHistory)throw Error('Análise livre alterou a partida original');
+        displayAttempt(rated);await new Promise(resolve=>setTimeout(resolve,200));
+        if(document.querySelector('#analysisCoachCard,#chessboard .analysisGradeBadge'))throw Error('Qualidade de análise vazou para problema');
+        flowNative.analysisCoach={initialUnmarked:true,freeAnalysis:true,boardCardMatch:true,capivarada:true,originalPreserved:true,puzzleExcluded:true};
         if(errors.length)throw Error(errors.join('; '));
         result = {status:'passed',version:'__CCL_APP_VERSION__',updateChannel,aurea,stability:{recoveredActions,mutatingRetries:false},flow:flowNative,rules:'mind-evidence-8',nativeExtensions,uiErrors:errors,title:document.title,bank:dash.bank,board:nativeBoard,moves:finished.history.map(m=>m.san),mind:{reviewed:evidence.length,perspective:evidence[0].perspective,learning:true,localVoices:window.speechSynthesis?.getVoices().filter(v=>v.localService).map(v=>({name:v.name,lang:v.lang}))||[]},webview:navigator.userAgent};
     } catch (error) { result = {status:'failed',error:String(error)}; }

@@ -360,7 +360,7 @@ function displayAttempt(a, animation = null) {
   puzzleTime();
   if(typeof PuzzleCoach!=='undefined')PuzzleCoach.mount({note:$('#puzzleNote'),feedback:a.feedback,key:a.token+':'+(a.revision||0),deadline:a.deadline});
 }
-async function openStudy(fen, context = null, line = [], backToken = null) {
+async function openStudy(fen, context = null, line = [], backToken = null, metadata = {}) {
   if (dash.active && !context) return resume();
   if (dash.attempt && !dash.attempt.result) {
     const a = await api("tactic/assist", { token: dash.attempt.token });
@@ -372,12 +372,12 @@ async function openStudy(fen, context = null, line = [], backToken = null) {
   studyArrow = "";
   const nav = navigation,
     epoch = ++studyEpoch;
-  const data = await api("study", { fen, moves: line });
-  const initial = await api("study", { fen });
+  const data = await api("study", { fen, moves: line, chess960:!!metadata.chess960 });
+  const initial = await api("study", { fen, chess960:!!metadata.chess960 });
   if (nav !== navigation || epoch !== studyEpoch) return;
   editing = false;
   editTool = null;
-  study = { ...initial, backToken, fen, index: 0, all: line.slice(), records: data.history };
+  study = { ...initial, ...metadata, backToken, fen:initial.fen, index: 0, all: line.slice(), records: data.history };
   original = { ...study, all: line.slice(), records: data.history.slice() };
   branch = [];
   flipped = orientation(initial.side);
@@ -449,6 +449,7 @@ function paintStudy(animation = null) {
       returnGame,
       obj.history.map((x) => x.uci),
       s.backToken,
+      {originalPgn:pgn,originalAll:obj.history.map(x=>x.uci),chess960:obj.chess960},
     );
   };
   $("#filePGN").onclick = () => $("#studyPGN").click();
@@ -459,7 +460,7 @@ function paintStudy(animation = null) {
     }
   };
   $("#savePGN").onclick = async () =>
-    download((await api("study", { fen: s.initial, moves: s.all, export: true })).pgn, "variante.pgn");
+    download(s.originalPgn&&JSON.stringify(s.all)===JSON.stringify(s.originalAll)?s.originalPgn:(await api("study", { fen: s.initial, moves: s.all, chess960:!!s.chess960, export: true })).pgn, "variante.pgn");
   if (editing) editorPanel();
 }
 function restoreBranch(obj) {
@@ -473,9 +474,9 @@ async function loadBranch(all, index, animation) {
   const source = study,
     nav = navigation,
     token = ++studyEpoch;
-  const obj = await api("study", { fen: source.initial, moves: all });
+  const obj = await api("study", { fen: source.initial, moves: all, chess960:!!source.chess960 });
   const at =
-    index === all.length ? obj : await api("study", { fen: source.initial, moves: all.slice(0, index) });
+    index === all.length ? obj : await api("study", { fen: source.initial, moves: all.slice(0, index), chess960:!!source.chess960 });
   if (nav !== navigation || token !== studyEpoch || source !== study || game?.aux !== "study" || editing)
     return;
   study = { ...study, ...at, all, index, records: obj.history };
@@ -517,6 +518,7 @@ async function analyseStudy() {
       fen: study.initial,
       moves: study.all.slice(0, study.index),
       search: true,
+      chess960:!!study.chess960,
     });
     if (study !== ref || id !== searchToken || game?.aux !== "study") return;
     target.replaceChildren();

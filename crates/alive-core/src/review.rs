@@ -41,7 +41,7 @@ fn compare(ply: usize, record: &Value, before: &Value, after: &Value, p: &Chess)
         "good" => "Preciso",
         "inaccuracy" => "Imprecisão",
         "mistake" => "Erro",
-        _ => "Erro grave",
+        _ => "Capivarada",
     };
     let phase = if p.board().occupied().count() <= 10 {
         "Final"

@@ -2,7 +2,7 @@
 //! It never changes expected loss, accuracy, ratings, SAN or imported annotations.
 use super::*;
 use sha2::{Digest, Sha256};
-pub const CRITERION: &str = "ccl-review-visual-1";
+pub const CRITERION: &str = "ccl-review-visual-2";
 fn style(key: &str) -> (&'static str, &'static str, &'static str, &'static str) {
     match key {
         "super_brilliant" => ("Super brilhante", "!!!", "05", "#f850a0"),
@@ -13,7 +13,7 @@ fn style(key: &str) -> (&'static str, &'static str, &'static str, &'static str) 
         "theory" => ("Lance teórico", "Livro", "09", "#d8a880"),
         "inaccuracy" => ("Imprecisão", "?!", "11", "#ffc800"),
         "mistake" => ("Erro", "?", "14", "#ff6800"),
-        "blunder" => ("Erro grave", "??", "15", "#d82020"),
+        "blunder" => ("Capivarada", "??", "15", "#d82020"),
         "forced" => ("Forçado", "↦", "08", "#80b850"),
         "extraordinary_defense" => ("Defesa extraordinária", "↦", "08", "#80b850"),
         _ => ("Bom", "✓", "06", "#80b850"),
@@ -65,10 +65,26 @@ pub fn build(e: &Value) -> Value {
 pub fn attach(e: &mut Value) {
     e["visual"] = build(e);
 }
+pub fn refresh_review(mut r: Value) -> Value {
+    if let Some(entries)=r["entries"].as_array_mut(){for e in entries {
+        if e["classification"]["key"]=="blunder"{e["classification"]["label"]=json!("Capivarada ??");}
+        if e["visual"]["criterion"]!=CRITERION{attach(e);}
+    }}
+    r
+}
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn cached_category_name_refresh_preserves_original_evidence() {
+        let original=json!({"entries":[{"classification":{"key":"blunder","label":"Erro grave ??","expected_loss":0.3,"confidence":"moderate"},"stage":"refined","badges":[],"visual":{"criterion":"ccl-review-visual-1","label":"Erro grave"}}]});
+        let current=refresh_review(original.clone());
+        assert_eq!(current["entries"][0]["visual"]["label"],"Capivarada");
+        assert_eq!(current["entries"][0]["visual"]["symbol"],"??");
+        assert_eq!(current["entries"][0]["classification"]["expected_loss"],0.3);
+        assert_eq!(original["entries"][0]["classification"]["label"],"Erro grave ??");
+    }
     #[test]
     fn precedence_and_single_primary_do_not_change_objective_grade() {
         let mut e = json!({"classification":{"key":"best","depth":18,"confidence":"moderate","expected_loss":0.0},"stage":"refined","badges":[{"key":"brilliant","text":"Proof"},{"key":"super_brilliant","criterion":"ccl-super-1","text":"More evidence"}],"opening_transition":{"eco":"A00","name":"Reference"}});

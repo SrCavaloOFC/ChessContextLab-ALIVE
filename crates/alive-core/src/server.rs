@@ -523,7 +523,7 @@ fn study_search(state: &State, d: &Value, tasks: &UploadProgress) -> Result<Valu
         if result["result"] != "*" {
             return Ok(result);
         }
-        let p = chess::board(string(&result, "fen"), false)?;
+        let p = chess::board(string(&result, "fen"), flag(&result,"chess960"))?;
         let history = list(&result["history"])
             .iter()
             .map(|m| string(m, "uci").to_owned())

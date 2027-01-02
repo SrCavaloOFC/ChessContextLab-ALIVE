@@ -308,19 +308,18 @@ impl Alive {
         } else {
             texts(&d["moves"])?
         };
+        let mut chess960=flag(d,"chess960");
         if let Some(pgn) = d["pgn"].as_str() {
             let game = ccl_core::pgn::import(pgn)?;
-            if game.chess960 {
-                return Err("PGN inválido ou sem lances.".into());
-            }
+            chess960=game.chess960;
             initial = game.initial;
             moves = game.moves;
         }
-        let (p, history) = move_line(&initial, &moves, false)?;
+        let (p, history) = move_line(&initial, &moves, chess960)?;
         let result = outcome(&p, None).map(|v| v.0).unwrap_or("*");
-        let mut out = json!({"initial":initial,"history":history,"legal":if result=="*"{legal(&p)}else{vec![]},"side":color(p.turn()),"fen":fen(&p),"result":result,"check":check(&p)});
+        let mut out = json!({"initial":initial,"history":history,"legal":if result=="*"{legal(&p)}else{vec![]},"side":color(p.turn()),"fen":fen(&p),"result":result,"check":check(&p),"chess960":chess960});
         if flag(d, "export") {
-            out["pgn"] = json!(export_pgn(&initial, &moves, &json!({}), result, false)?);
+            out["pgn"] = json!(export_pgn(&initial, &moves, &json!({}), result, chess960)?);
         }
         if flag(d, "search") && result == "*" {
             let count = integer(&self.settings, "multipv", 2) as usize;

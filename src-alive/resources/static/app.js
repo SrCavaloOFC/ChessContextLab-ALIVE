@@ -345,7 +345,8 @@ function renderReview() {
   const totals = (type) => r.entries.filter((e) => e.level === type).length;
   const missed = r.entries.filter((e) => e.missed);
   const summary = document.createElement("div");
-  summary.innerHTML = `★ ${amount(totals("best"), "melhor", "melhores")} · ${amount(totals("inaccuracy"), "imprecisão", "imprecisões")} · ${amount(totals("mistake"), "erro", "erros")} · ${amount(totals("blunder"), "erro grave", "erros graves")}<br>Média sem mates: ${r.average === null ? "—" : r.average.toLocaleString("pt-BR") + " cp"} · Prof. alvo ${r.depth}`;
+  summary.className='legacyClassificationSummary';
+  summary.innerHTML = `★ ${amount(totals("best"), "melhor", "melhores")} · ${amount(totals("inaccuracy"), "imprecisão", "imprecisões")} · ${amount(totals("mistake"), "erro", "erros")} · ${amount(totals("blunder"), "capivarada", "capivaradas")}<br>Média sem mates: ${r.average === null ? "—" : r.average.toLocaleString("pt-BR") + " cp"} · Prof. alvo ${r.depth}`;
   status.append(summary);
   if (r.accuracy != null)
     status.append(

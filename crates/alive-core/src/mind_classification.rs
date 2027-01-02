@@ -71,7 +71,7 @@ pub fn classify(a: &Value, b: &Value, white: bool, same: bool, legal: usize) -> 
     };
     let label = match key {
         "forced" => "Forçado",
-        "blunder" => "Erro grave ??",
+        "blunder" => "Capivarada ??",
         "mistake" => "Erro ?",
         "inaccuracy" => "Imprecisão ?!",
         "best" => "Melhor !",

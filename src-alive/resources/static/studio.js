@@ -200,6 +200,7 @@ async function studio5(g, start) {
   const moveTo = (n, w) => {
     step.value = String(n);
     draw(w);
+    window.dispatchEvent(new Event('studio:position'));
   };
   function draw(override) {
     const ratio = +$("#ratio5").value,
@@ -276,12 +277,14 @@ async function studio5(g, start) {
       }
       if (q) ctx.drawImage(images[q], left + 0.055 * cell, top + 0.055 * cell, 0.89 * cell, 0.89 * cell);
     }
+    if(typeof AnalysisCoach!=='undefined')AnalysisCoach.drawStudio({ctx,ox,oy,cell,flipped,at:n});
   }
   draw();
   for (const f of $$(".studio5 input,.studio5 select"))
     f.oninput = () => {
       stop();
       draw();
+      window.dispatchEvent(new Event('studio:position'));
     };
   $("#prev5").onclick = () => {
     stop();

@@ -23,6 +23,14 @@ Precisão por cor: `100 * média(exp(-5 * perda_de_expectativa))`. Não é a fó
 
 Why Not/Second Chance comparam o lance escolhido e a referência na mesma busca MultiPV restrita. Perda até 0,015 é aceita; entre 0,015 e 0,04 é inconclusiva; ≥0,04 é inferior. Profundidade <10 é inconclusiva. Mates alternativos equivalentes são aceitos. Não há categoria Brilhante, Teórico ou Defesa extraordinária atribuída sem detector/evidência suficiente.
 
+## 6.1.12 · cobertura das áreas de análise
+
+Análise livre, PGN por texto/arquivo, Estudos, pós-partida e análise avançada usam `analysis-coach.js`. Context Studio usa a mesma evidência na posição selecionada e na prévia. MIND, revisão rápida/guiada e variantes mantêm o adaptador existente. Não há indicadores de qualidade nem explicações deste analisador em partidas, bots, problemas ou treino em andamento.
+
+`classifyStudy` valida FEN, variante e linha legal (até 1000 meios-lances), prepara um contexto efêmero e usa a mesma fila serial, evidência e classificação Rust de `classifyMove`. Não salva uma sessão de jogo, resultado, tentativa ou rating. A seleção tem prioridade sobre o restante da linha, calculado progressivamente. Número do lance, UCI, FEN e fingerprint são conferidos antes da apresentação. Cancelamento e preparação usam gerações distintas para tolerar HTTP fora de ordem. Expiração do token de uma análise concluída permite preparar outra tarefa, aproveitando o cache de avaliações.
+
+`blunder` mantém limiares e significado; o nome exibido passa a **Capivarada ??**. O critério de apresentação é `ccl-review-visual-2`; `!!` e `!!!` continuam Brilhante e Super brilhante. Revisões antigas são reprojetadas para exibição, sem sobrescrever a evidência armazenada. O critério de Super brilhante continua `ccl-super-1`.
+
 ## 6.1.11 · representação visual única
 
 O desenvolvimento 6.1.11 continua o código atual do aplicativo, cuja última distribuição publicada é `ccl-v6.1.10-official`, commit `eeb64e686ae8b99cdbfe13ff22804f183d200f49`. Nenhum retorno a `main`. A versão em desenvolvimento é a base solicitada pelo proprietário; a publicação desta atualização é somente em Testes.

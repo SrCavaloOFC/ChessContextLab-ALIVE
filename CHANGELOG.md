@@ -1,3 +1,12 @@
+# 6.1.12 · treinador e qualidades em todas as áreas de análise
+
+- Análise livre, PGN colado/por arquivo e Estudos recebem classificações no destino, lista de lances e explicações do treinador selecionado.
+- Pós-partida e análise avançada mostram as mesmas categorias do MIND; Context Studio acompanha a posição selecionada, inclusive na prévia do tabuleiro.
+- Análise progressiva prioriza o lance selecionado, cancela respostas antigas e não cria partidas artificiais nem modifica rating.
+- Nome Capivarada ?? para a categoria objetiva `blunder`; Brilhante !! e Super brilhante !!! preservam os detectores existentes. Revisões em cache recebem o nome atualizado sem apagar a evidência anterior.
+- PGN original preservado na exportação da linha original, com comentários e NAGs; análise/importação Chess960 usa o destino real do rei.
+- Testes de cobertura das telas integrados à qualificação instalada. Publicação inicial em Testes; Oficial permanece condicionado à aprovação.
+
 # 6.1.11 · classificações visuais na revisão
 
 - Ícones fornecidos pelo proprietário no tabuleiro, cartão do treinador, lista e resumo, com classificação central e animação sincronizada à chegada.

@@ -128,5 +128,5 @@ const ReviewClassifications=(()=>{
   addEventListener('mind:navigate',invalidate);addEventListener('mind:analysis',invalidate);addEventListener('mind:stop',()=>{invalidate();results.clear();});
   addEventListener('flow:cancel',e=>{if(e.detail.board==='mindBoard')animation?.cancel();});
   addEventListener('resize',()=>{mayPresent=false;animation?.cancel();clearTimeout(resize);resize=setTimeout(()=>{clearMark();render();},100);});
-  return {render,get context(){return context();}};
+  return {render,icon:image,get context(){return context();}};
 })();

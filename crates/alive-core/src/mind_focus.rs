@@ -55,6 +55,17 @@ pub(super) fn line(g: &Value, d: &Value) -> Result<Value> {
         json!({"anchor":anchor,"records":records,"positions":positions,"legal":chess::legal(&p),"fen":chess::fen(&p),"context":"variant","rules":super::mind::RULES}),
     )
 }
+pub(super) fn study(a: &mut Alive, d: &Value) -> Result<Value> {
+    let initial = if string(d,"fen").is_empty(){chess::INITIAL}else{string(d,"fen")};
+    let moves = texts(&d["moves"])?;
+    if moves.len()>1000{return Err("Analise até 1000 meios-lances por linha.".into());}
+    let (_,history)=chess::move_line(initial,&moves,flag(d,"chess960"))?;
+    let identity=format!("analysis-{:x}",sha2::Sha256::digest(json!([initial,moves,flag(d,"chess960")]).to_string().as_bytes()));
+    let g=json!({"id":identity,"source":{"initial":initial},"history":history,"finished":true,"analysis_only":true,"chess960":flag(d,"chess960")});
+    let mut request=d.clone();
+    request.as_object_mut().unwrap().remove("moves");
+    prepare(a,&g,&request)
+}
 pub(super) fn prepare(a: &mut Alive, g: &Value, d: &Value) -> Result<Value> {
     let viewer = string(d, "viewer");
     if viewer.is_empty()
@@ -89,7 +100,7 @@ pub(super) fn prepare(a: &mut Alive, g: &Value, d: &Value) -> Result<Value> {
         }
         (
             ply as usize,
-            json!({"context":"original","ply":ply,"fen":chess::fen(&super::mind::board_at(g,ply as usize)?)}),
+            json!({"context":if flag(g,"analysis_only"){"study"}else{"original"},"ply":ply,"fen":chess::fen(&super::mind::board_at(g,ply as usize)?)}),
         )
     };
     let s = super::mind::settings(d)?;
@@ -112,7 +123,7 @@ pub(super) fn prepare(a: &mut Alive, g: &Value, d: &Value) -> Result<Value> {
     request["uci"] = analysed["history"][ply - 1]["uci"].clone();
     let token = super::mind::enqueue(a, key.clone(), &analysed, "mind-move", &request)?;
     let job = a.jobs.get_mut(&key).unwrap();
-    job["priority"] = json!(-10);
+    job["priority"] = json!(if flag(d,"background"){1}else{-10});
     job["viewer"] = json!(viewer);
     job["selection_generation"] = json!(generation);
     job["analysis_game"] = analysed;

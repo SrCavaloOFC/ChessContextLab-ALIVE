@@ -105,7 +105,7 @@ pub(super) fn get_review(a: &Alive, game: &str) -> Result<Option<Value>> {
         )
         .optional()
         .map_err(error)?;
-    raw.map(|s| decode(&s)).transpose()
+    raw.map(|s| decode(&s).map(super::mind_visual::refresh_review)).transpose()
 }
 pub(super) fn current_review(a: &Alive, game: &str) -> Result<Option<Value>> {
     let key = format!("mind:review:{game}");
@@ -115,7 +115,7 @@ pub(super) fn current_review(a: &Alive, game: &str) -> Result<Option<Value>> {
         .map(|j| j["result"].clone())
         .filter(|r| r.is_object())
     {
-        Ok(Some(r))
+        Ok(Some(super::mind_visual::refresh_review(r)))
     } else {
         get_review(a, game)
     }
@@ -1024,6 +1024,7 @@ pub(super) fn enqueue(a: &mut Alive, key: String, g: &Value, kind: &str, d: &Val
 }
 pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
     if d["cmd"] == "education" { return super::mind_education::request(a, d); }
+    if string(d,"cmd")=="cancelMove"{return super::mind_focus::cancel(a,d);}
     a.no_game()?;
     let cmd = string(d, "cmd");
     match cmd {
@@ -1033,6 +1034,7 @@ pub fn request(a: &mut Alive, d: &Value) -> Result<Value> {
             )
         }
         "import" => return import(a, string(d, "pgn")),
+        "classifyStudy" => return super::mind_focus::study(a,d),
         "memory" => return memory(a, d),
         "dailyCoach" => { let m=memory(a,d)?; return super::mind_curriculum::daily(a,d,&m); }
         "curriculum" => {

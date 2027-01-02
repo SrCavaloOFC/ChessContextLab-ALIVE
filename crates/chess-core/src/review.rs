@@ -36,7 +36,7 @@ pub fn classify(a: &Eval, b: &Eval, white: bool, same: bool, forced: bool) -> (S
     } else if same {
         "Melhor ★"
     } else if lost_mate || allowed || loss >= 0.22 {
-        "Erro grave ??"
+        "Capivarada ??"
     } else if loss >= 0.11 {
         "Erro ?"
     } else if loss >= 0.045 {
@@ -185,11 +185,11 @@ mod tests {
     fn perspective() {
         assert_eq!(
             classify(&e(0), &e(700), false, false, false).0,
-            "Erro grave ??"
+            "Capivarada ??"
         );
         assert_eq!(
             classify(&e(0), &e(-700), true, false, false).0,
-            "Erro grave ??"
+            "Capivarada ??"
         )
     }
     #[test]

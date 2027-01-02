@@ -13,3 +13,10 @@
 #mindMoves button{align-items:center;gap:3px}#mindMoves .reviewGradeIcon{width:23px;height:23px}#reviewClassificationSettings{margin-top:12px;border:1px solid #c7a86044;border-radius:10px;padding:12px}#reviewClassificationSettings label{display:flex;gap:8px;align-items:center;margin:8px 0}
 .reviewLegendItem{display:inline-flex;gap:5px;align-items:center;margin:5px 10px 5px 0}.mindWorkspace.hide-labels .reviewGradeBadge,.mindWorkspace.hide-labels .reviewGradeTint,.mindWorkspace.hide-labels #reviewClassificationCard,.mindWorkspace.hide-labels #reviewClassificationSummary{display:none}
 @media(prefers-reduced-motion:reduce){#mindBoard .reviewGradeBadge{animation:none;transition:none}}
+.analysisCoachCard{margin:12px 0;padding:14px;border:1px solid #c7a86055;border-radius:12px;min-width:0;color:var(--text);background:var(--panel)}
+.analysisCoachControls{display:flex;flex-wrap:wrap;gap:12px}.analysisCoachControls label{flex:1;min-width:130px}.analysisCoachControls select{width:100%}
+#analysisCoachEvidence p{line-height:1.55;overflow-wrap:anywhere}#analysisCoachEvidence h4{margin:12px 0 4px}
+#analysisCoachEvidence details{margin:10px 0}.analysisListGrade .reviewGradeIcon{width:21px;height:21px}.studyMoves button{display:inline-flex;gap:4px;align-items:center}
+#chessboard .analysisGradeBadge{position:absolute;right:3%;top:3%;width:clamp(17px,32%,36px);aspect-ratio:1;z-index:9;pointer-events:none;filter:drop-shadow(0 1px 2px #000b);line-height:0}
+#chessboard .analysisGradeBadge .reviewGradeIcon{width:100%;height:100%}#chessboard .analysisGradeTint{position:absolute;inset:0;background:var(--review-grade-color);opacity:.3;pointer-events:none;z-index:1}
+#chessboard .analysisGraded>svg{z-index:2}@media(prefers-reduced-motion:reduce){#chessboard .analysisGradeBadge{animation:none;transition:none}}
