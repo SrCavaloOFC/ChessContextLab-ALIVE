@@ -26,13 +26,13 @@ const ReviewClassifications=(()=>{
     const original=document.createElement('button');original.id='mindExportOriginal';original.textContent='Exportar PGN original';original.onclick=safe(async()=>{const d=await call({cmd:'export',id:state().g.id,coach:state().coach});download(d.original,'partida-original.pgn');});q('#mindExport')?.after(original);
   }
   async function focus(c){
-    if(!['original','variant'].includes(c.kind)||!c.at||!q('#mindWorkspace'))return;
-    const key=c.key+':'+(c.prefs.profile||'balanced')+':'+JSON.stringify(c.prefs.customSettings||{});
+    if(!['original','variant'].includes(c.kind)||!c.at||c.analysisPaused||!q('#mindWorkspace'))return;
+    const key=c.key+':'+(c.prefs.profile||'balanced')+':'+JSON.stringify(c.prefs.customSettings||{})+':'+c.analysisRequest;
     const matchingCoach=c.coach==='auto'?c.entry?.explanation?.automatic:c.entry?.explanation?.coach===c.coach;
-    if(c.entry?.stage==='refined'&&c.entry.visual&&matchingCoach)return;
+    if(c.entry?.stage==='refined'&&c.entry.visual&&matchingCoach&&!c.reanalysisPending)return;
     const requestKey=key+':'+c.coach+':'+c.detail;if(pending===requestKey)return;pending=requestKey;const ticket=++epoch;clearTimeout(focusTimer);
     const cached=results.get(key);
-    const data=cached||await call({cmd:'classifyMove',viewer,generation:ticket,id:c.game,ply:c.ply,...(c.kind==='variant'?{anchor:c.anchor,moves:c.moves}:{}),profile:c.prefs.profile||'balanced',settings:c.prefs.customSettings});
+    const data=cached||await call({cmd:'classifyMove',viewer,generation:ticket,id:c.game,ply:c.ply,...(c.kind==='variant'?{anchor:c.anchor,moves:c.moves}:{}),profile:c.prefs.profile||'balanced',settings:c.prefs.customSettings,force:c.analysisRequest>0});
     if(ticket!==epoch||context().key!==c.key)return;focusToken=data.token;
     const poll=async()=>{
       try{
@@ -50,11 +50,11 @@ const ReviewClassifications=(()=>{
     let box=q('#reviewClassificationCard');if(!box){box=document.createElement('section');box.id='reviewClassificationCard';box.setAttribute('aria-live','polite');q('#mindSpeech')?.before(box);}
     if(!visible){box.replaceChildren();delete box.dataset.signature;box.hidden=true;return;}box.hidden=false;
     const e=c.entry,v=e?.visual;
-    if(!v){box.innerHTML='<p id="reviewClassificationPending">Analisando este lance… Você pode continuar navegando.</p>';return;}
-    const signature=c.key+':'+v.revision;if(box.dataset.signature===signature)return;box.dataset.signature=signature;
+    if(!v){box.innerHTML='<p id="reviewClassificationPending">'+(c.analysisPaused?'Análise pausada. Use Reanalisar para continuar.':'Analisando este lance… Você pode continuar navegando.')+'</p>';return;}
+    const signature=c.key+':'+v.revision+':'+c.reanalysisPending+':'+c.analysisPaused;if(box.dataset.signature===signature)return;box.dataset.signature=signature;
     const proof=v.distinction?.proof,lines=proof?.lines||(v.primary_key==='brilliant'&&proof?.kind==='complete_legal_tree'?(proof.branches||[]).map(b=>({moves:[e.uci,b.reply,b.mate],caption:'Oferta, resposta e mate verificados'})):[]),annotations=c.kind==='original'?(state().g.source_annotations||[]).filter(a=>a.ply===c.ply):[];
     const offers=(proof?.acceptances||[]).map(a=>'<p>Aceitação '+esc(a.san)+': perda material de '+Number(a.material_loss_cp)+' centipeões nesta comparação. Continuação precisa: '+esc(a.precise_continuation_san)+'. A compensação chega ao mate na sequência verificada.</p>').join('');
-    box.innerHTML='<div class="reviewGradeHeading" data-classification="'+esc(v.primary_key)+'">'+image(v)+'<div><strong>'+esc(v.symbol+' · '+v.label)+'</strong><small>'+esc(c.kind==='variant'?'Variante de análise':'Partida original')+' · '+(v.preliminary?'Preliminar':'Revisão refinada')+'</small></div></div><p>'+esc(v.explanation)+'</p>'+
+    box.innerHTML='<div class="reviewGradeHeading" data-classification="'+esc(v.primary_key)+'">'+image(v)+'<div><strong>'+esc(v.symbol+' · '+v.label)+'</strong><small>'+esc(c.kind==='variant'?'Variante de análise':'Partida original')+' · '+(c.analysisPaused?'Análise pausada · resultado salvo':c.reanalysisPending?'Reanalisando · resultado salvo':v.preliminary?'Preliminar':'Revisão refinada')+'</small></div></div><p>'+esc(v.explanation)+'</p>'+
       (e.previous_visual&&e.previous_visual.primary_key!==v.primary_key?'<p class="reviewReclassification">Reclassificado: '+esc(e.previous_visual.label)+' → '+esc(v.label)+'.</p>':'')+
       '<details><summary>Por que recebeu esta classificação?</summary><p>Critério: '+esc(v.distinction?.criterion||v.criterion)+' · confiança '+esc({preliminary:'preliminar',moderate:'moderada'}[v.confidence]||'não informada')+'.</p><p>Profundidade efetiva: antes '+Number(e.before.depth||0)+', depois '+Number(e.after.depth||0)+'. Orçamento pedido: '+Number(v.analysis_budget?.requested?.search_ms||0)+' ms por posição.</p>'+
       (proof?'<p>'+esc(proof.scope||proof.note||'Prova limitada à posição e às continuações legais registradas; não mede dificuldade humana.')+'</p>'+offers+(proof.refusals?.length?'<p>As recusas '+esc(proof.refusals.join(', '))+' também constam das linhas verificadas abaixo.</p>':'')+(proof.additional_evidence?'<p>Evidência adicional: '+esc(proof.additional_evidence==='second_material_offer'?'segunda oferta material na continuação precisa':'compensação adiada, continuação precisa e múltiplas defesas integralmente verificadas')+'.</p>':''):'')+
@@ -114,6 +114,7 @@ const ReviewClassifications=(()=>{
       const n=q('#'+id);if(!n)continue;if(c.kind==='variant'){if(!n.hasAttribute('data-review-context-lock')){n.dataset.reviewContextLock=String(n.disabled);n.dataset.reviewOriginalTitle=n.getAttribute('title')||'';}n.disabled=true;n.title='Esta ferramenta usa a partida original. Volte à partida para utilizá-la.';}
       else if(n.hasAttribute('data-review-context-lock')){if(id!=='mindContextWindow')n.disabled=n.dataset.reviewContextLock==='true';if(n.dataset.reviewOriginalTitle)n.title=n.dataset.reviewOriginalTitle;else n.removeAttribute('title');delete n.dataset.reviewContextLock;delete n.dataset.reviewOriginalTitle;}
     }
+    if(q('#mindStatus'))q('#mindStatus').hidden=c.kind==='variant';
     if(c.kind!=='original')for(const id of ['mindGraph','mindMeter','mindReport']){const n=q('#'+id);if(n)n.hidden=true;}
     else if(restricted)for(const id of ['mindGraph','mindReport']){const n=q('#'+id);if(n)n.hidden=true;}
     if(!c.entry||['attempt','demo'].includes(c.kind)||c.hidden){qa('#mindBoard .mindAttacked,#mindBoard .mindUndefended').forEach(n=>n.classList.remove('mindAttacked','mindUndefended'));qa('#mindArrows path[stroke]').forEach(n=>n.remove());}
@@ -124,7 +125,7 @@ const ReviewClassifications=(()=>{
   }
   addEventListener('mind:open',()=>{mayPresent=true;preferences();render();});
   addEventListener('mind:draw',render);addEventListener('mind:data',render);
-  addEventListener('mind:navigate',invalidate);addEventListener('mind:stop',()=>{invalidate();results.clear();});
+  addEventListener('mind:navigate',invalidate);addEventListener('mind:analysis',invalidate);addEventListener('mind:stop',()=>{invalidate();results.clear();});
   addEventListener('flow:cancel',e=>{if(e.detail.board==='mindBoard')animation?.cancel();});
   addEventListener('resize',()=>{mayPresent=false;animation?.cancel();clearTimeout(resize);resize=setTimeout(()=>{clearMark();render();},100);});
   return {render,get context(){return context();}};

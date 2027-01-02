@@ -2,7 +2,7 @@
 // MIND usa uma superfície própria; o tabuleiro e as rotas legadas permanecem disponíveis.
 const MindReview = (() => {
   let g, r, index=0, serial=0, timer, coach='helena', detail='intermediate', token, alt=null, picked=null, hints=0, demo=null, demoIndex=0;
-  let variantRequest=0,reviewing=false,branch=null,branchSerial=0,classificationCatalogue=[];const branches=new Map();
+  let variantRequest=0,reviewing=false,branch=null,branchSerial=0,analysisSerial=0,classificationCatalogue=[];const branches=new Map();
   let catalogue=[], notes=[], prefs={}, cells=new Map(),displayedFen='',lastDrawIndex=-2,revealAt='',motion=null,motionSerial=0;
   const q=s=>document.querySelector(s), qa=s=>Array.from(document.querySelectorAll(s));
   const call=d=>api('mind',d);
@@ -67,8 +67,8 @@ const MindReview = (() => {
     q('#mindFont').oninput=e=>{prefs.font=+e.target.value;apply()};q('#mindFont').onchange=persist;
     qa('[data-mhide]').forEach(b=>b.onchange=()=>{prefs[b.dataset.mhide]=b.checked;persist();apply();draw()});
     q('#mindProfile').onchange=e=>{prefs.profile=e.target.value;persist()};
-    q('#mindReanalyse').onclick=safe(async()=>{token=(await call({cmd:'start',id:g.id,profile:prefs.profile||'balanced',settings:prefs.customSettings,force:true})).token;await refresh();schedule()});
-    q('#mindCancel').onclick=safe(async()=>{await call({cmd:'cancel',id:g.id,token});await refresh()});
+    q('#mindReanalyse').onclick=safe(async()=>{if(branch){if(!branch.at)return;branch.analysis??=new Map();branch.analysis.set(branch.at,{request:++analysisSerial,pending:true,paused:false});window.dispatchEvent(new Event('mind:analysis'));draw();return;}token=(await call({cmd:'start',id:g.id,profile:prefs.profile||'balanced',settings:prefs.customSettings,force:true})).token;await refresh();schedule()});
+    q('#mindCancel').onclick=safe(async()=>{if(branch){if(!branch.at)return;branch.analysis??=new Map();branch.analysis.set(branch.at,{...branch.analysis.get(branch.at),pending:false,paused:true});window.dispatchEvent(new Event('mind:analysis'));draw();return;}await call({cmd:'cancel',id:g.id,token});await refresh()});
     q('#mindExport').onclick=safe(async()=>download((await call({cmd:'export',id:g.id,coach})).pgn,'mind-anotado.pgn'));
     q('#mindEvidence').onclick=()=>download(JSON.stringify(r,null,2),'mind-evidencias.json');
     q('#mindFull').onclick=safe(async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await q('#mindWorkspace').requestFullscreen()});
@@ -95,7 +95,7 @@ const MindReview = (() => {
     }
     displayedFen=fen;lastDrawIndex=index;
     q('#mindAt').textContent=branch?'Variante de análise · '+branch.at+'/'+branch.records.length:demo?'Variante '+demoIndex+'/'+(demo.positions.length-1):alt?'Nova tentativa · posição anterior':index+' / '+g.history.length;
-    q('#mindCaptured').textContent=demo?'Material na variante: '+[...'PNBRQKpnbrqk'].map(p=>{const n=Object.values(pieces).filter(v=>v===p).length;return n?n+' '+names[p.toLowerCase()]+' ('+(isWhite(p)?'brancas':'negras')+')':'';}).filter(Boolean).join(' · '):'Material capturado: '+(g.history.slice(0,alt?index-1:index).filter(m=>m.taken).map(m=>names[m.taken.toLowerCase()]+' ('+(isWhite(m.taken)?'brancas':'negras')+')').join(', ')||'nenhuma captura');
+    q('#mindCaptured').textContent=demo||branch?'Material na variante: '+[...'PNBRQKpnbrqk'].map(p=>{const n=Object.values(pieces).filter(v=>v===p).length;return n?n+' '+names[p.toLowerCase()]+' ('+(isWhite(p)?'brancas':'negras')+')':'';}).filter(Boolean).join(' · '):'Material capturado: '+(g.history.slice(0,alt?index-1:index).filter(m=>m.taken).map(m=>names[m.taken.toLowerCase()]+' ('+(isWhite(m.taken)?'brancas':'negras')+')').join(', ')||'nenhuma captura');
     q('#mindPlayers').textContent=(g.source?.White||g.names?.White||'Brancas')+' × '+(g.source?.Black||g.names?.Black||'Negras')+' · '+g.result+(g.result==='*'?' · Revisão dos lances disponíveis':'');
     const e=entry();const c=catalogue.find(c=>c.id===coach);q('#mindAvatar').innerHTML=portrait(coach,prefs.expressions===false?'neutral':e?.explanation.expression);q('#mindSpecialty').textContent=c?.specialty||'';
     const hidden=!!alt||!branch&&q('#mindFilter').value==='socratic'&&revealAt!==g.id+':'+index;
@@ -155,14 +155,15 @@ const MindReview = (() => {
   function setClassification(e,context){
     if(context!==classificationContext().key||e.fen_after!==currentFen())return false;
     if(entry()?.stage==='refined'&&e.stage!=='refined')return false;
-    if(branch)branch.entries.set(branch.at,e);
+    if(branch){branch.entries.set(branch.at,e);if(e.stage==='refined'&&branch.analysis?.has(branch.at))branch.analysis.get(branch.at).pending=false;}
     else if(r){const at=r.entries.findIndex(x=>x.ply===e.ply);if(at<0)r.entries.push(e);else r.entries[at]=e;r.entries.sort((a,b)=>a.ply-b.ply);}
     draw();return true;
   }
   function classificationContext(){
     const kind=branch?'variant':demo?'demo':alt?'attempt':'original';
     const at=branch?branch.at:index,path=branch?.records.slice(0,branch.at).map(x=>x.uci);
-    return {active:alive(),key:g?.id+':'+kind+':'+(branch?branch.anchor+':'+path.join(','):index),kind,game:g?.id,ply:index,at,anchor:branch?.anchor,moves:path,fen:g?currentFen():null,entry:entry(),uci:branch?.records[branch.at-1]?.uci||entry()?.uci||g?.history[index-1]?.uci,frame:motion?.requested,hidden:!!alt||!!demo||!at||q('#mindWorkspace')?.dataset.masked==='true',prefs,coach,detail,catalogue:classificationCatalogue};
+    const analysis=branch?.analysis?.get(at);
+    return {active:alive(),key:g?.id+':'+kind+':'+(branch?branch.anchor+':'+path.join(','):index),kind,game:g?.id,ply:index,at,anchor:branch?.anchor,moves:path,analysisRequest:analysis?.request||0,reanalysisPending:!!analysis?.pending,analysisPaused:!!analysis?.paused,fen:g?currentFen():null,entry:entry(),uci:branch?.records[branch.at-1]?.uci||entry()?.uci||g?.history[index-1]?.uci,frame:motion?.requested,hidden:!!alt||!!demo||!at||q('#mindWorkspace')?.dataset.masked==='true',prefs,coach,detail,catalogue:classificationCatalogue};
   }
   function voices(){if(typeof MindNarration!=='undefined')return;if(!window.speechSynthesis){q('#mindSpeak').disabled=true;return}const list=window.speechSynthesis.getVoices().filter(v=>v.localService);q('#mindVoiceSelect').innerHTML='<option value="">Voz local disponível</option>'+list.map(v=>'<option value="'+esc(v.voiceURI)+'" '+(prefs.voice===v.voiceURI?'selected':'')+'>'+esc(v.name+' · '+v.lang)+'</option>').join('');}
   function pronounce(san){if(/^O-O-O/.test(san))return 'Roque grande';if(/^O-O/.test(san))return 'Roque pequeno';const map={N:'Cavalo',B:'Bispo',R:'Torre',Q:'Dama',K:'Rei'};let text=map[san[0]]||'Peão';const square=san.match(/[a-h][1-8](?=[=+#?!]*[QRBN]?|$)/g)?.at(-1);text+=(san.includes('x')?' captura em ':' para ')+(square||san);const promotion=san.match(/=([QRBN])/);if(promotion)text+=' e promove a '+map[promotion[1]];if(san.includes('#'))text+=', xeque-mate';else if(san.includes('+'))text+=', dando xeque';return text;}

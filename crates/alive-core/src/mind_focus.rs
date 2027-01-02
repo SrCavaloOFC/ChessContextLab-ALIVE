@@ -191,8 +191,8 @@ pub(super) fn run(s: &mut super::mind::Search<'_>, job: &Value) -> Result<Value>
         if s.cancel.load(Ordering::Relaxed) {
             return Err("Seleção cancelada.".into());
         }
-        let before = s.evaluate(&p, ply - 1, settings, false)?;
-        let after = s.evaluate(&q, ply, settings, false)?;
+        let before = s.evaluate(&p, ply - 1, settings, flag(job, "force"))?;
+        let after = s.evaluate(&q, ply, settings, flag(job, "force"))?;
         let mut e = super::mind::evidence(
             &p,
             &q,
