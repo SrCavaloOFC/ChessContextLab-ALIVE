@@ -97,7 +97,7 @@ const AnalysisCoach=(()=>{
     const to=e.destination||e.uci.slice(2,4),col=files.indexOf(to[0]),rank=+to[1],x=ox+(flipped?7-col:col)*cell,y=oy+(flipped?rank-1:8-rank)*cell;
     ctx.save();if(prefs().classificationHighlight!==false){ctx.globalAlpha=.25;ctx.fillStyle=v.color;ctx.fillRect(x,y,cell,cell);ctx.globalAlpha=1;}ctx.drawImage(img,x+cell*.64,y+cell*.03,cell*.33,cell*.33);ctx.restore();
   }
-  for(const name of ['paintStudy','render']){const old=name==='paintStudy'?paintStudy:render;const wrapped=function(...args){const result=old(...args);queueMicrotask(()=>sync());return result;};if(name==='paintStudy')paintStudy=wrapped;else render=wrapped;}
+  for(const name of ['paintStudy','render','renderBoard']){const old=name==='paintStudy'?paintStudy:name==='render'?render:renderBoard;const wrapped=function(...args){const result=old(...args);queueMicrotask(()=>sync());return result;};if(name==='paintStudy')paintStudy=wrapped;else if(name==='render')render=wrapped;else renderBoard=wrapped;}
   const oldGo=go;go=async function(...args){stop();return oldGo(...args);};
   addEventListener('studio:ready',event=>{const s=event.detail;if(!s.game.finished)return;studio={...s,host:s.modal.querySelector('.studio5 > div'),entry:null};s.modal.addEventListener('close',()=>{studio=null;stop();queueMicrotask(sync);},{once:true});sync();});
   addEventListener('studio:position',()=>{if(studio?.modal.open)sync();});
